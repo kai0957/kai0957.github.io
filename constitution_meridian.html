@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="xuan-paper-theme">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>九種體質自測 × 子午流注即時時鐘｜國風新潮工作台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       國風新潮低綠化視覺系統（墨韻深穹 × 鎏金硃砂 × 現代幾何玻璃光影）
+       ========================================================================== */
+    :root {
+      --ink-950: #090b12;
+      --ink-900: #101420;
+      --ink-850: #171d2e;
+      --paper-100: #f6f1e6;
+      --paper-200: #ebe2cf;
+      --cinnabar: #e04836;
+      --cinnabar-deep: #a82719;
+      --gold: #e5b34c;
+      --gold-soft: rgba(229, 179, 76, 0.16);
+      --indigo-glow: #38bdf8;
+      --violet-glow: #a855f7;
+      --rose-glow: #fb7185;
+      --glass-bg: rgba(18, 23, 38, 0.76);
+      --glass-border: rgba(229, 179, 76, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans TC', sans-serif;
+      color: var(--paper-100);
+      background-color: var(--ink-950);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(224, 72, 54, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(229, 179, 76, 0.12), transparent 45%),
+        linear-gradient(rgba(229, 179, 76, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(229, 179, 76, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      overflow-x: hidden;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', 'Noto Serif TC', serif;
+    }
+
+    /* 國風新潮印章與幾何框線 */
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(224, 72, 54, 0.78);
+      background: linear-gradient(135deg, rgba(224, 72, 54, 0.24), rgba(168, 39, 25, 0.14));
+      color: #ff8577;
+      box-shadow: 0 0 18px rgba(224, 72, 54, 0.22), inset 0 0 10px rgba(224, 72, 54, 0.14);
+      border-radius: 0.5rem;
+    }
+
+    .neo-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(246, 241, 230, 0.08);
+    }
+
+    .scroll-panel {
+      background: linear-gradient(145deg, rgba(246, 241, 230, 0.06), rgba(16, 20, 32, 0.88));
+      border: 1px solid rgba(229, 179, 76, 0.28);
+      position: relative;
+    }
+
+    .scroll-panel::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(229, 179, 76, 0.16);
+      border-radius: 0.85rem;
+      pointer-events: none;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0e17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(229, 179, 76, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(224, 72, 54, 0.55);
+    }
+
+    /* 脈動光環動畫 */
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .aura-ring {
+      animation: pulseAura 4.2s ease-in-out infinite;
+    }
+
+    .option-card {
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 179, 76, 0.75);
+      background: rgba(229, 179, 76, 0.09);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(229, 179, 76, 0.14);
+    }
+
+    .option-card.selected {
+      border-color: #e04836;
+      background: linear-gradient(135deg, rgba(224, 72, 54, 0.22), rgba(229, 179, 76, 0.12));
+      box-shadow: 0 10px 28px rgba(224, 72, 54, 0.24), inset 0 0 12px rgba(224, 72, 54, 0.15);
+    }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./assets/site-common.css" />
+</head>
+<body data-page-id="constitution" class="xp-legacy-dark-adapt selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- 頂部國風新潮導覽列 -->
+  <header class="sticky top-0 z-30 border-b border-amber-400/20 bg-[#090b12]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="seal-stamp h-11 w-11 font-serif-tc text-lg font-black tracking-widest">
+          氣機
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-tc text-base font-bold tracking-wider text-[#f6f1e6] sm:text-xl">
+              九種體質深度自測 × 子午流注即時時鐘
+            </h1>
+            <span class="hidden rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium tracking-widest text-amber-300 md:inline-block">
+              國風新潮工作台 · 36題深度版
+            </span>
+          </div>
+          <p class="text-xs text-stone-400">
+            中醫調理閉環 · 36題四維體質辨識 × 當令時辰 × 獨立耳穴網頁接口
+          </p>
+        </div>
+      </div>
+
+      <!-- 主功能切換頁籤 -->
+      <nav class="flex items-center gap-2 rounded-xl border border-amber-400/20 bg-[#101420]/90 p-1" aria-label="主功能切換">
+        <button
+          id="nav-both"
+          type="button"
+          onclick="setViewMode('both')"
+          class="rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm bg-gradient-to-r from-[#e04836] to-[#b83223] text-[#f6f1e6] shadow-md"
+        >
+          雙欄閉環
+        </button>
+        <button
+          id="nav-quiz"
+          type="button"
+          onclick="setViewMode('quiz')"
+          class="rounded-lg px-3 py-1.5 text-xs font-semibold text-stone-300 transition hover:text-amber-300 sm:text-sm"
+        >
+          九種體質自測
+        </button>
+        <button
+          id="nav-clock"
+          type="button"
+          onclick="setViewMode('clock')"
+          class="rounded-lg px-3 py-1.5 text-xs font-semibold text-stone-300 transition hover:text-amber-300 sm:text-sm"
+        >
+          子午流注時鐘
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+    <!-- 頂部閉環狀態條 -->
+    <section class="neo-glass mb-6 rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="rounded-md border border-rose-400/40 bg-rose-500/15 px-2 py-0.5 font-semibold text-rose-300">
+              STEP 1 測底子
+            </span>
+            <span class="text-stone-500">→</span>
+            <span class="rounded-md border border-amber-400/40 bg-amber-400/15 px-2 py-0.5 font-semibold text-amber-300">
+              STEP 2 看當令
+            </span>
+            <span class="text-stone-500">→</span>
+            <span class="rounded-md border border-sky-400/40 bg-sky-400/15 px-2 py-0.5 font-semibold text-sky-300">
+              STEP 3 聯動耳穴
+            </span>
+          </div>
+          <p id="loop-status-summary" class="text-sm text-stone-200">
+            尚未完成體質自測，目前以「即時子午流注時辰」為您提供當令經絡與耳穴提示；完成 36 題四維情境自測後將自動解鎖個人化體質 × 時辰閉環。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button data-allow-copy="true"
+            type="button"
+            onclick="copyLoopReportToAI()"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-400/15 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25 sm:text-sm"
+          >
+            <span>📋 一鍵複製體質＋時辰摘要給 AI</span>
+          </button>
+          <button
+            type="button"
+            onclick="scrollToEarGuide()"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-400/10 px-3.5 py-2 text-xs font-semibold text-sky-200 transition hover:bg-sky-400/20 sm:text-sm"
+          >
+            <span>✦ 前往獨立耳穴網頁接口</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 複製成功提示訊息列（不使用 alert） -->
+      <div id="toast-banner" class="mt-3 hidden rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-xs font-medium text-amber-200 sm:text-sm">
+        已將目前「九種體質深度自測 ＋ 子午流注時辰 ＋ 連動耳穴參數」完整摘要複製到剪貼簿，可直接貼給 AI 深度解讀。
+      </div>
+    </section>
+
+    <!-- 雙欄主工作區 -->
+    <div id="workspace-grid" class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+      <!-- 左側：九種體質深度自測（7 欄） -->
+      <section id="quiz-column" class="xl:col-span-7 space-y-6">
+        <div class="scroll-panel rounded-2xl p-5 sm:p-7">
+          <!-- 標題與進度 -->
+          <div class="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-amber-400/15 pb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-cinzel text-xs tracking-[0.22em] text-amber-400">CONSTITUTIONAL RADAR · 36Q</span>
+                <span id="saved-badge" class="hidden rounded-full border border-amber-400/40 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
+                  已載入上次記憶
+                </span>
+              </div>
+              <h2 class="font-serif-tc mt-1 text-2xl font-bold tracking-wide text-[#f6f1e6]">
+                九種體質深度自測（36 題）
+              </h2>
+              <p class="mt-1 text-xs leading-relaxed text-stone-300 sm:text-sm">
+                涵蓋「寒熱精力、睡眠汗液、脾胃排便、情志津液」四大面向各 9 題，每題皆為獨立情境選項，精準辨識平和、氣虛、陽虛、陰虛、痰濕、濕熱、血瘀、氣鬱、特稟九種體質。
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="resetQuiz()"
+                class="rounded-xl border border-stone-600/70 bg-stone-900/70 px-3 py-1.5 text-xs font-medium text-stone-300 transition hover:border-rose-400/60 hover:text-rose-200"
+              >
+                重新作答
+              </button>
+            </div>
+          </div>
+
+          <!-- 四大面向篩選列 -->
+          <div class="mb-5">
+            <div class="mb-2 flex items-center justify-between text-xs text-stone-400">
+              <span>面向篩選（可依四大核心面向聚焦作答）</span>
+              <span id="filter-count-label" class="text-amber-300">顯示全部 36 題</span>
+            </div>
+            <div id="dimension-filter-bar" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- 進度條 -->
+          <div class="mb-6">
+            <div class="mb-2 flex items-center justify-between text-xs text-stone-300">
+              <span id="quiz-step-label">第 1 / 36 題 · 寒熱精力</span>
+              <span id="quiz-percent-label" class="font-semibold text-amber-300">已完成 0 / 36 題</span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-stone-800/90 p-0.5 ring-1 ring-amber-400/20">
+              <div
+                id="quiz-progress-bar"
+                class="h-full rounded-full bg-gradient-to-r from-[#e04836] via-[#e5b34c] to-[#38bdf8] transition-all duration-300"
+                style="width: 0%;"
+              ></div>
+            </div>
+          </div>
+
+          <!-- 題目渲染區 -->
+          <div id="quiz-question-container"></div>
+
+          <!-- 題目導覽跳轉列 -->
+          <div class="mt-6 border-t border-amber-400/15 pt-4">
+            <div class="mb-2 flex items-center justify-between text-xs text-stone-400">
+              <span>題目跳轉矩陣（已作答會亮起鎏金標記）</span>
+              <button
+                id="jump-result-btn"
+                type="button"
+                onclick="showQuizResultPanel()"
+                class="hidden rounded-lg border border-rose-400/50 bg-rose-500/20 px-2.5 py-1 text-xs font-semibold text-rose-200 hover:bg-rose-500/30"
+              >
+                查看完整體質報告 ↓
+              </button>
+            </div>
+            <div id="question-dots" class="grid grid-cols-6 gap-1.5 sm:grid-cols-12"></div>
+          </div>
+        </div>
+
+        <!-- 體質自測結果分析卡片 -->
+        <div id="quiz-result-card" class="neo-glass hidden rounded-2xl p-5 sm:p-7">
+          <div id="quiz-result-body"></div>
+        </div>
+
+        <!-- 九種體質白話簡單說明總覽（可隨時查閱對照） -->
+        <div class="neo-glass rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-cinzel text-xs tracking-[0.2em] text-amber-300">NINE CONSTITUTIONS GUIDE</span>
+              <h3 class="font-serif-tc mt-0.5 text-lg font-bold text-[#f6f1e6]">
+                九種體質白話圖鑑與飲食宜忌速查
+              </h3>
+            </div>
+            <button
+              id="toggle-guide-btn"
+              type="button"
+              onclick="toggleConstitutionGuide()"
+              class="rounded-xl border border-amber-400/45 bg-amber-400/15 px-3.5 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25"
+            >
+              展開九種體質說明 ▾
+            </button>
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
+            快速看懂九種體質的核心特徵、常見體感，以及日常最適合與最該避開的食物清單。
+          </p>
+          <div id="nine-constitutions-guide-grid" class="mt-4 hidden grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <!-- 右側：子午流注即時時鐘（5 欄） -->
+      <section id="clock-column" class="xl:col-span-5 space-y-6">
+        <div class="scroll-panel rounded-2xl p-5 sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/15 pb-4">
+            <div>
+              <span class="font-cinzel text-xs tracking-[0.22em] text-amber-400">MERIDIAN CHRONOGRAPH</span>
+              <h2 class="font-serif-tc mt-0.5 text-2xl font-bold tracking-wide text-[#f6f1e6]">
+                子午流注即時時鐘
+              </h2>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="clock-mode-badge" class="rounded-full border border-sky-400/40 bg-sky-400/15 px-2.5 py-1 text-xs font-semibold text-sky-200">
+                ● 即時同步中
+              </span>
+              <button
+                type="button"
+                onclick="syncToNow()"
+                class="rounded-xl border border-amber-400/45 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25"
+              >
+                切回即時現在
+              </button>
+            </div>
+          </div>
+
+          <!-- 國風新潮時辰儀表盤 -->
+          <div class="relative mb-5 overflow-hidden rounded-2xl border border-amber-400/25 bg-[#0c101b]/90 p-5 text-center">
+            <div class="aura-ring pointer-events-none absolute -left-12 -top-12 h-44 w-44 rounded-full bg-rose-500/10 blur-2xl"></div>
+            <div class="aura-ring pointer-events-none absolute -bottom-12 -right-12 h-44 w-44 rounded-full bg-sky-400/10 blur-2xl"></div>
+
+            <div class="relative z-10">
+              <div id="live-clock-date" class="text-xs tracking-wider text-stone-400"></div>
+              <div id="live-clock-time" class="font-cinzel mt-1 text-3xl font-bold tracking-widest text-amber-300 sm:text-4xl">
+                00:00:00
+              </div>
+
+              <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-rose-400/35 bg-rose-500/10 px-4 py-2.5">
+                <span id="current-shichen-badge" class="seal-stamp px-2.5 py-0.5 font-serif-tc text-base font-bold">
+                  子時
+                </span>
+                <span id="current-shichen-span" class="text-xs font-medium text-stone-200 sm:text-sm">
+                  23:00 - 01:00
+                </span>
+                <span class="text-stone-500">|</span>
+                <span id="current-meridian-name" class="font-serif-tc text-sm font-bold text-amber-300 sm:text-base">
+                  足少陽膽經
+                </span>
+                <span id="current-element-pill" class="rounded-md border border-violet-400/40 bg-violet-500/15 px-2 py-0.5 text-xs font-semibold text-violet-200">
+                  木 · 少陽生發
+                </span>
+              </div>
+
+              <p id="current-flow-desc" class="mx-auto mt-3 max-w-md text-xs leading-relaxed text-stone-300 sm:text-sm"></p>
+            </div>
+          </div>
+
+          <!-- 手動指定時間測試列 -->
+          <div class="mb-5 rounded-xl border border-stone-700/70 bg-[#0d111d]/80 p-3.5">
+            <div class="mb-2 flex items-center justify-between text-xs text-stone-300">
+              <span class="font-semibold text-amber-200">指定時間測試（檢視任意時刻流注）</span>
+              <span class="text-stone-400">24 小時制</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="custom-time-input"
+                type="time"
+                onchange="applyCustomTime(this.value)"
+                class="flex-1 rounded-xl border border-amber-400/30 bg-[#151b2c] px-3 py-2 text-sm text-stone-100 outline-none focus:border-amber-400"
+              />
+              <button
+                type="button"
+                onclick="applyCustomTime(document.getElementById('custom-time-input').value)"
+                class="rounded-xl bg-amber-400/20 border border-amber-400/40 px-3.5 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-400/30"
+              >
+                套用時間
+              </button>
+            </div>
+          </div>
+
+          <!-- 12 時辰快速切換矩陣 -->
+          <div class="mb-5">
+            <div class="mb-2.5 flex items-center justify-between">
+              <h3 class="font-serif-tc text-sm font-bold tracking-wider text-amber-200">
+                十二時辰流注矩陣（點擊切換檢視）
+              </h3>
+              <span class="text-[11px] text-stone-400">子 → 亥 循行</span>
+            </div>
+            <div id="shichen-grid" class="grid grid-cols-3 gap-2 sm:grid-cols-4"></div>
+          </div>
+
+          <!-- 當令時辰養生宜忌 -->
+          <div id="shichen-detail-box" class="rounded-2xl border border-amber-400/25 bg-[#0e1320]/90 p-4 space-y-3"></div>
+        </div>
+
+        <!-- 耳穴圖解改為預留獨立網頁連結接口 -->
+        <div id="ear-linkage-card" class="neo-glass rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-400/20 pb-3">
+            <div>
+              <span class="font-cinzel text-xs tracking-[0.2em] text-sky-300">STANDALONE EAR-CHART PORTAL</span>
+              <h3 class="font-serif-tc mt-0.5 text-lg font-bold text-[#f6f1e6]">
+                獨立耳穴網頁連結接口（體質 × 時辰帶參）
+              </h3>
+            </div>
+            <span class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-200">
+              外部連結接口
+            </span>
+          </div>
+
+          <div id="loop-guidance-content" class="space-y-3 text-sm leading-relaxed text-stone-200"></div>
+
+          <!-- 互動耳穴圖解直達按鈕（網址進階設定已預設收合隱藏，減少介面干擾） -->
+          <div class="rounded-xl border border-amber-400/25 bg-[#0c111e]/90 p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                id="ear-portal-launch-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#e04836] to-[#b83223] px-4 py-2 text-xs font-bold text-[#f6f1e6] shadow-md transition hover:brightness-110 sm:text-sm"
+              >
+                <span>前往互動耳穴圖解（自動帶入體質與時辰高亮）↗</span>
+              </a>
+              <button data-allow-copy="true"
+                type="button"
+                onclick="copyEarPortalLink()"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-400/15 px-3.5 py-2 text-xs font-semibold text-sky-200 transition hover:bg-sky-400/25 sm:text-sm"
+              >
+                <span>複製帶參連結</span>
+              </button>
+            </div>
+            <details class="pt-1 text-xs">
+              <summary class="cursor-pointer text-[11px] font-medium text-stone-400 hover:text-amber-300 select-none">進階：自訂耳穴網頁路徑設定</summary>
+              <div class="mt-2.5 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="ear-portal-url-input" class="font-semibold text-amber-200">耳穴網頁路徑</label>
+                  <button type="button" onclick="resetEarPortalUrl()" class="text-[11px] text-stone-400 underline hover:text-amber-300">還原預設路徑</button>
+                </div>
+                <input
+                  id="ear-portal-url-input"
+                  type="url"
+                  oninput="onEarPortalUrlChange(this.value)"
+                  placeholder="例如：./ear_acupoints.html"
+                  class="w-full rounded-xl border border-amber-400/30 bg-[#141a2b] px-3 py-2 text-xs text-stone-100 outline-none focus:border-amber-400 sm:text-sm"
+                />
+                <div class="rounded-lg border border-stone-700/80 bg-[#090d17] p-2 text-[11px] break-all text-sky-200/90">
+                  <span class="text-stone-400">自動帶入參數連結：</span>
+                  <span id="ear-target-url-preview"></span>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="rounded-xl border border-amber-400/25 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-100/90">
+            <strong class="text-amber-300">養生參考免責聲明：</strong>本工具之九種體質深度自測、子午流注時辰推演與耳穴連動參數，僅供傳統中醫文化研究、作息參考與日常自我保健使用，<strong>不構成醫療診斷、處方或治療依據</strong>；若身體有明顯不適、慢性病或急症，請務必諮詢合格醫師。
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    /* ========================================================================
+       1. 九種體質資料定義（參考 elixirtcm.com/constitution 九種體質）
+       ======================================================================== */
+    const CONSTITUTION_META = {
+      pinghe: {
+        id: 'pinghe',
+        name: '平和質',
+        tag: '陰陽調和 · 氣足神旺',
+        shortDesc: '陰陽氣血平衡的理想底子，精神飽滿、睡眠胃口佳，適應季節變化力強。',
+        accent: 'from-amber-400/25 to-sky-400/15 border-amber-400/50 text-amber-200',
+        profile: '氣血充盈、陰陽相對平衡，精力穩健、情緒不容易大起大落，適應環境與天氣變化的能力較佳。',
+        lifestyle: '維持規律作息與均衡飲食，順應子午流注起居，不熬夜、不過度進補或暴飲暴食，延續好底子。',
+        diet: '五穀雜糧搭配當令蔬果，口味清淡適中，少碰冰冷重鹹與過度油炸。',
+        dietGood: '糙米、小米、山藥、雞蛋、當令時蔬、蘋果、白開水',
+        dietAvoid: '過量冰飲、極端辛辣燒烤、過度油膩甜食、長期熬夜宵夜',
+        earPoints: [
+          { name: '神門', tip: '穩心神、助睡眠，睡前雙耳各輕揉 1～2 分鐘。' },
+          { name: '內分泌', tip: '調節整體機能平衡，維持日常精神飽滿。' }
+        ]
+      },
+      qixu: {
+        id: 'qixu',
+        name: '氣虛質',
+        tag: '元氣偏弱 · 易倦懶言',
+        shortDesc: '推動身體的能量不足，容易疲倦、氣短懶言、稍微動一下就冒汗。',
+        accent: 'from-sky-500/25 to-indigo-500/15 border-sky-400/50 text-sky-200',
+        profile: '體內推動與固攝的「氣」略顯不足，常見稍微動一下就累、下午容易犯困、講話聲音偏輕或不想多說話。',
+        lifestyle: '避免硬撐熬夜與過度透支體力，午後可小憩 15～20 分鐘；運動以溫和快走、八段錦或伸展為主，忌爆汗耗氣。',
+        diet: '適合溫和補氣食材，重在健脾益氣、好消化，避免生冷與過度破氣食物。',
+        dietGood: '山藥、小米、紅棗、黃耆、香菇、雞肉、南瓜、馬鈴薯',
+        dietAvoid: '冰品冷飲、生蘿蔔、空心菜、生菜沙拉、濃茶過量',
+        earPoints: [
+          { name: '脾', tip: '後天之本、氣血生化之源，按壓有助提振日常精力。' },
+          { name: '肺', tip: '主一身之氣，搭配深呼吸按壓有助改善氣短易倦。' }
+        ]
+      },
+      yangxu: {
+        id: 'yangxu',
+        name: '陽虛質',
+        tag: '溫煦不足 · 畏寒怕冷',
+        shortDesc: '體內火力不夠，特別怕冷、手腳冰涼、吹冷氣易不適、吃涼容易腹瀉。',
+        accent: 'from-rose-500/25 to-amber-500/15 border-rose-400/50 text-rose-200',
+        profile: '身體的「陽氣」偏弱、溫煦力道不夠，特別怕冷、手腳冰涼、吹冷氣或冬天容易發抖，精神偏靜、早晨較難醒。',
+        lifestyle: '注意頸背、腰腹與腳底保暖，少吹直吹冷氣；白天多曬太陽、適度活動讓身體暖起來，晚上避免洗完澡吹冷風。',
+        diet: '以溫陽散寒、暖胃溫煦為主，多吃溫熱熟食，嚴格減少寒涼生冷。',
+        dietGood: '薑、蔥、韭菜、羊肉、核桃、桂圓、肉桂、黑糖、溫熱粥品',
+        dietAvoid: '冰品冷飲、西瓜、苦瓜、生魚片、螃蟹、綠豆湯等寒涼食物',
+        earPoints: [
+          { name: '腎', tip: '藏元陰元陽，溫熱搓揉耳廓有助提升怕冷體感。' },
+          { name: '內分泌', tip: '協助調節代謝節律，緩解手腳冰冷循環慢。' }
+        ]
+      },
+      yinxu: {
+        id: 'yinxu',
+        name: '陰虛質',
+        tag: '津液偏少 · 手心易熱',
+        shortDesc: '體內滋潤津液不足，常口乾咽燥、手心腳心易發熱、眼睛乾澀、睡覺淺眠。',
+        accent: 'from-violet-500/25 to-rose-500/15 border-violet-400/50 text-violet-200',
+        profile: '體內滋潤與冷卻的「陰液」較不足，常覺得口乾咽燥、手心腳心容易發熱、午夜偏燥、睡眠較淺或容易心煩。',
+        lifestyle: '避免晚睡熬夜（子時前盡量入睡最養陰），少吃辛辣燒烤與重口味；保持室內濕度，適度靜坐降躁。',
+        diet: '宜滋陰潤燥、生津清熱，多補充溫潤水分與膠質、白色潤燥食材。',
+        dietGood: '銀耳、百合、梨子、枸杞、黑芝麻、蓮藕、桑椹、鴨肉',
+        dietAvoid: '麻辣鍋、炸物燒烤、羊肉爐、辣椒、花椒、烈酒與濃咖啡',
+        earPoints: [
+          { name: '腎', tip: '滋養腎陰、寧心安神，睡前輕按有助減少夜燥。' },
+          { name: '神門', tip: '舒緩心煩與淺眠，配合慢呼吸效果更佳。' }
+        ]
+      },
+      tanshi: {
+        id: 'tanshi',
+        name: '痰濕質',
+        tag: '水濕停聚 · 沉重困倦',
+        shortDesc: '水液代謝偏慢、濕氣停聚，容易身體沉重、早上昏沉、腹部鬆軟、大便黏膩。',
+        accent: 'from-amber-500/25 to-stone-500/20 border-amber-300/50 text-amber-100',
+        profile: '體內水液代謝較慢、容易停聚「濕濁」，常見身體沉重、早上起床頭昏昏、腹部偏軟或容易覺得黏膩臃腫。',
+        lifestyle: '戒掉久坐不動，每天安排 20～30 分鐘流汗活動；居住環境保持通風乾燥，別讓身體一直處於濕重狀態。',
+        diet: '飲食宜清淡少油甜，重在健脾利濕、化痰理氣，戒除高糖奶精。',
+        dietGood: '薏仁、紅豆、冬瓜、茯苓、陳皮、白蘿蔔、海帶、玉米鬚茶',
+        dietAvoid: '含糖手搖飲、珍珠奶茶、奶油蛋糕、油炸物、肥肉與宵夜',
+        earPoints: [
+          { name: '脾', tip: '運化水濕核心穴位，搭配日常活動有助減輕沉重感。' },
+          { name: '內分泌', tip: '協助代謝節律運作，減少水液滯留感。' }
+        ]
+      },
+      shire: {
+        id: 'shire',
+        name: '濕熱質',
+        tag: '濕熱蘊結 · 黏膩易躁',
+        shortDesc: '體內濕氣與內熱交纏，臉部頭皮易出油長痘、口苦口氣重、怕悶熱、情緒易急躁。',
+        accent: 'from-red-500/25 to-orange-500/20 border-red-400/50 text-rose-200',
+        profile: '體內「濕」與「熱」交纏，常見臉部或頭皮容易出油、長痘、口苦或口氣較重、排便偏黏、脾氣也比較容易衝上來。',
+        lifestyle: '規律作息、少熬夜，避免高溫悶熱環境久待；情緒上別硬憋怒火，適度運動流汗有助疏散鬱熱。',
+        diet: '偏向清熱利濕、疏通導滯，口味保持清爽，避開辛辣油膩與酒精。',
+        dietGood: '綠豆、苦瓜、冬瓜、蓮藕、芹菜、絲瓜、薏仁、無糖綠茶',
+        dietAvoid: '鹹酥雞、麻辣燙、燒烤、榴槤、芒果、甜食與啤酒烈酒',
+        earPoints: [
+          { name: '肝', tip: '疏泄氣機與鬱熱，對易煩躁、熬夜後火氣旺很有幫助。' },
+          { name: '神門', tip: '安定心神，降低煩躁衝動感。' }
+        ]
+      },
+      xueyu: {
+        id: 'xueyu',
+        name: '血瘀質',
+        tag: '氣血行遲 · 固定刺痛',
+        shortDesc: '血液循環較不流暢，膚色或唇色偏暗、易有莫名瘀青、肩頸僵硬或定點刺痛。',
+        accent: 'from-rose-600/25 to-purple-600/20 border-rose-400/50 text-rose-200',
+        profile: '血液運行較不流暢，常見膚色偏暗或唇色較深、身上莫名出現青紫瘀斑、局部有定點刺痛或肩頸僵硬卡住。',
+        lifestyle: '久坐族每 45～60 分鐘起身活動肩頸與下肢，注意保暖防寒凝；維持良好情緒，避免長期緊繃。',
+        diet: '重在活血理氣、溫通血脈，適量搭配辛香散瘀食材，避免寒凝與高脂阻滯。',
+        dietGood: '黑木耳、洋蔥、山楂、薑黃、紫高麗菜、紅麴、黑豆、玫瑰花',
+        dietAvoid: '冰冷飲品、肥肉內臟、高油高糖甜點、過鹹醃漬物',
+        earPoints: [
+          { name: '神門', tip: '放鬆緊繃神經，協助氣血順暢。' },
+          { name: '肝', tip: '肝主疏泄藏血，搭配輕柔按壓有助舒緩胸脅與肩頸緊繃。' }
+        ]
+      },
+      qiyu: {
+        id: 'qiyu',
+        name: '氣鬱質',
+        tag: '氣機鬱滯 · 多思嘆氣',
+        shortDesc: '情緒與氣機容易卡住，常覺得胸悶想嘆氣、想很多容易內耗、胃口隨心情起伏。',
+        accent: 'from-indigo-500/25 to-violet-500/20 border-indigo-400/50 text-sky-200',
+        profile: '情緒與氣機容易卡住、鬱悶，常覺得胸口悶悶的、忍不住嘆氣、想很多卻提不起勁，或情緒起伏較敏感。',
+        lifestyle: '多出門走走、曬太陽、聽音樂或找人聊聊，把心裡悶著的話說出來；避免獨自關在房間反覆內耗。',
+        diet: '宜疏肝理氣、寬胸解鬱，選用清香順氣食材，少吃易脹氣與難消化食物。',
+        dietGood: '玫瑰花茶、陳皮、佛手柑、柑橘、白蘿蔔、蓮藕、薄荷、小米',
+        dietAvoid: '糯米製品、難消化油炸物、過量濃咖啡、睡前飲酒解悶',
+        earPoints: [
+          { name: '神門', tip: '安撫焦慮與思慮過多，深呼吸按壓最能靜心。' },
+          { name: '肝', tip: '疏通氣機鬱結，緩解胸悶與嘆氣頻率。' }
+        ]
+      },
+      tebing: {
+        id: 'tebing',
+        name: '特稟質',
+        tag: '先天敏感 · 易受外感',
+        shortDesc: '先天體質較敏感，遇換季溫差、灰塵花粉或特定食物容易打噴嚏、鼻癢或起疹。',
+        accent: 'from-purple-500/25 to-sky-500/20 border-purple-400/50 text-violet-200',
+        profile: '對特定環境、氣味、花粉、灰塵、食物或換季溫差特別敏感，容易打噴嚏、流鼻水、皮膚起疹或有家族過敏背景。',
+        lifestyle: '留意過敏原與環境變化，換季或進出冷氣房可戴口罩、注意除蟎與空氣流通；作息穩定，避免過度疲勞誘發敏感。',
+        diet: '飲食宜清淡、單純、新鮮、均衡，固護衛氣並避開個人已知過敏原。',
+        dietGood: '山藥、紅棗、小米、高麗菜、花椰菜、蘋果、新鮮原型食材',
+        dietAvoid: '個人已知過敏海鮮/堅果、冰冷飲品、辛辣刺激、高度加工食品',
+        earPoints: [
+          { name: '肺', tip: '主皮毛與呼吸系統，搭配日常防護有助穩定敏感反應。' },
+          { name: '內分泌', tip: '協助調節免疫與適應節律，減少換季突發不適。' }
+        ]
+      }
+    };
+
+    const CONSTITUTION_KEYS = Object.keys(CONSTITUTION_META);
+
+    /* ========================================================================
+       2. 36 題情境題庫（四大面向各 9 題：寒熱精力、睡眠汗液、脾胃排便、情志津液）
+          每題皆有專屬日常情境選項，絕不套用千篇一律的同意程度量表
+       ======================================================================== */
+    const DIMENSIONS = ['全部面向', '寒熱精力', '睡眠汗液', '脾胃排便', '情志津液'];
+
+    const QUIZ_QUESTIONS = [
+      // --- 面向一：寒熱精力（9 題） ---
+      {
+        id: 1,
+        dimension: '寒熱精力',
+        prompt: '下午兩三點工作或做事正需要專注時，你最常出現哪種狀態？',
+        options: [
+          { label: '精神還算穩，稍微喝口水或伸個懶腰就能繼續推進', weights: { pinghe: 3 } },
+          { label: '眼皮像掛了鉛塊，整個人沒力氣、講話都懶得多費唇舌', weights: { qixu: 3, yangxu: 1 } },
+          { label: '腦袋轉得慢還悶悶沉沉，像背著一袋濕毛巾在做事', weights: { tanshi: 3, qixu: 1 } },
+          { label: '心裡有點煩躁、坐不住，越想專注越覺得思緒打結', weights: { qiyu: 2, yinxu: 1 } }
+        ]
+      },
+      {
+        id: 2,
+        dimension: '寒熱精力',
+        prompt: '走進冷氣房或遇到變天降溫時，你的身體反應最像哪一種？',
+        options: [
+          { label: '溫度剛剛好，穿一般薄外套就覺得舒服自在', weights: { pinghe: 3 } },
+          { label: '手腳很快變冰冷，甚至需要搓手或蓋毯子才暖得回來', weights: { yangxu: 3, qixu: 1 } },
+          { label: '手心腳心反而容易發熱，冷氣吹久了又怕乾、怕涼', weights: { yinxu: 2, shire: 1 } },
+          { label: '局部特別僵硬或有微刺感，好像氣血卡在某個點走不動', weights: { xueyu: 3 } }
+        ]
+      },
+      {
+        id: 3,
+        dimension: '寒熱精力',
+        prompt: '早上剛起床還沒看手機時，身體給你的第一訊號是什麼？',
+        options: [
+          { label: '神清氣爽，準備好開始一天的節奏', weights: { pinghe: 3 } },
+          { label: '全身像沒睡飽一樣沉重，四肢懶得動、覺得浮腫', weights: { tanshi: 3, yangxu: 1 } },
+          { label: '覺得怕冷、賴床不想離開被窩，暖身要花一點時間', weights: { yangxu: 3 } },
+          { label: '心情先浮上一層悶感，還沒出門就覺得今天事情好多', weights: { qiyu: 3 } }
+        ]
+      },
+      {
+        id: 4,
+        dimension: '寒熱精力',
+        prompt: '朋友或同事形容你平常做事與講話的節奏，最貼近哪一句？',
+        options: [
+          { label: '節奏剛剛好，該快就快、該慢就慢，聽起來很有精神', weights: { pinghe: 3 } },
+          { label: '講話聲音偏小、氣不夠長，做事容易覺得累需要停下來喘氣', weights: { qixu: 3 } },
+          { label: '行動偏慢、喜歡安靜待著，不太愛出風頭或劇烈折騰', weights: { yangxu: 2, tanshi: 1 } },
+          { label: '表面看起來還好，其實心裡想很多、容易糾結或突然情緒上頭', weights: { qiyu: 2, xueyu: 1 } }
+        ]
+      },
+      {
+        id: 5,
+        dimension: '寒熱精力',
+        prompt: '遇到季節交替、灰塵變多、冷氣切換或聞到特定氣味時，你會怎樣？',
+        options: [
+          { label: '見怪不怪，身體很快就能適應環境變化', weights: { pinghe: 3 } },
+          { label: '連續打噴嚏、流鼻水、鼻子癢，或皮膚突然起紅疹發癢', weights: { tebing: 3 } },
+          { label: '一吹冷風就容易鼻塞或怕冷，需要立刻加衣服', weights: { yangxu: 2, tebing: 1 } },
+          { label: '空氣悶或味道太重時容易頭暈、胸悶、想吐或心煩', weights: { tanshi: 2, qiyu: 1 } }
+        ]
+      },
+      {
+        id: 6,
+        dimension: '寒熱精力',
+        prompt: '回想最近幾個月，你身上有沒有哪種「不太對勁」的疼痛或印記？',
+        options: [
+          { label: '幾乎沒有，偶爾累了就痠一下，休息就散了', weights: { pinghe: 3 } },
+          { label: '常發現莫名其妙的青紫瘀斑，或某處有固定點狀刺痛、經期血塊多', weights: { xueyu: 3 } },
+          { label: '吹風受涼後關節或腰背會痠痛，熱敷會舒服很多', weights: { yangxu: 2, xueyu: 1 } },
+          { label: '偏頭痛或肩頸緊繃常伴隨熬夜、壓力大或火氣上升', weights: { qiyu: 2, yinxu: 1 } }
+        ]
+      },
+      {
+        id: 7,
+        dimension: '寒熱精力',
+        prompt: '爬兩層樓梯或快走十分鐘後，你的呼吸與體力恢復速度是？',
+        options: [
+          { label: '呼吸微快但很快平穩，體力綽綽有餘', weights: { pinghe: 3 } },
+          { label: '容易氣喘吁吁、腿軟發虛，需要停下來歇一會兒', weights: { qixu: 3 } },
+          { label: '沒什麼特別喘，但覺得全身沉甸甸、懶得再多走一步', weights: { tanshi: 3 } },
+          { label: '胸口有點悶或微微發熱，稍微流汗就覺得舒暢一點', weights: { shire: 2, qiyu: 1 } }
+        ]
+      },
+      {
+        id: 8,
+        dimension: '寒熱精力',
+        prompt: '冬天洗完澡離開浴室後，你最常遇到的狀況是？',
+        options: [
+          { label: '暖呼呼的能維持一段時間，睡覺也很舒服', weights: { pinghe: 3 } },
+          { label: '不到幾分鐘手腳又開始發涼，得趕快鑽進被窩或穿襪子', weights: { yangxu: 3 } },
+          { label: '皮膚容易覺得乾癢或緊繃，需要趕快擦保濕乳液', weights: { yinxu: 3, tebing: 1 } },
+          { label: '好像還微微冒熱氣或覺得悶熱，甚至有點口乾想喝水', weights: { shire: 2, yinxu: 2 } }
+        ]
+      },
+      {
+        id: 9,
+        dimension: '寒熱精力',
+        prompt: '把最近一個月的自己當成一部車，你覺得現在的引擎與油箱狀況最像？',
+        options: [
+          { label: '油量充足、水溫正常，跑起來順順的沒什麼大毛病', weights: { pinghe: 3 } },
+          { label: '油箱快見底了，踩油門沒什麼力，急需充電補氣', weights: { qixu: 2, yangxu: 2 } },
+          { label: '水箱溫度偏高、有點燥熱或卡卡的，需要降溫疏通', weights: { yinxu: 2, shire: 2 } },
+          { label: '管線有點塞住、路線繞來繞去，需要疏通氣血與排解壓力', weights: { qiyu: 2, xueyu: 2 } }
+        ]
+      },
+
+      // --- 面向二：睡眠汗液（9 題） ---
+      {
+        id: 10,
+        dimension: '睡眠汗液',
+        prompt: '到了晚上準備睡覺時，你的入睡與半夜狀態比較接近哪一種？',
+        options: [
+          { label: '躺下不久就能入睡，一覺到天亮，白天精神不錯', weights: { pinghe: 3 } },
+          { label: '容易翻來覆去、心裡還在轉念頭，或半夜醒來不容易再睡', weights: { yinxu: 2, qiyu: 2 } },
+          { label: '白天很累，但晚上卻精神來了或睡得淺、多夢', weights: { qixu: 1, yinxu: 2 } },
+          { label: '睡得很沉但醒來還是覺得累，或是半夜容易流汗、口乾', weights: { tanshi: 2, shire: 1 } }
+        ]
+      },
+      {
+        id: 11,
+        dimension: '睡眠汗液',
+        prompt: '即使沒做劇烈運動，你平常流汗的狀況最接近哪一種？',
+        options: [
+          { label: '熱了或動了才流汗，流完覺得清爽，不會黏膩或發冷', weights: { pinghe: 3 } },
+          { label: '稍微動一下或緊張就容易冒汗，流完反而覺得虛弱怕風', weights: { qixu: 3, yangxu: 1 } },
+          { label: '睡覺時容易莫名出汗（尤其後頸、胸背或手心），醒來常口乾', weights: { yinxu: 3 } },
+          { label: '汗味偏重或流汗後覺得黏黏膩膩、容易起疹子', weights: { shire: 3, tanshi: 1 } }
+        ]
+      },
+      {
+        id: 12,
+        dimension: '睡眠汗液',
+        prompt: '睡覺蓋被子時，你對被窩溫度的偏好通常是？',
+        options: [
+          { label: '蓋適中厚度的被子剛剛好，不會太冷也不會踢被', weights: { pinghe: 3 } },
+          { label: '就算室溫不低，被窩也得暖一陣子，腳底怕冷常要穿襪子', weights: { yangxu: 3 } },
+          { label: '喜歡蓋著但腳底或手心常露在被子外散熱，怕悶熱燥熱', weights: { yinxu: 3, shire: 1 } },
+          { label: '睡前容易胡思亂想，需要安靜或習慣抱東西才有安全感', weights: { qiyu: 3 } }
+        ]
+      },
+      {
+        id: 13,
+        dimension: '睡眠汗液',
+        prompt: '如果半夜不小心醒來，你最常感受到什麼身體訊號？',
+        options: [
+          { label: '很少半夜醒來，醒了翻身一下很快又睡著', weights: { pinghe: 3 } },
+          { label: '喉嚨乾、嘴巴渴，或心裡覺得有點燥熱睡不回去', weights: { yinxu: 3, shire: 1 } },
+          { label: '腦袋突然開始想事情或煩惱明天行程，越想越清醒', weights: { qiyu: 3, yinxu: 1 } },
+          { label: '覺得身體沉重、胃有點脹，或想上廁所且覺得怕冷', weights: { tanshi: 2, yangxu: 1 } }
+        ]
+      },
+      {
+        id: 14,
+        dimension: '睡眠汗液',
+        prompt: '隔天鬧鐘響起、準備起床時，你的清醒程度通常是？',
+        options: [
+          { label: '鬧鐘響一兩聲就能起身，腦袋逐步開機', weights: { pinghe: 3 } },
+          { label: '按掉好幾次鬧鐘還是眼皮打架，覺得睡不夠、全身沒勁', weights: { qixu: 2, yangxu: 2 } },
+          { label: '頭腦昏沉、眼泡或臉部有點浮腫，覺得整個人還沒醒透', weights: { tanshi: 3 } },
+          { label: '醒來覺得口乾舌燥、眼睛乾澀，或一早就有點煩躁', weights: { yinxu: 2, shire: 1, qiyu: 1 } }
+        ]
+      },
+      {
+        id: 15,
+        dimension: '睡眠汗液',
+        prompt: '午休小睡 20 分鐘後醒來，你通常的感受是？',
+        options: [
+          { label: '頭腦變清楚，下午做事更有精神', weights: { pinghe: 3 } },
+          { label: '睡醒後更昏沉、心慌或覺得沒睡飽，不太敢午睡太久', weights: { qixu: 2, yinxu: 1 } },
+          { label: '醒來覺得嘴巴黏黏的、有點悶熱或沒胃口', weights: { tanshi: 2, shire: 2 } },
+          { label: '平常幾乎睡不著午覺，躺著也容易想東想西', weights: { qiyu: 2, yinxu: 2 } }
+        ]
+      },
+      {
+        id: 16,
+        dimension: '睡眠汗液',
+        prompt: '做夢的頻率與型態，你比較符合哪一種？',
+        options: [
+          { label: '偶爾做夢，醒來很快忘記，不影響睡眠品質', weights: { pinghe: 3 } },
+          { label: '夢境很多、片段零碎，醒來常覺得像整晚都在跑行程', weights: { qiyu: 2, yinxu: 2 } },
+          { label: '夢裡常有追趕、緊張、爭執或壓力感，讓睡眠變淺', weights: { qiyu: 3, shire: 1 } },
+          { label: '不太記得做什麼夢，但起床時身體像灌了鉛一樣沉', weights: { tanshi: 3, yangxu: 1 } }
+        ]
+      },
+      {
+        id: 17,
+        dimension: '睡眠汗液',
+        prompt: '當環境溫度偏高但還沒開冷氣時，你的出汗表現是？',
+        options: [
+          { label: '微微出汗就覺得涼快，屬於正常散熱', weights: { pinghe: 3 } },
+          { label: '還沒怎麼熱就已經滿頭大汗，或動一下就汗流浹背', weights: { qixu: 2, shire: 2 } },
+          { label: '汗出得少但覺得悶熱燥渴，皮膚乾乾熱熱的', weights: { yinxu: 3 } },
+          { label: '容易流汗且衣物領口、腋下容易有汗漬或異味', weights: { shire: 3 } }
+        ]
+      },
+      {
+        id: 18,
+        dimension: '睡眠汗液',
+        prompt: '連續熬夜一兩天後，你的身體最先出現哪種抗議？',
+        options: [
+          { label: '補眠一晚就能回血，偶爾一次還扛得住', weights: { pinghe: 3 } },
+          { label: '隔天整個人像被抽乾力氣，頭暈、心慌又怕冷', weights: { qixu: 2, yangxu: 2 } },
+          { label: '喉嚨痛、長痘痘、口乾舌燥，火氣整個衝上來', weights: { shire: 2, yinxu: 2 } },
+          { label: '情緒變得敏感易怒、胸悶或肩頸僵硬得像石頭', weights: { qiyu: 2, xueyu: 2 } }
+        ]
+      },
+
+      // --- 面向三：脾胃排便（9 題） ---
+      {
+        id: 19,
+        dimension: '脾胃排便',
+        prompt: '挑食物或吃完飯後，你的胃腸與口味偏好最像哪一種？',
+        options: [
+          { label: '什麼都吃得下也算順暢，不太會脹氣或拉肚子', weights: { pinghe: 3 } },
+          { label: '喜歡重口味、烤炸辣或冰涼甜飲，但吃完常覺得胃悶或排便不順', weights: { shire: 2, tanshi: 2 } },
+          { label: '偏愛熱湯熱食，吃冰冷食物容易胃不舒服或跑廁所', weights: { yangxu: 3, qixu: 1 } },
+          { label: '胃口常常不大，吃一點就飽或容易脹氣，覺得消化推不動', weights: { qixu: 2, qiyu: 1 } }
+        ]
+      },
+      {
+        id: 20,
+        dimension: '脾胃排便',
+        prompt: '你平常排便的順暢度與糞便型態，比較接近哪一種？',
+        options: [
+          { label: '每天或規律排便，成形偏軟、排完有輕鬆感', weights: { pinghe: 3 } },
+          { label: '容易偏軟、不成形甚至拉肚子，尤其吃冷食或緊張時更明顯', weights: { qixu: 2, yangxu: 2 } },
+          { label: '大便容易黏馬桶、沖不乾淨，或排便有黏膩感、氣味較重', weights: { shire: 2, tanshi: 2 } },
+          { label: '容易乾結、排便費力或好幾天才一次，常伴隨腹脹或壓力大', weights: { yinxu: 2, qiyu: 2 } }
+        ]
+      },
+      {
+        id: 21,
+        dimension: '脾胃排便',
+        prompt: '飯後大約一小時，你的腹部與消化感受通常是？',
+        options: [
+          { label: '肚子溫和舒服，不會有明顯撐脹或沉重感', weights: { pinghe: 3 } },
+          { label: '容易覺得胃脹、打嗝或消化慢，甚至想躺下來休息', weights: { qixu: 2, tanshi: 2 } },
+          { label: '如果吃太油、太辣或太甜，容易覺得胃熱、反酸或口苦', weights: { shire: 3 } },
+          { label: '情緒一緊繃或壓力大，胃就容易絞痛、脹氣或不舒服', weights: { qiyu: 3 } }
+        ]
+      },
+      {
+        id: 22,
+        dimension: '脾胃排便',
+        prompt: '看到手搖飲、甜食或炸物時，你心裡真實的想法是？',
+        options: [
+          { label: '偶爾吃吃開心就好，不會特別渴望或上癮', weights: { pinghe: 3 } },
+          { label: '很想喝熱飲或吃暖胃的點心，冰飲喝多了會覺得肚子涼涼的', weights: { yangxu: 3, qixu: 1 } },
+          { label: '很想喝冰涼或重口味的東西解膩、壓火，但吃完又怕長痘或黏膩', weights: { shire: 2, tanshi: 2 } },
+          { label: '壓力大或心情不好時特別想靠甜食、零食安撫自己', weights: { qiyu: 2, qixu: 1 } }
+        ]
+      },
+      {
+        id: 23,
+        dimension: '脾胃排便',
+        prompt: '如果早餐沒吃或吃得太少，你的身體反應最像哪一種？',
+        options: [
+          { label: '撐到午餐還算正常，不會有太大的不適', weights: { pinghe: 3 } },
+          { label: '容易手軟發抖、胃悶沒力氣，甚至有點頭暈心慌', weights: { qixu: 3, yangxu: 1 } },
+          { label: '胃裡好像空燒或有點酸悶，但也沒什麼食慾', weights: { yinxu: 2, qiyu: 1 } },
+          { label: '其實不太餓，甚至覺得肚子還有一點飽脹或沉重感', weights: { tanshi: 3 } }
+        ]
+      },
+      {
+        id: 24,
+        dimension: '脾胃排便',
+        prompt: '關於體型與水腫感，你平常最常感受到的是？',
+        options: [
+          { label: '體態算勻稱，不太容易突然水腫或忽胖忽瘦', weights: { pinghe: 3 } },
+          { label: '腹部或下半身容易覺得鬆軟、浮腫，尤其久坐或吃鹹/甜後', weights: { tanshi: 3, qixu: 1 } },
+          { label: '偏瘦或吃不太胖，但容易乾瘦、體力偏弱或怕冷', weights: { qixu: 2, yinxu: 2 } },
+          { label: '身材不一定胖，但覺得氣血循環卡卡、局部容易緊繃或暗沉', weights: { xueyu: 2, qiyu: 1 } }
+        ]
+      },
+      {
+        id: 25,
+        dimension: '脾胃排便',
+        prompt: '吃到某些海鮮、蛋奶、堅果或特定食材時，你是否曾有過腸胃或皮膚反應？',
+        options: [
+          { label: '幾乎沒有，腸胃跟皮膚都能好好承受', weights: { pinghe: 3 } },
+          { label: '只要吃到特定食物就會拉肚子、起疹子或喉嚨癢', weights: { tebing: 3 } },
+          { label: '吃到油膩或乳製品容易覺得痰多、腸胃悶脹', weights: { tanshi: 3 } },
+          { label: '吃到辛辣刺激食物就容易長痘、嘴破或排便不順', weights: { shire: 3 } }
+        ]
+      },
+      {
+        id: 26,
+        dimension: '脾胃排便',
+        prompt: '排尿的顏色與頻率，你平常觀察到的狀況是？',
+        options: [
+          { label: '顏色偏淡黃、清澈，頻率正常，不會半夜一直跑廁所', weights: { pinghe: 3 } },
+          { label: '天冷或喝水不多時尿量偏少、顏色較深，或偶爾覺得偏黃', weights: { yinxu: 2, shire: 2 } },
+          { label: '喝一點水或吹冷氣就容易想跑廁所，尿液偏清', weights: { yangxu: 3, qixu: 1 } },
+          { label: '白天忙起來容易忘記喝水，尿色偏深且覺得身體有點乾', weights: { yinxu: 2, qiyu: 1 } }
+        ]
+      },
+      {
+        id: 27,
+        dimension: '脾胃排便',
+        prompt: '當工作或生活節奏突然打亂時，你的消化系統最容易出現？',
+        options: [
+          { label: '依然能按時吃飯、排便，不太受影響', weights: { pinghe: 3 } },
+          { label: '胃口變差、容易脹氣或沒胃口，好像脾胃跟著罷工', weights: { qixu: 2, qiyu: 2 } },
+          { label: '容易亂吃外食、熬夜吃宵夜，隔天腸胃與皮膚一起抗議', weights: { shire: 2, tanshi: 2 } },
+          { label: '肚子容易絞痛或排便節律亂掉，一下便秘一下軟便', weights: { qiyu: 2, xueyu: 1 } }
+        ]
+      },
+
+      // --- 面向四：情志津液（9 題） ---
+      {
+        id: 28,
+        dimension: '情志津液',
+        prompt: '平常沒特別吃鹹或運動時，你對喝水的感覺通常是？',
+        options: [
+          { label: '口渴了就喝一點，嘴巴不會特別乾也不會猛灌水', weights: { pinghe: 3 } },
+          { label: '喉嚨常覺得乾乾卡卡的，喜歡小口喝溫水潤一下', weights: { yinxu: 3 } },
+          { label: '嘴巴不一定渴，但常覺得口黏、口苦或想喝冰涼飲料解膩', weights: { shire: 3, tanshi: 1 } },
+          { label: '其實不太想喝水，肚子常覺得脹脹的或不想進食', weights: { tanshi: 2, qixu: 2 } }
+        ]
+      },
+      {
+        id: 29,
+        dimension: '情志津液',
+        prompt: '洗完臉過了半天，你的臉部或頭皮最容易呈現什麼狀況？',
+        options: [
+          { label: '油水平衡、摸起來算平滑，不太會鬧脾氣', weights: { pinghe: 3 } },
+          { label: '容易出油發亮，尤其 T 字部位或頭皮油得很快，偶爾冒痘', weights: { shire: 3, tanshi: 1 } },
+          { label: '偏乾、緊繃，換季或吹風後容易覺得乾燥缺水', weights: { yinxu: 3 } },
+          { label: '膚色偏暗沉，或是碰到灰塵、保養品成分就容易泛紅發癢', weights: { xueyu: 1, tebing: 2 } }
+        ]
+      },
+      {
+        id: 30,
+        dimension: '情志津液',
+        prompt: '遇到工作卡關或人際小摩擦時，你內心最常跑出來的反應是？',
+        options: [
+          { label: '冷靜看待，能消化情緒，不會卡在心裡太久', weights: { pinghe: 3 } },
+          { label: '容易悶在心裡、忍不住嘆氣，覺得胸口緊緊的想透口氣', weights: { qiyu: 3 } },
+          { label: '火氣一下就上來，講話變衝或覺得大家怎麼都這麼煩', weights: { shire: 2, xueyu: 1 } },
+          { label: '容易疲累退縮，連生氣都覺得沒力氣，只想安靜休息', weights: { qixu: 2, yangxu: 1 } }
+        ]
+      },
+      {
+        id: 31,
+        dimension: '情志津液',
+        prompt: '眼睛盯著螢幕或看書一段時間後，你最常見的感受是？',
+        options: [
+          { label: '休息一下就恢復，眼睛不會特別乾澀或脹痛', weights: { pinghe: 3 } },
+          { label: '容易覺得眼睛乾澀、發酸、有沙粒感，想眨眼或點眼藥水', weights: { yinxu: 3 } },
+          { label: '眼眶周圍容易覺得脹痛、緊繃，或伴隨眉心/太陽穴悶脹', weights: { qiyu: 2, xueyu: 2 } },
+          { label: '眼皮容易沉重想閉上，整個人跟著犯困沒精神', weights: { qixu: 2, tanshi: 1 } }
+        ]
+      },
+      {
+        id: 32,
+        dimension: '情志津液',
+        prompt: '當事情還沒發生、還在規劃或等待結果時，你的內心狀態通常是？',
+        options: [
+          { label: '顺其自然、做好該做的準備，心裡大致踏實', weights: { pinghe: 3 } },
+          { label: '容易反覆推演最壞情況、想很多，胸口或喉嚨覺得悶悶的', weights: { qiyu: 3 } },
+          { label: '心裡有點急躁、坐立難安，覺得熱氣往頭面衝', weights: { shire: 2, yinxu: 1 } },
+          { label: '覺得有點無力感或提不起勁，只想先躲起來喘口氣', weights: { qixu: 2, yangxu: 1 } }
+        ]
+      },
+      {
+        id: 33,
+        dimension: '情志津液',
+        prompt: '嘴唇、鼻腔或皮膚在乾燥空氣中，你最容易出現哪種表現？',
+        options: [
+          { label: '稍微護唇或擦乳液就好，不會嚴重乾裂', weights: { pinghe: 3 } },
+          { label: '嘴唇容易乾裂起皮、鼻腔乾燥，甚至有時候覺得喉嚨乾癢', weights: { yinxu: 3 } },
+          { label: '鼻子容易癢、打噴嚏，或皮膚接觸到某些物品就癢起來', weights: { tebing: 3 } },
+          { label: '嘴唇顏色偏暗或偏紫，或臉色看起來沒什麼紅潤光澤', weights: { xueyu: 3, yangxu: 1 } }
+        ]
+      },
+      {
+        id: 34,
+        dimension: '情志津液',
+        prompt: '與親友聊天或遇到意見不合時，你通常怎麼處理自己的情緒？',
+        options: [
+          { label: '能好好溝通表達，聽得進去也說得清楚', weights: { pinghe: 3 } },
+          { label: '當下可能忍住不講，但回家後越想越悶、容易嘆氣或委屈', weights: { qiyu: 3 } },
+          { label: '容易直接頂回去或語氣變急，事後才覺得火氣太大', weights: { shire: 3 } },
+          { label: '懶得爭辯也懶得解釋，覺得好累、想趕快結束對話', weights: { qixu: 2, yangxu: 1 } }
+        ]
+      },
+      {
+        id: 35,
+        dimension: '情志津液',
+        prompt: '到了傍晚或晚上獨處時，你最常感覺到的心境是？',
+        options: [
+          { label: '放鬆自在，能享受安靜或陪伴家人的時光', weights: { pinghe: 3 } },
+          { label: '容易莫名感傷、低落或想很多，需要找點事轉移注意力', weights: { qiyu: 3, yinxu: 1 } },
+          { label: '還是覺得有點燥熱、心浮氣躁，靜不下心來', weights: { yinxu: 2, shire: 2 } },
+          { label: '整天消耗完畢，只想攤著不動、什麼都不想管', weights: { qixu: 2, yangxu: 2 } }
+        ]
+      },
+      {
+        id: 36,
+        dimension: '情志津液',
+        prompt: '綜合觀察自己的氣色、口氣與日常津液狀態，哪一句最貼近現況？',
+        options: [
+          { label: '氣色自然、口氣清爽，整體狀態穩定順暢', weights: { pinghe: 3 } },
+          { label: '常覺得口乾、眼乾、皮膚偏乾，好像少了一點滋潤', weights: { yinxu: 3 } },
+          { label: '常覺得口苦、口黏、容易長痘或怕熱出油', weights: { shire: 2, tanshi: 2 } },
+          { label: '氣色偏暗沉、容易胸悶嘆氣或有局部氣血卡卡的感覺', weights: { xueyu: 2, qiyu: 2 } }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       3. 子午流注十二時辰資料（23:00 起算子時，依傳統子午流注循行）
+       ======================================================================== */
+    const SHICHEN_LIST = [
+      {
+        index: 0,
+        branch: '子時',
+        span: '23:00 - 01:00',
+        startHour: 23,
+        endHour: 1,
+        meridian: '足少陽膽經',
+        element: '木 · 少陽生發',
+        flow: '陽氣初生、一陽來復，膽經當令主決斷與生發，也是深層修復與養陰的關鍵交接時段。',
+        dos: '盡量在 23:00 前進入熟睡，讓膽氣得以涵養；保持臥室安靜、暗光與溫暖。',
+        donts: '忌長期熬夜滑手機、吃宵夜或激烈爭執，容易耗損氣血與隔日精神。',
+        earPoints: ['神門', '肝'],
+        matchedConstitutions: ['yinxu', 'qiyu', 'shire'],
+        loopTip: '子時為一陽初動之際，若你偏「陰虛」或「氣鬱」，此時最忌熬夜耗陰；睡前輕按「神門、肝」有助沉靜心神、順應生發。'
+      },
+      {
+        index: 1,
+        branch: '丑時',
+        span: '01:00 - 03:00',
+        startHour: 1,
+        endHour: 3,
+        meridian: '足厥陰肝經',
+        element: '木 · 藏血疏泄',
+        flow: '肝經當令，肝主疏泄與藏血，氣血回歸肝臟修整，是體內淨化與情緒調節的深沉時段。',
+        dos: '處於深度睡眠狀態，讓肝血充分回流滋養；室溫保持微暖不冷。',
+        donts: '忌熬夜工作、飲酒或生悶氣，易致肝氣鬱結或隔日頭昏目澀。',
+        earPoints: ['肝', '神門'],
+        matchedConstitutions: ['qiyu', 'shire', 'xueyu'],
+        loopTip: '丑時肝經循行，若平時易「氣鬱、濕熱或血瘀」，保持充足睡眠與舒緩情緒特別重要；白天可多留意肝與神門耳穴保健。'
+      },
+      {
+        index: 2,
+        branch: '寅時',
+        span: '03:00 - 05:00',
+        startHour: 3,
+        endHour: 5,
+        meridian: '手太陰肺經',
+        element: '金 · 氣血重分',
+        flow: '肺經當令，肺朝百脈，氣血由靜轉動、重新分配至全身，呼吸節律最為深細。',
+        dos: '維持安穩睡眠與暢通呼吸，注意肩頸與胸口保暖，避免冷風直吹。',
+        donts: '忌半夜受寒著涼，呼吸道或過敏體質在此時段最怕冷空氣刺激。',
+        earPoints: ['肺', '內分泌'],
+        matchedConstitutions: ['tebing', 'qixu'],
+        loopTip: '寅時肺經當令，若你屬於「特稟質」或「氣虛質」，留意臥室空氣與保暖，日常可多按壓「肺、內分泌」耳穴提升適應力。'
+      },
+      {
+        index: 3,
+        branch: '卯時',
+        span: '05:00 - 07:00',
+        startHour: 5,
+        endHour: 7,
+        meridian: '手陽明大腸經',
+        element: '金 · 排濁通腑',
+        flow: '大腸經當令，陽氣升發推動傳導，是一天之中排便與清排代謝廢物的黃金時段。',
+        dos: '起床後可喝一杯溫開水，順應便意如廁，搭配伸展喚醒身體。',
+        donts: '忌匆忙憋便或一早喝冰飲，容易讓腸道節律卡住、影響全天清爽度。',
+        earPoints: ['脾', '內分泌'],
+        matchedConstitutions: ['tanshi', 'shire', 'pinghe'],
+        loopTip: '卯時大腸經主排濁，若你偏「痰濕」或「濕熱」，早晨溫水與規律如廁能幫身體減輕沉重感；可搭配「脾、內分泌」耳穴調理。'
+      },
+      {
+        index: 4,
+        branch: '辰時',
+        span: '07:00 - 09:00',
+        startHour: 7,
+        endHour: 9,
+        meridian: '足陽明胃經',
+        element: '土 · 納穀受氣',
+        flow: '胃經當令，胃氣最旺、消化吸收能力佳，是一天中最需要好好吃早餐的時段。',
+        dos: '務必吃一份溫熱、營養均衡的早餐，細嚼慢嚥，為上午腦力與體力打底。',
+        donts: '忌空腹喝大量冰咖啡、跳過早餐或吃得過油過甜增加胃負擔。',
+        earPoints: ['脾', '內分泌'],
+        matchedConstitutions: ['qixu', 'tanshi', 'pinghe'],
+        loopTip: '辰時胃經當令，正是補養後天之本的好時機；「氣虛」與「痰濕」族群早餐宜溫和好消化，並可按壓「脾」耳穴助運化。'
+      },
+      {
+        index: 5,
+        branch: '巳時',
+        span: '09:00 - 11:00',
+        startHour: 9,
+        endHour: 11,
+        meridian: '足太陰脾經',
+        element: '土 · 運化升清',
+        flow: '脾經當令，脾主運化水穀精微並升清至頭目，是一天中思緒清晰、工作效率高的時段。',
+        dos: '適合處理核心工作、重要決策與專注任務；適度喝溫水、坐姿端正。',
+        donts: '忌久坐不動或過度吃零食，容易讓脾氣受阻、上午就昏昏欲睡。',
+        earPoints: ['脾', '神門'],
+        matchedConstitutions: ['qixu', 'tanshi'],
+        loopTip: '巳時脾經主運化，若你常感「氣虛」或「痰濕」，這個時段最適合起身動一動、按按「脾」耳穴，讓氣血順勢往上走。'
+      },
+      {
+        index: 6,
+        branch: '午時',
+        span: '11:00 - 13:00',
+        startHour: 11,
+        endHour: 13,
+        meridian: '手少陰心經',
+        element: '火 · 心神交會',
+        flow: '心經當令，陽氣達到高峰，心主神明，午間適度休養有助心腎相交與下午續航。',
+        dos: '午餐後可小憩 15～20 分鐘養心神，情緒保持平穩不急躁。',
+        donts: '忌正午烈日曝曬過久或吃得過飽、過辣，以免心火偏旺、下午昏沉。',
+        earPoints: ['神門', '腎'],
+        matchedConstitutions: ['yinxu', 'shire', 'qiyu'],
+        loopTip: '午時心經當令，心火易升；若你偏「陰虛」或「濕熱」，午間適度降溫靜心、輕按「神門」有助穩住心神。'
+      },
+      {
+        index: 7,
+        branch: '未時',
+        span: '13:00 - 15:00',
+        startHour: 13,
+        endHour: 15,
+        meridian: '手太陽小腸經',
+        element: '火 · 分清別濁',
+        flow: '小腸經當令，承接午餐消化吸收與「分清別濁」，也是午後容易犯困或需要轉換節奏的時段。',
+        dos: '多喝溫開水助代謝，午後工作可分段安排，遇到疲倦先做輕度伸展。',
+        donts: '忌在悶熱環境久坐不動，也別靠大量高糖飲料硬撐精神。',
+        earPoints: ['脾', '內分泌'],
+        matchedConstitutions: ['tanshi', 'qixu'],
+        loopTip: '未時小腸經分清別濁，午後若出現「痰濕」沉重感或「氣虛」疲倦，補充溫水並按壓「脾」耳穴有助維持清爽。'
+      },
+      {
+        index: 8,
+        branch: '申時',
+        span: '15:00 - 17:00',
+        startHour: 15,
+        endHour: 17,
+        meridian: '足太陽膀胱經',
+        element: '水 · 氣化津液',
+        flow: '膀胱經當令，循行於背腰與頭項，是一天中適合補水、活動筋骨與高效收尾工作的時段。',
+        dos: '適度補充水分，起身走動或拉筋，舒緩久坐帶來的肩頸與腰背緊繃。',
+        donts: '忌憋尿或整下午盯著螢幕一動也不動，容易讓氣機鬱滯或肩頸僵硬。',
+        earPoints: ['腎', '肝'],
+        matchedConstitutions: ['yangxu', 'xueyu', 'qiyu'],
+        loopTip: '申時膀胱經循行，若你偏「陽虛」或「血瘀」，午後起身活動筋骨、按揉「腎」與「肝」耳穴有助氣血流通。'
+      },
+      {
+        index: 9,
+        branch: '酉時',
+        span: '17:00 - 19:00',
+        startHour: 17,
+        endHour: 19,
+        meridian: '足少陰腎經',
+        element: '水 · 藏精納氣',
+        flow: '腎經當令，日落收斂、氣血漸趨內收，是一天中準備收工、放鬆身心與吃晚餐的時段。',
+        dos: '晚餐宜清淡、七八分飽，下班後逐步放慢步調，讓緊繃的神经鬆開。',
+        donts: '忌晚餐暴飲暴食、吃太晚或過度操勞透支精氣。',
+        earPoints: ['腎', '神門'],
+        matchedConstitutions: ['yangxu', 'yinxu'],
+        loopTip: '酉時腎經當令，正值氣血收斂；「陽虛」與「陰虛」族群晚餐宜溫和不過飽，睡前可多關注「腎、神門」耳穴調養。'
+      },
+      {
+        index: 10,
+        branch: '戌時',
+        span: '19:00 - 21:00',
+        startHour: 19,
+        endHour: 21,
+        meridian: '手厥陰心包經',
+        element: '火 · 護心安神',
+        flow: '心包經當令，心包為心之「宮城衛士」，主護衛心神、舒緩情緒，是夜間安神準備入睡的前奏。',
+        dos: '適合聽柔和音樂、散步、泡腳或做輕柔放鬆，讓白天累積的情緒沉澱下來。',
+        donts: '忌看高壓刺激內容、過度思考煩惱或喝提神飲品干擾入睡。',
+        earPoints: ['神門', '肝'],
+        matchedConstitutions: ['qiyu', 'yinxu', 'xueyu'],
+        loopTip: '戌時心包經護心安神，若你容易「氣鬱」或「心煩難眠」，此時最適合放下手機、輕按「神門」與「肝」耳穴安撫情緒。'
+      },
+      {
+        index: 11,
+        branch: '亥時',
+        span: '21:00 - 23:00',
+        startHour: 21,
+        endHour: 23,
+        meridian: '手少陽三焦經',
+        element: '火 · 通調水道',
+        flow: '三焦經當令，三焦主通行元氣與水液代謝，是一天中收尾準備睡覺、迎接子時的重要過渡時段。',
+        dos: '逐步洗漱、調暗燈光，準備上床休息，讓三焦氣化與身體修復順利接軌。',
+        donts: '忌拖到深夜才洗漱或吃宵夜，會打亂夜間氣血修復節律。',
+        earPoints: ['內分泌', '神門', '腎'],
+        matchedConstitutions: ['pinghe', 'tanshi', 'yinxu', 'yangxu'],
+        loopTip: '亥時三焦經通調水道與元氣，是睡前收心養生的關鍵時刻；依個人體質輕按「神門、內分泌或腎」耳穴，助你安心入眠。'
+      }
+    ];
+
+    /* ========================================================================
+       4. 應用程式狀態與 LocalStorage 記憶
+       ======================================================================== */
+    const STORAGE_KEY = 'constitution_meridian_workbench_v2';
+    const DEFAULT_EAR_PORTAL_URL = './ear_acupoints.html';
+
+    const state = {
+      viewMode: 'both', // 'both' | 'quiz' | 'clock'
+      selectedDimension: '全部面向',
+      currentQuestionIndex: 0,
+      answers: {}, // { [questionId]: optionIndex }
+      manualTimeMinutes: null, // null 代表即時同步，否則為 0..1439 分鐘
+      selectedShichenIndex: 0,
+      earPortalUrl: DEFAULT_EAR_PORTAL_URL,
+      hasLoadedSaved: false
+    };
+
+    function getShichenIndexFromMinutes(totalMinutes) {
+      const m = ((totalMinutes % 1440) + 1440) % 1440;
+      // 子時 23:00 (1380) ~ 00:59 (59) -> index 0
+      if (m >= 23 * 60 || m < 1 * 60) return 0;
+      return Math.floor((m + 60) / 120);
+    }
+
+    function saveStateToStorage() {
+      try {
+        const payload = {
+          answers: state.answers,
+          currentQuestionIndex: state.currentQuestionIndex,
+          selectedDimension: state.selectedDimension,
+          earPortalUrl: state.earPortalUrl,
+          updatedAt: new Date().toISOString()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // 忽略無痕模式或儲存空間受限錯誤
+      }
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.answers === 'object' && parsed.answers !== null) {
+          state.answers = parsed.answers;
+          if (typeof parsed.currentQuestionIndex === 'number') {
+            state.currentQuestionIndex = Math.min(
+              Math.max(parsed.currentQuestionIndex, 0),
+              QUIZ_QUESTIONS.length - 1
+            );
+          }
+          if (typeof parsed.selectedDimension === 'string' && DIMENSIONS.includes(parsed.selectedDimension)) {
+            state.selectedDimension = parsed.selectedDimension;
+          }
+          if (typeof parsed.earPortalUrl === 'string' && parsed.earPortalUrl.trim()) {
+            state.earPortalUrl = parsed.earPortalUrl.trim();
+          }
+          if (Object.keys(state.answers).length > 0) {
+            state.hasLoadedSaved = true;
+            document.getElementById('saved-badge').classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        // 忽略 JSON 解析錯誤
+      }
+    }
+
+    /* ========================================================================
+       5. 視圖模式切換（雙欄閉環 / 僅體質自測 / 僅子午流注時鐘）
+       ======================================================================== */
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const grid = document.getElementById('workspace-grid');
+      const quizCol = document.getElementById('quiz-column');
+      const clockCol = document.getElementById('clock-column');
+
+      const navIds = ['both', 'quiz', 'clock'];
+      navIds.forEach((id) => {
+        const btn = document.getElementById(`nav-${id}`);
+        if (id === mode) {
+          btn.className =
+            'rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm bg-gradient-to-r from-[#e04836] to-[#b83223] text-[#f6f1e6] shadow-md';
+        } else {
+          btn.className =
+            'rounded-lg px-3 py-1.5 text-xs font-semibold text-stone-300 transition hover:text-amber-300 sm:text-sm';
+        }
+      });
+
+      quizCol.classList.remove('hidden', 'xl:col-span-7', 'xl:col-span-12');
+      clockCol.classList.remove('hidden', 'xl:col-span-5', 'xl:col-span-12');
+      grid.classList.remove('xl:grid-cols-12', 'xl:grid-cols-1');
+
+      if (mode === 'both') {
+        grid.classList.add('xl:grid-cols-12');
+        quizCol.classList.add('xl:col-span-7');
+        clockCol.classList.add('xl:col-span-5');
+      } else if (mode === 'quiz') {
+        grid.classList.add('xl:grid-cols-1');
+        quizCol.classList.add('xl:col-span-12');
+        clockCol.classList.add('hidden');
+      } else if (mode === 'clock') {
+        grid.classList.add('xl:grid-cols-1');
+        clockCol.classList.add('xl:col-span-12');
+        quizCol.classList.add('hidden');
+      }
+    }
+
+    /* ========================================================================
+       6. 九種體質深度自測（36 題 × 四大面向篩選）渲染與計分邏輯
+       ======================================================================== */
+    function getFilteredQuestions() {
+      if (state.selectedDimension === '全部面向') {
+        return QUIZ_QUESTIONS;
+      }
+      return QUIZ_QUESTIONS.filter((q) => q.dimension === state.selectedDimension);
+    }
+
+    function renderDimensionFilterBar() {
+      const bar = document.getElementById('dimension-filter-bar');
+      bar.innerHTML = DIMENSIONS.map((dim) => {
+        const isActive = state.selectedDimension === dim;
+        const count =
+          dim === '全部面向'
+            ? QUIZ_QUESTIONS.length
+            : QUIZ_QUESTIONS.filter((q) => q.dimension === dim).length;
+        const doneInDim =
+          dim === '全部面向'
+            ? Object.keys(state.answers).length
+            : QUIZ_QUESTIONS.filter((q) => q.dimension === dim && state.answers[q.id] !== undefined).length;
+
+        return `
+          <button
+            type="button"
+            onclick="setDimensionFilter('${dim}')"
+            class="rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+              isActive
+                ? 'border-rose-400 bg-rose-500/25 text-rose-100 shadow-sm'
+                : 'border-stone-700/80 bg-[#0e1320]/85 text-stone-300 hover:border-amber-400/50 hover:text-amber-200'
+            }"
+          >
+            ${dim} <span class="ml-1 text-[11px] opacity-80">(${doneInDim}/${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      const filtered = getFilteredQuestions();
+      document.getElementById('filter-count-label').textContent =
+        state.selectedDimension === '全部面向'
+          ? `顯示全部 ${QUIZ_QUESTIONS.length} 題`
+          : `「${state.selectedDimension}」共 ${filtered.length} 題`;
+    }
+
+    function setDimensionFilter(dim) {
+      state.selectedDimension = dim;
+      const filtered = getFilteredQuestions();
+      if (filtered.length > 0) {
+        const currentQ = QUIZ_QUESTIONS[state.currentQuestionIndex];
+        const idxInFiltered = filtered.findIndex((item) => item.id === (currentQ && currentQ.id));
+        const targetQ = idxInFiltered >= 0 ? filtered[idxInFiltered] : filtered[0];
+        const globalIdx = QUIZ_QUESTIONS.findIndex((item) => item.id === targetQ.id);
+        if (globalIdx >= 0) {
+          state.currentQuestionIndex = globalIdx;
+        }
+      }
+      saveStateToStorage();
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      renderDimensionFilterBar();
+
+      const filtered = getFilteredQuestions();
+      const currentQ = QUIZ_QUESTIONS[state.currentQuestionIndex] || QUIZ_QUESTIONS[0];
+      const posInFiltered = Math.max(
+        0,
+        filtered.findIndex((item) => item.id === currentQ.id)
+      );
+      const q = filtered[posInFiltered] || currentQ;
+
+      const answeredCount = Object.keys(state.answers).length;
+      const progressPct = Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100);
+
+      document.getElementById('quiz-step-label').textContent =
+        `第 ${q.id} / ${QUIZ_QUESTIONS.length} 題 · ${q.dimension}（${state.selectedDimension} ${posInFiltered + 1}/${filtered.length}）`;
+      document.getElementById('quiz-percent-label').textContent =
+        `全卷已完成 ${answeredCount} / ${QUIZ_QUESTIONS.length} 題（${progressPct}%）`;
+      document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+
+      const selectedOptIdx = state.answers[q.id];
+      const optionLetters = ['甲', '乙', '丙', '丁'];
+
+      const container = document.getElementById('quiz-question-container');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="rounded-2xl border border-amber-400/20 bg-[#0d121f]/85 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-block rounded-md border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                第 ${String(q.id).padStart(2, '0')} 題 · ${q.dimension}
+              </span>
+            </div>
+            <h3 class="font-serif-tc mt-2.5 text-lg font-bold leading-snug text-[#f6f1e6] sm:text-xl">
+              ${q.prompt}
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            ${q.options
+              .map((opt, idx) => {
+                const isSelected = selectedOptIdx === idx;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectOption(${q.id}, ${idx})"
+                    class="option-card ${isSelected ? 'selected' : ''} flex w-full items-start gap-3.5 rounded-2xl border border-stone-700/80 bg-[#121726]/80 p-4 text-left"
+                  >
+                    <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${
+                      isSelected
+                        ? 'border-rose-400 bg-rose-500/25 font-serif-tc text-sm font-bold text-rose-200'
+                        : 'border-amber-400/30 bg-amber-400/10 font-serif-tc text-sm font-bold text-amber-300'
+                    }">
+                      ${optionLetters[idx] || idx + 1}
+                    </span>
+                    <span class="text-sm leading-relaxed text-stone-100 sm:text-[15px]">
+                      ${opt.label}
+                    </span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              type="button"
+              onclick="prevQuestion()"
+              ${posInFiltered === 0 ? 'disabled' : ''}
+              class="rounded-xl border border-stone-700 bg-stone-900/70 px-4 py-2 text-xs font-semibold text-stone-200 transition hover:border-amber-400/50 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+            >
+              ← 上一題
+            </button>
+
+            <div class="flex items-center gap-2">
+              ${
+                posInFiltered < filtered.length - 1
+                  ? `<button
+                      type="button"
+                      onclick="nextQuestion()"
+                      class="rounded-xl border border-amber-400/45 bg-amber-400/15 px-4 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25 sm:text-sm"
+                    >
+                      下一題 →
+                    </button>`
+                  : `<button
+                      type="button"
+                      onclick="evaluateAndRenderResult(true)"
+                      class="rounded-xl bg-gradient-to-r from-[#e04836] to-[#b83223] px-5 py-2 text-xs font-bold text-[#f6f1e6] shadow-lg transition hover:brightness-110 sm:text-sm"
+                    >
+                      查看九種體質報告 ✦
+                    </button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      // 渲染 36 題跳題點陣
+      const dotsEl = document.getElementById('question-dots');
+      dotsEl.innerHTML = QUIZ_QUESTIONS.map((item, idx) => {
+        const done = state.answers[item.id] !== undefined;
+        const active = item.id === q.id;
+        const dimmed =
+          state.selectedDimension !== '全部面向' && item.dimension !== state.selectedDimension;
+
+        let cls = 'border-stone-700 bg-stone-900/70 text-stone-400';
+        if (active) {
+          cls = 'border-rose-400 bg-rose-500/25 text-rose-200 font-bold ring-1 ring-rose-400/50';
+        } else if (done) {
+          cls = 'border-amber-400/50 bg-amber-400/15 text-amber-200 font-semibold';
+        }
+        if (dimmed) {
+          cls += ' opacity-35';
+        }
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${idx})"
+            title="第 ${item.id} 題（${item.dimension}）"
+            class="h-8 rounded-lg border text-xs transition hover:border-amber-300 ${cls}"
+          >
+            ${item.id}
+          </button>
+        `;
+      }).join('');
+
+      const jumpResultBtn = document.getElementById('jump-result-btn');
+      if (answeredCount > 0) {
+        jumpResultBtn.classList.remove('hidden');
+        evaluateAndRenderResult(false);
+      } else {
+        jumpResultBtn.classList.add('hidden');
+        document.getElementById('quiz-result-card').classList.add('hidden');
+      }
+    }
+
+    function selectOption(questionId, optionIndex) {
+      state.answers[questionId] = optionIndex;
+
+      const filtered = getFilteredQuestions();
+      const posInFiltered = filtered.findIndex((item) => item.id === questionId);
+      if (posInFiltered >= 0 && posInFiltered < filtered.length - 1) {
+        const nextQ = filtered[posInFiltered + 1];
+        const globalNextIdx = QUIZ_QUESTIONS.findIndex((item) => item.id === nextQ.id);
+        if (globalNextIdx >= 0) {
+          state.currentQuestionIndex = globalNextIdx;
+        }
+      }
+
+      saveStateToStorage();
+      renderQuiz();
+      updateLoopGuidance();
+    }
+
+    function prevQuestion() {
+      const filtered = getFilteredQuestions();
+      const currentQ = QUIZ_QUESTIONS[state.currentQuestionIndex] || QUIZ_QUESTIONS[0];
+      const pos = filtered.findIndex((item) => item.id === currentQ.id);
+      if (pos > 0) {
+        const prevQ = filtered[pos - 1];
+        const globalIdx = QUIZ_QUESTIONS.findIndex((item) => item.id === prevQ.id);
+        if (globalIdx >= 0) {
+          state.currentQuestionIndex = globalIdx;
+          saveStateToStorage();
+          renderQuiz();
+        }
+      }
+    }
+
+    function nextQuestion() {
+      const filtered = getFilteredQuestions();
+      const currentQ = QUIZ_QUESTIONS[state.currentQuestionIndex] || QUIZ_QUESTIONS[0];
+      const pos = filtered.findIndex((item) => item.id === currentQ.id);
+      if (pos >= 0 && pos < filtered.length - 1) {
+        const nextQ = filtered[pos + 1];
+        const globalIdx = QUIZ_QUESTIONS.findIndex((item) => item.id === nextQ.id);
+        if (globalIdx >= 0) {
+          state.currentQuestionIndex = globalIdx;
+          saveStateToStorage();
+          renderQuiz();
+        }
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentQuestionIndex = idx;
+      saveStateToStorage();
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      state.answers = {};
+      state.currentQuestionIndex = 0;
+      state.selectedDimension = '全部面向';
+      state.hasLoadedSaved = false;
+      document.getElementById('saved-badge').classList.add('hidden');
+      document.getElementById('quiz-result-card').classList.add('hidden');
+      saveStateToStorage();
+      renderQuiz();
+      updateLoopGuidance();
+    }
+
+    function calculateConstitutionScores() {
+      const scores = {};
+      CONSTITUTION_KEYS.forEach((k) => {
+        scores[k] = 0;
+      });
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        const optIdx = state.answers[q.id];
+        if (optIdx !== undefined && q.options[optIdx]) {
+          const weights = q.options[optIdx].weights;
+          Object.entries(weights).forEach(([key, val]) => {
+            if (scores[key] !== undefined) {
+              scores[key] += val;
+            }
+          });
+        }
+      });
+
+      const totalPoints = Object.values(scores).reduce((sum, n) => sum + n, 0) || 1;
+      const ranked = CONSTITUTION_KEYS.map((key) => {
+        const score = scores[key];
+        const pct = Math.round((score / totalPoints) * 100);
+        return {
+          ...CONSTITUTION_META[key],
+          score,
+          pct
+        };
+      }).sort((a, b) => b.score - a.score);
+
+      const primary = ranked[0];
+      const secondary = ranked[1] && ranked[1].score > 0 ? ranked[1] : null;
+      const isBalanced = primary.id === 'pinghe' && (!secondary || primary.score - secondary.score >= 3);
+
+      return { scores, totalPoints, ranked, primary, secondary, isBalanced };
+    }
+
+    function evaluateAndRenderResult(shouldScroll = false) {
+      const answeredCount = Object.keys(state.answers).length;
+      if (answeredCount === 0) return;
+
+      const { ranked, primary, secondary, isBalanced } = calculateConstitutionScores();
+      const resultCard = document.getElementById('quiz-result-card');
+      const resultBody = document.getElementById('quiz-result-body');
+
+      resultCard.classList.remove('hidden');
+
+      const isPartial = answeredCount < QUIZ_QUESTIONS.length;
+      const statusNote = isPartial
+        ? `目前已完成 ${answeredCount} / ${QUIZ_QUESTIONS.length} 題，以下為即時階段性推算；填完全部 36 題更完整。`
+        : `已完成全部 ${QUIZ_QUESTIONS.length} 題四大面向深度自測。`;
+
+      resultBody.innerHTML = `
+        <div class="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-amber-400/20 pb-4">
+          <div>
+            <span class="font-cinzel text-xs tracking-[0.2em] text-amber-300">CONSTITUTION REPORT</span>
+            <h3 class="font-serif-tc mt-1 text-2xl font-bold text-[#f6f1e6]">
+              主體質：<span class="text-rose-300">${primary.name}</span>
+              ${
+                secondary && secondary.id !== primary.id
+                  ? `<span class="ml-2 text-base font-normal text-stone-300">兼夾 <strong class="text-amber-300">${secondary.name}</strong></span>`
+                  : ''
+              }
+            </h3>
+            <p class="mt-1 text-xs text-stone-400">${statusNote}</p>
+          </div>
+
+          <span class="rounded-xl border px-3 py-1.5 text-xs font-bold ${primary.accent}">
+            ${primary.tag}
+          </span>
+        </div>
+
+        <!-- 體質畫像與作息節律 -->
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 mb-4">
+          <div class="rounded-2xl border border-amber-400/20 bg-[#0d121f]/85 p-4">
+            <h4 class="font-serif-tc text-sm font-bold text-amber-300">✦ 體質畫像與日常感應</h4>
+            <p class="mt-2 text-sm leading-relaxed text-stone-200">${primary.profile}</p>
+            ${
+              isBalanced
+                ? `<p class="mt-2 text-xs text-sky-200">目前各項偏向分布均勻，整體底子偏平和，重在順時守常。</p>`
+                : secondary && secondary.id !== primary.id
+                  ? `<p class="mt-2 text-xs text-amber-200/90">兼夾「${secondary.name}」傾向：${secondary.profile}</p>`
+                  : ''
+            }
+          </div>
+
+          <div class="rounded-2xl border border-amber-400/20 bg-[#0d121f]/85 p-4 space-y-2.5">
+            <h4 class="font-serif-tc text-sm font-bold text-rose-300">✦ 作息節律與起居重點</h4>
+            <p class="text-xs leading-relaxed text-stone-200 sm:text-sm">
+              <strong class="text-amber-200">日常作息：</strong>${primary.lifestyle}
+            </p>
+            <p class="text-xs leading-relaxed text-stone-300 sm:text-sm">
+              <strong class="text-amber-200">食養方向：</strong>${primary.diet}
+            </p>
+          </div>
+        </div>
+
+        <!-- 飲食調理建議（✅ 適合 / ❌ 避免 明確對照） -->
+        <div class="mb-5 rounded-2xl border border-amber-400/30 bg-[#101524]/95 p-4 sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-serif-tc text-base font-bold text-amber-300">
+              ✦ 飲食調理建議（${primary.name}）
+            </h4>
+            <span class="text-[11px] text-stone-400">順應體質寒熱虛實調整餐桌</span>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-sky-400/30 bg-sky-950/20 p-3.5">
+              <div class="text-xs font-bold tracking-wider text-sky-200 sm:text-sm">✅ 適合</div>
+              <p class="mt-1.5 text-sm leading-relaxed text-stone-100">${primary.dietGood}</p>
+            </div>
+            <div class="rounded-xl border border-rose-400/35 bg-rose-950/20 p-3.5">
+              <div class="text-xs font-bold tracking-wider text-rose-200 sm:text-sm">❌ 避免</div>
+              <p class="mt-1.5 text-sm leading-relaxed text-stone-100">${primary.dietAvoid}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 推薦耳穴與按壓重點 -->
+        <div class="mb-5 rounded-2xl border border-sky-400/25 bg-sky-950/25 p-4">
+          <div class="mb-2.5 flex items-center justify-between">
+            <h4 class="font-serif-tc text-sm font-bold text-sky-200">
+              ✦ 連動耳穴推薦與按壓重點（${primary.name}）
+            </h4>
+            <span class="text-[11px] text-sky-300/80">日常保健參考</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            ${primary.earPoints
+              .map(
+                (pt) => `
+                  <div class="rounded-xl border border-sky-400/20 bg-[#0c1220]/90 p-3">
+                    <div class="font-serif-tc text-sm font-bold text-amber-300">耳穴 · ${pt.name}</div>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-300">${pt.tip}</p>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <!-- 九種體質得分與百分比條 -->
+        <div>
+          <h4 class="font-serif-tc mb-3 text-sm font-bold text-amber-200">
+            九種體質偏向分布
+          </h4>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            ${ranked
+              .map(
+                (item) => `
+                  <div class="rounded-xl border border-stone-700/75 bg-[#0e1320]/85 p-3">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-serif-tc font-bold text-stone-100">${item.name}</span>
+                      <span class="font-semibold text-amber-300">${item.pct}%（${item.score}分）</span>
+                    </div>
+                    <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-stone-800">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-[#e04836] to-[#e5b34c]"
+                        style="width: ${item.pct}%;"
+                      ></div>
+                    </div>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+
+      if (shouldScroll) {
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function renderNineConstitutionsGuide() {
+      const gridEl = document.getElementById('nine-constitutions-guide-grid');
+      if (!gridEl) return;
+
+      gridEl.innerHTML = CONSTITUTION_KEYS.map((key) => {
+        const item = CONSTITUTION_META[key];
+        return `
+          <article class="rounded-2xl border border-stone-700/80 bg-[#0d121f]/90 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 border-b border-amber-400/15 pb-2">
+              <h4 class="font-serif-tc text-base font-bold text-[#f6f1e6]">${item.name}</h4>
+              <span class="rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${item.accent}">
+                ${item.tag}
+              </span>
+            </div>
+            <p class="text-xs leading-relaxed text-stone-300 sm:text-sm">
+              ${item.shortDesc}
+            </p>
+            <div class="space-y-1.5 pt-1 text-xs leading-relaxed">
+              <div class="rounded-lg border border-sky-400/20 bg-sky-950/15 px-2.5 py-1.5 text-stone-200">
+                <span class="font-bold text-sky-200">✅ 適合：</span>${item.dietGood}
+              </div>
+              <div class="rounded-lg border border-rose-400/25 bg-rose-950/15 px-2.5 py-1.5 text-stone-200">
+                <span class="font-bold text-rose-200">❌ 避免：</span>${item.dietAvoid}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    let isConstitutionGuideOpen = false;
+    function toggleConstitutionGuide() {
+      isConstitutionGuideOpen = !isConstitutionGuideOpen;
+      const gridEl = document.getElementById('nine-constitutions-guide-grid');
+      const btnEl = document.getElementById('toggle-guide-btn');
+      if (!gridEl || !btnEl) return;
+      gridEl.classList.toggle('hidden', !isConstitutionGuideOpen);
+      btnEl.textContent = isConstitutionGuideOpen ? '收合九種體質說明 ▴' : '展開九種體質說明 ▾';
+    }
+
+    function showQuizResultPanel() {
+      const answeredCount = Object.keys(state.answers).length;
+      if (answeredCount === 0) return;
+      evaluateAndRenderResult(true);
+    }
+
+    /* ========================================================================
+       7. 子午流注即時時鐘與 12 時辰切換渲染
+       ======================================================================== */
+    function getEffectiveMinutes() {
+      if (state.manualTimeMinutes !== null) {
+        return state.manualTimeMinutes;
+      }
+      const now = new Date();
+      return now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    }
+
+    function formatClockDisplay() {
+      if (state.manualTimeMinutes !== null) {
+        const total = ((Math.floor(state.manualTimeMinutes) % 1440) + 1440) % 1440;
+        const hh = String(Math.floor(total / 60)).padStart(2, '0');
+        const mm = String(total % 60).padStart(2, '0');
+        return {
+          dateText: '手動指定測試時刻 · 可隨時切回即時現在',
+          timeText: `${hh}:${mm}:00`
+        };
+      }
+      const now = new Date();
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const w = weekdays[now.getDay()];
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      return {
+        dateText: `${y}-${m}-${d}（週${w}）· 本地即時時間`,
+        timeText: `${hh}:${mm}:${ss}`
+      };
+    }
+
+    function syncToNow() {
+      state.manualTimeMinutes = null;
+      const idx = getShichenIndexFromMinutes(getEffectiveMinutes());
+      state.selectedShichenIndex = idx;
+      document.getElementById('custom-time-input').value = '';
+      renderClock();
+      updateLoopGuidance();
+    }
+
+    function applyCustomTime(timeVal) {
+      if (!timeVal || !timeVal.includes(':')) return;
+      const [hhStr, mmStr] = timeVal.split(':');
+      const hh = parseInt(hhStr, 10);
+      const mm = parseInt(mmStr, 10);
+      if (Number.isNaN(hh) || Number.isNaN(mm)) return;
+      const mins = hh * 60 + mm;
+      state.manualTimeMinutes = mins;
+      state.selectedShichenIndex = getShichenIndexFromMinutes(mins);
+      renderClock();
+      updateLoopGuidance();
+    }
+
+    function selectShichen(index) {
+      state.selectedShichenIndex = index;
+      // 若使用者點選特定時辰，將手動時間對齊該時辰起始時間方便檢視
+      const sc = SHICHEN_LIST[index];
+      if (sc) {
+        state.manualTimeMinutes = sc.startHour * 60;
+        const hh = String(sc.startHour).padStart(2, '0');
+        document.getElementById('custom-time-input').value = `${hh}:00`;
+      }
+      renderClock();
+      updateLoopGuidance();
+    }
+
+    function renderClock() {
+      const liveIdx = getShichenIndexFromMinutes(getEffectiveMinutes());
+      if (state.manualTimeMinutes === null) {
+        state.selectedShichenIndex = liveIdx;
+      }
+
+      const activeSc = SHICHEN_LIST[state.selectedShichenIndex] || SHICHEN_LIST[liveIdx];
+      const { dateText, timeText } = formatClockDisplay();
+
+      const badgeEl = document.getElementById('clock-mode-badge');
+      if (state.manualTimeMinutes === null) {
+        badgeEl.textContent = '● 即時同步中';
+        badgeEl.className =
+          'rounded-full border border-sky-400/40 bg-sky-400/15 px-2.5 py-1 text-xs font-semibold text-sky-200';
+      } else {
+        badgeEl.textContent = '◈ 指定時間檢視';
+        badgeEl.className =
+          'rounded-full border border-amber-400/50 bg-amber-400/20 px-2.5 py-1 text-xs font-semibold text-amber-200';
+      }
+
+      document.getElementById('live-clock-date').textContent = dateText;
+      document.getElementById('live-clock-time').textContent = timeText;
+      document.getElementById('current-shichen-badge').textContent = activeSc.branch;
+      document.getElementById('current-shichen-span').textContent = activeSc.span;
+      document.getElementById('current-meridian-name').textContent = activeSc.meridian;
+      document.getElementById('current-element-pill').textContent = activeSc.element;
+      document.getElementById('current-flow-desc').textContent = activeSc.flow;
+
+      // 12 時辰網格
+      const gridEl = document.getElementById('shichen-grid');
+      gridEl.innerHTML = SHICHEN_LIST.map((item) => {
+        const isSelected = item.index === state.selectedShichenIndex;
+        const isNow = item.index === liveIdx && state.manualTimeMinutes === null;
+        return `
+          <button
+            type="button"
+            onclick="selectShichen(${item.index})"
+            class="rounded-xl border p-2.5 text-left transition ${
+              isSelected
+                ? 'border-rose-400 bg-rose-500/20 shadow-md ring-1 ring-rose-400/40'
+                : 'border-stone-700/75 bg-[#0e1320]/85 hover:border-amber-400/50'
+            }"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-serif-tc text-sm font-bold text-amber-200">${item.branch}</span>
+              ${
+                isNow
+                  ? '<span class="rounded bg-rose-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-rose-200">當令</span>'
+                  : ''
+              }
+            </div>
+            <div class="mt-0.5 text-[11px] text-stone-400">${item.span}</div>
+            <div class="mt-1 truncate text-xs font-medium text-stone-200">${item.meridian}</div>
+          </button>
+        `;
+      }).join('');
+
+      // 養生宜忌明細
+      const detailBox = document.getElementById('shichen-detail-box');
+      detailBox.innerHTML = `
+        <div class="flex items-center justify-between border-b border-amber-400/15 pb-2">
+          <h4 class="font-serif-tc text-sm font-bold text-amber-300">
+            ${activeSc.branch}（${activeSc.span}）· ${activeSc.meridian} 養生宜忌
+          </h4>
+          <span class="text-xs text-stone-400">${activeSc.element}</span>
+        </div>
+        <div class="space-y-2 text-xs leading-relaxed sm:text-sm">
+          <p class="text-stone-200">
+            <span class="mr-1.5 rounded bg-sky-500/20 px-1.5 py-0.5 text-xs font-bold text-sky-200">宜</span>
+            ${activeSc.dos}
+          </p>
+          <p class="text-stone-200">
+            <span class="mr-1.5 rounded bg-rose-500/20 px-1.5 py-0.5 text-xs font-bold text-rose-200">忌</span>
+            ${activeSc.donts}
+          </p>
+          <p class="text-xs text-amber-200/90">
+            <strong>時辰對應耳穴：</strong>${activeSc.earPoints.join('、')}
+          </p>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       8. 體質 × 時辰 × 獨立耳穴網頁接口 與 一鍵複製給 AI
+       ======================================================================== */
+    function buildCurrentLoopData() {
+      const activeSc = SHICHEN_LIST[state.selectedShichenIndex] || SHICHEN_LIST[0];
+      const answeredCount = Object.keys(state.answers).length;
+      const calc = answeredCount > 0 ? calculateConstitutionScores() : null;
+
+      const pointSet = new Set(activeSc.earPoints || []);
+      if (calc && calc.primary && Array.isArray(calc.primary.earPoints)) {
+        calc.primary.earPoints.forEach((pt) => {
+          if (pt && pt.name) pointSet.add(pt.name);
+        });
+      }
+      if (calc && calc.secondary && calc.secondary.id !== calc.primary.id && Array.isArray(calc.secondary.earPoints)) {
+        const firstSecPt = calc.secondary.earPoints[0];
+        if (firstSecPt && firstSecPt.name) pointSet.add(firstSecPt.name);
+      }
+
+      const combinedPoints = Array.from(pointSet);
+      let bridgeText = activeSc.loopTip;
+
+      if (calc) {
+        const isMatched =
+          Array.isArray(activeSc.matchedConstitutions) &&
+          activeSc.matchedConstitutions.includes(calc.primary.id);
+        const matchNote = isMatched
+          ? `目前當令的「${activeSc.branch}（${activeSc.meridian}）」正好是【${calc.primary.name}】特別需要順時調養的關鍵時段。`
+          : `目前為「${activeSc.branch}（${activeSc.meridian}）」當令，結合您的【${calc.primary.name}】底子，建議順應此時辰節律微調作息。`;
+        bridgeText = `${matchNote} ${activeSc.loopTip}`;
+      }
+
+      return {
+        activeSc,
+        calc,
+        answeredCount,
+        combinedPoints,
+        bridgeText
+      };
+    }
+
+    function buildEarPortalUrl() {
+      const { activeSc, calc, combinedPoints } = buildCurrentLoopData();
+      const baseUrl = (state.earPortalUrl || DEFAULT_EAR_PORTAL_URL).trim() || DEFAULT_EAR_PORTAL_URL;
+      const params = new URLSearchParams();
+      if (calc) {
+        params.set('constitution', calc.primary.id);
+        params.set('constitution_name', calc.primary.name);
+        if (calc.secondary && calc.secondary.id !== calc.primary.id) {
+          params.set('secondary', calc.secondary.id);
+        }
+      }
+      params.set('shichen', activeSc.branch);
+      params.set('meridian', activeSc.meridian);
+      params.set('points', combinedPoints.join(','));
+
+      const joiner = baseUrl.includes('?') ? '&' : '?';
+      return `${baseUrl}${joiner}${params.toString()}`;
+    }
+
+    function onEarPortalUrlChange(val) {
+      state.earPortalUrl = val;
+      saveStateToStorage();
+      updateLoopGuidance();
+    }
+
+    function resetEarPortalUrl() {
+      state.earPortalUrl = DEFAULT_EAR_PORTAL_URL;
+      document.getElementById('ear-portal-url-input').value = DEFAULT_EAR_PORTAL_URL;
+      saveStateToStorage();
+      updateLoopGuidance();
+    }
+
+    function copyTextToClipboard(text) {
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+      } catch (err) {
+        // 忽略複製例外
+      }
+    }
+
+    function showToastMessage(msg) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4200);
+    }
+
+    function copyEarPortalLink() {
+      const targetUrl = buildEarPortalUrl();
+      copyTextToClipboard(targetUrl);
+      showToastMessage(`已複製帶入體質與時辰參數的耳穴網頁連結：${targetUrl}`);
+    }
+
+    function updateLoopGuidance() {
+      const { activeSc, calc, combinedPoints, bridgeText, answeredCount } = buildCurrentLoopData();
+      const summaryEl = document.getElementById('loop-status-summary');
+      const guidanceEl = document.getElementById('loop-guidance-content');
+
+      if (calc) {
+        const subText =
+          calc.secondary && calc.secondary.id !== calc.primary.id
+            ? `（兼夾${calc.secondary.name}）`
+            : '';
+        summaryEl.innerHTML = `
+          目前體質定位：<strong class="text-rose-300">${calc.primary.name}</strong>${subText}（已完成 ${answeredCount}/${QUIZ_QUESTIONS.length} 題）
+          × 當令時辰：<strong class="text-amber-300">${activeSc.branch} · ${activeSc.meridian}</strong>
+          → 連動耳穴參數：<strong class="text-sky-300">${combinedPoints.join('、')}</strong>
+        `;
+      } else {
+        summaryEl.innerHTML = `
+          尚未完成體質自測 · 目前時辰：<strong class="text-amber-300">${activeSc.branch}（${activeSc.span}）· ${activeSc.meridian}</strong>
+          → 當令連動耳穴：<strong class="text-sky-300">${combinedPoints.join('、')}</strong>
+        `;
+      }
+
+      guidanceEl.innerHTML = `
+        <div class="rounded-xl border border-sky-400/20 bg-[#0d1322]/90 p-3.5">
+          <div class="text-xs font-semibold text-sky-300">閉環洞察（體質 × 子午流注）</div>
+          <p class="mt-1 text-sm leading-relaxed text-stone-100">${bridgeText}</p>
+        </div>
+
+        <div class="rounded-xl border border-amber-400/20 bg-[#121624]/85 p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-amber-300">將帶往獨立耳穴網頁的重點穴位</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${combinedPoints
+                .map(
+                  (pt) =>
+                    `<span class="rounded-lg border border-amber-400/40 bg-amber-400/15 px-2.5 py-0.5 font-serif-tc text-xs font-bold text-amber-200">${pt}</span>`
+                )
+                .join('')}
+            </div>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-stone-300">
+            點擊下方按鈕開啟你的獨立耳穴網頁時，網址會自動附上目前體質、時辰、經絡與推薦穴位查詢參數，方便另一份耳穴網頁直接讀取定位。
+          </p>
+        </div>
+      `;
+
+      const urlInput = document.getElementById('ear-portal-url-input');
+      if (urlInput && document.activeElement !== urlInput) {
+        urlInput.value = state.earPortalUrl;
+      }
+
+      const fullUrl = buildEarPortalUrl();
+      const previewEl = document.getElementById('ear-target-url-preview');
+      const launchEl = document.getElementById('ear-portal-launch-link');
+      if (previewEl) previewEl.textContent = fullUrl;
+      if (launchEl) launchEl.href = fullUrl;
+    }
+
+    function scrollToEarGuide() {
+      if (state.viewMode === 'quiz') {
+        setViewMode('both');
+      }
+      const el = document.getElementById('ear-linkage-card');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function copyLoopReportToAI() {
+      const { activeSc, calc, combinedPoints, bridgeText, answeredCount } = buildCurrentLoopData();
+      const { dateText, timeText } = formatClockDisplay();
+      const earUrl = buildEarPortalUrl();
+
+      const constitutionSection = calc
+        ? [
+            `【九種體質深度自測結果（已完成 ${answeredCount}/${QUIZ_QUESTIONS.length} 題）】`,
+            `- 主體質：${calc.primary.name}（${calc.primary.pct}%，${calc.primary.score}分）— ${calc.primary.tag}`,
+            calc.secondary && calc.secondary.id !== calc.primary.id
+              ? `- 兼夾體質：${calc.secondary.name}（${calc.secondary.pct}%，${calc.secondary.score}分）`
+              : `- 體質分布：${calc.isBalanced ? '平和均衡為主' : '單一主體質較突出'}`,
+            `- 體質畫像：${calc.primary.profile}`,
+            `- 作息建議：${calc.primary.lifestyle}`,
+            `- 飲食原則：${calc.primary.diet}`,
+            `- ✅ 適合食材：${calc.primary.dietGood}`,
+            `- ❌ 避免食材：${calc.primary.dietAvoid}`
+          ].join('\n')
+        : `【九種體質深度自測結果】尚未作答（0/${QUIZ_QUESTIONS.length} 題）`;
+
+      const meridianSection = [
+        `【子午流注時辰狀態】`,
+        `- 檢視時間：${dateText} ${timeText}`,
+        `- 當令時辰：${activeSc.branch}（${activeSc.span}）`,
+        `- 對應經絡：${activeSc.meridian}（${activeSc.element}）`,
+        `- 氣血走勢：${activeSc.flow}`,
+        `- 宜：${activeSc.dos}`,
+        `- 忌：${activeSc.donts}`
+      ].join('\n');
+
+      const promptText = [
+        `請根據以下「九種體質深度自測」與「子午流注當令時辰」，幫我整理一份貼近日常生活的調理建議與耳穴保健重點（僅供日常保健參考，非醫療診斷）：`,
+        ``,
+        constitutionSection,
+        ``,
+        meridianSection,
+        ``,
+        `【連動耳穴參考】`,
+        `- 建議關注耳穴：${combinedPoints.join('、')}`,
+        `- 獨立耳穴連結：${earUrl}`,
+        `- 閉環提示：${bridgeText}`,
+        ``,
+        `請幫我補充：1) 接下來幾天的作息與食養微調；2) 這些耳穴在日常按壓時有哪些細節或禁忌需要注意？`
+      ].join('\n');
+
+      copyTextToClipboard(promptText);
+      showToastMessage('已將目前「九種體質深度自測 ＋ 子午流注時辰 ＋ 連動耳穴摘要」複製到剪貼簿，可直接貼給 AI 深度解讀。');
+    }
+
+    /* ========================================================================
+       9. 初始化與即時時鐘計時器
+       ======================================================================== */
+    function initWorkbench() {
+      loadStateFromStorage();
+      const nowIdx = getShichenIndexFromMinutes(getEffectiveMinutes());
+      state.selectedShichenIndex = nowIdx;
+
+      renderQuiz();
+      renderNineConstitutionsGuide();
+      renderClock();
+      updateLoopGuidance();
+
+      setInterval(() => {
+        if (state.manualTimeMinutes === null) {
+          const prevIdx = state.selectedShichenIndex;
+          renderClock();
+          if (state.selectedShichenIndex !== prevIdx) {
+            updateLoopGuidance();
+          }
+        }
+      }, 1000);
+    }
+
+    window.addEventListener('DOMContentLoaded', initWorkbench);
+  </script>
+  <script src="./assets/illustrations.js"></script>
+  <script src="./assets/site-common.js"></script>
+</body>
+</html>

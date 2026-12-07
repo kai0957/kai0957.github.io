@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="xuan-paper-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>易數問事工作台 | 大六壬・梅花易數・小六壬・六十四卦六爻專業排盤引擎</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入等寬與繁體中文無襯線字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0B0F19;
+      --bg-panel: #0f172a;
+      --bg-card: #111827;
+      --border-subtle: #1f2937;
+      --accent-cyan: #06b6d4;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #e2e8f0;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .ide-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid #1e293b;
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+    .ide-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+    /* 大六壬 4x4 傳統方盤佈局 */
+    .liuren-compass {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(112px, auto));
+      gap: 6px;
+    }
+    .liuren-center {
+      grid-column: 2 / 4;
+      grid-row: 2 / 4;
+      background: radial-gradient(circle at center, #131f38 0%, #09101f 100%);
+      border: 1px solid #263854;
+    }
+    .compass-cell {
+      background-color: #111827;
+      border: 1px solid #243044;
+      transition: all 0.2s ease;
+    }
+    .compass-cell:hover {
+      border-color: #06b6d4;
+      background-color: #152136;
+    }
+    .compass-cell-highlight {
+      border: 1.5px solid #06b6d4 !important;
+      background-color: rgba(6, 182, 212, 0.12) !important;
+    }
+    /* 梅花與六爻陰陽視覺線條 */
+    .yao-yang {
+      height: 10px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #38bdf8, #06b6d4);
+      box-shadow: 0 0 8px rgba(6, 182, 212, 0.35);
+    }
+    .yao-yin-half {
+      height: 10px;
+      width: 43%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #94a3b8, #cbd5e1);
+    }
+    .yao-moving-yang,
+    .yao-moving-yin {
+      background: linear-gradient(90deg, #f59e0b, #ef4444) !important;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.65) !important;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09101f; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site-common.css" />
+</head>
+<body data-page-id="divination" class="xp-legacy-dark-adapt min-h-screen flex flex-col">
+
+  <!-- ==================== 頂部工程標題與狀態列 ==================== -->
+  <header class="border-b border-slate-800/90 bg-[#080e1a] px-4 sm:px-6 py-3.5 sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-cyan-400">
+            易數問事工作台 <span class="text-slate-500 font-normal">|</span> <span class="text-slate-100">大六壬・梅花易數・小六壬・六十四卦六爻</span>
+          </h1>
+          <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">Oracle-Engine v3.2</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">
+          確定性 JS 術數排盤引擎 × 完整白話斷語解析（本機即時演算・不儲存個人隱私・支持下載命盤與一鍵複製問 AI）
+        </p>
+      </div>
+
+      <!-- 右側存盤紀錄按鈕 -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="open-saved-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-xs font-bold text-cyan-300 transition flex items-center gap-1.5">
+          <span>📂 我的問事存盤紀錄</span>
+          <span id="saved-count-badge" class="font-mono-code px-1.5 py-0.2 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-700/60">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 四大術數問事模式切換 Tabs -->
+    <nav class="max-w-[1440px] mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar pt-3.5 pb-0.5">
+      <button id="tab-liuren" data-mode="liuren" type="button" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-cyan-600 text-white shadow-lg shadow-cyan-600/25 transition flex items-center gap-2">
+        <span>🧭 大六壬 (Da Liu Ren)</span>
+      </button>
+      <button id="tab-meihua" data-mode="meihua" type="button" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-2">
+        <span>🌸 梅花易數 (Plum Blossom)</span>
+      </button>
+      <button id="tab-xiaoliuren" data-mode="xiaoliuren" type="button" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-2">
+        <span>🖐️ 小六壬 (Xiao Liu Ren)</span>
+      </button>
+      <button id="tab-liuyao" data-mode="liuyao" type="button" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-2">
+        <span>☯️ 六十四卦 / 六爻納甲 (64 Hexagrams & Liu Yao)</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== 主工作區：左欄參數口徑 / 右欄確定性結果 ==================== -->
+  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- 左側參數面板 -->
+    <section class="lg:col-span-4 ide-panel rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 id="left-title" class="text-sm sm:text-base font-bold text-cyan-400">
+          1. 大六壬起課參數與口徑鎖定
+        </h2>
+        <span id="left-badge" class="text-[11px] font-mono-code text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+          九宗門確定性引擎
+        </span>
+      </div>
+
+      <!-- 規則約束提示框 -->
+      <div class="rounded-xl bg-cyan-950/40 border border-cyan-600/50 p-3.5 text-xs leading-relaxed text-cyan-100/95">
+        <div class="font-bold text-cyan-300 mb-1 flex items-center gap-1.5">
+          <span>⚙️ 排盤口徑與一事一占原則：</span>
+        </div>
+        <p id="constraint-text">
+          先鎖定占時、月將過宮口徑與貴人晝夜分界，交由確定性引擎排布天地盤、四課、十二天將與九宗門三傳，並自動生成白話解析。
+        </p>
+      </div>
+
+      <!-- 所問事項與快捷分類 -->
+      <div class="space-y-2">
+        <label for="question-input" class="block text-xs font-semibold text-slate-300">
+          所問事項 / 占事焦點（落實「一事一占」原則）
+        </label>
+        <input id="question-input" type="text" value="近期專案合作與事業晉升契機如何？" placeholder="請輸入具體想問的一件事..."
+               class="w-full bg-[#080e1a] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="工作與事業發展契機如何？" data-cat="career">工作事業</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="求財投資與合作收益如何？" data-cat="wealth">求財投資</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="感情姻緣與雙方關係發展如何？" data-cat="love">感情婚姻</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="身心健康與醫療調養吉凶如何？" data-cat="health">健康疾病</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="出行遠遊或尋人下落吉凶如何？" data-cat="travel">出行尋人</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="官司訴訟或遺失物尋找方位如何？" data-cat="legal">官司失物</button>
+        </div>
+      </div>
+
+      <!-- 動態參數控制區（依四大術數分頁動態切換） -->
+      <div id="dynamic-params-area" class="space-y-3.5"></div>
+
+      <!-- 執行計算與儲存按鈕組 -->
+      <div class="pt-2 space-y-2.5">
+        <button id="run-engine-btn" type="button" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-cyan-600/25 transition flex items-center justify-center gap-2">
+          <span id="run-btn-text">⚡ 執行大六壬確定性起課</span>
+        </button>
+
+        <button id="save-record-btn" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-xs sm:text-sm font-bold text-emerald-300 transition flex items-center justify-center gap-2">
+          <span id="save-btn-text">💾 儲存此課至我的排盤</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 右側確定性排盤結果面板（無任何原始 JSON 框，底部配置專屬複製按鈕） -->
+    <section class="lg:col-span-8 ide-panel rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <h2 id="right-title" class="text-sm sm:text-base font-bold text-cyan-400">
+            2. 大六壬確定性排盤結果與白話解析
+          </h2>
+        </div>
+        <span class="text-xs text-slate-400">排盤完成後可拉至底部一鍵複製完整內容問 AI</span>
+      </div>
+
+      <!-- 排盤結果視覺化與白話解析主舞台 -->
+      <div id="result-stage" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 問事存盤紀錄彈窗 (LocalStorage) ==================== -->
+  <div id="saved-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="ide-panel w-full max-w-2xl rounded-2xl p-5 sm:p-6 max-h-[86vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📂</span>
+          <h3 class="text-base sm:text-lg font-bold text-cyan-300">我的問事存盤紀錄（僅存於本機瀏覽器）</h3>
+        </div>
+        <button id="close-saved-btn" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <div id="saved-list-container" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <span>點擊任一紀錄可立即還原當時的完整課盤／卦象與參數</span>
+        <button id="clear-all-saved-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-800/60 font-semibold">
+          清空全部紀錄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示訊息 -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/50 text-xs font-bold text-cyan-200 shadow-2xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+      <span id="toast-msg">操作完成</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 易數問事工作台 v3.2：大六壬 ＋ 梅花易數 ＋ 小六壬（六宮/九宮） ＋ 六十四卦/六爻納甲
+     * 100% 潔淨無誤之確定性排盤與白話解析引擎
+     * ============================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------- 1. 基礎曆法與五行干支常數 --------------------
+      const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+      const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+      const STEM_WX = { '甲':'木', '乙':'木', '丙':'火', '丁':'火', '戊':'土', '己':'土', '庚':'金', '辛':'金', '壬':'水', '癸':'水' };
+      const BRANCH_WX = { '子':'水', '丑':'土', '寅':'木', '卯':'木', '辰':'土', '巳':'火', '午':'火', '未':'土', '申':'金', '酉':'金', '戌':'土', '亥':'水' };
+
+      const MONTH_GENERALS = {
+        '亥': '亥將・登明', '戌': '戌將・河魁', '酉': '酉將・從魁', '申': '申將・傳送',
+        '未': '未將・小吉', '午': '午將・勝光', '巳': '巳將・太乙', '辰': '辰將・天罡',
+        '卯': '卯將・太沖', '寅': '寅將・功曹', '丑': '丑將・大吉', '子': '子將・神后'
+      };
+
+      const STEM_JI_GONG = {
+        '甲': '寅', '乙': '辰', '丙': '巳', '丁': '未', '戊': '巳',
+        '己': '未', '庚': '申', '辛': '戌', '壬': '亥', '癸': '丑'
+      };
+
+      const TIAN_JIANG = [
+        { name: '貴人', short: '貴', nature: '吉', desc: '天乙貴人，主權威長輩、高層提攜、逢凶化吉、得道多助。' },
+        { name: '騰蛇', short: '蛇', nature: '凶', desc: '驚恐怪異，主虛驚多疑、夢寐不安、糾纏反覆、虛假不實之象。' },
+        { name: '朱雀', short: '雀', nature: '凶', desc: '文書口舌，主訊息往來、合約文件，逢吉則有喜訊，逢凶則防爭吵官非。' },
+        { name: '六合', short: '合', nature: '吉', desc: '和合交易，主合作簽約、媒妁姻緣、人際融洽、多方共贏。' },
+        { name: '勾陳', short: '勾', nature: '凶', desc: '爭鬥田土，主拖延阻滯、固執僵持、田產房地產糾紛或舊事重提。' },
+        { name: '青龍', short: '龍', nature: '吉', desc: '財帛喜慶，主進財升遷、婚姻喜事、正大光明與欣欣向榮之氣。' },
+        { name: '天空', short: '空', nature: '凶', desc: '虛詐空亡，主承諾落空、畫大餅、創意發想或精神修行，求財防虛花。' },
+        { name: '白虎', short: '虎', nature: '凶', desc: '威猛急迫，主突發變故、壓力巨大、病傷孝服或雷厲風行之決斷。' },
+        { name: '太常', short: '常', nature: '吉', desc: '衣祿宴會，主穩定福祿、飲食聚會、職場升職與長久安穩之福。' },
+        { name: '玄武', short: '玄', nature: '凶', desc: '暗昧盜賊，主私下進行、隱瞞欺騙、遺失失物或心思深沉難以捉摸。' },
+        { name: '太陰', short: '陰', nature: '吉', desc: '陰私庇佑，主女性貴人、暗中相助、細膩策劃與低調行事之吉。' },
+        { name: '天后', short: '后', nature: '吉', desc: '恩澤慈愛，主女性長輩或伴侶眷顧、柔軟包容、水到渠成之福。' }
+      ];
+
+      const SIX_RELATIVE_MEANINGS = {
+        '父母': '主文書合約、長輩上司、學業考證、房屋庇護與辛苦操勞之事。',
+        '兄弟': '主同輩朋友、競爭對手、合夥分潤，亦主開銷耗損與意見分歧。',
+        '子孫': '主解憂福神、創意晚輩、客戶財源，能克制官鬼災厄，主逢凶化吉。',
+        '妻財': '主錢財利潤、物質資源、感情伴侶（男占姻緣）與務實收穫。',
+        '官鬼': '主職位權柄、官方壓力、工作任務，亦主阻礙小人、病痛與憂患。'
+      };
+
+      const KE_TI_EXPLANATIONS = {
+        '伏吟法': '天地盤不動如山，代表事情「停滯原地、內心糾結、進退兩難」。此時宜靜守修內、切忌強行突破，耐心等待衝破伏吟之應期。',
+        '反吟法': '天地盤六沖激盪，代表事情「反覆無常、來回折騰、變動極快」。原本談定的事易生變數，或去而復返，需預留備案靈活應對。',
+        '賊克法': '四課中有明確上下相克，代表事情「起因單純直接、矛盾焦點清晰」。下賊上主內部基層發動或由下而上推動；上克下主外部壓力或上級指令促成。',
+        '比用法': '多處相克中取與日干陰陽相同者發用，代表「表面選項多、實則只有一條路與自己氣場相合」，只要順應自身原則即可看清方向。',
+        '涉害法': '經歷多重關卡深淺比較方得發用，代表事情「過程曲折複雜、需歷經層層審核與磨合」，不可期待一蹴可幾，步步為營終能過關。',
+        '八專法': '干支同位氣場集中，代表「主客雙方立場高度重疊或內部事務主導」，事情成敗全看當事人自身決心，外部助力較少。',
+        '遙克法': '四課無直接相克而取遙遠相克發用，代表「遠方訊息、間接因素或他人的牽動」引發此事，遠水難救近火，需耐心溝通協調。',
+        '別責法': '四課不全需借干合支三合發用，代表「條件尚未齊備、需借助第三方貴人或合作夥伴的資源」才能補足缺口、促成其事。',
+        '昴星法': '四課無克無遙、專視酉宮發用，陽日虎視轉蓬主「積極開拓但防暗險」，陰日冬蛇掩目主「低調隱忍、靜觀其變最為安全」。'
+      };
+
+      // -------------------- 2. 五行生克、六親與曆法確定性工具函式 --------------------
+      function getWxRelation(wxA, wxB) {
+        if (wxA === wxB) return '比和';
+        const gen = { '木':'火', '火':'土', '土':'金', '金':'水', '水':'木' };
+        const ctrl = { '木':'土', '土':'水', '水':'火', '火':'金', '金':'木' };
+        if (gen[wxA] === wxB) return '生';
+        if (gen[wxB] === wxA) return '被生';
+        if (ctrl[wxA] === wxB) return '克';
+        if (ctrl[wxB] === wxA) return '被克';
+        return '比和';
+      }
+
+      function getSixRelative(meWx, targetWx) {
+        const rel = getWxRelation(meWx, targetWx);
+        if (rel === '比和') return '兄弟';
+        if (rel === '生') return '子孫';
+        if (rel === '被生') return '父母';
+        if (rel === '克') return '妻財';
+        return '官鬼';
+      }
+
+      function isYangStem(s) {
+        return ['甲', '丙', '戊', '庚', '壬'].includes(s);
+      }
+
+      function isYangBranch(b) {
+        return ['子', '寅', '辰', '午', '申', '戌'].includes(b);
+      }
+
+      const XING_MAP = {
+        '子':'卯', '卯':'子',
+        '寅':'巳', '巳':'申', '申':'寅',
+        '丑':'戌', '戌':'未', '未':'丑',
+        '辰':'辰', '午':'午', '酉':'酉', '亥':'亥'
+      };
+
+      const CHONG_MAP = {
+        '子':'午', '午':'子', '丑':'未', '未':'丑',
+        '寅':'申', '申':'寅', '卯':'酉', '酉':'卯',
+        '辰':'戌', '戌':'辰', '巳':'亥', '亥':'巳'
+      };
+
+      function getSheHaiDepth(branch) {
+        // 孟（寅申巳亥）最深=3，仲（子午卯酉）次之=2，季（辰戌丑未）最淺=1
+        if (['寅', '申', '巳', '亥'].includes(branch)) return 3;
+        if (['子', '午', '卯', '酉'].includes(branch)) return 2;
+        return 1;
+      }
+
+      function getNowStrings() {
+        const now = new Date();
+        const d = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        return { d, t };
+      }
+
+      function getCalendricalData(dateStr, timeStr, ziSplit = 'late', yueJiangRule = 'zhongqi') {
+        const { d: defD, t: defT } = getNowStrings();
+        const dParts = (dateStr || defD).split('-').map(Number);
+        const tParts = (timeStr || defT).split(':').map(Number);
+
+        const y = dParts[0] || 2026;
+        const m = dParts[1] || 11;
+        const d = dParts[2] || 19;
+        const hh = isNaN(tParts[0]) ? 14 : tParts[0];
+        const mm = isNaN(tParts[1]) ? 30 : tParts[1];
+
+        // 時辰地支索引 (23:00-00:59 為子時=0)
+        const hourIdx = Math.floor(((hh + 1) % 24) / 2);
+        const hourBranch = BRANCHES[hourIdx];
+
+        // 基準日計算 (1900-01-31 為甲辰日，stem=0, branch=4)
+        const baseDate = new Date(1900, 0, 31);
+        const targetDate = new Date(y, m - 1, d);
+        let diffDays = Math.floor((targetDate - baseDate) / 86400000);
+        if (ziSplit === 'late' && hh >= 23) {
+          diffDays += 1;
+        }
+
+        // 年干支（以立春約 2/4 為界）
+        const adjYear = (m === 1 || (m === 2 && d < 4)) ? y - 1 : y;
+        const yStemIdx = ((adjYear - 4) % 10 + 10) % 10;
+        const yBranchIdx = ((adjYear - 4) % 12 + 12) % 12;
+
+        // 月干支（五虎遁）
+        const mOrder = (m + 10) % 12; // 寅月=0 ... 丑月=11
+        const mBranchIdx = (mOrder + 2) % 12;
+        const mStemIdx = ((yStemIdx % 5) * 2 + 2 + mOrder) % 10;
+
+        // 日干支
+        const dStemIdx = ((diffDays % 10) + 10) % 10;
+        const dBranchIdx = (((diffDays + 4) % 12) + 12) % 12;
+        const dayStem = STEMS[dStemIdx];
+        const dayBranch = BRANCHES[dBranchIdx];
+
+        // 時干支（五鼠遁）
+        const hStemIdx = ((dStemIdx % 5) * 2 + hourIdx) % 10;
+
+        // 旬空計算（甲子旬戌亥空...）
+        const xunDiff = ((dBranchIdx - dStemIdx) % 12 + 12) % 12;
+        const kw1 = BRANCHES[(xunDiff + 10) % 12];
+        const kw2 = BRANCHES[(xunDiff + 11) % 12];
+
+        // 農曆近似推算
+        const lunarCycle = 29.530588853;
+        const totalLunations = Math.floor(diffDays / lunarCycle);
+        const lunarDay = Math.max(1, Math.min(30, Math.floor(diffDays - totalLunations * lunarCycle) + 1));
+        const lunarMonth = ((totalLunations % 12) + 12) % 12 + 1;
+
+        const cnMonths = ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '臘'];
+        const cnDays = ['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
+                        '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
+                        '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+
+        // 月將計算（過中氣換將 vs 過節換將）
+        const zhongQiGenerals = ['丑', '子', '亥', '戌', '酉', '申', '未', '午', '巳', '辰', '卯', '寅'];
+        const jieQiGenerals   = ['子', '亥', '戌', '酉', '申', '未', '午', '巳', '辰', '卯', '寅', '丑'];
+        let yjIdxByMonth = (m - 1 + (d >= (yueJiangRule === 'zhongqi' ? 20 : 5) ? 0 : 11)) % 12;
+        const yueJiangBranch = (yueJiangRule === 'zhongqi' ? zhongQiGenerals : jieQiGenerals)[yjIdxByMonth];
+
+        return {
+          solarDate: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`,
+          solarTime: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
+          lunarStr: `${cnMonths[lunarMonth - 1]}月${cnDays[lunarDay - 1]}`,
+          lunarMonth,
+          lunarDay,
+          hourIdx,
+          hourBranch,
+          yearGZ: STEMS[yStemIdx] + BRANCHES[yBranchIdx],
+          monthGZ: STEMS[mStemIdx] + BRANCHES[mBranchIdx],
+          dayGZ: dayStem + dayBranch,
+          hourGZ: STEMS[hStemIdx] + hourBranch,
+          yStemIdx, yBranchIdx, mStemIdx, mBranchIdx, dStemIdx, dBranchIdx, hStemIdx,
+          dayStem, dayBranch,
+          kongWang: `${kw1}${kw2}`,
+          kongWangArr: [kw1, kw2],
+          yueJiangBranch,
+          yueJiangFull: MONTH_GENERALS[yueJiangBranch]
+        };
+      }
+
+      // -------------------- 3. 完整 64 卦資料庫（含 1-64 卦序、Unicode 卦符、象傳與 384 爻辭） --------------------
+      const TRIGRAMS = {
+        1: { num: 1, name: '乾', nature: '天', wx: '金', lines: [1, 1, 1], imagery: '剛健、領導、長輩、圓滿、金屬、西北' },
+        2: { num: 2, name: '兌', nature: '澤', wx: '金', lines: [1, 1, 0], imagery: '喜悅、口才、溝通、少女、缺口、正西' },
+        3: { num: 3, name: '離', nature: '火', wx: '火', lines: [1, 0, 1], imagery: '光明、文書、美麗、熱情、中女、正南' },
+        4: { num: 4, name: '震', nature: '雷', wx: '木', lines: [1, 0, 0], imagery: '震動、行動、起步、長男、聲響、正東' },
+        5: { num: 5, name: '巽', nature: '風', wx: '木', lines: [0, 1, 1], imagery: '順入、消息、商貿、長女、飄動、東南' },
+        6: { num: 6, name: '坎', nature: '水', wx: '水', lines: [0, 1, 0], imagery: '智慧、險陷、流動、中男、隱伏、正北' },
+        7: { num: 7, name: '艮', nature: '山', wx: '土', lines: [0, 0, 1], imagery: '停止、穩重、阻隔、少男、高地、東北' },
+        8: { num: 8, name: '坤', nature: '地', wx: '土', lines: [0, 0, 0], imagery: '包容、順從、大地、母親、眾人、西南' }
+      };
+
+      const HEXAGRAMS_64 = {
+        '1-1': { seq: 1,  uni: '䷀', name: '乾為天', guaci: '元，亨，利，貞。', xiang: '天行健，君子以自強不息。', summary: '剛健中正，自強不息，宜積極進取但戒驕躁。', career: '開創力極強，利於主導大型專案與晉升，唯防過剛易折。', love: '主動積極，但需多傾聽伴侶心聲，避免強勢主導。', action: '把握時機全力推進核心目標，同時保持謙遜留有餘地。', yao: ['初九：潛龍勿用。（時機未熟，宜沉潛蓄力、切忌躁進）','九二：見龍在田，利見大人。（才華初露，宜拜訪貴人或前輩尋求指點）','九三：君子終日乾乾，夕惕若，厲無咎。（處於關鍵轉折期，勤勉謹慎方可無虞）','九四：或躍在淵，無咎。（進退皆可的測試期，審時度勢再做躍升決定）','九五：飛龍在天，利見大人。（大展宏圖之巔峰時刻，大膽施展抱負）','上九：亢龍有悔。（盛極必衰，功成當思退讓與收斂，切忌貪多）'], yong9: '用九：見群龍無首，吉。（剛柔並濟、不居功自傲，則全盤大吉）' },
+        '8-8': { seq: 2,  uni: '䷁', name: '坤為地', guaci: '元亨，利牝馬之貞。君子有攸往，先迷後得主，利。', xiang: '地勢坤，君子以厚德載物。', summary: '厚德載物、柔順包容之象，宜跟隨配合而非強出頭，後發先至。', career: '適合擔任輔助、整合或執行角色，先追隨成熟團隊可獲豐厚回報。', love: '溫柔包容能化解摩擦，順其自然水到渠成。', action: '切忌搶先出頭當領頭羊，配合大局與團隊步調反而最有利。', yao: ['初六：履霜，堅冰至。（見微知著，發現小問題就要及早防範）','六二：直，方，大，不習無不利。（秉持正直包容之心處事，自然無往不利）','六三：含章可貞，或從王事，無成有終。（內斂才華協助他人完成大業，不居功終有善果）','六四：括囊，無咎，無譽。（局勢不明時緊閉口舌、低調守成最安全）','六五：黃裳，元吉。（居中守正、低調務實，將獲得極高肯定與福報）','上六：龍戰于野，其血玄黃。（陰盛抗陽兩敗俱傷，切忌與強勢者正面衝突）'], yong6: '用六：利永貞。（長久堅守柔順中正之道，終獲吉祥）' },
+        '6-4': { seq: 3,  uni: '䷂', name: '水雷屯', guaci: '元，亨，利，貞，勿用，有攸往，利建侯。', xiang: '雲雷屯，君子以經綸。', summary: '雲雷屯聚、萬物始生艱難之象，起步雖難但潛力無窮，宜尋找幫手打基礎。', career: '新計畫初期阻礙多、資源未齊，不宜單打獨鬥，宜招兵買馬建制度。', love: '關係處於磨合試探期，耐心經營勿急於求成。', action: '先穩固根基與團隊分工，暫緩盲目擴張或遠行。', yao: ['初九：磐桓，利居貞，利建侯。（起步受阻宜原地扎根，廣結志同道合之士）','六二：屯如邅如，乘馬班如。匪寇婚媾，女子貞不字，十年乃字。（進退兩難之際莫受表面誘惑，堅守原則終遇良配）','六三：即鹿無虞，惟入于林中，君子幾不如舍，往吝。（沒有嚮導盲目追逐利益必迷失方向，當斷則斷）','六四：乘馬班如，求婚媾，往吉，無不利。（放下身段主動尋求合作夥伴，往進大吉）','九五：屯其膏，小貞吉，大貞凶。（資源有限宜一點一滴累積，切忌好大喜功）','上六：乘馬班如，泣血漣如。（孤立無援陷入困境，宜徹底調整策略尋求外援）'] },
+        '7-6': { seq: 4,  uni: '䷃', name: '山水蒙', guaci: '亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。', xiang: '山下出泉，蒙；君子以果行育德。', summary: '山下出泉、蒙昧待啟之象，虛心請教明師、腳踏實地學習則亨通。', career: '對新領域尚有資訊盲點，切忌自作聰明，主動向資深前輩請益可破局。', love: '彼此了解仍淺，坦誠溝通能消除誤解。', action: '放下成見虛心學習，按部就班累積專業知識。', yao: ['初六：發蒙，利用刑人，用說桎梏，以往吝。（啟蒙之初需建立明確紀律規範，不可放任散漫）','九二：包蒙吉；納婦吉；子克家。（包容不成熟者並耐心引導，終能挑起大樑）','六三：勿用取女，見金夫，不有躬，無攸利。（切忌見利忘義或盲目跟風，否則得不償失）','六四：困蒙，吝。（畫地自限不肯請教他人，將陷入孤陋寡聞的困境）','六五：童蒙，吉。（保持赤子之心虛心受教，虛懷若谷大吉）','上九：擊蒙，不利為寇，利禦寇。（糾正錯誤應以保護引導為目的，切忌過度嚴苛）'] },
+        '6-1': { seq: 5,  uni: '䷄', name: '水天需', guaci: '有孚，光亨，貞吉。利涉大川。', xiang: '雲上於天，需；君子以飲食宴樂。', summary: '雲上於天、待時而動之象，時機未到宜飲食宴樂、沉著等待。', career: '條件尚在醞釀中，強求無益；趁等待期充實實力、養精蓄銳，時機一到即大成。', love: '情感需要時間沉澱，保持真誠耐心靜候佳音。', action: '沉住氣等待最佳時機，現在最適合放鬆身心與準備糧草。', yao: ['初九：需于郊，利用恆，無咎。（遠離是非之地安穩等待，持之以恆則無過失）','九二：需于沙，小有言，終吉。（漸近考驗雖有小口舌是非，保持寬容終獲吉祥）','九三：需于泥，致寇至。（過度逼近險境易招致麻煩，提高警覺謹慎應對）','六四：需于血，出自穴。（身處壓力中心宜冷靜順勢抽身，切忌硬拼）','九五：需于酒食，貞吉。（中正從容、以和為貴，在穩健節奏中迎來圓滿）','上六：入于穴，有不速之客三人來，敬之終吉。（意外變數或新夥伴突然出現，以禮相待終獲助力）'] },
+        '1-6': { seq: 6,  uni: '䷅', name: '天水訟', guaci: '有孚窒惕，中吉，終凶。利見大人，不利涉大川。', xiang: '天與水違行，訟；君子以作事謀始。', summary: '天水違行，易生爭執訴訟，宜和解退讓、不宜硬碰硬。', career: '合約條款或理念易生分歧，宜請公正第三方協調，切忌意氣之爭打持久戰。', love: '意見相左各執己見，退一步海闊天空。', action: '及早止損和解，做事之初務必把權責條件白紙黑字談清楚。', yao: ['初六：不永所事，小有言，終吉。（爭端剛起便及早收手，雖有幾句口角但結局吉祥）','九二：不克訟，歸而逋，其邑人三百戶，無眚。（理虧或勢弱宜主動退讓避鋒，可保團隊平安無事）','六三：食舊德，貞厲，終吉。（安守本分與既有成果，不與人爭奪則終獲吉祥）','九四：不克訟，復即命渝，安貞吉。（打消爭勝念頭回歸理性協議，心安理得大吉）','九五：訟，元吉。（遇公正英明之主事者裁決，是非分明獲大吉）','上九：或錫之鞶帶，終朝三褫之。（就算一時爭贏表面風光，也很快會失去，得不償失）'] },
+        '8-6': { seq: 7,  uni: '䷆', name: '地水師', guaci: '貞，丈人吉，無咎。', xiang: '地中有水，師；君子以容民畜眾。', summary: '地中有水、兵眾集結之象，需要經驗老道的主帥統籌紀律方能勝出。', career: '面臨硬仗或大型團隊協作，必須確立唯一核心指揮與嚴明紀律。', love: '關係需理性經營與責任擔當，切忌情緒用事。', action: '授權給最有經驗的專家統籌大局，嚴守紀律方能克敵制勝。', yao: ['初六：師出以律，否臧凶。（行動伊始必須嚴明紀律規則，否則再強也會失敗）','九二：在師中，吉無咎，王三錫命。（身處第一線指揮若定，深得上級信任與嘉獎）','六三：師或輿尸，凶。（政出多門、外行領導內行，必致慘敗）','六四：師左次，無咎。（見形勢不利果斷戰略性撤退紮營，保全實力無咎）','六五：田有禽，利執言，無咎。長子帥師，弟子輿尸，貞凶。（出師有名且專任主帥則吉，切忌中途插手干預）','上六：大君有命，開國承家，小人勿用。（大功告成論功行賞，重用德才兼備者而防小人弄權）'] },
+        '6-8': { seq: 8,  uni: '䷇', name: '水地比', guaci: '吉。原筮元永貞，無咎。不寧方來，後夫凶。', xiang: '地上有水，比；先王以建萬國，親諸侯。', summary: '地上有水、親密團結輔佐之象，主動親近賢明夥伴則大吉。', career: '極利結盟、尋求靠山與團隊合作，行動宜早不宜遲，落後者將錯失良機。', love: '彼此水乳交融、真心相依，主動表達心意可迅速升溫。', action: '主動伸出友誼之手促成合作，搶占先機切勿猶豫觀望。', yao: ['初六：有孚比之，無咎。有孚盈缶，終來有他，吉。（懷抱純真誠信與人結交，終將迎來意外的好運與助力）','六二：比之自內，貞吉。（從內部核心圈與自己人開始團結，守正大吉）','六三：比之匪人。（所交非人、誤入損友圈，宜及早劃清界線）','六四：外比之，貞吉。（向外結交賢明有能之士，正大光明大吉）','九五：顯比，王用三驅，失前禽，邑人不誡，吉。（胸懷坦蕩不強求去留，順其自然凝聚人心大吉）','上六：比之無首，凶。（錯過結盟最佳時機、群龍無首，孤立無援之象）'] },
+        '5-1': { seq: 9,  uni: '䷈', name: '風天小畜', guaci: '亨。密雲不雨，自我西郊。', xiang: '風行天上，小畜；君子以懿文德。', summary: '風行天上、力量尚在積蓄階段，如密雲未雨，宜耐心累積能量。', career: '計畫已具雛形但條件尚未完全成熟，宜先從細節優化與人脈積累做起。', love: '感情在慢慢加溫中，小摩擦難免，多點耐心包容。', action: '目前適合小幅累積成果、涵養實力，暫不適合一次梭哈。', yao: ['初九：復自道，何其咎，吉。（發現方向偏差立刻回歸正軌，吉祥無過）','九二：牽復，吉。（與志同道合者相互牽引回歸正道，吉祥）','九三：輿說輻，夫妻反目。（急躁冒進導致車輪脫輻、內部失和，宜冷靜溝通）','六四：有孚，血去惕出，無咎。（以真誠化解疑慮與危機，轉危為安）','九五：有孚攣如，富以其鄰。（誠信凝聚身邊夥伴共同致富，資源共享大吉）','上九：既雨既處，尚德載，婦貞厲。（蓄勢已滿終於下雨，成果豐碩時更須居安思危、懂得節制）'] },
+        '1-2': { seq: 10, uni: '䷉', name: '天澤履', guaci: '履虎尾，不咥人，亨。', xiang: '上天下澤，履；君子以辨上下，定民志。', summary: '如履虎尾，謹慎循禮而行則化險為夷、終得亨通。', career: '身處高風險或高標準環境，嚴格遵守規章禮節、低調務實就能平安過關。', love: '相處需尊重彼此界線，以禮相待感情更長久。', action: '步步為營、謹言慎行，用專業與禮貌化解潛在危機。', yao: ['初九：素履往無咎。（保持純樸本色踏實前行，無過失）','九二：履道坦坦，幽人貞吉。（走在平坦正道上，內心恬淡不爭則吉）','六三：眇能視，跛能履，履虎尾，咥人，凶。（能力不足卻強出頭冒險，必遭反噬）','九四：履虎尾，愬愬終吉。（心懷敬畏謹慎應對高難度挑戰，終獲吉祥）','九五：夬履，貞厲。（大權在握果斷決策，但仍須警惕獨斷之風險）','上九：視履考祥，其旋元吉。（回顧檢視走過的路並完善細節，圓滿大吉）'] },
+        '8-1': { seq: 11, uni: '䷊', name: '地天泰', guaci: '小往大來，吉亨。', xiang: '天地交泰，后以財成天地之道，輔相天地之宜，以左右民。', summary: '天地交泰、陰陽和暢之象，萬事順遂、通達吉祥的上上之卦。', career: '上下溝通順暢、投入少而收穫大，是推動重要計畫與升遷的黃金期。', love: '心靈契合、雙向奔赴，極利談婚論嫁或修復關係。', action: '把握大好運勢積極行動，同時居安思危維護這份和諧。', yao: ['初九：拔茅茹，以其彙，征吉。（牽一髮而動全身，與團隊夥伴共同前進大吉）','九二：包荒，用馮河，不遐遺，朋亡，得尚于中行。（胸懷寬廣包容異己、果斷執行且不偏私，深得重用）','九三：無平不陂，無往不復，艱貞無咎。（盛極之時提醒自己世事循環，居安思危可保無虞）','六四：翩翩不富，以其鄰，不戒以孚。（放下身段真誠與鄰里夥伴合作，不言而信）','六五：帝乙歸妹，以祉元吉。（尊貴者謙卑下嫁、禮賢下士，帶來深遠福澤大吉）','上六：城復于隍，勿用師。（泰極轉否之警訊，局勢鬆動時宜內部整頓切忌對外興師）'] },
+        '1-8': { seq: 12, uni: '䷋', name: '天地否', guaci: '否之匪人，不利君子貞，大往小來。', xiang: '天地不交，否；君子以儉德辟難，不可榮以祿。', summary: '天地不交、上下隔閡之象，宜韜光養晦、靜待否極泰來。', career: '溝通管道受阻、付出多而回報少，宜收斂鋒芒、保存實力，勿與小人爭鋒。', love: '彼此缺乏深入交流、各想各的，宜給雙方一點冷靜空間。', action: '韜光養晦、節儉守成，靜待環境轉機出現。', yao: ['初六：拔茅茹，以其彙，貞吉亨。（逆境中與志同道合者抱團取暖、堅守正道則吉）','六二：包承，小人吉，大人否亨。（面對環境壓力懂得委婉應對，堅守原則終能亨通）','六三：包羞。（處境尷尬受委屈，內心自省而不外露）','九四：有命無咎，疇離祉。（順應時勢天命積極作為，與夥伴共享轉機之福）','九五：休否，大人吉。其亡其亡，繫于苞桑。（扭轉困局的關鍵時刻，時刻保持危機意識方可穩固）','上九：傾否，先否後喜。（困頓終於結束、否極泰來，苦盡甘來之大喜）'] },
+        '1-3': { seq: 13, uni: '䷌', name: '天火同人', guaci: '同人于野，亨。利涉大川，利君子貞。', xiang: '天與火，同人；君子以類族辨物。', summary: '志同道合，廣結善緣，公開透明合作必有大成。', career: '適合跨部門協作、社群連結與公開提案，大公無私最能號召人心。', love: '由共同理念與興趣發展出的良緣，相處坦蕩愉快。', action: '打破小圈圈限制，主動與更廣泛的夥伴建立透明合作。', yao: ['初九：同人于門，無咎。（走出家門敞開心胸與人結交，無偏私則無咎）','六二：同人于宗，吝。（只局限於自己小圈子抱團，格局太小易生遺憾）','九三：伏戎于莽，三歲不興。（暗中猜忌防備對手，長期僵持消耗能量）','九四：乘其墉，弗克攻，吉。（發現理虧或勝算不足及時停止衝突，反獲吉祥）','九五：同人先號咷而後笑，大師克相遇。（經歷波折誤會後終於排除阻礙、破涕為笑重逢）','上九：同人于郊，無悔。（淡泊處世、與人保持君子之交，雖未大成亦無悔恨）'] },
+        '3-1': { seq: 14, uni: '䷍', name: '火天大有', guaci: '元亨。', xiang: '火在天上，大有；君子以遏惡揚善，順天休命。', summary: '日麗中天、照耀萬物之象，名利雙收、豐盛大吉。', career: '聲望與資源達到高峰，宜善用影響力提攜後進、擴大格局。', love: '魅力四射、受人愛慕，關係光明且充滿活力。', action: '大方展現實力並樂於分享成果，戒除傲慢即得天助。', yao: ['初九：無交害，匪咎，艱則無咎。（富足之初遠離驕奢之害，保持勤勉艱苦作風則無咎）','九二：大車以載，有攸往，無咎。（具備承載重任的雄厚實力，大膽前行無所不利）','九三：公用亨于天子，小人弗克。（資源豐富宜奉獻於公眾與大局，自私者無法承擔）','九四：匪其彭，無咎。（不炫耀權勢財富、低調內斂，明哲保身無咎）','六五：厥孚交如，威如，吉。（以真誠待人且兼具威信，眾望所歸大吉）','上九：自天祐之，吉無不利。（順應天道善行，獲得上天庇佑、萬事大吉）'] },
+        '8-7': { seq: 15, uni: '䷎', name: '地山謙', guaci: '亨，君子有終。', xiang: '地中有山，謙；君子以裒多益寡，稱物平施。', summary: '地中有山、內高外低之象，謙虛低調則萬事皆吉、有始有終。', career: '六爻皆吉之謙卦！有實力卻不張揚，最易獲得上下一致的支持與長久成功。', love: '懂得退讓體貼，愛情細水長流、幸福美滿。', action: '保持謙卑低調的姿態處理所有事務，結果必定圓滿。', yao: ['初六：謙謙君子，用涉大川，吉。（謙虛再謙虛，憑此美德足以克服任何艱難險阻）','六二：鳴謙，貞吉。（謙遜之美名遠播，由衷而發守正大吉）','九三：勞謙君子，有終吉。（功勞卓著卻依然謙卑勤勉，深得人心終獲大吉）','六四：無不利，撝謙。（在任何位置都發揮謙讓精神，無所不利）','六五：不富以其鄰，利用侵伐，無不利。（不靠財勢而靠德行凝聚人心，必要時果斷整頓亦大吉）','上六：鳴謙，利用行師，征邑國。（謙遜至極聲望所歸，適合整頓內部秩序）'] },
+        '4-8': { seq: 16, uni: '䷏', name: '雷地豫', guaci: '利建侯行師。', xiang: '雷出地奮，豫；先王以作樂崇德，殷薦之上帝。', summary: '雷出地奮、萬物欣悅順動之象，順勢而為、提前預備則大吉。', career: '士氣高昂、人心思動，適合啟動新專案或舉辦大型發表活動，切忌沉溺享樂。', love: '氣氛愉快浪漫，主動邀約能讓感情迅速升溫。', action: '趁著順風順水提前做好準備，同時避免過度樂觀鬆懈。', yao: ['初六：鳴豫，凶。（得意忘形、四處炫耀快樂，必招致禍患）','六二：介于石，不終日，貞吉。（內心堅定如磐石、見機極快不沉溺安逸，守正大吉）','六三：盱豫，悔；遲有悔。（仰望權貴巴結求樂必生悔恨，及早覺醒免得太遲）','九四：由豫，大有得；勿疑，朋盍簪。（成為眾人快樂與希望的泉源，坦誠無疑吸引志士匯聚）','六五：貞疾，恆不死。（處於安逸中反受牽制，保持危機意識方能長久生存）','上六：冥豫，成有渝，無咎。（沉迷享樂至極點，若能及時醒悟改變則可免於災咎）'] },
+        '2-4': { seq: 17, uni: '䷐', name: '澤雷隨', guaci: '元亨利貞，無咎。', xiang: '澤中有雷，隨；君子以嚮晦入宴息。', summary: '隨時而動、順應潮流之象，放下固執跟隨正道則吉。', career: '不宜強行主導，順應市場趨勢或跟隨優秀領導者前進，反而事半功倍。', love: '隨緣自在、順應彼此節奏，自然走到一起。', action: '順勢而為、隨機應變，並懂得在該休息時好好充電。', yao: ['初九：官有渝，貞吉。出門交有功。（觀念隨環境更新，走出門廣結善緣必建功業）','六二：係小子，失丈夫。（只顧眼前小利而錯過真正值得追隨的良師益友）','六三：係丈夫，失小子。隨有求得，利居貞。（捨棄小利追隨大格局者，所求必得且宜守正）','九四：隨有獲，貞凶。有孚在道，以明，何咎。（跟隨雖有斬獲但忌功高震主，保持真誠光明則無咎）','九五：孚于嘉，吉。（誠心信賴美善之人與正道，吉祥如意）','上六：拘係之，乃從維之，王用亨于西山。（人心緊密相繫、誠意感天，大功告成之象）'] },
+        '7-5': { seq: 18, uni: '䷑', name: '山風蠱', guaci: '元亨，利涉大川。先甲三日，後甲三日。', xiang: '山下有風，蠱；君子以振民育德。', summary: '山下有風、物腐蟲生之象，必須徹底整頓積弊、撥亂反正方能重獲生機。', career: '內部存在累積已久的制度漏洞或人情包袱，大刀闊斧改革後將迎來新生。', love: '舊問題若逃避不談會惡化，坦誠面對修補可重修舊好。', action: '找出問題根源徹底整頓，改革前周密規劃、改革後持續追蹤。', yao: ['初六：幹父之蠱，有子，考無咎。（著手整頓前人留下的積弊，勇於承擔終化險為夷）','九二：幹母之蠱，不可貞。（處理內部人情或柔性積弊時，宜委婉漸進不可過剛）','九三：幹父之蠱，小有悔，無大咎。（改革過於猛烈雖有小波折，但大方向正確無大礙）','六四：裕父之蠱，往見吝。（對積弊姑息養奸、拖延不改，往後必生遺憾）','六五：幹父之蠱，用譽。（善用賢才徹底革新，贏得眾人讚譽）','上九：不事王侯，高尚其事。（功成身退、超然物外，專注於更高層次的精神修養）'] },
+        '8-2': { seq: 19, uni: '䷒', name: '地澤臨', guaci: '元，亨，利，貞。至于八月有凶。', xiang: '澤上有地，臨；君子以教思無窮，容保民無疆。', summary: '澤上有地、居高臨下親臨督導之象，積極把握當下盛勢但須防日後轉衰。', career: '運勢正旺、適合親自督導推動業務，但需提前為半年後的市場變化做準備。', love: '主動關懷照顧對方，感情甜美融洽。', action: '趁著當下有利時機全力衝刺，同時預留備案防範未來變數。', yao: ['初九：咸臨，貞吉。（以真誠感召眾人共同推進事業，守正大吉）','九二：咸臨，吉無不利。（上下同心、實力充沛，推進萬事無所不利）','六三：甘臨，無攸利；既憂之，無咎。（僅靠甜言蜜語敷衍了事必不利，及時警惕改正則無咎）','六四：至臨，無咎。（親力親為深入第一線了解實情，處置得當無咎）','六五：知臨，大君之宜，吉。（善用智慧授權賢才、抓大放小，領導有方大吉）','上六：敦臨，吉，無咎。（敦厚仁愛關懷全局，圓滿吉祥）'] },
+        '5-8': { seq: 20, uni: '䷓', name: '風地觀', guaci: '盥而不薦，有孚顒若。', xiang: '風行地上，觀；先王以省方觀民設教。', summary: '風行地上、觀察審視之象，宜冷靜觀察局勢、自我省察再作決定。', career: '目前不宜盲目出手，宜多做市場調研、觀察競爭對手與團隊動向。', love: '先冷靜觀察對方的真實品行與價值觀，再決定是否深入。', action: '退後一步客觀審視全局，內省自身定位後再行動。', yao: ['初六：童觀，小人無咎，君子吝。（眼光短淺只看表面現象，若身居要職則難成大事）','六二：窺觀，利女貞。（從門縫窺視所見有限，宜安守本分不宜妄斷）','六三：觀我生，進退。（審視自己的言行與能力水準，以此決定進退方向）','六四：觀國之光，利用賓于王。（洞察大環境趨勢與制度亮點，適合主動爭取高層舞台）','九五：觀我生，君子無咎。（時時反省自身對團隊的影響力，端正言行則無咎）','上九：觀其生，君子無咎。（超然審視整體局勢與他人作為，保持清醒不犯錯）'] },
+        '3-4': { seq: 21, uni: '䷔', name: '火雷噬嗑', guaci: '亨。利用獄。', xiang: '雷電噬嗑；先王以明罰敕法。', summary: '口中有物須咬合去除，象徵排除障礙、果斷執法或解決積壓難題。', career: '有溝通障礙或害群之馬阻擋進度，必須果斷清理門戶、明確賞罰。', love: '有誤會或第三者干擾，必須當面把話說開消除隔閡。', action: '不再姑息拖延，果斷出手清除核心障礙物。', yao: ['初九：屨校滅趾，無咎。（小錯剛犯就及時懲戒制止，避免日後鑄成大錯）','六二：噬膚滅鼻，無咎。（處理問題雖稍微用力過猛，但很快解決障礙無咎）','六三：噬臘肉，遇毒，小吝，無咎。（解決陳年舊案遇到棘手反彈，雖有小波折終能過關）','九四：噬乾胏，得金矢，利艱貞，吉。（啃下最硬的骨頭終獲關鍵資源，堅忍守正大吉）','六五：噬乾肉，得黃金，貞厲，無咎。（居中公正處理難題並獲豐厚回報，保持警惕則無咎）','上九：何校滅耳，凶。（頑固不化、聽不進忠言，終將自食惡果）'] },
+        '7-3': { seq: 22, uni: '䷕', name: '山火賁', guaci: '亨。小利有攸往。', xiang: '山下有火，賁；君子以明庶政，無敢折獄。', summary: '山下有火、文明修飾之美，注重外在形象與細節包裝，但切忌華而不實。', career: '適合進行品牌包裝、簡報美化與公關宣傳，但核心產品實力仍不可偏廢。', love: '注重約會氛圍與儀容打扮有助加分，但真心更重要。', action: '適度美化呈現方式、提升質感，切忌過度浮誇失真。', yao: ['初九：賁其趾，舍車而徒。（寧可安步當車也不接受不合道義的虛榮，守節自重）','六二：賁其須。（順應主體進行適當修飾點綴，相得益彰）','九三：賁如濡如，永貞吉。（文采潤澤光鮮，長久堅守正道不沉迷奢華則吉）','六四：賁如皤如，白馬翰如，匪寇婚媾。（洗盡鉛華以純白真誠相見，終能締造真摯良緣）','六五：賁于丘園，束帛戔戔，吝，終吉。（崇尚簡樸務實、不鋪張浪費，雖顯微薄終獲大吉）','上九：白賁，無咎。（返璞歸真、以最自然純粹的本質示人，至高境界無咎）'] },
+        '7-8': { seq: 23, uni: '䷖', name: '山地剝', guaci: '不利有攸往。', xiang: '山附於地，剝；上以厚下安宅。', summary: '山附於地、陰盛剝陽之象，情勢下滑宜保守收斂、切忌盲目擴張。', career: '環境不利、資源遭侵蝕，宜收縮戰線、鞏固基本盤與照顧下屬，靜待新機。', love: '情感熱度消退或受外在環境消耗，宜先安頓好自己。', action: '切忌在此時投資擴張或跳槽冒險，保本守成為上策。', yao: ['初六：剝床以足，蔑貞凶。（根基開始受損，若忽視警訊必生凶險）','六二：剝床以辨，蔑貞凶。（危機進一步蔓延，固執不變通則凶）','六三：剝之，無咎。（身處不利環境卻能獨善其身、不隨波逐流，無咎）','六四：剝床以膚，凶。（切身利益已受衝擊，務必及時止損避險）','六五：貫魚，以宮人寵，無不利。（順應時勢整合身邊力量、以柔克剛，反轉局勢無不利）','上九：碩果不食，君子得輿，小人剝廬。（保留最後一顆希望種子，經歷淘汰後反獲大眾擁戴）'] },
+        '8-4': { seq: 24, uni: '䷗', name: '地雷復', guaci: '亨。出入無疾，朋來無咎。反復其道，七日來復，利有攸往。', xiang: '雷在地中，復；先王以至日閉關，商旅不行。', summary: '雷在地中、一陽來復之象，生機重現、萬象更新、過往錯誤得以修正。', career: '低谷已過、新契機萌芽，適合重新啟動計畫、修復合作關係。', love: '破鏡重圓或重燃愛火之象，真誠溝通迎來新開始。', action: '把握生機復甦的起點，循序漸進培養新習慣與新方向。', yao: ['初九：不遠復，無祗悔，元吉。（剛發現偏差立刻回頭修正，不致鑄成大錯，大吉）','六二：休復，吉。（向賢明之人看齊並修正自己，吉祥）','六三：頻復，厲無咎。（反覆犯錯又反覆改正，雖有波折但肯改終無大咎）','六四：中行獨復。（周遭皆迷失時唯獨自己清醒回歸正道，可貴）','六五：敦復，無悔。（敦厚踏實地自我反省與修正，無怨無悔）','上六：迷復，凶，有災眚。（執迷不悟、錯過所有回頭機會，必招災禍）'] },
+        '1-4': { seq: 25, uni: '䷘', name: '天雷無妄', guaci: '元，亨，利，貞。其匪正有眚，不利有攸往。', xiang: '天下雷行，物與無妄；先王以茂對時育萬物。', summary: '順應天理自然，不可心存妄念投機，守正則吉。', career: '腳踏實地按規矩辦事則順遂，任何投機取巧或捷徑心態都會招致意外損失。', love: '以真心實意相待，切忌猜忌試探或虛情假意。', action: '秉持真誠無偽的初心行事，不強求非分之想。', yao: ['初九：無妄往，吉。（懷抱純真無私之念前行，大吉）','六二：不耕穫，不菑畬，則利有攸往。（只問耕耘不計較眼前得失，順其自然前往大吉）','六三：無妄之災，或繫之牛，行人之得，邑人之災。（無端受牽連的意外小損失，保持平常心看待）','九四：可貞，無咎。（堅守正道不隨波逐流，平安無咎）','九五：無妄之疾，勿藥有喜。（無心之失或突發小狀況，不必過度折騰自會痊癒）','上九：無妄行，有眚，無攸利。（時機已過仍執意冒進，必生災咎不利）'] },
+        '7-1': { seq: 26, uni: '䷙', name: '山天大畜', guaci: '利貞，不家食吉，利涉大川。', xiang: '天在山中，大畜；君子以多識前言往行，以畜其德。', summary: '天在山中、蘊蓄深厚能量之象，厚積薄發、適合承擔大任與外出發展。', career: '實力與資源已高度累積，適合走出舒適圈挑戰大舞台或爭取公職大企業機會。', love: '感情基礎深厚穩固，適合共同規劃長遠未來。', action: '大膽走出家門施展累積已久的才華，迎接大格局挑戰。', yao: ['初九：有厲，利已。（前進尚有阻力，暫時停下腳步蓄力最明智）','九二：輿說輹。（主動卸下輪軸暫緩前行，耐心等待最佳出發時機）','九三：良馬逐，利艱貞。日閑輿衛，利有攸往。（駿馬奔騰、實力俱備，勤練基本功後大膽出發）','六四：童牛之牿，元吉。（在問題萌芽前就預先做好防範措施，大吉）','六五：豶豕之牙，吉。（抓住問題核心從根本化解衝突，吉祥）','上九：何天之衢，亨。（蓄積的能量全面爆發、四通八達，大亨通）'] },
+        '7-4': { seq: 27, uni: '䷚', name: '山雷頤', guaci: '貞吉。觀頤，自求口實。', xiang: '山下有雷，頤；君子以慎言語，節飲食。', summary: '山下有雷、頤養之道，慎言語、節飲食、注重身心健康與自我修養。', career: '注重專業能力的自我養成與財務自給自足，謹言慎行避免禍從口出。', love: '溫柔溝通、彼此滋養，忌口無遮攔傷人自尊。', action: '管好嘴巴（慎言與健康飲食），專注於身心調養與自我提升。', yao: ['初九：舍爾靈龜，觀我朵頤，凶。（放棄自身優勢卻羨慕他人利益，貪心招凶）','六二：顛頤，拂經，于丘頤，征凶。（不靠自己努力而四處依賴他人供養，終將碰壁）','六三：拂頤，貞凶，十年勿用，無攸利。（違背正道追求口腹物質享受，長期不利）','六四：顛頤，吉，虎視眈眈，其欲逐逐，無咎。（求賢若渴以滋養團隊與大眾，心懷大公無咎）','六五：拂經，居貞吉，不可涉大川。（虛心依賴賢才協助治理，安守本分則吉、不宜冒險）','上九：由頤，厲吉，利涉大川。（成為眾人依賴的精神支柱，謹慎承擔重任大吉）'] },
+        '2-5': { seq: 28, uni: '䷛', name: '澤風大過', guaci: '棟橈，利有攸往，亨。', xiang: '澤滅木，大過；君子以獨立不懼，遯世無悶。', summary: '棟樑受壓過重之象，需有過人之膽識與應變方能渡過難關。', career: '面臨超負荷壓力或非常規局勢，唯有突破常規、勇敢承擔才能轉危為安。', love: '關係承受較大現實壓力，需有獨立面對困難的勇氣。', action: '果斷採取非常手段突破瓶頸，切忌猶豫不決。', yao: ['初六：藉用白茅，無咎。（行事極度謹慎周密、連細節都墊好白茅，萬無一失）','九二：枯楊生稊，老夫得其女妻，無不利。（絕處逢生、老幹發新芽，跨界或忘年合作大吉）','九三：棟橈，凶。（剛愎自用不聽勸告，棟樑折斷之凶）','九四：棟隆，吉；有它吝。（剛柔並濟撐起大樑，堅定立場勿生二心則吉）','九五：枯楊生華，老婦得其士夫，無咎無譽。（表面短暫開花卻難持久，宜務實規劃長遠）','上六：過涉滅頂，凶，無咎。（明知不可為而為之的勇氣，雖遇險境但問心無愧）'] },
+        '6-6': { seq: 29, uni: '䷜', name: '坎為水', guaci: '習坎，有孚，維心亨，行有尚。', xiang: '水洊至，習坎；君子以常德行，習教事。', summary: '重險當前、水流不息之象，保持內心誠信與智慧，終能穿過險阻。', career: '考驗接踵而至，不可慌亂逃避，唯有憑藉真誠信用與反覆演練專業方能突圍。', love: '經歷信任考驗，坦誠相待才能共度難關。', action: '像流水一樣遇阻不退、積滿能量自然越過障礙。', yao: ['初六：習坎，入于坎窞，凶。（在困境中失足掉入更深陷阱，切忌盲目亂動）','九二：坎有險，求小得。（身處險境中先求穩住陣腳、取得小進展，不可貪大）','六三：來之坎坎，險且枕，入于坎窞，勿用。（前後皆險、進退維谷，此時宜靜止不動等待轉機）','六四：樽酒簋貳，用缶，納約自牖，終無咎。（誠心簡樸地向關鍵人物溝通求助，終能化險為夷）','九五：坎不盈，祇既平，無咎。（水勢漸滿即將流出險谷，保持中正平穩即可脫困）','上六：係用徽纆，置于叢棘，三歲不得，凶。（徹底迷失方向受困已久，必須痛下決心徹底覺悟）'] },
+        '3-3': { seq: 30, uni: '䷝', name: '離為火', guaci: '利貞，亨。畜牝牛，吉。', xiang: '明兩作，離；大人以繼明照于四方。', summary: '光明重重、依附正道之象，保持柔順中正與清晰洞察力。', career: '適合文化、設計、科技與傳播領域，依附正確平台並保持溫和柔順態度大吉。', love: '熱情明朗，但需收斂急躁脾氣、多展現溫柔體貼。', action: '看清事物本質並依附正道，以柔和智慧化解剛烈衝動。', yao: ['初九：履錯然，敬之，無咎。（起步略顯慌亂，只要保持敬慎態度就能避免錯誤）','六二：黃離，元吉。（居中守正、光華內斂如黃昏暖陽，大吉大利）','九三：日昃之離，不鼓缶而歌，則大耋之嗟，凶。（夕陽西下之際應豁達享受當下，過度哀嘆反傷身心）','九四：突如其來如，焚如，死如，棄如。（情緒暴躁急進如烈火焚身，必招致眾叛親離）','六五：出涕沱若，戚嗟若，吉。（居安思危、深切反省並虛心求變，反獲吉祥）','上九：王用出征，有嘉折首，獲匪其醜，無咎。（明察秋毫、精準懲治首惡而不株連無辜，大吉）'] },
+        '2-7': { seq: 31, uni: '䷞', name: '澤山咸', guaci: '亨，利貞，取女吉。', xiang: '山上有澤，咸；君子以虛受人。', summary: '山澤通氣、心靈感應之象，至誠感通、極利感情與合作默契。', career: '人際磁場極佳，適合談判、業務拓展與團隊腦力激盪，保持開放心胸接納建言。', love: '心有靈犀、情投意合，單身者易遇心動對象，情侶利論及婚嫁。', action: '放下成見以空杯心態傾聽他人，真誠互動必生共鳴。', yao: ['初六：咸其拇。（感應剛起步，心動但尚未付諸實際行動）','六二：咸其腓，凶，居吉。（輕舉妄動易出差錯，安靜守分等待感應成熟則吉）','九三：咸其股，執其隨，往吝。（缺乏主見盲目跟隨他人衝動行事，必生遺憾）','九四：貞吉，悔亡，憧憧往來，朋從爾思。（心念專一真誠感人則吉，切忌心猿意馬算計太多）','九五：咸其脢，無悔。（超越私情私利、以大局為重，無怨無悔）','上六：咸其輔頰舌。（光靠花言巧語討好他人而無實際行動，難以長久）'] },
+        '4-5': { seq: 32, uni: '䷟', name: '雷風恆', guaci: '亨，無咎，利貞，利有攸往。', xiang: '雷風，恆；君子以立不易方。', summary: '雷風相與、恆久不變之道，持之以恆、腳踏實地必有所成。', career: '不宜頻繁跳槽或朝令夕改，深耕現有領域、堅持長期主義終見豐碩成果。', love: '穩定長久、細水長流的感情，彼此忠誠可靠。', action: '選定正確方向後堅持到底，切忌半途而廢。', yao: ['初六：浚恆，貞凶，無攸利。（剛開始就急於求成、要求太深太快，必生挫敗）','九二：悔亡。（堅守中道、踏實耕耘，過往遺憾隨之消散）','九三：不恆其德，或承之羞，貞吝。（心意不定、三心二意，容易遭遇難堪與失敗）','九四：田無禽。（方向錯誤卻死守不變，如同在沒獵物的地方打獵，徒勞無功）','六五：恆其德，貞，婦人吉，夫子凶。（始終保持柔順美德在執行層面大吉，但決策者需懂得變通）','上六：振恆，凶。（躁動不安、頻繁折騰改變規則，必招凶險）'] },
+        '1-7': { seq: 33, uni: '䷠', name: '天山遁', guaci: '亨，小利貞。', xiang: '天下有山，遁；君子以遠小人，不惡而嚴。', summary: '退避隱藏以全其身，審時度勢懂得適時抽身乃大智慧。', career: '小人當道或市場逆風，宜主動退居二線、保持莊重距離，切忌正面衝突。', love: '暫時退一步給彼此冷靜呼吸的空間，反而能保護感情。', action: '見好就收、果斷退避是非之地，保存實力以待來日。', yao: ['初六：遁尾，厲，勿用有攸往。（撤退落後在最後面最危險，此時宜靜止低調不可亂動）','六二：執之用黃牛之革，莫之勝說。（意志堅定如牛皮不可動搖，謹守原則不被誘惑）','九三：係遁，有疾厲，畜臣妾吉。（因私情利益牽絆而無法果斷抽身，易受連累）','九四：好遁，君子吉，小人否。（雖然捨不得但仍能理智瀟灑地退出，明智大吉）','九五：嘉遁，貞吉。（在最體面的時刻優雅退場，守正大吉）','上九：肥遁，無不利。（無牽無掛、超然遠離是非圈，海闊天空無不利）'] },
+        '4-1': { seq: 34, uni: '䷡', name: '雷天大壯', guaci: '利貞。', xiang: '雷在天上，大壯；君子以非禮弗履。', summary: '雷在天上、聲勢壯大之象，實力充沛但須守正防魯莽衝撞。', career: '氣勢如虹、資源充足，但切忌恃強凌弱或衝動決策，守規矩方能長勝。', love: '熱情奔放，但需懂得溫柔體貼，避免太過強勢。', action: '善用強大實力推進正事，同時自我約束不越雷池一步。', yao: ['初九：壯于趾，征凶，有孚。（剛起步就急著蠻幹衝鋒，必遭挫敗）','九二：貞吉。（實力雄厚卻能保持謙虛中正，吉祥如意）','九三：小人用壯，君子用罔，貞厲。羝羊觸藩，羸其角。（逞強好勝如公羊撞籬笆，反而卡住進退不得）','九四：貞吉，悔亡，藩決不贏，壯于大輿之輹。（障礙已除、通道打開，穩健發力推進大吉）','六五：喪羊于易，無悔。（放下好勝之心、以柔和態度處事，輕鬆化解對立）','上六：羝羊觸藩，不能退，不能遂，無攸利，艱則吉。（衝過頭陷入僵局，冷靜自省度過艱難方可轉吉）'] },
+        '3-8': { seq: 35, uni: '䷢', name: '火地晉', guaci: '康侯用錫馬蕃庶，晝日三接。', xiang: '明出地上，晉；君子以自昭明德。', summary: '明出地上、旭日東升之象，事業晉升、受人賞識之大吉卦。', career: '展現才華獲得高層賞識與破格提拔，適合積極爭取升遷、發表成果。', love: '關係明朗進展神速，獲得親友祝福。', action: '大方展現你的專業亮點，順勢而上把握晉升契機。', yao: ['初六：晉如摧如，貞吉。罔孚，裕無咎。（前進初期雖遇阻礙或不被信任，寬容守正終獲吉祥）','六二：晉如愁如，貞吉。受茲介福于其王母。（前進雖有憂慮，憑藉誠信守正終獲長輩女性貴人提拔）','六三：眾允，悔亡。（獲得團隊大眾的一致信任與支持，疑慮盡消）','九四：晉如鼫鼠，貞厲。（貪圖權位卻缺乏真才實學，處境危殆）','六五：悔亡，失得勿恤，往吉無不利。（放下得失心、大度授權推進，無往不利大吉）','上九：晉其角，維用伐邑，厲吉無咎。（前進已達頂點，宜轉向內部自我檢討整頓，切勿再向外擴張）'] },
+        '8-3': { seq: 36, uni: '䷣', name: '地火明夷', guaci: '利艱貞。', xiang: '明入地中，明夷；君子以蒞眾，用晦而明。', summary: '明入地中、光明受損之象，環境不利宜隱藏鋒芒、外愚內智以待黎明。', career: '大環境昏暗或遭遇不公打壓，切忌硬碰硬，宜低調隱藏才華、保護自己。', love: '情感遭遇現實考驗或誤解，宜耐心陪伴靜待雲開。', action: '收斂鋒芒、外柔內剛，在艱難環境中堅守內心光明。', yao: ['初九：明夷于飛，垂其翼。君子于行，三日不食。（察覺危機立刻低調遠離，寧可暫時忍受清苦也不留戀）','六二：明夷，夷于左股，用拯馬壯，吉。（雖受輕微波及但無傷大雅，及時借助外力迅速脫困大吉）','九三：明夷于南狩，得其大首，不可疾貞。（時機成熟一舉剷除問題根源，但改革節奏宜穩不宜急）','六四：入于左腹，獲明夷之心，于出門庭。（看透局勢核心真相後果斷抽身離開，明哲保身）','六五：箕子之明夷，利貞。（身處核心無法離開時，裝愚守拙同時堅守內心正道）','上六：不明晦，初登于天，後入于地。（過度剛愎自用遮蔽光明，終將從高處跌落谷底）'] },
+        '5-3': { seq: 37, uni: '䷤', name: '風火家人', guaci: '利女貞。', xiang: '風自火出，家人；君子以言有物而行有恆。', summary: '風自火出、齊家之道，先安頓內部與家庭秩序，則外事自然順遂。', career: '注重內部團隊凝聚力與基本功，言行一致、各司其職則業績自然成長。', love: '溫馨和睦、極具家庭歸屬感，利於同居、結婚與家庭規劃。', action: '先照顧好家人與內部核心團隊，言出必行建立信任感。', yao: ['初九：閑有家，悔亡。（在組織或家庭建立之初就立下良好規矩，日後無悔）','六二：無攸遂，在中饋，貞吉。（不擅自專斷、踏實做好本分內勤工作，守正大吉）','九三：家人嗃嗃，悔厲吉；婦子嘻嘻，終吝。（治家治軍寧可嚴格一點也不可放任散漫，最終吉祥）','六四：富家，大吉。（善於理財與協調內部關係，家業興旺大吉）','九五：王假有家，勿恤，吉。（以愛心與德行感化全家與團隊，無憂無慮大吉）','上九：有孚威如，終吉。（誠信與威嚴並重、以身作則，長久吉祥）'] },
+        '3-2': { seq: 38, uni: '䷥', name: '火澤睽', guaci: '小事吉。', xiang: '上火下澤，睽；君子以同而異。', summary: '火動而上、澤動而下，意見相左乖離，求同存異辦小事則吉。', career: '夥伴觀念南轅北轍，不適合推動大型合併案，宜尊重差異各自發揮、處理日常小事吉。', love: '價值觀或習慣有差異，學會求同存異才能化解冷戰。', action: '接納彼此的不同，先從具體小事建立共識，勿強求一致。', yao: ['初九：悔亡，喪馬勿逐，自復；見惡人無咎。（失去的資源不必急著追討自會回來；遇見不喜歡的人保持禮貌可免禍）','九二：遇主于巷，無咎。（在非正式場合私下誠懇溝通，反而化解隔閡）','六三：見輿曳，其牛掣，其人天且劓，無初有終。（過程阻礙重重備受誤解，堅持下去終能遇到知音）','九四：睽孤，遇元夫，交孚，厲無咎。（孤立無援時遇到志同道合的貴人，坦誠合作轉危為安）','六五：悔亡，厥宗噬膚，往何咎。（核心夥伴主動消除誤會、誠意相待，往進無礙）','上九：睽孤，見豕負塗，載鬼一車，先張之弧，後說之弧，匪寇婚媾。（疑心生暗鬼過度猜忌，放下防備後才發現對方原是良緣）'] },
+        '6-7': { seq: 39, uni: '䷦', name: '水山蹇', guaci: '利西南，不利東北；利見大人，貞吉。', xiang: '山上有水，蹇；君子以反身修德。', summary: '山上有水、行路艱難受阻之象，見險而止、向西南平順處尋求貴人指引。', career: '前方阻礙重重不宜硬闖，宜先停下腳步自我檢討、向經驗豐富的貴人求教。', love: '關係遇到現實阻礙，冷靜反省自身問題並尋求長輩親友建議。', action: '見險而止、切忌蠻幹，向平順方向迂迴前進並請教貴人。', yao: ['初六：往蹇，來譽。（察覺前方危險立刻退回等待，贏得有智慧的美譽）','六二：王臣蹇蹇，匪躬之故。（為了公眾責任不顧個人安危勇於任事，雖難亦敬）','九三：往蹇，來反。（前方路不通，退回原處與內部夥伴團結最安全）','六四：往蹇，來連。（單獨前進困難，退回來聯合多方力量共同應對）','九五：大蹇，朋來。（在最艱難時刻憑藉人格魅力感召眾多朋友前來相助）','上六：往蹇，來碩，吉，利見大人。（不再盲目外求、回歸根本與貴人合作，終獲碩果大吉）'] },
+        '4-6': { seq: 40, uni: '䷧', name: '雷水解', guaci: '利西南，無所往，其來復吉。有攸往，夙吉。', xiang: '雷雨作，解；君子以赦過宥罪。', summary: '春雷動而冰雪消融、困境解除之象，宜迅速行動化解問題。', career: '長期困擾的難題終於迎刃而解！若無事則回歸平靜休養，若有目標則宜立刻行動。', love: '誤會冰釋、關係回暖，寬容大度讓感情更甜蜜。', action: '趁著難題解除的契機迅速推進計畫，對過去的小過失寬容放下。', yao: ['初六：無咎。（困境剛解除、休養生息，平順無咎）','九二：田獲三狐，得黃矢，貞吉。（清除暗中作祟的小人與阻礙，獲得中正之道大吉）','六三：負且乘，致寇至，貞吝。（德不配位卻炫耀財富地位，必招致他人覬覦搶奪）','九四：解而拇，朋至斯孚。（果斷斷絕不合適的損友關係，真正的知己才會前來）','六五：君子維有解，吉，有孚于小人。（內心真正放下執念解決問題，連對立者也會信服）','上六：公用射隼于高墉之上，獲之，無不利。（時機成熟一舉解決最高層次的隱患，無所不利）'] },
+        '7-2': { seq: 41, uni: '䷨', name: '山澤損', guaci: '有孚，元吉，無咎，可貞，利有攸往。曷之用，二簋可用享。', xiang: '山下有澤，損；君子以懲忿窒欲。', summary: '山下有澤、損下益上之象，先捨後得、精簡開支與慾望反獲大益。', career: '適合精簡成本、割捨無效業務，把資源集中投資在核心團隊與長期價值上。', love: '願意為對方付出與讓步，看似吃虧實則贏得深情。', action: '先捨後得，控制情緒怒氣與過度物質慾望，簡樸真誠最有力。', yao: ['初九：已事遄往，無咎，酌損之。（辦完手頭正事立刻前去協助他人，適度付出無咎）','九二：利貞，征凶，弗損益之。（堅守本分不盲目迎合，不損害自身原則就是最好的幫助）','六三：三人行，則損一人；一人行，則得其友。（團隊精簡反而提升效率，專一真誠必得良友）','六四：損其疾，使遄有喜，無咎。（虛心接受建議改掉自身毛病，迅速迎來喜訊）','六五：或益之十朋之龜，弗克違，元吉。（謙虛無私反獲意想不到的巨大福報，大吉）','上九：弗損益之，無咎，貞吉，利有攸往，得臣無家。（不需再損己利人便能造福大眾，事業大成之象）'] },
+        '5-4': { seq: 42, uni: '䷩', name: '風雷益', guaci: '利有攸往，利涉大川。', xiang: '風雷，益；君子以見善則遷，有過則改。', summary: '風雷相助、損上益下之象，資源增益、利於開拓與遠行。', career: '運勢大開、資源湧入，極利投資擴張、跨界合作與推進重大目標。', love: '彼此相互滋養成長，感情幸福美滿。', action: '把握增益良機大膽前進，見賢思齊、有錯即改。', yao: ['初九：利用為大作，元吉，無咎。（獲得上級全力支持，適合大膽開創一番大事業）','六二：或益之十朋之龜，弗克違，永貞吉。（誠信守正獲得來自各方的豐厚資源與貴人相助）','六三：益之用凶事，無咎，有孚中行。（在危機處理中展現真誠與擔當，反獲成長與信任）','六四：中行，告公從，利用為依遷國。（秉持公心提出改革建言必獲採納，利於搬遷或轉型）','九五：有孚惠心，勿問元吉。有孚惠我德。（真誠發心造福他人，不問回報自得天下人心）','上九：莫益之，或擊之，立心勿恆，凶。（自私貪婪只知索取不願付出，必遭眾人反擊）'] },
+        '2-1': { seq: 43, uni: '䷪', name: '澤天夬', guaci: '揚于王庭，孚號有厲，告自邑，不利即戎，利有攸往。', xiang: '澤上于天，夬；君子以施祿及下，居德則忌。', summary: '剛決柔之象，果斷清除積弊，但需以理服人忌武斷。', career: '到了必須公開攤牌、果斷決策的時刻，宜以制度與理據服人，切忌私下報復。', love: '對不健康的關係或曖昧不清應果斷做個了斷。', action: '公開透明地做出決斷，同時保持警惕防止反撲。', yao: ['初九：壯于前趾，往不勝為咎。（準備不足就急於衝鋒決戰，必遭挫敗）','九二：惕號，莫夜有戎，勿恤。（時刻保持高度警覺並做好防備，突發狀況亦無須擔憂）','九三：壯于頄，有凶。君子夬夬，獨行遇雨，若濡有慍，無咎。（不露聲色堅定執行正確決策，即使一時受誤解終無過失）','九四：臀無膚，其行次且，牽羊悔亡，聞言不信。（進退兩難之際宜放下身段聽從他人建議，切勿固執）','九五：莧陸夬夬，中行無咎。（果斷斬斷私情牽絆、秉持中道處事，無咎）','上六：無號，終有凶。（積弊已深卻無力挽回，警醒世人切勿心存僥倖）'] },
+        '1-5': { seq: 44, uni: '䷫', name: '天風姤', guaci: '女壯，勿用取女。', xiang: '天下有風，姤；后以施命誥四方。', summary: '不期而遇，陰長陽消之兆，防微杜漸、慎防突發變數。', career: '容易遇到突如其來的合作邀約或變數，切忌被表面利益迷惑，需嚴格審核風險。', love: '易有一見鍾情或意外邂逅，但需觀察是否長久穩定。', action: '對突發事件保持冷靜洞察，防微杜漸不輕易承諾。', yao: ['初六：繫于金柅，貞吉，有攸往，見凶。（在萌芽階段就用堅固煞車制止不良苗頭，守正大吉）','九二：包有魚，無咎，不利賓。（先安頓好自己掌握的資源與機會，不宜對外張揚）','九三：臀無膚，其行次且，厲，無大咎。（處境不安穩卻無可乘之機，保持謹慎則無大礙）','九四：包無魚，起凶。（平時脫離群眾失去民心，關鍵時刻無人相助必凶）','九五：以杞包瓜，含章，有隕自天。（內斂才華包容賢才，靜待天賜良機降臨）','上九：姤其角，吝，無咎。（孤高冷傲拒人於千里之外，雖無大過但難得助力）'] },
+        '2-8': { seq: 45, uni: '䷬', name: '澤地萃', guaci: '亨。王假有廟，利見大人，亨，利貞。用大牲吉，利有攸往。', xiang: '澤上于地，萃；君子以除戎器，戒不虞。', summary: '水聚於地、人才與資源匯聚之象，順勢整合資源可成大事。', career: '人氣極旺、資金與人才匯聚，適合舉辦大型活動、募資或建立核心團隊。', love: '社交圈活躍、桃花旺盛，容易在聚會中遇見良緣。', action: '善用資源匯聚的優勢大展身手，同時預留風險準備金防範意外。', yao: ['初六：有孚不終，乃亂乃萃；若號，一握為笑，勿恤，往無咎。（心意動搖時主動向核心團隊呼應，握手言歡消除疑慮）','六二：引吉，無咎，孚乃利用禴。（真誠引薦賢才加入團隊，簡樸誠意即可打動人心）','六三：萃如嗟如，無攸利，往無咎，小吝。（孤立感嘆無益，主動融入主流團隊雖有小委屈但無大礙）','九四：大吉，無咎。（居中協調各方利益、無私奉獻，眾望所歸大吉）','九五：萃有位，無咎，匪孚，元永貞，悔亡。（身居領導高位須以長久誠信服人，不可僅靠職權）','上六：齎咨涕洟，無咎。（感懷大局居安思危，真情流露反獲眾人理解）'] },
+        '8-5': { seq: 46, uni: '䷭', name: '地風升', guaci: '元亨，用見大人，勿恤，南征吉。', xiang: '地中生木，升；君子以順德，積小以高大。', summary: '地中生木、步步高升之象，積小成大、順勢向南發展或求見貴人大吉。', career: '運勢穩步向上攀升，適合爭取升職、拜訪高層貴人或拓展新市場。', love: '感情一步步穩定升溫，水到渠成。', action: '腳踏實地累積每一步小成果，大膽向明亮開闊的方向前進。', yao: ['初六：允升，大吉。（獲得上級與夥伴一致認可，起步即迎來大吉）','九二：孚乃利用禴，無咎。（不靠華麗包裝而靠實實在在的誠信贏得信任）','九三：升虛邑。（前進之路毫無阻礙如入無人之境，暢通無阻）','六四：王用亨于岐山，吉無咎。（順應天時地利穩健發展，獲長輩貴人庇佑大吉）','六五：貞吉，升階。（循序漸進穩步登上高階位置，守正大吉）','上六：冥升，利于不息之貞。（攀升至極點切忌貪得無厭，轉向自我修養則利）'] },
+        '2-6': { seq: 47, uni: '䷮', name: '澤水困', guaci: '亨，貞，大人吉，無咎，有言不信。', xiang: '澤無水，困；君子以致命遂志。', summary: '澤無水而困頓，此時多說無益，唯有堅守正道、沉潛修心可破局。', career: '資金緊縮或解釋不被信任，此時越辯解越糟，唯有靠實際行動與時間證明。', love: '溝通陷入僵局，多說無益，用默默陪伴與實際行動表達愛意。', action: '少說話多做事，在逆境中保持樂觀定力，靜待水源重新注入。', yao: ['初六：臀困于株木，入于幽谷，三歲不覿。（陷入低谷切忌自怨自艾封閉自我，及早尋找出口）','九二：困于酒食，朱紱方來，利用享祀，征凶，無咎。（物質雖無虞但精神受困，誠心等待貴人相助，不宜冒進）','六三：困于石，據于蒺藜，入于其宮，不見其妻，凶。（進退皆碰壁且失去核心支持，必須徹底反省自身行為）','九四：來徐徐，困于金車，吝，有終。（救援雖來得較慢，只要耐心堅持終能脫困）','九五：劓刖，困于赤紱，乃徐有說，利用祭祀。（受困於制度與人事牽絆，誠心感通終將逐步解套）','上六：困于葛藟，于臲卼，曰動悔。有悔，征吉。（發現束縛其實來自內心猶豫，痛下決心行動即刻脫困大吉）'] },
+        '6-5': { seq: 48, uni: '䷯', name: '水風井', guaci: '改邑不改井，無喪無得，往來井井。', xiang: '木上有水，井；君子以勞民勸相。', summary: '木上有水、水井養人之象，修養自身專業如清泉不竭，自然受人重用。', career: '環境再怎麼變動，紮實的專業能力永遠不會貶值；把本職工作做到極致即成核心。', love: '平實溫暖、細水長流的陪伴最能滋養彼此心靈。', action: '深耕自身不可替代的專業價值，並樂於分享造福周遭之人。', yao: ['初六：井泥不食，舊井無禽。（能力荒廢如同混濁老井，必須徹底清理革新）','九二：井谷射鮒，甕敝漏。（才華被埋沒且缺乏良好工具支持，宜尋找更大平台）','九三：井渫不食，為我心惻，可用汲，王明，並受其福。（井水已清澈卻尚未被發現，靜待明眼貴人賞識）','六四：井甃，無咎。（修繕井壁打好基礎，雖暫未對外服務但穩健無咎）','九五：井冽，寒泉食。（專業實力甘甜清冽、廣受市場歡迎，大吉）','上六：井收勿幕，有孚元吉。（敞開胸懷無私分享成果造福大眾，圓滿大吉）'] },
+        '2-3': { seq: 49, uni: '䷰', name: '澤火革', guaci: '己日乃孚，元亨利貞，悔亡。', xiang: '澤中有火，革；君子以治歷明時。', summary: '水火相息、變革更新之象，時機成熟當大刀闊斧創新局。', career: '舊模式已走到盡頭，現在是轉型、改組或推出全新產品的最佳時機。', love: '打破陳舊相處模式、帶來新鮮感，關係重獲活力。', action: '順應時機果斷改革，但改革前需先建立信任共識。', yao: ['初九：鞏用黃牛之革。（變革條件尚未完全成熟前，先穩固基礎不可輕舉妄動）','六二：己日乃革之，征吉，無咎。（經過充分準備與溝通後正式啟動變革，前進大吉）','九三：征凶，貞厲，革言三就，有孚。（改革切忌急躁冒進，經過三次反覆論證凝聚共識方可成功）','九四：悔亡，有孚改命，吉。（順應天命與民心完成重大轉型，大吉）','九五：大人虎變，未占有孚。（領導者氣勢如虎煥然一新，無須多言眾人自然信服）','上六：君子豹變，小人革面，征凶，居貞吉。（變革大功告成，宜轉入穩定守成階段切忌過度折騰）'] },
+        '3-5': { seq: 50, uni: '䷱', name: '火風鼎', guaci: '元吉，亨。', xiang: '木上有火，鼎；君子以正位凝命。', summary: '木上有火、革故鼎新之象，穩重承擔大任、培養人才大吉。', career: '事業步入穩固成熟與獲利期，適合建立新體制、提拔核心骨幹。', love: '關係穩定成熟，具備共同建立美好家庭的條件。', action: '端正自身定位、穩重行事，整合各方資源烹調出最佳成果。', yao: ['初六：鼎顛趾，利出否，得妾以其子，無咎。（起步先倒出舊有雜質重新開始，因禍得福無咎）','九二：鼎有實，我仇有疾，不我能即，吉。（自身實力充實穩固，競爭對手無法撼動，大吉）','九三：鼎耳革，其行塞，雉膏不食，方雨虧悔，終吉。（一時缺乏溝通管道雖有才華難施展，耐心等待終獲賞識）','九四：鼎折足，覆公餗，其形渥，凶。（能力不足卻勉強承擔過重責任，必致敗事）','六五：鼎黃耳金鉉，利貞。（虛懷若谷並得剛強賢才輔佐，守正大吉）','上九：鼎玉鉉，大吉，無不利。（剛柔並濟、溫潤如玉的最高境界，萬事大吉）'] },
+        '4-4': { seq: 51, uni: '䷲', name: '震為雷', guaci: '亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。', xiang: '洊雷，震；君子以恐懼修省。', summary: '重雷震動、突發驚變之象，處變不驚、鎮定主事則終能轉危為安。', career: '市場或組織可能出現突發震盪，保持冷靜不慌亂就能在混亂中脫穎而出。', love: '可能發生突如其來的表白或小爭執，冷靜應對即可化解。', action: '面對突發事件保持鎮定，趁機自我檢討並穩住核心陣腳。', yao: ['初九：震來虩虩，後笑言啞啞，吉。（突發狀況剛來時雖驚慌，但迅速鎮定應對終能化險為夷）','六二：震來厲，億喪貝，躋于九陵，勿逐，七日得。（巨大衝擊下先果斷退避保命，失去的財物不必追逐自會失而復得）','六三：震蘇蘇，震行無眚。（面對震盪順勢調整行動方向，可免於災禍）','九四：震遂泥。（猶豫不決陷入泥淖，難以發揮行動力）','六五：震往來厲，億無喪，有事。（反覆震盪考驗不斷，守住核心原則則無重大損失）','上六：震索索，視矍矍，征凶。（驚慌失措失去方寸，此時切忌盲目行動）'] },
+        '7-7': { seq: 52, uni: '䷳', name: '艮為山', guaci: '艮其背，不獲其身，行其庭，不見其人，無咎。', xiang: '兼山，艮；君子以思不出其位。', summary: '兩山並立、靜止安定之象，知止不殆、穩重守成最為有利。', career: '目前最適合暫停擴張、守住現有成果，專注本分工作不越界干預他人。', love: '需要各自沉澱思考，保持適度距離反而讓內心更平靜。', action: '當止則止、安住當下，把注意力收回到自己的本分上。', yao: ['初六：艮其趾，無咎，利永貞。（在行動剛開始前就懂得克制止步，長久守正無咎）','六二：艮其腓，不拯其隨，其心不快。（想停卻受制於他人腳步，保持內心定力勿隨波逐流）','九三：艮其限，列其夤，厲薰心。（強行壓抑內心慾望導致身心緊繃，宜自然放鬆疏導）','四六：艮其身，無咎。（約束自身言行不妄動，明哲保身無咎）','六五：艮其輔，言有序，悔亡。（管好嘴巴、說話有條理分寸，消除口舌悔恨）','上九：敦艮，吉。（敦厚穩重、止於至善的最高境界，大吉）'] },
+        '5-7': { seq: 53, uni: '䷴', name: '風山漸', guaci: '女歸吉，利貞。', xiang: '山上有木，漸；君子以居賢德善俗。', summary: '山上之木漸次生長、循序漸進之象，按部就班累積終得圓滿。', career: '切忌急功近利，按照標準流程一步一腳印推進，終能登上高位。', love: '從朋友慢慢發展到戀人再到婚姻，是最穩固幸福的良緣。', action: '尊重事物發展的自然節奏，穩扎穩打循序漸進。', yao: ['初六：鴻漸于干，小子厲，有言，無咎。（剛起步雖有小議論與不安，穩健前行無咎）','六二：鴻漸于磐，飲食衎衎，吉。（已站穩腳跟、資源安穩，與夥伴和樂融融大吉）','九三：鴻漸于陸，夫征不復，婦孕不育，凶；利禦寇。（急躁偏離正軌必生損失，宜守本分防範風險）','六四：鴻漸于木，或得其桷，無咎。（身處不熟悉的高處環境，小心尋找穩固支點可保平安）','九五：鴻漸于陵，婦三歲不孕，終莫之勝，吉。（登上高位雖暫時未見立即成果，時間終會證明一切大吉）','上九：鴻漸于陸，其羽可用為儀，吉。（功成名就、品格高潔成為眾人楷模，大吉）'] },
+        '4-2': { seq: 54, uni: '䷵', name: '雷澤歸妹', guaci: '征凶，無攸利。', xiang: '澤上有雷，歸妹；君子以永終知敝。', summary: '少女從長男、情感衝動不合常規之象，宜重長遠規劃勿一時衝動。', career: '合作條件或職位名分不夠正規，切忌因一時熱情答應不對等的條款。', love: '容易陷入衝動戀情或複雜關係，務必考量長遠未來與責任。', action: '冷靜評估長遠後果，切忌因一時衝動做出不合常規的決定。', yao: ['初九：歸妹以娣，跛能履，征吉。（甘居副手或配角踏實協助，反能順利推進獲吉）','九二：眇能視，利幽人之貞。（處境受限仍保持內心清醒與忠誠，守正有利）','六三：歸妹以須，反歸以娣。（急於求成反遭冷落，退一步務實調整身段）','九四：歸妹愆期，遲歸有時。（緣分或機會雖有延遲，耐心等待終會迎來最佳時機）','六五：帝乙歸妹，其君之袂不如其娣之袂良，月幾望，吉。（不重外在排場而重內在德行，謙卑低調終獲圓滿大吉）','上六：女承筐無實，士刲羊無血，無攸利。（徒有形式而無實質誠意，合作難以長久）'] },
+        '4-3': { seq: 55, uni: '䷶', name: '雷火豐', guaci: '亨，王假之，勿憂，宜日中。', xiang: '雷電皆至，豐；君子以折獄致刑。', summary: '雷電皆至、盛大豐盈之象，把握正午高峰時刻積極作為。', career: '事業達到最輝煌盛大的頂峰，宜果斷推進核心業績，同時預防盛極轉衰。', love: '熱烈燦爛的戀情，把握當下創造美好回憶。', action: '趁著能量最旺盛的時刻全力發揮，不留遺憾。', yao: ['初九：遇其配主，雖旬無咎，往有尚。（遇見實力相當的夥伴共同打拚，前進大受讚賞）','六二：豐其蔀，日中見斗，往得疑疾；有孚發若，吉。（環境迷霧重重易受猜忌，唯有靠真誠之心才能打破僵局）','九三：豐其沛，日中見沫，折其右肱，無咎。（視線受阻且得力助手暫缺，低調守拙可保無過）','九四：豐其蔀，日中見斗，遇其夷主，吉。（身處迷惘時遇見志同道合的領路人，合作轉吉）','六五：來章，有慶譽，吉。（虛心接納賢才與建言，名利雙收喜慶大吉）','上六：豐其屋，蔀其家，闃其戶，闃其無人，三歲不覿，凶。（過度追求排場而孤立自我，終致門前冷落）'] },
+        '3-7': { seq: 56, uni: '䷷', name: '火山旅', guaci: '小亨，旅貞吉。', xiang: '山上有火，旅；君子以明慎用刑，而不留獄。', summary: '山上有火、羈旅漂泊之象，處變不驚、謙遜守正可得小亨。', career: '面臨出差、外派或環境變動，身處客場宜謙和低調、速戰速決，不宜久留。', love: '聚少離多或處於探索階段，真誠相待可得小確幸。', action: '身在異鄉或變動環境中，保持謙遜謹慎與靈活適應力。', yao: ['初六：旅瑣瑣，斯其所取災。（計較芝麻小事、心胸狹隘，在陌生環境中自招麻煩）','六二：旅即次，懷其資，得童僕貞。（找到安穩落腳處、資金充足且得可靠助手，吉祥）','九三：旅焚其次，喪其童僕，貞厲。（傲慢急躁得罪周遭之人，失去支持處境危險）','九四：旅于處，得其資斧，我心不快。（雖獲得暫時安身與資源，但尚未實現理想仍須努力）','六五：射雉，一矢亡，終以譽命。（付出些許代價卻精準展現才華，終獲美譽與重用）','上九：鳥焚其巢，旅人先笑後號咷，喪牛于易，凶。（得意忘形失去謙順美德，樂極生悲之象）'] },
+        '5-5': { seq: 57, uni: '䷸', name: '巽為風', guaci: '小亨，利有攸往，利見大人。', xiang: '隨風，巽；君子以申命行事。', summary: '隨風巽順、無孔不入之象，靈活變通、借助貴人之力漸進可成。', career: '不宜硬碰硬，透過反覆溝通、柔性滲透與借助貴人影響力，最終必能達成目標。', love: '溫柔體貼、順應對方心意，感情在不知不覺中深入。', action: '像微風一樣持續且溫和地傳遞訊息，靈活調整策略。', yao: ['初六：進退，利武人之貞。（猶豫不決進退兩難時，需拿出果斷執行力打破僵局）','九二：巽在床下，用史巫紛若，吉無咎。（放下身段深入基層多方溝通協調，吉祥無咎）','九三：頻巽，吝。（反覆無常、勉強順從而缺乏主見，難成大事）','六四：悔亡，田獲三品。（謙遜務實與上下合作，大獲豐收喜悅）','九五：貞吉，悔亡，無不利；無初有終。（發布命令前周密規劃、反覆宣導，雖起步慢終獲圓滿大吉）','上九：巽在床下，喪其資斧，貞凶。（過度卑微失去原則與判斷力，反失核心優勢）'] },
+        '2-2': { seq: 58, uni: '䷹', name: '兌為澤', guaci: '亨，利，貞。', xiang: '麗澤，兌；君子以朋友講習。', summary: '兩澤相麗、喜悅溝通之象，以誠相待、和顏悅色則事成。', career: '極利演講、談判、教育培訓與團隊交流，保持愉快開放氛圍能激發創意。', love: '甜言蜜語、歡聲笑語不斷，感情甜蜜融洽。', action: '多與良師益友切磋交流，用真誠的微笑化解一切阻礙。', yao: ['初九：和兌，吉。（內心平和喜悅、不求回報地與人友善相處，大吉）','九二：孚兌，吉，悔亡。（以真誠信用作為喜悅溝通的基礎，吉祥無悔）','六三：來兌，凶。（刻意討好迎合他人、失去自我原則，必招煩惱）','九四：商兌未寧，介疾有喜。（權衡利弊後果斷拒絕不良誘惑、堅守正道，終迎喜訊）','九五：孚于剝，有厲。（過度輕信表面甜言蜜語之人，須防範被暗中消耗）','上六：引兌。（沉溺於表面娛樂應酬而無實質內涵，宜適可而止）'] },
+        '5-6': { seq: 59, uni: '䷺', name: '風水渙', guaci: '亨。王假有廟，利涉大川，利貞。', xiang: '風行水上，渙；先王以享于帝立廟。', summary: '風行水上、冰雪渙散之象，化解隔閡與憂患，利於突破僵局。', career: '長期的僵局與誤會開始消融，適合重組團隊、凝聚共同願景並大膽出擊。', love: '心結解開、破冰回暖，重新找回彼此的連結。', action: '放下本位主義、建立共同信仰目標，趁勢化解舊有隔閡。', yao: ['初六：用拯馬壯，吉。（問題剛出現就借助強大外力迅速化解，大吉）','九二：渙奔其机，悔亡。（在混亂中迅速找到穩固支點安頓自己，消除悔恨）','六三：渙其躬，無悔。（放下個人私利成見、以大局為重，無怨無悔）','六四：渙其群，元吉。渙有丘，匪夷所思。（打破小團體派系界線、凝聚更大團隊力量，成就非凡大吉）','九五：渙汗其大號，渙王居，無咎。（發布明確號令並無私分享資源，徹底化解危機）','上九：渙其血，去逖出，無咎。（遠離傷害與是非之地、徹底療癒創傷，平安無咎）'] },
+        '6-2': { seq: 60, uni: '䷻', name: '水澤節', guaci: '亨。苦節不可貞。', xiang: '澤上有水，節；君子以制數度，議德行。', summary: '澤上有水、節制有度之象，量入為出、適度節制則亨通。', career: '需要建立明確的預算控管與工作節奏，既不可鋪張浪費也不可過度苛刻。', love: '相處需要適度空間與分寸感，過度黏膩或過度冷淡皆不宜。', action: '制定合理可長久執行的規範與預算，做到恰到好處的節制。', yao: ['初九：不出戶庭，無咎。（時機未到時安靜守在室內規劃準備，謹慎無咎）','九二：不出門庭，凶。（大門已開卻仍猶豫不前、錯失良機，必生遺憾）','六三：不節若，則嗟若，無咎。（不懂節制導致資源透支而嘆息，及早覺醒修正）','六四：安節，亨。（自然而然順應規範節制，毫不勉強卻處處亨通）','九五：甘節，吉，往有尚。（以身作則推行合理節制、皆大歡喜，大吉）','上六：苦節，貞凶，悔亡。（過度嚴苛自苦導致難以持續，適度放寬方能長久）'] },
+        '5-2': { seq: 61, uni: '䷼', name: '風澤中孚', guaci: '豚魚吉，利涉大川，利貞。', xiang: '澤上有風，中孚；君子以議獄緩死。', summary: '外實內虛、至誠感通之象，以真誠信用立身，無往不利。', career: '誠信是最強的通行證！適合簽訂長期合約、建立品牌口碑與深度信任。', love: '心靈高度契合、彼此完全信任，真愛無敵。', action: '保持內心虛懷若谷與言行至誠，誠意足以感動最難溝通的對象。', yao: ['初九：虞吉，有它不燕。（專心致志堅守初心則吉，三心二意則心神不寧）','九二：鳴鶴在陰，其子和之，我有好爵，吾與爾靡之。（真誠的呼喚必能引來知音共鳴，資源共享大吉）','六三：得敵，或鼓或罷，或泣或歌。（情緒隨外界波動起伏不定，宜找回內心定力）','六四：月幾望，馬匹亡，無咎。（放下小圈子私情、全心忠於大局與正道，無咎）','九五：有孚攣如，無咎。（以至誠之心緊密團結眾人，無可挑剔）','上九：翰音登于天，貞凶。（光靠華麗辭藻宣傳而無實際內涵，終將破功）'] },
+        '4-7': { seq: 62, uni: '䷽', name: '雷山小過', guaci: '亨，利貞，可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。', xiang: '山上有雷，小過；君子以行過乎恭，喪過乎哀，用過乎儉。', summary: '小有過度之象，宜謙卑低調、處理日常小事吉，不宜好高騖遠。', career: '不適合啟動大型冒險計畫，宜低調務實處理日常細節，態度謙恭、開支節儉大吉。', love: '在生活小細節上多一點體貼與退讓，感情更和諧。', action: '姿態放低、腳踏實地做好手邊小事，切勿好高騖遠。', yao: ['初六：飛鳥以凶。（羽翼未豐就急著高飛冒險，必遭挫敗）','六二：過其祖，遇其妣；不及其君，遇其臣，無咎。（越級行事不可取，安守本分履行職責則無咎）','九三：弗過防之，從或戕之，凶。（自恃剛強疏於防範小人暗算，必受傷害）','九四：無咎，弗過遇之。往厲必戒，勿用永貞。（謹慎低調應對局勢、順勢而為，保持警覺可保平安）','六五：密雲不雨，自我西郊，公弋取彼在穴。（條件尚未完全成熟難成大事，宜轉向挖掘身邊現有潛力）','上六：弗遇過之，飛鳥離之，凶，是謂災眚。（傲慢自大超出限度、脫離群眾，必招災禍）'] },
+        '6-3': { seq: 63, uni: '䷾', name: '水火既濟', guaci: '亨，小利貞，初吉終亂。', xiang: '水在火上，既濟；君子以思患而預防之。', summary: '水火相交、大功告成之象，目前圓滿但須居安思危、防盛極轉衰。', career: '階段性目標已圓滿達成，但切勿因此鬆懈，必須提前防範後續維運漏洞。', love: '關係已修成正果，婚後更需用心經營日常保鮮。', action: '慶祝成功的同時建立風險預警機制，居安思危方能長久。', yao: ['初九：曳其輪，濡其尾，無咎。（成功伊始仍保持謹慎煞車意識，不冒進則無咎）','六二：婦喪其茀，勿逐，七日得。（暫時失去表面裝飾或小利不必急著追討，時機一到自然歸還）','九三：高宗伐鬼方，三年克之，小人勿用。（攻克重大難關需要長期耐心，成功後切忌重用小人）','六四：繻有衣袽，終日戒。（船行水中隨時備好破布塞漏，整日保持高度警覺防患未然）','九五：東鄰殺牛，不如西鄰之禴祭，實受其福。（盛大鋪張的形式不如真誠簡樸的用心更能獲得福報）','上六：濡其首，厲。（大功告成後得意忘形回頭冒險，陷入滅頂危機）'] },
+        '3-6': { seq: 64, uni: '䷿', name: '火水未濟', guaci: '亨，小狐汔濟，濡其尾，無攸利。', xiang: '火在水上，未濟；君子以慎辨物居方。', summary: '火在水上未交、事尚未成之象，謹慎收尾切忌最後一刻大意。', career: '專案已接近終點但尚未真正完成，最後一哩路最容易出錯，務必仔細核對細節。', love: '感情仍在發展磨合中，多一點耐心與清楚的界線溝通。', action: '越接近終點越要沉住氣，仔細辨明各方位置與細節再收尾。', yao: ['初六：濡其尾，吝。（準備不足急著渡河就弄濕尾巴，起步受挫宜先退回準備）','九二：曳其輪，貞吉。（踩穩煞車控制前進速度，穩健守正大吉）','六三：未濟，征凶，利涉大川。（尚未準備好就單獨冒進必凶，聯合團隊力量方可渡過難關）','九四：貞吉，悔亡，震用伐鬼方，三年有賞于大國。（堅定信念克服重重困難，長期努力終獲豐厚獎賞）','六五：貞吉，無悔，君子之光，有孚，吉。（保持光明磊落與誠信態度，終將迎來勝利曙光大吉）','上九：有孚于飲酒，無咎，濡其首，有孚失是。（黎明前夕適當放鬆慶祝無咎，但切忌飲酒過量樂極生悲）'] }
+      };
+
+      function linesToTrigramNum(threeLines) {
+        for (let k = 1; k <= 8; k++) {
+          const l = TRIGRAMS[k].lines;
+          if (l[0] === threeLines[0] && l[1] === threeLines[1] && l[2] === threeLines[2]) return k;
+        }
+        return 1;
+      }
+      function mod8ToTrigram(n) {
+        const r = ((n % 8) + 8) % 8;
+        return r === 0 ? 8 : r;
+      }
+      function mod6ToLine(n) {
+        const r = ((n % 6) + 6) % 6;
+        return r === 0 ? 6 : r;
+      }
+
+      // ==================== 模組一：大六壬確定性排盤引擎 ====================
+      function runDaLiuRenEngine(params) {
+        const cal = getCalendricalData(params.date, params.time, 'late', params.yueJiangRule);
+        let zhanShiIdx = cal.hourIdx;
+        let isHuoShi = false;
+        if (params.liveNumber && !isNaN(parseInt(params.liveNumber, 10))) {
+          const num = Math.abs(parseInt(params.liveNumber, 10));
+          zhanShiIdx = ((num - 1) % 12 + 12) % 12;
+          isHuoShi = true;
+        }
+        const zhanShiBranch = BRANCHES[zhanShiIdx];
+        const zhanShiGZ = STEMS[((cal.dStemIdx % 5) * 2 + zhanShiIdx) % 10] + zhanShiBranch;
+
+        const yjIdx = BRANCHES.indexOf(cal.yueJiangBranch);
+        const heavenOffset = ((yjIdx - zhanShiIdx) % 12 + 12) % 12;
+        const getHeavenOnEarth = (earthBranch) => BRANCHES[(BRANCHES.indexOf(earthBranch) + heavenOffset) % 12];
+        const getEarthUnderHeaven = (heavenBranch) => BRANCHES[((BRANCHES.indexOf(heavenBranch) - heavenOffset) % 12 + 12) % 12];
+
+        const isDayTime = params.dayNightRule === 'maoyou'
+          ? (zhanShiIdx >= 3 && zhanShiIdx <= 8)
+          : (zhanShiIdx >= 4 && zhanShiIdx <= 9);
+
+        const GUI_REN_TABLE = {
+          '甲': { day: '丑', night: '未' }, '戊': { day: '丑', night: '未' }, '庚': { day: '丑', night: '未' },
+          '乙': { day: '子', night: '申' }, '己': { day: '子', night: '申' },
+          '丙': { day: '亥', night: '酉' }, '丁': { day: '亥', night: '酉' },
+          '壬': { day: '巳', night: '卯' }, '癸': { day: '巳', night: '卯' },
+          '辛': { day: '午', night: '寅' }
+        };
+        const dayStem = cal.dayStem;
+        const dayBranch = cal.dayBranch;
+        const dayWx = STEM_WX[dayStem];
+
+        const guiRenHeavenBranch = isDayTime ? GUI_REN_TABLE[dayStem].day : GUI_REN_TABLE[dayStem].night;
+        const guiRenEarthBranch = getEarthUnderHeaven(guiRenHeavenBranch);
+        const guiRenEarthIdx = BRANCHES.indexOf(guiRenEarthBranch);
+        const isJiangClockwise = [11, 0, 1, 2, 3, 4].includes(guiRenEarthIdx);
+
+        const jiangByHeaven = {};
+        const guiRenHeavenIdx = BRANCHES.indexOf(guiRenHeavenBranch);
+        for (let i = 0; i < 12; i++) {
+          const hIdx = isJiangClockwise
+            ? (guiRenHeavenIdx + i) % 12
+            : ((guiRenHeavenIdx - i) % 12 + 12) % 12;
+          jiangByHeaven[BRANCHES[hIdx]] = TIAN_JIANG[i];
+        }
+
+        const xunStartBranchIdx = ((cal.dBranchIdx - cal.dStemIdx) % 12 + 12) % 12;
+        const dunGanByHeaven = {};
+        for (let i = 0; i < 10; i++) {
+          dunGanByHeaven[BRANCHES[(xunStartBranchIdx + i) % 12]] = STEMS[i];
+        }
+
+        const ganJi = STEM_JI_GONG[dayStem];
+        const k1Top = getHeavenOnEarth(ganJi);
+        const k2Top = getHeavenOnEarth(k1Top);
+        const k3Top = getHeavenOnEarth(dayBranch);
+        const k4Top = getHeavenOnEarth(k3Top);
+
+        const rawKeke = [
+          { idx: 1, label: '第一課（日陽）', top: k1Top, bottom: dayStem, bottomBranch: ganJi, topWx: BRANCH_WX[k1Top], botWx: dayWx },
+          { idx: 2, label: '第二課（日陰）', top: k2Top, bottom: k1Top,   bottomBranch: k1Top, topWx: BRANCH_WX[k2Top], botWx: BRANCH_WX[k1Top] },
+          { idx: 3, label: '第三課（辰陽）', top: k3Top, bottom: dayBranch, bottomBranch: dayBranch, topWx: BRANCH_WX[k3Top], botWx: BRANCH_WX[dayBranch] },
+          { idx: 4, label: '第四課（辰陰）', top: k4Top, bottom: k3Top,   bottomBranch: k3Top, topWx: BRANCH_WX[k4Top], botWx: BRANCH_WX[k3Top] }
+        ].map(k => {
+          const rel = getWxRelation(k.topWx, k.botWx);
+          let action = '無克';
+          if (rel === '被克') action = '下賊上';
+          else if (rel === '克') action = '上克下';
+          return { ...k, jiang: jiangByHeaven[k.top], dunGan: dunGanByHeaven[k.top] || '', action };
+        });
+
+        let keTi = '', chu = '', zhong = '', mo = '';
+        const uniqueByTop = (arr) => {
+          const seen = new Set();
+          return arr.filter(item => {
+            if (seen.has(item.top)) return false;
+            seen.add(item.top);
+            return true;
+          });
+        };
+        const uZei = uniqueByTop(rawKeke.filter(k => k.action === '下賊上'));
+        const uKe = uniqueByTop(rawKeke.filter(k => k.action === '上克下'));
+        const dayIsYang = isYangStem(dayStem);
+
+        if (heavenOffset === 0) {
+          keTi = '伏吟法（六甲伏吟 · 靜守待時）';
+          chu = (uZei[0] || uKe[0]) ? (uZei[0] || uKe[0]).top : (dayIsYang ? k1Top : k3Top);
+          zhong = XING_MAP[chu] === chu ? (dayIsYang ? k3Top : k1Top) : XING_MAP[chu];
+          mo = XING_MAP[zhong] === zhong ? CHONG_MAP[zhong] : XING_MAP[zhong];
+        } else if (heavenOffset === 6) {
+          if (uZei.length > 0 || uKe.length > 0) {
+            keTi = '反吟法（天地六沖 · 動盪反覆）';
+            const pool = uZei.length > 0 ? uZei : uKe;
+            const matched = pool.find(k => isYangBranch(k.top) === dayIsYang) || pool[0];
+            chu = matched.top;
+            zhong = getHeavenOnEarth(chu);
+            mo = getHeavenOnEarth(zhong);
+          } else {
+            keTi = '反吟法（無克井欄射）';
+            chu = BRANCHES[((cal.dBranchIdx * 3 + 2) % 12)];
+            zhong = k3Top;
+            mo = k1Top;
+          }
+        } else if (uZei.length === 1) {
+          keTi = '賊克法（重審課 · 先論下賊上）';
+          chu = uZei[0].top; zhong = getHeavenOnEarth(chu); mo = getHeavenOnEarth(zhong);
+        } else if (uZei.length === 0 && uKe.length === 1) {
+          keTi = '賊克法（元首課 · 一上克下）';
+          chu = uKe[0].top; zhong = getHeavenOnEarth(chu); mo = getHeavenOnEarth(zhong);
+        } else if (uZei.length > 1 || (uZei.length === 0 && uKe.length > 1)) {
+          const pool = uZei.length > 1 ? uZei : uKe;
+          const biMatched = pool.filter(k => isYangBranch(k.top) === dayIsYang);
+          if (biMatched.length === 1) {
+            keTi = '比用法（知一課 · 俱比取用）';
+            chu = biMatched[0].top;
+          } else {
+            const candidates = biMatched.length > 1 ? biMatched : pool;
+            candidates.sort((a, b) => getSheHaiDepth(b.bottomBranch) - getSheHaiDepth(a.bottomBranch));
+            keTi = '涉害法（孟仲季深淺取用）';
+            chu = candidates[0].top;
+          }
+          zhong = getHeavenOnEarth(chu); mo = getHeavenOnEarth(zhong);
+        } else {
+          if (ganJi === dayBranch) {
+            keTi = '八專法（干支同位 · 順逆三神）';
+            chu = dayIsYang ? BRANCHES[(BRANCHES.indexOf(k1Top) + 2) % 12] : BRANCHES[((BRANCHES.indexOf(k4Top) - 2) % 12 + 12) % 12];
+            zhong = k1Top; mo = k1Top;
+          } else {
+            const yaoKe = rawKeke.filter(k => k.idx >= 2 && getWxRelation(k.topWx, dayWx) === '克');
+            const riKeYao = rawKeke.filter(k => k.idx >= 2 && getWxRelation(dayWx, k.topWx) === '克');
+            const yaoPool = yaoKe.length > 0 ? yaoKe : riKeYao;
+            if (yaoPool.length > 0) {
+              const matched = yaoPool.find(k => isYangBranch(k.top) === dayIsYang) || yaoPool[0];
+              keTi = yaoKe.length > 0 ? '遙克法（蒿矢課 · 神遙克日）' : '遙克法（彈射課 · 日遙克神）';
+              chu = matched.top; zhong = getHeavenOnEarth(chu); mo = getHeavenOnEarth(zhong);
+            } else {
+              const distinctBottoms = new Set([ganJi, k1Top, dayBranch, k3Top]);
+              if (distinctBottoms.size < 4) {
+                keTi = '別責法（四課不全 · 干合支三合取用）';
+                chu = dayIsYang ? getHeavenOnEarth(STEM_JI_GONG[STEMS[(cal.dStemIdx + 5) % 10]]) : BRANCHES[(cal.dBranchIdx + 4) % 12];
+                zhong = k1Top; mo = k1Top;
+              } else {
+                keTi = dayIsYang ? '昴星法（虎視轉蓬 · 陽日仰視酉上）' : '昴星法（冬蛇掩目 · 陰日俯視酉下）';
+                if (dayIsYang) { chu = getHeavenOnEarth('酉'); zhong = k3Top; mo = k1Top; }
+                else { chu = getEarthUnderHeaven('酉'); zhong = k1Top; mo = k3Top; }
+              }
+            }
+          }
+        }
+
+        const yiMaMap = { '申':'寅','子':'寅','辰':'寅', '寅':'申','午':'申','戌':'申', '巳':'亥','酉':'亥','丑':'亥', '亥':'巳','卯':'巳','未':'巳' };
+        const taoHuaMap = { '申':'酉','子':'酉','辰':'酉', '寅':'卯','午':'卯','戌':'卯', '巳':'午','酉':'午','丑':'午', '亥':'子','卯':'子','未':'子' };
+        const riLuMap = { '甲':'寅','乙':'卯','丙':'巳','丁':'午','戊':'巳','己':'午','庚':'申','辛':'酉','壬':'亥','癸':'子' };
+        const riDeMap = { '甲':'寅','乙':'申','丙':'巳','丁':'亥','戊':'巳','己':'寅','庚':'申','辛':'巳','壬':'亥','癸':'巳' };
+
+        const shenSha = {
+          kongWang: cal.kongWang,
+          yiMa: yiMaMap[dayBranch],
+          taoHua: taoHuaMap[dayBranch],
+          riLu: riLuMap[dayStem],
+          riDe: riDeMap[dayStem]
+        };
+
+        const buildChuanNode = (stageName, branch) => ({
+          stage: stageName, branch, wx: BRANCH_WX[branch], jiang: jiangByHeaven[branch],
+          dunGan: dunGanByHeaven[branch] || '', sixRelative: getSixRelative(dayWx, BRANCH_WX[branch]),
+          isKong: cal.kongWangArr.includes(branch), isYiMa: branch === shenSha.yiMa, isTaoHua: branch === shenSha.taoHua
+        });
+
+        const sanChuan = [
+          buildChuanNode('初傳（發用）', chu),
+          buildChuanNode('中傳（過程）', zhong),
+          buildChuanNode('末傳（歸宿）', mo)
+        ];
+
+        const compassCells = BRANCHES.map(eBranch => {
+          const hBranch = getHeavenOnEarth(eBranch);
+          return { earth: eBranch, heaven: hBranch, jiang: jiangByHeaven[hBranch], dunGan: dunGanByHeaven[hBranch] || '', isChuan: [chu, zhong, mo].includes(hBranch) };
+        });
+
+        return {
+          engine: 'DaLiuRen-Deterministic-v3.2',
+          question: params.question,
+          datetime: `${cal.solarDate} ${cal.solarTime}${isHuoShi ? '（活時報數：' + params.liveNumber + '）' : ''}`,
+          lunar: cal.lunarStr,
+          fourPillars: `${cal.yearGZ}年 ${cal.monthGZ}月 ${cal.dayGZ}日 ${zhanShiGZ}時`,
+          yueJiang: cal.yueJiangFull,
+          dayNightStatus: `${isDayTime ? '晝占（陽貴）' : '夜占（陰貴）'} · 貴人臨${guiRenHeavenBranch}`,
+          keTi, shenSha, sanChuan, siKe: rawKeke, compassCells
+        };
+      }
+
+      // ==================== 模組二：梅花易數確定性排盤引擎 ====================
+      function runMeiHuaEngine(params) {
+        const cal = getCalendricalData(params.date, params.time, params.ziSplit || 'late', 'zhongqi');
+        let upperNum = 1, lowerNum = 1, movingLine = 1, methodSummary = '';
+
+        if (params.method === 'time') {
+          const yearBranchNum = cal.yBranchIdx + 1;
+          const hourBranchNum = cal.hourIdx + 1;
+          const baseSum = yearBranchNum + cal.lunarMonth + cal.lunarDay;
+          upperNum = mod8ToTrigram(baseSum);
+          lowerNum = mod8ToTrigram(baseSum + hourBranchNum);
+          movingLine = mod6ToLine(baseSum + hourBranchNum);
+          methodSummary = `時間起卦（${cal.yearGZ}年[${yearBranchNum}] + 農曆${cal.lunarMonth}月 + ${cal.lunarDay}日 + ${cal.hourBranch}時[${hourBranchNum}]）`;
+        } else if (params.method === 'two_num') {
+          const n1 = Math.max(1, parseInt(params.num1, 10) || 18);
+          const n2 = Math.max(1, parseInt(params.num2, 10) || 26);
+          const hourBranchNum = cal.hourIdx + 1;
+          upperNum = mod8ToTrigram(n1);
+          lowerNum = mod8ToTrigram(n2);
+          movingLine = mod6ToLine(n1 + n2 + hourBranchNum);
+          methodSummary = `兩數報數起卦（上數 ${n1}、下數 ${n2}、加${cal.hourBranch}時[${hourBranchNum}]取動爻）`;
+        } else if (params.method === 'three_num') {
+          const n1 = Math.max(1, parseInt(params.num1, 10) || 3);
+          const n2 = Math.max(1, parseInt(params.num2, 10) || 6);
+          const n3 = Math.max(1, parseInt(params.num3, 10) || 4);
+          upperNum = mod8ToTrigram(n1);
+          lowerNum = mod8ToTrigram(n2);
+          movingLine = mod6ToLine(n3);
+          methodSummary = `三數報數起卦（上數 ${n1}、下數 ${n2}、動爻數 ${n3}）`;
+        } else {
+          const arr = new Uint32Array(3);
+          crypto.getRandomValues(arr);
+          upperNum = (arr[0] % 8) + 1;
+          lowerNum = (arr[1] % 8) + 1;
+          movingLine = (arr[2] % 6) + 1;
+          methodSummary = `心動感應真隨機起卦（加密隨機數採樣）`;
+        }
+
+        const benLines = [...TRIGRAMS[lowerNum].lines, ...TRIGRAMS[upperNum].lines];
+        const huLowerLines = [benLines[1], benLines[2], benLines[3]];
+        const huUpperLines = [benLines[2], benLines[3], benLines[4]];
+        const huLowerNum = linesToTrigramNum(huLowerLines);
+        const huUpperNum = linesToTrigramNum(huUpperLines);
+        const huLines = [...huLowerLines, ...huUpperLines];
+
+        const bianLines = benLines.map((v, idx) => (idx === movingLine - 1 ? (v === 1 ? 0 : 1) : v));
+        const bianLowerNum = linesToTrigramNum(bianLines.slice(0, 3));
+        const bianUpperNum = linesToTrigramNum(bianLines.slice(3, 6));
+
+        const benHex = HEXAGRAMS_64[`${upperNum}-${lowerNum}`];
+        const huHex = HEXAGRAMS_64[`${huUpperNum}-${huLowerNum}`];
+        const bianHex = HEXAGRAMS_64[`${bianUpperNum}-${bianLowerNum}`];
+
+        const movingInUpper = movingLine >= 4;
+        const tiTrigram = movingInUpper ? TRIGRAMS[lowerNum] : TRIGRAMS[upperNum];
+        const yongTrigram = movingInUpper ? TRIGRAMS[upperNum] : TRIGRAMS[lowerNum];
+        const bianYongTrigram = movingInUpper ? TRIGRAMS[bianUpperNum] : TRIGRAMS[bianLowerNum];
+
+        const rel = getWxRelation(tiTrigram.wx, yongTrigram.wx);
+        const VERDICT_MAP = {
+          '被生': { title: '用生體 · 大吉順遂（進益得助）', color: 'text-emerald-300 bg-emerald-950/70 border-emerald-600/60', detail: `用卦（${yongTrigram.name}${yongTrigram.wx}）生助體卦（${tiTrigram.name}${tiTrigram.wx}），事來就我、貴人相助，順水推舟可成。` },
+          '比和': { title: '體用比和 · 吉慶和合（順遂如意）', color: 'text-cyan-300 bg-cyan-950/70 border-cyan-600/60', detail: `體用同屬「${tiTrigram.wx}」行，氣場和諧一致、志同道合，無阻礙且合作愉快。` },
+          '克':   { title: '體克用 · 可成需努力（主導可控）', color: 'text-amber-300 bg-amber-950/70 border-amber-600/60', detail: `體卦（${tiTrigram.name}${tiTrigram.wx}）克制用卦（${yongTrigram.name}${yongTrigram.wx}），我能掌控局勢，雖費心力但終可達成。` },
+          '生':   { title: '體生用 · 耗損防破費（宜守勿貪）', color: 'text-orange-300 bg-orange-950/70 border-orange-600/60', detail: `體卦（${tiTrigram.name}${tiTrigram.wx}）生洩於用卦（${yongTrigram.name}${yongTrigram.wx}），主精力或錢財付出較多，宜評估回報比。` },
+          '被克': { title: '用克體 · 受阻宜謹慎（避鋒守正）', color: 'text-rose-300 bg-rose-950/70 border-rose-600/60', detail: `用卦（${yongTrigram.name}${yongTrigram.wx}）克制體卦（${tiTrigram.name}${tiTrigram.wx}），外在壓力或阻力較大，宜暫緩冒進、修內安外。` }
+        };
+
+        const monthWx = BRANCH_WX[cal.monthGZ[1]];
+        const seasonRel = getWxRelation(tiTrigram.wx, monthWx);
+        const seasonStatusMap = {
+          '比和': '得令當旺（能量極強）', '被生': '得月令相生（氣勢旺盛）',
+          '生': '洩氣於月令（休氣平平）', '克': '耗力克月令（囚氣偏弱）', '被克': '受月令克制（死氣衰弱，更需謹慎）'
+        };
+
+        return {
+          engine: 'MeiHua-Deterministic-v3.2',
+          question: params.question,
+          methodSummary,
+          movingLine,
+          movingLineName: ['初爻','二爻','三爻','四爻','五爻','上爻'][movingLine - 1],
+          tiTrigram, yongTrigram, bianYongTrigram,
+          verdict: VERDICT_MAP[rel],
+          seasonStrength: `${cal.monthGZ}月（${monthWx}旺）→ 體卦${tiTrigram.wx}${seasonStatusMap[seasonRel]}`,
+          ben: { upper: TRIGRAMS[upperNum], lower: TRIGRAMS[lowerNum], lines: benLines, info: benHex },
+          hu:  { upper: TRIGRAMS[huUpperNum], lower: TRIGRAMS[huLowerNum], lines: huLines, info: huHex },
+          bian:{ upper: TRIGRAMS[bianUpperNum], lower: TRIGRAMS[bianLowerNum], lines: bianLines, info: bianHex }
+        };
+      }
+
+      // ==================== 模組三：小六壬（傳統六宮 & 道家九宮雙模式引擎） ====================
+      const XIAOLIUREN_DB = {
+        '大安': {
+          name: '大安', idx6: 1, idx9: 1, fingerPos: '食指根部（震宮）',
+          wx: '木', dir: '正東', shen: '青龍', nums: '一、五、七', nature: '大吉',
+          badgeColor: 'bg-emerald-950 text-emerald-300 border-emerald-600/60',
+          poem: '大安事事昌，求謀在東方，失物去不遠，宅舍保安康。行人身未動，病者主無妨，將軍回田野，仔細更推詳。',
+          overview: '身心安泰、穩定長久之象。代表事情根基穩固、平順安穩，無須急躁冒進，按部就班即有貴人扶助。',
+          pros: '根基穩固、內部和諧、貴人暗助、適合長遠規劃與守成。',
+          risks: '節奏偏慢、缺乏爆發性突破；若問行人或快節奏進度則主「尚未動身」或需耐心等待。',
+          adviceByCat: {
+            career: '現職穩固且受上司信任，適合深耕現有專案或爭取穩定編制；求職者宜往東方發展，可獲正派大機構錄用。',
+            wealth: '正財安穩、積少成多，適合穩健型理財與長期配置，不宜高槓桿短線投機。',
+            love: '感情穩定踏實、彼此信任度高，適合見家長或談論長遠承諾；單身者可透過長輩或東方社交圈結識良緣。',
+            health: '氣血平和、無大礙，若有舊疾亦在穩定控制中，宜多親近自然、規律作息。',
+            travel: '出行平安順遂，但出發時間可能略有延遲；若尋人則人在原地或家宅附近未遠行。',
+            legal: '官司宜和解守正即可平安落幕；失物就在家中或常去場所的東方位置，仔細尋找必能找回。'
+          }
+        },
+        '留連': {
+          name: '留連', idx6: 2, idx9: 2, fingerPos: '食指尖端（巽宮）',
+          wx: '水（土）', dir: '東南 / 正北', shen: '玄武（螣蛇）', nums: '二、八、十', nature: '小凶 · 拖延',
+          badgeColor: 'bg-amber-950 text-amber-300 border-amber-600/60',
+          poem: '留連事難成，求謀日未明，官事只宜緩，去者未回程。失物南方見，急討方稱心，更須防口舌，人口且平平。',
+          overview: '反覆糾纏、進度拖延、暗昧不明之象。代表事情卡關、條件尚未明朗，容易陷入觀望猶豫或受人牽制。',
+          pros: '有緩衝時間重新審視條款漏洞，避免過早做出錯誤決定；適合暗中籌備與細節打磨。',
+          risks: '最忌急躁催促，越急越容易產生溝通誤會與暗中損耗；需防範小人背後議論或合約文字陷阱。',
+          adviceByCat: {
+            career: '審批流程、升遷或合約簽訂易有延宕，切忌此時逼迫對方表態，宜耐心跟進並逐條核對細節。',
+            wealth: '資金回籠較慢、應收帳款易拖延，暫緩大額資金投入，先守住現金流為上策。',
+            love: '雙方處於曖昧不明或冷戰拉鋸期，彼此心事未說開；宜給雙方冷靜空間，切忌翻舊帳或逼問。',
+            health: '多屬慢性疲勞、脾胃濕氣或情緒鬱結所致，恢復期較長，需耐心調養切忌亂投醫。',
+            travel: '行程易遇班次延誤或臨時改期；尋人則對方暫時不想被打擾、歸期未定。',
+            legal: '訴訟宜採「拖字訣」以緩制急；失物可能被雜物遮擋或被人暫時收起，往南或東南方追查。'
+          }
+        },
+        '速喜': {
+          name: '速喜', idx6: 3, idx9: 3, fingerPos: '中指尖端（離宮）',
+          wx: '火', dir: '正南', shen: '朱雀', nums: '三、六、九', nature: '大吉 · 迅速',
+          badgeColor: 'bg-rose-950 text-rose-300 border-rose-600/60',
+          poem: '速喜喜來臨，求財向南行，失物申未午，逢人路上尋。官事有福德，病者無禍侵，田宅六畜吉，行人有信音。',
+          overview: '喜訊速至、光明順遂、心想事成之象。代表轉機立刻出現、好消息就在眼前，適合把握當下迅速出擊。',
+          pros: '反應極快、貴人與好消息主動找上門、溝通暢通無阻，極利於短線突破與簽約成交。',
+          risks: '火氣旺盛來得快去得也快，切忌得意忘形或三分鐘熱度，落實執行細節方能守住戰果。',
+          adviceByCat: {
+            career: '面試、提案或專案審核很快就會傳來捷報！把握未來 3 日內主動出擊，往南方發展尤佳。',
+            wealth: '偏財與短期業績亮眼，洽談合作容易一拍即合，見好就收、落袋為安最為有利。',
+            love: '心意相通、迅速升溫！告白或約會極易成功，遠距離或斷聯者很快會收到對方主動傳來的訊息。',
+            health: '病情迅速好轉、精神煥發，僅需注意上火、熬夜或心血管血壓波動。',
+            travel: '出行一路順風且有愉快驚喜；尋人很快會在熱鬧場所或南方傳來音訊。',
+            legal: '官司得貴人相助迅速化解；失物在下午申未午時（11:00-17:00）於明顯高處或南方尋獲。'
+          }
+        },
+        '赤口': {
+          name: '赤口', idx6: 4, idx9: 4, fingerPos: '無名指尖（兌宮）',
+          wx: '金', dir: '正西', shen: '白虎', nums: '四、七、十', nature: '凶 · 口舌是非',
+          badgeColor: 'bg-red-950 text-red-300 border-red-600/60',
+          poem: '赤口主口舌，官非切要防，失物急去尋，行人有驚慌。六畜多作怪，病者出西方，更須防咒咀，誠恐染瘟皇。',
+          overview: '口舌爭執、衝突破耗、驚險波折之象。代表立場對立、言語鋒利傷人，或突發意外競爭與合約糾紛。',
+          pros: '利於「以口才辯論、外科手術切除病灶、競爭淘汰賽」等需要銳氣突破的特殊情境。',
+          risks: '極易因一句話不合引發正面衝突、毀約或官非；注意金屬利器損傷與交通安全。',
+          adviceByCat: {
+            career: '職場易遇理念衝突、客戶刁難或同儕搶功，務必「多聽少說、凡事留書面紀錄」，切忌意氣用事。',
+            wealth: '慎防破財、罰單或因合約爭議導致損失，切忌與人合夥或借貸擔保。',
+            love: '雙方情緒一點就著、容易說出傷人的氣話，遇爭執先各自冷靜 24 小時再溝通。',
+            health: '注意呼吸道、牙齒口腔發炎、筋骨外傷或需開刀治療之症，出門注意行車安全。',
+            travel: '旅途易遇票務爭執或行程驚險波折，重要證件財物務必貼身保管。',
+            legal: '極易捲入口舌官非，務必委請專業律師處理；失物恐已遭移動或損壞，必須立刻分秒必爭追查。'
+          }
+        },
+        '小吉': {
+          name: '小吉', idx6: 5, idx9: 5, fingerPos: '無名指根（坎宮）',
+          wx: '水', dir: '正北 / 西南', shen: '六合', nums: '一、五、七', nature: '吉 · 和合貴人',
+          badgeColor: 'bg-cyan-950 text-cyan-300 border-cyan-600/60',
+          poem: '小吉最吉昌，路上好商量，陰人來報喜，失物在坤方。行人立便至，交關甚是強，凡事皆和合，病者叩穹蒼。',
+          overview: '和合圓滿、貴人牽線、循序漸進之象。雖非暴起暴落之大富大貴，但凡事有商量餘地、人緣極佳、水到渠成。',
+          pros: '人際和合、女性貴人相助、談判溝通順暢、合作共贏，所有難題都能透過協調化解。',
+          risks: '收穫屬於「小而美、穩步累積」，切忌貪求一步登天或過度依賴他人而缺乏主見。',
+          adviceByCat: {
+            career: '極利商務談判、跨部門協調與透過人脈內推求職，女性主管或夥伴是你的關鍵貴人。',
+            wealth: '合作生財、細水長流，適合透過人際網絡或服務諮詢獲得穩健收益。',
+            love: '六合吉星照臨！極利相親聯誼、朋友介紹或修復關係，雙方相處融洽甜美。',
+            health: '得良醫良藥調養、逐步康復，注意腎臟泌尿系統與水分補充即可。',
+            travel: '出行愉快且沿途多遇熱心人相助；尋人很快就能平安歸來或取得聯繫。',
+            legal: '官司可透過中間人調解達成雙贏和解；失物在西南方（坤方）或水邊、低處尋回。'
+          }
+        },
+        '空亡': {
+          name: '空亡', idx6: 6, idx9: 6, fingerPos: '中指根部（中宮）',
+          wx: '土', dir: '中央 / 內求', shen: '勾陳', nums: '三、六、九', nature: '凶 · 落空虛無',
+          badgeColor: 'bg-slate-800 text-slate-300 border-slate-600',
+          poem: '空亡事不祥，陰人多乖張，求財無利益，行人有災殃。失物尋不見，官事有刑傷，病人逢暗鬼，祈解保安康。',
+          overview: '事倍功半、期待落空、虛而不實之象。代表時機未到、承諾難以兌現，或外求無果，唯利於「精神修行、創意發想、放下執念」。',
+          pros: '若問「擺脫麻煩、化解官非、消除病痛、禪修悟道」，空亡反而代表「壞事煙消雲散、化為烏有」之吉！',
+          risks: '若問求財、投資、追討欠款或等待承諾，極易竹籃打水一場空，切忌輕信畫大餅。',
+          adviceByCat: {
+            career: '對方開出的條件可能只是口頭畫餅，暫不宜為此辭職或投入重本；適合轉向內部進修與研發。',
+            wealth: '求財無利、嚴防詐騙與虛假投資項目，守緊荷包不輕易出借資金。',
+            love: '容易陷入單相思或對方心不在焉的狀態，先收回過度期待、把重心放回愛自己身上。',
+            health: '多為虛驚一場或精神壓力引起的睡眠障礙，靜心休養、轉換環境即可改善。',
+            travel: '計畫容易臨時取消或白跑一趟；尋人暫無音訊，宜靜待時機再行打聽。',
+            legal: '官司反而有望「大事化小、不了了之」；失物極難找回，宜放下得失心破財消災。'
+          }
+        },
+        '病符': {
+          name: '病符', idx6: 0, idx9: 7, fingerPos: '無名指中節（坤宮）',
+          wx: '土', dir: '西南', shen: '病符星', nums: '二、五、八', nature: '凶 · 損耗隱患',
+          badgeColor: 'bg-purple-950 text-purple-300 border-purple-600/60',
+          poem: '病符主災殃，氣血暗損傷，求謀多阻滯，凡事細思量。先修身心健，方能保安康，切忌逞強進，靜養待春陽。',
+          overview: '道家九宮特有之星，主「能量透支、舊疾復發、計畫存在先天缺陷」。提醒當事人先修補內部漏洞與身心健康。',
+          pros: '及早暴露潛在健康或制度隱患，讓你有機會提前治療與修正，避免小病拖成大病。',
+          risks: '過度勞累導致免疫力下降，或忽略計畫中的結構性缺陷而帶病上陣。',
+          adviceByCat: {
+            career: '團隊人手不足或工作量超載，專案存在隱藏 Bug，宜先盤點修正再對外交付。',
+            wealth: '易因健康醫療或設備維修產生額外開銷，不宜冒險投資。',
+            love: '雙方因生活壓力感到疲憊疏離，多給予彼此身心關懷與照顧。',
+            health: '務必重視身體發出的疲勞警訊！及早體檢、規律作息、切忌熬夜硬撐。',
+            travel: '身體狀況不佳時不宜長途奔波，注意水土不服與防疫衛生。',
+            legal: '文件證據尚有瑕疵，宜先補強資料；失物可能被遺忘在醫院、藥局或西南角雜物堆中。'
+          }
+        },
+        '桃花': {
+          name: '桃花', idx6: 0, idx9: 8, fingerPos: '中指中節（乾宮）',
+          wx: '金 / 水', dir: '西北 / 正西', shen: '咸池桃花', nums: '一、六、八', nature: '中平 · 人緣情慾',
+          badgeColor: 'bg-pink-950 text-pink-300 border-pink-600/60',
+          poem: '桃花主風流，人緣四方求，姻緣多際遇，社交樂悠悠。正道結良緣，偏私惹煩憂，莫貪迷眼花，定心方無咎。',
+          overview: '道家九宮特有之星，主「人際魅力、異性緣分、藝術美感與社交應酬」。正用則人見人愛、廣結善緣；濫用則易生感情糾葛。',
+          pros: '個人魅力與說服力大增，極利於演藝、美業、公關銷售與單身者脫單。',
+          risks: '已婚或有伴侶者需防範爛桃花誘惑；求財需防範因交際應酬過度而破費。',
+          adviceByCat: {
+            career: '人緣極佳、客戶好感度高，適合從事創意設計、品牌公關與異性客戶開發。',
+            wealth: '靠人脈與美感賺錢（如美學、社交電商），但要控制娛樂交際支出。',
+            love: '桃花朵朵開！單身者極易遇見心動對象；有伴侶者宜共同約會增添浪漫、保持專一。',
+            health: '注意內分泌平衡、作息規律與避免過度應酬飲酒。',
+            travel: '旅途多姿多彩、容易結識新朋友或豔遇。',
+            legal: '感情或人際糾紛宜保持理性界線；失物可能在娛樂場所、化妝台或衣物飾品旁找到。'
+          }
+        },
+        '天德': {
+          name: '天德', idx6: 0, idx9: 9, fingerPos: '食指中節（艮宮）',
+          wx: '陽土 / 金', dir: '東北 / 西北', shen: '天德貴人', nums: '一、八、九', nature: '大吉 · 逢凶化吉',
+          badgeColor: 'bg-amber-950 text-amber-200 border-amber-500/70',
+          poem: '天德貴人臨，逢凶化吉星，百事皆順遂，德厚福自深。高人暗提攜，厄運盡消沉，誠心行善道，萬里見光明。',
+          overview: '道家九宮至高吉星，主「高層貴人提拔、逢凶化吉、德行感召」。代表有強大靠山與正能量護持，一切困難都能轉危為安。',
+          pros: '貴人運極旺、化煞力極強，即使原本有阻礙也會出現權威人士出面解圍。',
+          risks: '天德星喜正大光明與慈悲心，若心存投機取巧或自私損人則會減損貴人福報。',
+          adviceByCat: {
+            career: '獲高層領導或重量級前輩賞識提攜，適合爭取重要職位與大型合作案。',
+            wealth: '因德得財、貴人帶財，正財與長期回報豐厚，適合做正派長遠事業。',
+            love: '良緣天成、獲得長輩全力支持，適合談婚論嫁或建立穩定家庭。',
+            health: '遇良醫妙藥、逢凶化吉，身心迅速恢復元氣。',
+            travel: '一路有貴人照應、平安順遂，東北方尤為吉利。',
+            legal: '遇公正貴人主持公道、化險為夷；失物在貴人幫助下很快物歸原主。'
+          }
+        }
+      };
+
+      const PALACE_SEQ_6 = ['大安', '留連', '速喜', '赤口', '小吉', '空亡'];
+      const PALACE_SEQ_9 = ['大安', '留連', '速喜', '赤口', '小吉', '空亡', '病符', '桃花', '天德'];
+
+      function runXiaoLiuRenEngine(params) {
+        const cal = getCalendricalData(params.date, params.time, 'late', 'zhongqi');
+        const seq = params.school === '9' ? PALACE_SEQ_9 : PALACE_SEQ_6;
+        const len = seq.length;
+
+        let n1 = 1, n2 = 1, n3 = 1, sourceDesc = '';
+        if (params.method === 'lunar_now' || params.method === 'lunar_custom') {
+          n1 = Math.max(1, parseInt(params.lunarMonth, 10) || cal.lunarMonth);
+          n2 = Math.max(1, parseInt(params.lunarDay, 10) || cal.lunarDay);
+          n3 = Math.max(1, parseInt(params.hourNum, 10) || (cal.hourIdx + 1));
+          sourceDesc = `農曆 ${n1} 月 ${n2} 日 ${BRANCHES[(n3 - 1) % 12]}時（第 ${n3} 時）`;
+        } else {
+          n1 = Math.max(1, parseInt(params.num1, 10) || 3);
+          n2 = Math.max(1, parseInt(params.num2, 10) || 6);
+          n3 = Math.max(1, parseInt(params.num3, 10) || 9);
+          sourceDesc = `三數報數起課（初數 ${n1}、中數 ${n2}、末數 ${n3}）`;
+        }
+
+        const idx1 = ((n1 - 1) % len + len) % len;
+        const idx2 = ((idx1 + n2 - 1) % len + len) % len;
+        const idx3 = ((idx2 + n3 - 1) % len + len) % len;
+
+        const chu = XIAOLIUREN_DB[seq[idx1]];
+        const zhong = XIAOLIUREN_DB[seq[idx2]];
+        const mo = XIAOLIUREN_DB[seq[idx3]];
+
+        const wxFlow = `${chu.wx} → ${zhong.wx} → ${mo.wx}`;
+        const catKey = params.category || 'career';
+        const catAdvice = mo.adviceByCat[catKey] || mo.adviceByCat.career;
+
+        return {
+          engine: 'XiaoLiuRen-Deterministic-v3.2',
+          school: params.school === '9' ? '道家九宮版（大安至天德）' : '傳統六宮版（大安至空亡）',
+          question: params.question,
+          category: catKey,
+          sourceDesc,
+          numbers: [n1, n2, n3],
+          chu, zhong, mo,
+          wxFlow,
+          catAdvice
+        };
+      }
+
+      // ==================== 模組四：六十四卦 / 六爻納甲確定性裝卦引擎 ====================
+      const NAJIA_TABLE = {
+        1: { inner: ['甲子','甲寅','甲辰'], outer: ['壬午','壬申','壬戌'] },
+        2: { inner: ['丁巳','丁卯','丁丑'], outer: ['丁亥','丁酉','丁未'] },
+        3: { inner: ['己卯','己丑','己亥'], outer: ['己酉','己未','己巳'] },
+        4: { inner: ['庚子','庚寅','庚辰'], outer: ['庚午','庚申','庚戌'] },
+        5: { inner: ['辛丑','辛亥','辛酉'], outer: ['辛未','辛巳','辛卯'] },
+        6: { inner: ['戊寅','戊辰','戊午'], outer: ['戊申','戊戌','戊子'] },
+        7: { inner: ['丙辰','丙午','丙申'], outer: ['丙戌','丙子','丙寅'] },
+        8: { inner: ['乙未','乙巳','乙卯'], outer: ['乙丑','乙亥','乙酉'] }
+      };
+
+      function getBaGongAndShiYing(lines) {
+        const eq3 = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+        const inv = (v) => (v === 1 ? 0 : 1);
+        const low = lines.slice(0, 3);
+        const up = lines.slice(3, 6);
+
+        if (eq3(low, up)) {
+          const gongNum = linesToTrigramNum(up);
+          return { gongNum, gongName: `${TRIGRAMS[gongNum].name}宮`, gongWx: TRIGRAMS[gongNum].wx, rank: '本宮八純卦', shi: 6, ying: 3 };
+        }
+        if (eq3([inv(low[0]), low[1], low[2]], up)) {
+          const gongNum = linesToTrigramNum(up);
+          return { gongNum, gongName: `${TRIGRAMS[gongNum].name}宮`, gongWx: TRIGRAMS[gongNum].wx, rank: '一世卦', shi: 1, ying: 4 };
+        }
+        if (eq3([inv(low[0]), inv(low[1]), low[2]], up)) {
+          const gongNum = linesToTrigramNum(up);
+          return { gongNum, gongName: `${TRIGRAMS[gongNum].name}宮`, gongWx: TRIGRAMS[gongNum].wx, rank: '二世卦', shi: 2, ying: 5 };
+        }
+        if (eq3([inv(low[0]), inv(low[1]), inv(low[2])], up)) {
+          const gongNum = linesToTrigramNum(up);
+          return { gongNum, gongName: `${TRIGRAMS[gongNum].name}宮`, gongWx: TRIGRAMS[gongNum].wx, rank: '三世卦', shi: 3, ying: 6 };
+        }
+        if (eq3([inv(low[0]), inv(low[1]), inv(low[2])], [inv(up[0]), up[1], up[2]])) {
+          const gongNum = linesToTrigramNum([inv(up[0]), up[1], up[2]]);
+          return { gongNum, gongName: `${TRIGRAMS[gongNum].name}宮`, gongWx: TRIGRAMS[gongNum].wx, rank: '四世卦', shi: 4, ying: 1 };
+        }
+        if (eq3([inv(low[0]), inv(low[1]), inv(low[2])], [inv(up[0]), inv(up[1]), up[2]])) {
+          const gongNum = linesToTrigramNum([inv(up[0]), inv(up[1]), up[2]]);
+          return { gongNum, gongName: `${TRIGRAMS[gongNum].name}宮`, gongWx: TRIGRAMS[gongNum].wx, rank: '五世卦', shi: 5, ying: 2 };
+        }
+        if (eq3([inv(low[0]), inv(low[1]), inv(low[2])], [up[0], inv(up[1]), up[2]])) {
+          const gongNum = linesToTrigramNum([up[0], inv(up[1]), up[2]]);
+          return { gongNum, gongName: `${TRIGRAMS[gongNum].name}宮`, gongWx: TRIGRAMS[gongNum].wx, rank: '遊魂卦', shi: 4, ying: 1 };
+        }
+        const gongNum = linesToTrigramNum(low);
+        return { gongNum, gongName: `${TRIGRAMS[gongNum].name}宮`, gongWx: TRIGRAMS[gongNum].wx, rank: '歸魂卦', shi: 3, ying: 6 };
+      }
+
+      function getSixSpiritsByDayStem(dayStem) {
+        const ALL_SPIRITS = ['青龍', '朱雀', '勾陳', '螣蛇', '白虎', '玄武'];
+        const startMap = { '甲':0, '乙':0, '丙':1, '丁':1, '戊':2, '己':3, '庚':4, '辛':4, '壬':5, '癸':5 };
+        const start = startMap[dayStem] ?? 0;
+        return Array.from({ length: 6 }, (_, i) => ALL_SPIRITS[(start + i) % 6]);
+      }
+
+      function runLiuYaoEngine(params) {
+        const cal = getCalendricalData(params.date, params.time, 'late', 'zhongqi');
+        let sixValues = [...(params.sixValues || [7, 8, 7, 9, 8, 7])];
+        let methodDesc = '';
+
+        if (params.method === 'coins') {
+          methodDesc = `三錢搖卦裝卦（六爻數值：[${sixValues.join(', ')}]）`;
+        } else if (params.method === 'numbers') {
+          const n1 = Math.max(1, parseInt(params.n1, 10) || 12);
+          const n2 = Math.max(1, parseInt(params.n2, 10) || 28);
+          const n3 = Math.max(1, parseInt(params.n3, 10) || 5);
+          const upNum = mod8ToTrigram(n1);
+          const lowNum = mod8ToTrigram(n2);
+          const movLine = mod6ToLine(n3);
+          const baseLines = [...TRIGRAMS[lowNum].lines, ...TRIGRAMS[upNum].lines];
+          sixValues = baseLines.map((bit, idx) => {
+            const isMov = (idx + 1) === movLine;
+            if (bit === 1) return isMov ? 9 : 7;
+            return isMov ? 6 : 8;
+          });
+          methodDesc = `數字報數起卦（上數${n1}、下數${n2}、動爻數${n3}）`;
+        } else if (params.method === 'oracle_64') {
+          const targetSeq = Math.max(1, Math.min(64, parseInt(params.hexSeq, 10) || 1));
+          const foundEntry = Object.entries(HEXAGRAMS_64).find(([, v]) => v.seq === targetSeq);
+          const [uStr, lStr] = foundEntry[0].split('-');
+          const baseLines = [...TRIGRAMS[Number(lStr)].lines, ...TRIGRAMS[Number(uStr)].lines];
+          const movLine = parseInt(params.oracleMovingLine || '0', 10);
+          sixValues = baseLines.map((bit, idx) => {
+            const isMov = movLine > 0 && (idx + 1) === movLine;
+            if (bit === 1) return isMov ? 9 : 7;
+            return isMov ? 6 : 8;
+          });
+          methodDesc = `64卦求籤直斷（第 ${targetSeq} 卦 · ${foundEntry[1].name}${movLine > 0 ? ' · 第' + movLine + '爻動' : ' · 六爻皆靜'}）`;
+        } else {
+          methodDesc = `手工指定六爻裝卦（[${sixValues.join(', ')}]）`;
+        }
+
+        const benLines = sixValues.map(v => (v === 7 || v === 9) ? 1 : 0);
+        const bianLines = sixValues.map(v => {
+          if (v === 9) return 0;
+          if (v === 6) return 1;
+          return v === 7 ? 1 : 0;
+        });
+
+        const benLowNum = linesToTrigramNum(benLines.slice(0, 3));
+        const benUpNum  = linesToTrigramNum(benLines.slice(3, 6));
+        const bianLowNum = linesToTrigramNum(bianLines.slice(0, 3));
+        const bianUpNum  = linesToTrigramNum(bianLines.slice(3, 6));
+
+        const benKey = `${benUpNum}-${benLowNum}`;
+        const bianKey = `${bianUpNum}-${bianLowNum}`;
+        const benHex = HEXAGRAMS_64[benKey];
+        const bianHex = HEXAGRAMS_64[bianKey];
+
+        const baGong = getBaGongAndShiYing(benLines);
+        const spirits = getSixSpiritsByDayStem(cal.dayStem);
+
+        const benNaJia = [...NAJIA_TABLE[benLowNum].inner, ...NAJIA_TABLE[benUpNum].outer];
+        const bianNaJia = [...NAJIA_TABLE[bianLowNum].inner, ...NAJIA_TABLE[bianUpNum].outer];
+        // 本宮八純卦納甲（用於尋找缺失六親之伏神）
+        const gongNaJia = [...NAJIA_TABLE[baGong.gongNum].inner, ...NAJIA_TABLE[baGong.gongNum].outer];
+
+        const YAO_NAMES = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+        const rows = Array.from({ length: 6 }, (_, i) => {
+          const val = sixValues[i];
+          const isMoving = val === 6 || val === 9;
+          const benGZ = benNaJia[i];
+          const benBranch = benGZ[1];
+          const benWx = BRANCH_WX[benBranch];
+          const benRel = getSixRelative(baGong.gongWx, benWx);
+
+          const bianGZ = bianNaJia[i];
+          const bianBranch = bianGZ[1];
+          const bianWx = BRANCH_WX[bianBranch];
+          const bianRel = getSixRelative(baGong.gongWx, bianWx);
+
+          const gongGZ = gongNaJia[i];
+          const gongWx = BRANCH_WX[gongGZ[1]];
+          const gongRel = getSixRelative(baGong.gongWx, gongWx);
+
+          return {
+            index: i + 1,
+            yaoLabel: YAO_NAMES[i],
+            spirit: spirits[i],
+            val,
+            isYang: benLines[i] === 1,
+            isMoving,
+            moveMark: val === 9 ? '○' : (val === 6 ? '✕' : ''),
+            shiYing: (i + 1) === baGong.shi ? '世' : ((i + 1) === baGong.ying ? '應' : ''),
+            benGZ, benWx, benRel,
+            bianIsYang: bianLines[i] === 1,
+            bianGZ, bianWx, bianRel,
+            fuShenCandidate: `${gongRel}${gongGZ}(${gongWx})`,
+            fuShenRel: gongRel,
+            yaoText: benHex.yao[i],
+            bianYaoText: bianHex.yao[i]
+          };
+        });
+
+        const presentRels = new Set(rows.map(r => r.benRel));
+        const allRels = ['父母', '兄弟', '子孫', '妻財', '官鬼'];
+        const missingRels = allRels.filter(rel => !presentRels.has(rel));
+        rows.forEach(r => {
+          r.fuShen = missingRels.includes(r.fuShenRel) ? r.fuShenCandidate : '';
+        });
+
+        // 朱熹《易學啟蒙》變爻斷卦法則
+        const movingRows = rows.filter(r => r.isMoving);
+        const staticRows = rows.filter(r => !r.isMoving);
+        const mCount = movingRows.length;
+        let zhuXiRuleTitle = '';
+        let focusTexts = [];
+
+        if (mCount === 0) {
+          zhuXiRuleTitle = '朱熹變爻法則【六爻皆靜】：以「本卦卦辭」為主斷吉凶';
+          focusTexts = [`【本卦卦辭 · ${benHex.name}】${benHex.guaci}`, `【大象傳】${benHex.xiang}`];
+        } else if (mCount === 1) {
+          zhuXiRuleTitle = `朱熹變爻法則【一爻獨動】：專看本卦「${movingRows[0].yaoLabel}」之爻辭`;
+          focusTexts = [`【核心斷卦爻辭】${movingRows[0].yaoText}`];
+        } else if (mCount === 2) {
+          const upperMov = movingRows[1];
+          const lowerMov = movingRows[0];
+          zhuXiRuleTitle = `朱熹變爻法則【二爻同動】：看本卦二動爻辭，以「上爻（${upperMov.yaoLabel}）」為主`;
+          focusTexts = [`【主斷上動爻】${upperMov.yaoText}`, `【參考下動爻】${lowerMov.yaoText}`];
+        } else if (mCount === 3) {
+          zhuXiRuleTitle = '朱熹變爻法則【三爻齊動】：並看「本卦卦辭（現狀）」與「變卦卦辭（趨勢）」';
+          focusTexts = [`【本卦卦辭 · ${benHex.name}】${benHex.guaci}`, `【變卦卦辭 · ${bianHex.name}】${bianHex.guaci}`];
+        } else if (mCount === 4) {
+          const lowerStatic = staticRows[0];
+          const upperStatic = staticRows[1];
+          zhuXiRuleTitle = `朱熹變爻法則【四爻變動】：看變卦二靜爻辭，以「下靜爻（${lowerStatic.yaoLabel}）」為主`;
+          focusTexts = [`【主斷變卦下靜爻】${lowerStatic.bianYaoText}`, `【參考變卦上靜爻】${upperStatic.bianYaoText}`];
+        } else if (mCount === 5) {
+          const onlyStatic = staticRows[0];
+          zhuXiRuleTitle = `朱熹變爻法則【五爻皆動】：專看變卦唯一不變之靜爻「${onlyStatic.yaoLabel}」爻辭`;
+          focusTexts = [`【主斷變卦靜爻】${onlyStatic.bianYaoText}`];
+        } else {
+          if (benKey === '1-1' && benHex.yong9) {
+            zhuXiRuleTitle = '朱熹變爻法則【乾卦六爻全動】：專看「用九」之辭';
+            focusTexts = [`【乾卦用九】${benHex.yong9}`];
+          } else if (benKey === '8-8' && benHex.yong6) {
+            zhuXiRuleTitle = '朱熹變爻法則【坤卦六爻全動】：專看「用六」之辭';
+            focusTexts = [`【坤卦用六】${benHex.yong6}`];
+          } else {
+            zhuXiRuleTitle = '朱熹變爻法則【六爻全動】：乾坤之外，皆以「變卦卦辭」斷之';
+            focusTexts = [`【變卦卦辭 · ${bianHex.name}】${bianHex.guaci}`, `【變卦大象】${bianHex.xiang}`];
+          }
+        }
+
+        return {
+          engine: 'LiuYao-64Hexagrams-v3.2',
+          question: params.question,
+          methodDesc,
+          datetime: `${cal.solarDate} ${cal.solarTime}`,
+          fourPillars: `${cal.yearGZ}年 ${cal.monthGZ}月 ${cal.dayGZ}日 ${cal.hourGZ}時`,
+          kongWang: cal.kongWang,
+          baGong,
+          benHex,
+          bianHex,
+          hasMoving: mCount > 0,
+          movingCount: mCount,
+          zhuXiRuleTitle,
+          focusTexts,
+          missingRels,
+          rows
+        };
+      }
+
+      // ==================== 視覺渲染器 1：大六壬盤面 + 白話深度斷語 ====================
+      function renderDaLiuRenUI(res) {
+        const stage = document.getElementById('result-stage');
+        const headerHtml = `
+          <div class="rounded-xl bg-[#080e1a] border border-slate-800 p-3.5 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+              <div><span class="text-slate-400">占事焦點：</span><strong class="text-white text-sm">${escapeHtml(res.question)}</strong></div>
+              <span class="px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-700/60 font-bold">${res.keTi}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-0.5">
+              <div><span class="text-slate-400">干支：</span><span class="text-amber-300 font-bold">${res.fourPillars}</span></div>
+              <div><span class="text-slate-400">月將：</span><span class="text-cyan-300 font-bold">${res.yueJiang}</span></div>
+              <div><span class="text-slate-400">貴人：</span><span class="text-emerald-300 font-semibold">${res.dayNightStatus}</span></div>
+              <div><span class="text-slate-400">神煞：</span><span class="text-slate-200">空<strong class="text-purple-300">${res.shenSha.kongWang}</strong> · 馬<strong class="text-amber-300">${res.shenSha.yiMa}</strong> · 桃花${res.shenSha.taoHua} · 祿${res.shenSha.riLu}</span></div>
+            </div>
+          </div>
+        `;
+
+        const sanChuanHtml = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">A. 三傳發用（事件起因 → 演變過程 → 最終歸宿）</h3>
+              <span class="text-[11px] text-slate-400">宗門：${res.keTi.split('（')[0]}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${res.sanChuan.map(c => {
+                const isJi = c.jiang.nature === '吉';
+                const jiangBadge = isJi ? 'bg-emerald-950/90 text-emerald-300 border-emerald-600/60' : 'bg-rose-950/90 text-rose-300 border-rose-600/60';
+                return `
+                  <div class="ide-card rounded-xl p-3.5 border-slate-700/80 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-xs mb-2">
+                      <span class="font-bold text-slate-300">${c.stage}</span>
+                      <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${jiangBadge}">${c.jiang.name}（${c.jiang.nature}）</span>
+                    </div>
+                    <div class="flex items-baseline justify-between my-1">
+                      <div class="flex items-baseline gap-1.5">
+                        <span class="text-xs font-mono-code text-slate-400">${c.dunGan}</span>
+                        <span class="text-3xl font-black text-amber-300">${c.branch}</span>
+                        <span class="text-xs text-slate-400">(${c.wx})</span>
+                      </div>
+                      <span class="text-sm font-extrabold text-cyan-300">${c.sixRelative}</span>
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-slate-800 flex items-center gap-1.5 text-[10px]">
+                      ${c.isKong ? '<span class="px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700/50 font-bold">旬空（虛而不實）</span>' : ''}
+                      ${c.isYiMa ? '<span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700/50 font-bold">驛馬（變動出行）</span>' : ''}
+                      ${c.isTaoHua ? '<span class="px-1.5 py-0.5 rounded bg-pink-950 text-pink-300 border border-pink-700/50 font-bold">桃花</span>' : ''}
+                      ${(!c.isKong && !c.isYiMa && !c.isTaoHua) ? '<span class="text-slate-500">常格平穩</span>' : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        const reversedSiKe = [...res.siKe].reverse();
+        const siKeHtml = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">B. 四課結構（傳統由右至左：第四課 ← 第三課 ← 第二課 ← 第一課）</h3>
+              <span class="text-[11px] text-slate-400">一二課論日干（我方），三四課論日支（事體/對方）</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2.5 text-center">
+              ${reversedSiKe.map(k => {
+                const actionStyle = k.action === '下賊上' ? 'bg-rose-950 text-rose-300 border-rose-700/60' : (k.action === '上克下' ? 'bg-amber-950 text-amber-300 border-amber-700/60' : 'bg-slate-800/80 text-slate-400 border-slate-700');
+                return `
+                  <div class="ide-card rounded-xl p-3 flex flex-col items-center">
+                    <div class="text-[11px] text-slate-400 mb-1">${k.label}</div>
+                    <div class="text-xs font-bold ${k.jiang.nature === '吉' ? 'text-emerald-300' : 'text-rose-300'} mb-1">${k.jiang.name}</div>
+                    <div class="text-xl sm:text-2xl font-black text-amber-300">${k.dunGan}${k.top}</div>
+                    <div class="my-1 px-2 py-0.5 rounded border text-[10px] font-bold ${actionStyle}">${k.action}</div>
+                    <div class="text-lg sm:text-xl font-extrabold text-slate-200">${k.bottom}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        const COMPASS_LAYOUT = ['巳','午','未','申', '辰',null,'酉', '卯',null,'戌', '寅','丑','子','亥'];
+        const cellMap = Object.fromEntries(res.compassCells.map(c => [c.earth, c]));
+        let compassHtml = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">C. 十二宮天地盤與十二天將全圖（上為南離 · 下為北坎）</h3>
+              <span class="text-[11px] text-cyan-300/80">青框標示三傳落宮</span>
+            </div>
+            <div class="liuren-compass">
+        `;
+        COMPASS_LAYOUT.forEach(eBranch => {
+          if (eBranch === null) {
+            if (!compassHtml.includes('liuren-center')) {
+              compassHtml += `
+                <div class="liuren-center rounded-xl p-3.5 flex flex-col items-center justify-center text-center">
+                  <div class="text-xs sm:text-sm font-extrabold text-cyan-400 mb-1.5">大六壬天地盤中樞</div>
+                  <div class="text-xs text-slate-200 space-y-1">
+                    <div>課體：<strong class="text-amber-300">${res.keTi.split('（')[0]}</strong></div>
+                    <div>三傳：<strong class="text-emerald-300">${res.sanChuan.map(s => s.branch).join(' → ')}</strong></div>
+                    <div class="text-[11px] text-slate-400">日德：${res.shenSha.riDe} · 日祿：${res.shenSha.riLu}</div>
+                    <div class="text-[11px] text-slate-400">旬空：${res.shenSha.kongWang} · 驛馬：${res.shenSha.yiMa}</div>
+                  </div>
+                </div>
+              `;
+            }
+            return;
+          }
+          const c = cellMap[eBranch];
+          const jColor = c.jiang.nature === '吉' ? 'text-emerald-300' : 'text-rose-300';
+          compassHtml += `
+            <div class="compass-cell ${c.isChuan ? 'compass-cell-highlight' : ''} rounded-xl p-2.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold ${jColor}">${c.jiang.name}</span>
+                ${c.isChuan ? '<span class="px-1 rounded bg-cyan-600 text-white text-[10px] font-bold">傳</span>' : ''}
+              </div>
+              <div class="text-center my-1">
+                <span class="text-[11px] font-mono-code text-slate-400">${c.dunGan}</span>
+                <span class="text-lg sm:text-xl font-black text-amber-300">${c.heaven}</span>
+                <span class="text-[10px] text-slate-400 block">天盤神將</span>
+              </div>
+              <div class="text-right text-[11px] text-slate-400 border-t border-slate-800/80 pt-1">
+                地盤 <strong class="text-slate-200">${c.earth}</strong>
+              </div>
+            </div>
+          `;
+        });
+        compassHtml += `</div></div>`;
+
+        const keTiBaseName = res.keTi.split('（')[0];
+        const keTiPlainDesc = KE_TI_EXPLANATIONS[keTiBaseName] || '依九宗門正統法則取用發傳，展現事件由始至終的氣機流轉。';
+        const c1 = res.sanChuan[0];
+        const c2 = res.sanChuan[1];
+        const c3 = res.sanChuan[2];
+
+        const plainGuideHtml = `
+          <div class="ide-card rounded-xl p-4 sm:p-5 space-y-4 border-cyan-700/50">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+              <h3 class="text-sm sm:text-base font-extrabold text-cyan-300">📜 D. 大六壬深度專業解析與白話斷語指南</h3>
+              <span class="text-[11px] px-2.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/50 font-semibold">三傳定始終 · 天將論情狀</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#080e1a] border border-slate-800 space-y-1.5 text-xs">
+              <div class="font-bold text-amber-300 text-sm">1. 課體格局解析：【${res.keTi}】</div>
+              <p class="text-slate-200 leading-relaxed">${keTiPlainDesc}</p>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="font-bold text-amber-300 text-sm">2. 三傳【初傳 → 中傳 → 末傳】白話全解</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${[
+                  { label: '初傳（事情開端 / 起因）', node: c1, accent: 'text-sky-300' },
+                  { label: '中傳（中間過程 / 轉折）', node: c2, accent: 'text-amber-300' },
+                  { label: '末傳（最終結果 / 歸宿）', node: c3, accent: 'text-emerald-300' }
+                ].map(item => `
+                  <div class="p-3 rounded-xl bg-[#080e1a] border border-slate-800 space-y-1.5">
+                    <div class="font-bold ${item.accent}">${item.label}</div>
+                    <div class="text-slate-100 font-bold">
+                      地支「${item.node.branch}（${item.node.wx}）」· 臨「${item.node.sixRelative}」· 乘「${item.node.jiang.name}」
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">
+                      <strong>六親含義：</strong>${SIX_RELATIVE_MEANINGS[item.node.sixRelative]}
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                      <strong>天將情狀：</strong>${item.node.jiang.desc}
+                    </p>
+                    ${item.node.isKong ? '<p class="text-purple-300 font-semibold">⚠️ 落入旬空：此階段容易出現計畫延宕、承諾暫未兌現或虛驚一場之象。</p>' : ''}
+                    ${item.node.isYiMa ? '<p class="text-amber-300 font-semibold">🐎 臨驛馬星：此階段主奔波移動、出差調動或局勢快速推進。</p>' : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="font-bold text-amber-300 text-sm">3. 分科問事白話指引與神煞避坑提醒</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl bg-[#080e1a] border border-slate-800 space-y-1">
+                  <div class="font-bold text-emerald-300">💼 事業與求財</div>
+                  <p class="text-slate-300 leading-relaxed">
+                    末傳歸宿落「${c3.sixRelative}」乘「${c3.jiang.name}（${c3.jiang.nature}）」：
+                    ${c3.sixRelative === '妻財' || c3.sixRelative === '子孫'
+                      ? '最終有實質收益與轉機，利於積極推進合作；若乘吉將則回報豐厚。'
+                      : (c3.sixRelative === '官鬼'
+                        ? '後期壓力與審核較嚴格，宜合規謹慎、借力上級貴人化解阻力。'
+                        : '宜重文書條款確認與資源整合，防範同業競爭或中間耗損。')}
+                  </p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#080e1a] border border-slate-800 space-y-1">
+                  <div class="font-bold text-rose-300">💞 感情與人際</div>
+                  <p class="text-slate-300 leading-relaxed">
+                    一二課代表我方心意，三四課代表對方態度；若三傳見「六合、青龍、天后、太陰」則緣分和合融洽；若見「騰蛇、朱雀、白虎」則易生猜忌口舌，宜坦誠溝通、切忌冷戰。
+                  </p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#080e1a] border border-slate-800 space-y-1">
+                  <div class="font-bold text-sky-300">🧭 出行與尋物方位</div>
+                  <p class="text-slate-300 leading-relaxed">
+                    發用初傳「${c1.branch}」與驛馬「${res.shenSha.yiMa}」為關鍵方位指標（子午卯酉主正四方，寅申巳亥主四隅方）；若問失物，見「玄武」防被人收起，見「太陰/天后」多在室內隱蔽角落。
+                  </p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#080e1a] border border-slate-800 space-y-1">
+                  <div class="font-bold text-purple-300">🛡️ 旬空與神煞總體避坑</div>
+                  <p class="text-slate-300 leading-relaxed">
+                    本課旬空在「<strong>${res.shenSha.kongWang}</strong>」，凡事遇空則宜「先虛後實、不急於一時定論」，待出空之日方見真章；日德在「${res.shenSha.riDe}」、日祿在「${res.shenSha.riLu}」，往此方位尋求協助最為得力。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部醒目「複製占卜內容」大按鈕 -->
+          <div class="pt-1">
+            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-600/25 border border-cyan-400/40 transition flex items-center justify-center gap-2">
+              <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+            </button>
+          </div>
+        `;
+
+        stage.innerHTML = headerHtml + sanChuanHtml + siKeHtml + compassHtml + plainGuideHtml;
+        bindBottomCopyButtons();
+      }
+
+      // ==================== 視覺渲染器 2：梅花易數盤面 + 白話故事線 ====================
+      function renderHexagramCard(stageLabel, hexObj, movingLine, isBen, isBian, movingInUpper) {
+        const linesFromTop = [...hexObj.lines].map((val, idx) => ({ val, lineNum: idx + 1 })).reverse();
+        const linesHtml = linesFromTop.map(item => {
+          const isMoving = (isBen || isBian) && item.lineNum === movingLine;
+          if (item.val === 1) {
+            return `<div class="flex items-center gap-2"><div class="flex-1 yao-yang ${isMoving ? 'yao-moving-yang' : ''}"></div><span class="w-6 text-[10px] font-mono-code ${isMoving ? 'text-amber-400 font-bold' : 'text-slate-600'}">${isMoving ? '●動' : ''}</span></div>`;
+          }
+          return `<div class="flex items-center gap-2"><div class="flex-1 flex justify-between"><div class="yao-yin-half ${isMoving ? 'yao-moving-yin' : ''}"></div><div class="yao-yin-half ${isMoving ? 'yao-moving-yin' : ''}"></div></div><span class="w-6 text-[10px] font-mono-code ${isMoving ? 'text-amber-400 font-bold' : 'text-slate-600'}">${isMoving ? '●動' : ''}</span></div>`;
+        }).join('');
+
+        const upperRole = (isBen || isBian) ? (movingInUpper ? '<span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700/60 text-[10px] font-bold">【用】</span>' : '<span class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/60 text-[10px] font-bold">【體】</span>') : '';
+        const lowerRole = (isBen || isBian) ? (!movingInUpper ? '<span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700/60 text-[10px] font-bold">【用】</span>' : '<span class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/60 text-[10px] font-bold">【體】</span>') : '';
+
+        return `
+          <div class="ide-card rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="font-bold text-cyan-400">${stageLabel}</span>
+                <span class="text-[11px] text-slate-400">第${hexObj.info.seq}卦 · ${hexObj.info.uni}</span>
+              </div>
+              <div class="text-lg sm:text-xl font-black text-amber-300 mb-3">${hexObj.info.name}</div>
+              <div class="flex items-center justify-between text-[11px] text-slate-300 mb-1.5">
+                <span>上卦：${hexObj.upper.name}（${hexObj.upper.wx}）</span>${upperRole}
+              </div>
+              <div class="space-y-2 my-2 bg-[#080e1a] p-3 rounded-lg border border-slate-800/90">${linesHtml}</div>
+              <div class="flex items-center justify-between text-[11px] text-slate-300 mt-1.5">
+                <span>下卦：${hexObj.lower.name}（${hexObj.lower.wx}）</span>${lowerRole}
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-800 text-[11px] text-slate-300 leading-relaxed">${hexObj.info.summary}</div>
+          </div>
+        `;
+      }
+
+      function renderMeiHuaUI(res) {
+        const stage = document.getElementById('result-stage');
+        const movingInUpper = res.movingLine >= 4;
+        const movingYaoText = res.ben.info.yao[res.movingLine - 1];
+
+        stage.innerHTML = `
+          <div class="rounded-xl bg-[#080e1a] border border-slate-800 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2 text-xs">
+              <div><span class="text-slate-400">占問事項：</span><strong class="text-white text-sm">${escapeHtml(res.question)}</strong></div>
+              <span class="text-slate-400">${res.methodSummary}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-5 flex items-center justify-around bg-[#111827] p-3 rounded-xl border border-slate-800">
+                <div class="text-center">
+                  <div class="text-[11px] text-cyan-400 font-bold">【體卦 · 自己/主體】</div>
+                  <div class="text-lg font-black text-white mt-0.5">${res.tiTrigram.name}為${res.tiTrigram.nature}（${res.tiTrigram.wx}）</div>
+                </div>
+                <div class="text-slate-500 font-bold">VS</div>
+                <div class="text-center">
+                  <div class="text-[11px] text-rose-400 font-bold">【用卦 · 事體/客體】</div>
+                  <div class="text-lg font-black text-white mt-0.5">${res.yongTrigram.name}為${res.yongTrigram.nature}（${res.yongTrigram.wx}）</div>
+                </div>
+              </div>
+              <div class="md:col-span-7 p-3 rounded-xl border ${res.verdict.color}">
+                <div class="text-sm font-extrabold">${res.verdict.title}</div>
+                <p class="text-xs mt-1 opacity-95">${res.verdict.detail}</p>
+                <div class="text-[11px] mt-1.5 opacity-80">月令旺衰：${res.seasonStrength}</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">本卦【現狀】 → 互卦【過程】 → 變卦【最終結果】</h3>
+              <span class="text-xs font-bold text-amber-400">動爻：${res.movingLineName}發動（變${res.bianYongTrigram.name}${res.bianYongTrigram.wx}）</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${renderHexagramCard('一、本卦（事情起因現狀）', res.ben, res.movingLine, true, false, movingInUpper)}
+              ${renderHexagramCard('二、互卦（中間發展過程）', res.hu, res.movingLine, false, false, movingInUpper)}
+              ${renderHexagramCard('三、變卦（最終演變結果）', res.bian, res.movingLine, false, true, movingInUpper)}
+            </div>
+          </div>
+
+          <div class="ide-card rounded-xl p-4 sm:p-5 space-y-4 text-xs border-cyan-700/50">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+              <h3 class="text-sm sm:text-base font-extrabold text-cyan-300">📖 梅花易數卦象詳解與白話故事線指南</h3>
+              <span class="text-[11px] px-2.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700/50 font-semibold">${res.ben.info.xiang}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="bg-[#080e1a] p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+                <div class="font-bold text-sky-300">① 現狀起因：【${res.ben.info.name}】</div>
+                <div class="text-amber-300 font-semibold">卦辭：${res.ben.info.guaci}</div>
+                <p class="text-slate-300 leading-relaxed">${res.ben.info.summary}</p>
+              </div>
+              <div class="bg-[#080e1a] p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+                <div class="font-bold text-amber-300">② 中間過程：【${res.hu.info.name}】</div>
+                <div class="text-slate-400 font-semibold">互卦象徵事情演變的內在波折</div>
+                <p class="text-slate-300 leading-relaxed">${res.hu.info.summary}</p>
+              </div>
+              <div class="bg-[#080e1a] p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+                <div class="font-bold text-emerald-300">③ 最終結局：【${res.bian.info.name}】</div>
+                <div class="text-amber-300 font-semibold">變卦辭：${res.bian.info.guaci}</div>
+                <p class="text-slate-300 leading-relaxed">${res.bian.info.summary}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-[#080e1a] p-3.5 rounded-xl border border-amber-700/40 space-y-1.5">
+                <div class="text-amber-300 font-bold text-sm">⚡ 關鍵轉折動爻【${res.movingLineName}】白話解讀</div>
+                <p class="text-emerald-300 font-bold leading-relaxed">${movingYaoText}</p>
+                <p class="text-slate-300 leading-relaxed pt-1">
+                  <strong>核心行動指南：</strong>${res.ben.info.action}
+                </p>
+              </div>
+              <div class="bg-[#080e1a] p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+                <div class="text-cyan-300 font-bold text-sm">🧭 體用八卦萬物類象與時機底氣</div>
+                <div class="text-slate-300"><strong>體卦（${res.tiTrigram.name} · 自己）：</strong>${res.tiTrigram.imagery}</div>
+                <div class="text-slate-300"><strong>用卦（${res.yongTrigram.name} · 對方/事體）：</strong>${res.yongTrigram.imagery}</div>
+                <div class="text-amber-200 pt-1"><strong>天時旺衰：</strong>${res.seasonStrength}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="bg-[#080e1a] p-3 rounded-xl border border-slate-800 space-y-1">
+                <div class="font-bold text-sky-300">💼 事業與決策</div>
+                <p class="text-slate-300 leading-relaxed">${res.ben.info.career}</p>
+              </div>
+              <div class="bg-[#080e1a] p-3 rounded-xl border border-slate-800 space-y-1">
+                <div class="font-bold text-amber-300">💰 財運與投資</div>
+                <p class="text-slate-300 leading-relaxed">
+                  ${res.verdict.title.includes('大吉') || res.verdict.title.includes('和合')
+                    ? '體用氣場相生比和，正偏財皆有進益空間，順勢而為可獲合理回報。'
+                    : (res.verdict.title.includes('可成')
+                      ? '須憑藉自身專業主動爭取方能獲利，宜穩健控管成本。'
+                      : '防範資金套牢或額外開銷，宜守成保本、暫緩高風險投資。')}
+                </p>
+              </div>
+              <div class="bg-[#080e1a] p-3 rounded-xl border border-slate-800 space-y-1">
+                <div class="font-bold text-rose-300">💞 感情與人際</div>
+                <p class="text-slate-300 leading-relaxed">${res.ben.info.love}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部醒目「複製占卜內容」大按鈕 -->
+          <div class="pt-1">
+            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-600/25 border border-cyan-400/40 transition flex items-center justify-center gap-2">
+              <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+            </button>
+          </div>
+        `;
+        bindBottomCopyButtons();
+      }
+
+      // ==================== 視覺渲染器 3：小六壬左手掌訣圖 + 三傳詳解 ====================
+      function renderXiaoLiuRenUI(res) {
+        const stage = document.getElementById('result-stage');
+        const HAND_GRID = [
+          { name: '留連', finger: '食指尖 · 巽宮' },
+          { name: '速喜', finger: '中指尖 · 離宮' },
+          { name: '赤口', finger: '無名指尖 · 兌宮' },
+          { name: '天德', finger: '食指中 · 艮宮', nineOnly: true },
+          { name: '桃花', finger: '中指中 · 乾宮', nineOnly: true },
+          { name: '病符', finger: '無名指中 · 坤宮', nineOnly: true },
+          { name: '大安', finger: '食指根 · 震宮' },
+          { name: '空亡', finger: '中指根 · 中宮' },
+          { name: '小吉', finger: '無名指根 · 坎宮' }
+        ];
+
+        const isNine = res.school.includes('九宮');
+        const handGridHtml = HAND_GRID.map(cell => {
+          const disabled = cell.nineOnly && !isNine;
+          const tags = [];
+          if (res.chu.name === cell.name) tags.push('<span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px] font-bold">初傳(月)</span>');
+          if (res.zhong.name === cell.name) tags.push('<span class="px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">中傳(日)</span>');
+          if (res.mo.name === cell.name) tags.push('<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">末傳(時)</span>');
+
+          const isActive = tags.length > 0;
+          if (disabled) {
+            return `
+              <div class="rounded-xl p-2.5 bg-[#090e1a]/60 border border-slate-800/50 opacity-35 flex flex-col justify-between min-h-[82px]">
+                <div class="text-[10px] text-slate-500">${cell.finger}</div>
+                <div class="text-sm font-bold text-slate-600">${cell.name}（九宮專屬）</div>
+              </div>
+            `;
+          }
+          const info = XIAOLIUREN_DB[cell.name];
+          return `
+            <div class="rounded-xl p-2.5 ${isActive ? 'bg-cyan-950/35 border-2 border-cyan-400 shadow-md shadow-cyan-500/15' : 'ide-card'} flex flex-col justify-between min-h-[86px]">
+              <div class="flex items-center justify-between text-[10px] text-slate-400">
+                <span>${cell.finger}</span>
+                <span>${info.wx} · ${info.shen.split('（')[0]}</span>
+              </div>
+              <div class="flex items-center justify-between my-1">
+                <span class="text-base sm:text-lg font-black ${isActive ? 'text-amber-300' : 'text-slate-200'}">${cell.name}</span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded border ${info.badgeColor}">${info.nature.split(' · ')[0]}</span>
+              </div>
+              <div class="flex flex-wrap gap-1 min-h-[18px]">${tags.join('')}</div>
+            </div>
+          `;
+        }).join('');
+
+        stage.innerHTML = `
+          <div class="rounded-xl bg-[#080e1a] border border-slate-800 p-3.5 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div><span class="text-slate-400">占事焦點：</span><strong class="text-white text-sm">${escapeHtml(res.question)}</strong></div>
+              <span class="px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-700/60 font-bold">${res.school}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-slate-300">
+              <span>起課依據：<strong class="text-amber-300">${res.sourceDesc}</strong></span>
+              <span>三傳五行流轉：<strong class="text-emerald-300">${res.wxFlow}</strong></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+            <div class="xl:col-span-6 ide-card rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">🖐️ 左手掌訣指節定位圖（食指 → 中指 → 無名指）</h3>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                ${handGridHtml}
+              </div>
+              <div class="text-[11px] text-slate-400 pt-1">
+                掐算口訣：月上起日、日上起時，順時針逐宮點算，最終落宮（末傳）定事情最終吉凶歸宿。
+              </div>
+            </div>
+
+            <div class="xl:col-span-6 flex flex-col justify-between space-y-2.5">
+              ${[
+                { stage: '初傳（月落點 · 起因與現狀）', data: res.chu, tagColor: 'text-sky-300' },
+                { stage: '中傳（日落點 · 過程與轉折）', data: res.zhong, tagColor: 'text-amber-300' },
+                { stage: '末傳（時落點 · 最終結果與定性）', data: res.mo, tagColor: 'text-emerald-300' }
+              ].map(item => `
+                <div class="ide-card rounded-xl p-3.5 flex-1 flex flex-col justify-between">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold ${item.tagColor}">${item.stage}</span>
+                    <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${item.data.badgeColor}">${item.data.name}（${item.data.nature}）</span>
+                  </div>
+                  <div class="text-xs text-slate-300 flex flex-wrap gap-x-4 gap-y-1 my-1">
+                    <span>五行：<strong class="text-white">${item.data.wx}</strong></span>
+                    <span>方位：<strong class="text-amber-300">${item.data.dir}</strong></span>
+                    <span>臨神：<strong class="text-cyan-300">${item.data.shen}</strong></span>
+                    <span>主數：<strong class="text-slate-200">${item.data.nums}</strong></span>
+                  </div>
+                  <p class="text-xs text-slate-300/90 leading-relaxed">${item.data.overview}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="ide-card rounded-xl p-4 space-y-3 border-cyan-700/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <span class="text-sm font-extrabold text-amber-300">📜 【${res.mo.name}】傳統經典斷語詩訣與分科深度解析</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded border ${res.mo.badgeColor}">最終定性：${res.mo.nature}</span>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[#080e1a] border-l-4 border-amber-500 text-xs sm:text-sm font-bold text-amber-200 tracking-wide">
+              「${res.mo.poem}」
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-[#080e1a] p-3 rounded-lg border border-slate-800 space-y-1">
+                <div class="font-bold text-emerald-400">✅ 好的一面（有利契機）</div>
+                <p class="text-slate-300 leading-relaxed">${res.mo.pros}</p>
+              </div>
+              <div class="bg-[#080e1a] p-3 rounded-lg border border-slate-800 space-y-1">
+                <div class="font-bold text-rose-400">⚠️ 要注意的風險點（避坑提醒）</div>
+                <p class="text-slate-300 leading-relaxed">${res.mo.risks}</p>
+              </div>
+            </div>
+
+            <div class="bg-cyan-950/30 p-3.5 rounded-lg border border-cyan-700/50 text-xs space-y-1">
+              <div class="font-bold text-cyan-300">🎯 針對所選問事類別的專屬行動建議：</div>
+              <p class="text-slate-100 leading-relaxed text-xs sm:text-sm">${res.catAdvice}</p>
+            </div>
+          </div>
+
+          <!-- 底部醒目「複製占卜內容」大按鈕 -->
+          <div class="pt-1">
+            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-600/25 border border-cyan-400/40 transition flex items-center justify-center gap-2">
+              <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+            </button>
+          </div>
+        `;
+        bindBottomCopyButtons();
+      }
+
+      // ==================== 視覺渲染器 4：六十四卦 / 六爻納甲專業盤面 ====================
+      function renderLiuYaoUI(res) {
+        const stage = document.getElementById('result-stage');
+        const rowsTopToBottom = [...res.rows].reverse();
+
+        const tableRowsHtml = rowsTopToBottom.map(r => {
+          const benYaoVisual = r.isYang
+            ? `<div class="w-16 sm:w-20 yao-yang ${r.isMoving ? 'yao-moving-yang' : ''}"></div>`
+            : `<div class="w-16 sm:w-20 flex justify-between"><div class="yao-yin-half ${r.isMoving ? 'yao-moving-yin' : ''}"></div><div class="yao-yin-half ${r.isMoving ? 'yao-moving-yin' : ''}"></div></div>`;
+
+          const bianYaoVisual = r.bianIsYang
+            ? `<div class="w-14 sm:w-16 yao-yang"></div>`
+            : `<div class="w-14 sm:w-16 flex justify-between"><div class="yao-yin-half"></div><div class="yao-yin-half"></div></div>`;
+
+          const shiYingBadge = r.shiYing === '世'
+            ? '<span class="px-1.5 py-0.5 rounded bg-cyan-600 text-white text-[10px] font-extrabold">世</span>'
+            : (r.shiYing === '應' ? '<span class="px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-extrabold">應</span>' : '<span class="text-slate-600 text-[10px]">—</span>');
+
+          const relColor = r.benRel === '妻財' ? 'text-amber-300' : (r.benRel === '官鬼' ? 'text-rose-300' : (r.benRel === '子孫' ? 'text-emerald-300' : (r.benRel === '父母' ? 'text-sky-300' : 'text-slate-300')));
+
+          return `
+            <tr class="border-b border-slate-800/80 ${r.isMoving ? 'bg-amber-950/20' : 'hover:bg-slate-800/30'} transition">
+              <td class="py-2 px-2 text-xs font-bold text-slate-400 whitespace-nowrap">${r.yaoLabel}</td>
+              <td class="py-2 px-2 text-xs font-bold text-purple-300 whitespace-nowrap">${r.spirit}</td>
+              <td class="py-2 px-2 text-[11px] font-mono-code text-slate-400 whitespace-nowrap">${r.fuShen ? '<span class="text-purple-300">伏:' + r.fuShen + '</span>' : '—'}</td>
+              <td class="py-2 px-2 text-xs font-extrabold ${relColor} whitespace-nowrap">${r.benRel}</td>
+              <td class="py-2 px-2 text-xs font-mono-code text-slate-200 whitespace-nowrap">${r.benGZ}<span class="text-slate-500">(${r.benWx})</span></td>
+              <td class="py-2 px-2 text-center">${shiYingBadge}</td>
+              <td class="py-2 px-2">
+                <div class="flex items-center gap-1.5">
+                  ${benYaoVisual}
+                  <span class="w-4 text-xs font-extrabold text-amber-400">${r.moveMark}</span>
+                </div>
+              </td>
+              <td class="py-2 px-2">
+                ${res.hasMoving ? `
+                  <div class="flex items-center gap-2">
+                    ${bianYaoVisual}
+                    <span class="text-xs font-bold ${r.isMoving ? 'text-amber-300' : 'text-slate-400'} whitespace-nowrap">
+                      ${r.bianRel} ${r.bianGZ}(${r.bianWx})
+                    </span>
+                  </div>
+                ` : '<span class="text-[11px] text-slate-600">（六爻皆靜無變卦）</span>'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        stage.innerHTML = `
+          <div class="rounded-xl bg-[#080e1a] border border-slate-800 p-3.5 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div><span class="text-slate-400">占問事項：</span><strong class="text-white text-sm">${escapeHtml(res.question)}</strong></div>
+              <span class="text-slate-400">${res.methodDesc}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-0.5">
+              <div><span class="text-slate-400">起卦四柱：</span><span class="text-amber-300 font-bold">${res.fourPillars}</span></div>
+              <div><span class="text-slate-400">日辰旬空：</span><span class="text-purple-300 font-bold">${res.kongWang}空亡</span></div>
+              <div><span class="text-slate-400">八宮歸屬：</span><span class="text-cyan-300 font-bold">${res.baGong.gongName}（${res.baGong.gongWx}）· ${res.baGong.rank}</span></div>
+              <div><span class="text-slate-400">六親伏神：</span><span class="text-slate-200">${res.missingRels.length > 0 ? '缺 ' + res.missingRels.join('、') : '六親俱全'}</span></div>
+            </div>
+          </div>
+
+          <div class="ide-card rounded-xl p-3.5 overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-base sm:text-lg font-black text-amber-300">
+                  本卦：${res.benHex.uni} ${res.benHex.name}（第${res.benHex.seq}卦）
+                </span>
+                ${res.hasMoving ? `<span class="text-slate-500 font-bold">→</span><span class="text-base sm:text-lg font-black text-cyan-300">變卦：${res.bianHex.uni} ${res.bianHex.name}（第${res.bianHex.seq}卦）</span>` : ''}
+              </div>
+              <span class="text-[11px] text-slate-400">世爻為己 · 應爻為彼 · ○老陽動 / ✕老陰動</span>
+            </div>
+
+            <table class="w-full text-left border-collapse min-w-[660px]">
+              <thead>
+                <tr class="border-b border-slate-700 text-[11px] text-slate-400 bg-[#080e1a]">
+                  <th class="py-2 px-2">爻位</th>
+                  <th class="py-2 px-2">六神</th>
+                  <th class="py-2 px-2">伏神</th>
+                  <th class="py-2 px-2">本卦六親</th>
+                  <th class="py-2 px-2">納甲干支</th>
+                  <th class="py-2 px-2 text-center">世應</th>
+                  <th class="py-2 px-2">本卦爻象</th>
+                  <th class="py-2 px-2">變卦（之卦）六親納甲</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRowsHtml}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rounded-xl bg-amber-950/30 border border-amber-500/50 p-4 space-y-2">
+            <div class="text-xs sm:text-sm font-extrabold text-amber-300 flex items-center gap-1.5">
+              <span>⚖️ ${res.zhuXiRuleTitle}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${res.focusTexts.map(txt => `<div class="p-2.5 rounded-lg bg-[#080e1a] border border-amber-700/40 text-xs sm:text-sm font-bold text-emerald-300">${txt}</div>`).join('')}
+            </div>
+          </div>
+
+          <div class="ide-card rounded-xl p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <span class="text-sm font-extrabold text-cyan-300">📖 《周易》第 ${res.benHex.seq} 卦【${res.benHex.name}】白話深度解析</span>
+              <span class="text-slate-400">${res.benHex.xiang}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-[#080e1a] p-3 rounded-lg border border-slate-800 space-y-1">
+                <div class="font-bold text-amber-300">🧭 核心卦象大意與經文</div>
+                <p class="text-slate-200 font-medium">卦辭：${res.benHex.guaci}</p>
+                <p class="text-slate-300 leading-relaxed pt-1">${res.benHex.summary}</p>
+              </div>
+              <div class="bg-[#080e1a] p-3 rounded-lg border border-slate-800 space-y-1">
+                <div class="font-bold text-sky-300">💼 事業與財運推演</div>
+                <p class="text-slate-300 leading-relaxed">${res.benHex.career}</p>
+              </div>
+              <div class="bg-[#080e1a] p-3 rounded-lg border border-slate-800 space-y-1">
+                <div class="font-bold text-rose-300">💞 感情與人際關係</div>
+                <p class="text-slate-300 leading-relaxed">${res.benHex.love}</p>
+              </div>
+              <div class="bg-[#080e1a] p-3 rounded-lg border border-slate-800 space-y-1">
+                <div class="font-bold text-emerald-300">🎯 務實決策與行動建議</div>
+                <p class="text-slate-200 leading-relaxed">${res.benHex.action}</p>
+              </div>
+            </div>
+
+            <details class="bg-[#080e1a] rounded-lg border border-slate-800 p-3">
+              <summary class="cursor-pointer font-bold text-slate-300 hover:text-cyan-300">📚 展開檢視【${res.benHex.name}】完整六爻經文與白話釋義</summary>
+              <div class="mt-2.5 space-y-1.5 pt-2 border-t border-slate-800/80 text-slate-300">
+                ${[...res.benHex.yao].reverse().map((yTxt, idx) => {
+                  const origIdx = 5 - idx;
+                  const isMov = res.rows[origIdx].isMoving;
+                  return `<div class="${isMov ? 'text-amber-300 font-bold' : ''}">${isMov ? '👉 [動爻] ' : '• '}${yTxt}</div>`;
+                }).join('')}
+              </div>
+            </details>
+          </div>
+
+          <!-- 底部醒目「複製占卜內容」大按鈕 -->
+          <div class="pt-1">
+            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-600/25 border border-cyan-400/40 transition flex items-center justify-center gap-2">
+              <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+            </button>
+          </div>
+        `;
+        bindBottomCopyButtons();
+      }
+
+      // ==================== 表單動態切換與總控邏輯 ====================
+      let activeMode = 'liuren';
+      let currentPayload = {};
+      let currentCoinsValues = [7, 8, 7, 9, 8, 7];
+      let coinTossStep = 0;
+      let shengBeiCount = 0;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      }
+
+      function renderLiurenParams(preset = {}) {
+        const { d, t } = getNowStrings();
+        const dVal = preset.date || d;
+        const tVal = preset.time || t;
+        return `
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-semibold text-slate-300">占課日期與時間</label>
+              <button type="button" id="now-time-btn" class="text-[11px] font-bold text-cyan-400 hover:text-cyan-300">⏱️ 即時起課 (現在時間)</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="lr-date" type="date" value="${dVal}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <input id="lr-time" type="time" value="${tVal}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">活時報數加臨（選填，留空則用正時）</label>
+            <input id="lr-live-num" type="number" min="1" max="999" value="${preset.liveNumber || ''}" placeholder="例如輸入 1~12 報數起時（留空用上方時間）"
+                   class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">月將換將口徑</label>
+            <select id="lr-yj-rule" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="zhongqi" ${preset.yueJiangRule !== 'jie' ? 'selected' : ''}>過中氣換將（正統天文黃道過宮）</option>
+              <option value="jie" ${preset.yueJiangRule === 'jie' ? 'selected' : ''}>過節換將（依月建六合）</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">貴人晝夜分界</label>
+            <select id="lr-dn-rule" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="maoyou" ${preset.dayNightRule !== 'chenxu' ? 'selected' : ''}>卯酉分界（卯至申為晝、酉至寅為夜）</option>
+              <option value="chenxu" ${preset.dayNightRule === 'chenxu' ? 'selected' : ''}>辰戌分界（辰至酉為晝、戌至卯為夜）</option>
+            </select>
+          </div>
+        `;
+      }
+
+      function renderMeiHuaParams(preset = {}) {
+        const method = preset.method || 'time';
+        return `
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">起卦法門選擇</label>
+            <select id="mh-method" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+              <option value="time" ${method === 'time' ? 'selected' : ''}>1. 時間起卦法（年月日時起卦）</option>
+              <option value="two_num" ${method === 'two_num' ? 'selected' : ''}>2. 兩數報數起卦（上卦數、下卦數）</option>
+              <option value="three_num" ${method === 'three_num' ? 'selected' : ''}>3. 三數報數起卦（上卦、下卦、動爻）</option>
+              <option value="random" ${method === 'random' ? 'selected' : ''}>4. 心動真隨機起卦（模擬銅錢/籌策）</option>
+            </select>
+          </div>
+          <div id="mh-sub-inputs" class="space-y-3">${getMeiHuaSubInputsHtml(method, preset)}</div>
+        `;
+      }
+
+      function getMeiHuaSubInputsHtml(method, preset = {}) {
+        const { d, t } = getNowStrings();
+        const dVal = preset.date || d;
+        const tVal = preset.time || t;
+        if (method === 'time') {
+          return `
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-semibold text-slate-300">起卦時間</label>
+                <button type="button" id="mh-now-btn" class="text-[11px] font-bold text-cyan-400 hover:text-cyan-300">⏱️ 使用現在時間</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="mh-date" type="date" value="${dVal}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                <input id="mh-time" type="time" value="${tVal}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">子時換日口徑</label>
+              <select id="mh-zi" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="late" ${preset.ziSplit !== 'early' ? 'selected' : ''}>23:00 晚子時換日（標準派）</option>
+                <option value="early" ${preset.ziSplit === 'early' ? 'selected' : ''}>00:00 早子時換日</option>
+              </select>
+            </div>
+          `;
+        } else if (method === 'two_num') {
+          return `
+            <div class="grid grid-cols-2 gap-2.5">
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">第一數（上卦）</label><input id="mh-num1" type="number" min="1" max="9999" value="${preset.num1 || 18}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white"></div>
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">第二數（下卦）</label><input id="mh-num2" type="number" min="1" max="9999" value="${preset.num2 || 26}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white"></div>
+            </div>
+          `;
+        } else if (method === 'three_num') {
+          return `
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">上卦數</label><input id="mh-num1" type="number" min="1" max="999" value="${preset.num1 || 3}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">下卦數</label><input id="mh-num2" type="number" min="1" max="999" value="${preset.num2 || 6}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">動爻數</label><input id="mh-num3" type="number" min="1" max="999" value="${preset.num3 || 4}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-3 rounded-xl bg-cyan-950/30 border border-cyan-800/50 text-center space-y-2">
+            <p class="text-xs text-slate-300">默念所問之事三遍，心誠則靈，點擊下方按鈕感應起卦：</p>
+            <button type="button" id="mh-random-trigger" class="px-4 py-2 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-white text-xs font-bold shadow transition">🎲 誠心感應隨機起卦</button>
+          </div>
+        `;
+      }
+
+      function renderXiaoLiuRenParams(preset = {}) {
+        const { d, t } = getNowStrings();
+        const calNow = getCalendricalData(preset.date || d, preset.time || t);
+        const school = preset.school || '6';
+        const method = preset.method || 'lunar_now';
+        const category = preset.category || 'career';
+
+        return `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">流派口徑選擇</label>
+              <select id="xlr-school" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+                <option value="6" ${school === '6' ? 'selected' : ''}>傳統六宮版（大安~空亡）</option>
+                <option value="9" ${school === '9' ? 'selected' : ''}>道家九宮版（含病符桃花天德）</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">問事類別鎖定</label>
+              <select id="xlr-category" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+                <option value="career" ${category === 'career' ? 'selected' : ''}>工作 / 事業</option>
+                <option value="wealth" ${category === 'wealth' ? 'selected' : ''}>求財 / 投資</option>
+                <option value="love" ${category === 'love' ? 'selected' : ''}>感情 / 婚姻</option>
+                <option value="health" ${category === 'health' ? 'selected' : ''}>健康 / 疾病</option>
+                <option value="travel" ${category === 'travel' ? 'selected' : ''}>出行 / 尋人</option>
+                <option value="legal" ${category === 'legal' ? 'selected' : ''}>官司 / 失物</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">起卦方式選擇</label>
+            <select id="xlr-method" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+              <option value="lunar_now" ${method === 'lunar_now' ? 'selected' : ''}>1. 當下時間起課（自動換算當前農曆）</option>
+              <option value="lunar_custom" ${method === 'lunar_custom' ? 'selected' : ''}>2. 自訂農曆月日時（指定月、日、時辰）</option>
+              <option value="numbers" ${method === 'numbers' ? 'selected' : ''}>3. 自選三個數字（輸入三個心中數字）</option>
+              <option value="random" ${method === 'random' ? 'selected' : ''}>4. 隨機起課（心動隨機三數）</option>
+            </select>
+          </div>
+
+          <div id="xlr-sub-inputs" class="space-y-3">
+            ${getXlrSubInputsHtml(method, preset, calNow)}
+          </div>
+        `;
+      }
+
+      function getXlrSubInputsHtml(method, preset, calNow) {
+        if (method === 'lunar_now' || method === 'lunar_custom') {
+          const lm = preset.lunarMonth || calNow.lunarMonth;
+          const ld = preset.lunarDay || calNow.lunarDay;
+          const hn = preset.hourNum || (calNow.hourIdx + 1);
+          return `
+            <div class="p-2.5 rounded-xl bg-[#080e1a] border border-slate-800 text-[11px] text-cyan-300 flex items-center justify-between">
+              <span>目前農曆參考：${calNow.lunarStr} ${calNow.hourBranch}時</span>
+              <button type="button" id="xlr-sync-now" class="font-bold underline hover:text-white">同步現在時間</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1">農曆月 (1-12)</label>
+                <input id="xlr-lm" type="number" min="1" max="12" value="${lm}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1">農曆日 (1-30)</label>
+                <input id="xlr-ld" type="number" min="1" max="30" value="${ld}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1">時辰地支</label>
+                <select id="xlr-hn" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2 py-2 text-xs text-white">
+                  ${BRANCHES.map((b, i) => `<option value="${i + 1}" ${(i + 1) == hn ? 'selected' : ''}>${b}時 (${i + 1})</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          `;
+        } else if (method === 'numbers') {
+          return `
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">第一數(初傳)</label><input id="xlr-n1" type="number" min="1" max="999" value="${preset.num1 || 3}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">第二數(中傳)</label><input id="xlr-n2" type="number" min="1" max="999" value="${preset.num2 || 7}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">第三數(末傳)</label><input id="xlr-n3" type="number" min="1" max="999" value="${preset.num3 || 9}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-3 rounded-xl bg-cyan-950/30 border border-cyan-800/50 text-center space-y-2">
+            <p class="text-xs text-slate-300">默念心中疑惑，點擊下方按鈕隨機抽取三個靈動數字：</p>
+            <button type="button" id="xlr-random-btn" class="px-4 py-2 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-white text-xs font-bold shadow transition">🖐️ 心動隨機三數起課</button>
+          </div>
+        `;
+      }
+
+      function renderLiuYaoParams(preset = {}) {
+        const { d, t } = getNowStrings();
+        const method = preset.method || 'coins';
+        if (preset.sixValues) currentCoinsValues = [...preset.sixValues];
+
+        return `
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">起卦與裝卦方式選擇</label>
+            <select id="ly-method" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+              <option value="coins" ${method === 'coins' ? 'selected' : ''}>1. 乾隆通寶三錢搖卦（逐爻或一鍵連擲六爻）</option>
+              <option value="numbers" ${method === 'numbers' ? 'selected' : ''}>2. 數字報數起卦（上下卦與動爻數字）</option>
+              <option value="oracle_64" ${method === 'oracle_64' ? 'selected' : ''}>3. 1~64 卦心想求籤（含三聖杯模擬）</option>
+              <option value="manual" ${method === 'manual' ? 'selected' : ''}>4. 手工指定六爻 6/7/8/9</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">起卦日期（定日辰六神旬空）</label>
+              <input id="ly-date" type="date" value="${preset.date || d}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">起卦時間</label>
+              <input id="ly-time" type="time" value="${preset.time || t}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+            </div>
+          </div>
+
+          <div id="ly-sub-inputs" class="space-y-3">
+            ${getLiuYaoSubInputsHtml(method, preset)}
+          </div>
+        `;
+      }
+
+      function getLiuYaoSubInputsHtml(method, preset = {}) {
+        const YAO_NAMES = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+        const VAL_LABELS = { 6: '6 老陰(✕動)', 7: '7 少陽(—靜)', 8: '8 少陰(--靜)', 9: '9 老陽(○動)' };
+
+        if (method === 'coins') {
+          return `
+            <div class="p-3 rounded-xl bg-[#080e1a] border border-slate-800 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-300">🪙 乾隆通寶三錢搖卦台</span>
+                <span id="coin-step-label" class="text-slate-400">已完成 6 / 6 爻</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="toss-one-coin-btn" class="py-2 px-3 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-white text-xs font-bold transition">
+                  🪙 逐爻擲錢（自初爻起）
+                </button>
+                <button type="button" id="toss-all-coins-btn" class="py-2 px-3 rounded-xl bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-bold transition">
+                  ⚡ 一鍵連擲六爻
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] pt-1">
+                ${currentCoinsValues.map((v, i) => `
+                  <div class="px-2 py-1 rounded bg-slate-900 border ${v===6||v===9 ? 'border-amber-500/60 text-amber-300' : 'border-slate-800 text-slate-300'} flex justify-between">
+                    <span>${YAO_NAMES[i]}</span>
+                    <span class="font-mono-code font-bold">${v}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (method === 'numbers') {
+          return `
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">上卦數字</label><input id="ly-n1" type="number" min="1" max="999" value="${preset.n1 || 12}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">下卦數字</label><input id="ly-n2" type="number" min="1" max="999" value="${preset.n2 || 28}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">動爻數字</label><input id="ly-n3" type="number" min="1" max="999" value="${preset.n3 || 5}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+            </div>
+          `;
+        } else if (method === 'oracle_64') {
+          const all64Options = Object.values(HEXAGRAMS_64)
+            .sort((a, b) => a.seq - b.seq)
+            .map(h => `<option value="${h.seq}" ${(preset.hexSeq || 1) == h.seq ? 'selected' : ''}>第 ${String(h.seq).padStart(2,'0')} 卦 · ${h.uni} ${h.name}</option>`)
+            .join('');
+
+          return `
+            <div class="space-y-2.5 p-3 rounded-xl bg-[#080e1a] border border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold text-cyan-300">選擇或隨機抽取 1～64 卦</label>
+                <button type="button" id="random-64-btn" class="px-2.5 py-1 rounded-lg bg-amber-600/80 hover:bg-amber-500 text-white text-[11px] font-bold">🎲 隨機抽籤</button>
+              </div>
+              <select id="ly-hex-seq" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                ${all64Options}
+              </select>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">指定動爻（選填，預設六爻皆靜）</label>
+                <select id="ly-oracle-mov" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+                  <option value="0">0 · 六爻皆靜（專看本卦卦辭）</option>
+                  <option value="1">1 · 初爻動</option>
+                  <option value="2">2 · 二爻動</option>
+                  <option value="3">3 · 三爻動</option>
+                  <option value="4">4 · 四爻動</option>
+                  <option value="5">5 · 五爻動</option>
+                  <option value="6">6 · 上爻動</option>
+                </select>
+              </div>
+              <div class="pt-1 border-t border-slate-800 flex items-center justify-between gap-2">
+                <span id="shengbei-status" class="text-[11px] text-emerald-300">神明擲筊確認：尚未擲筊 (${shengBeiCount}/3 聖杯)</span>
+                <button type="button" id="throw-jiaobei-btn" class="px-2.5 py-1 rounded-lg bg-emerald-700/70 hover:bg-emerald-600 text-white text-[11px] font-bold">🌙 擲筊請示</button>
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="grid grid-cols-2 gap-2">
+              ${[5, 4, 3, 2, 1, 0].map(idx => `
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">${YAO_NAMES[idx]}</label>
+                  <select data-manual-yao="${idx}" class="manual-yao-sel w-full bg-[#080e1a] border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                    ${[7, 8, 9, 6].map(v => `<option value="${v}" ${currentCoinsValues[idx] === v ? 'selected' : ''}>${VAL_LABELS[v]}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      function tossThreeCoinsOnce() {
+        const arr = new Uint32Array(3);
+        crypto.getRandomValues(arr);
+        let sum = 0;
+        for (let i = 0; i < 3; i++) {
+          sum += (arr[i] % 2 === 0) ? 3 : 2;
+        }
+        return sum;
+      }
+
+      function executeCalculation() {
+        const question = document.getElementById('question-input').value.trim() || '綜合問事與近期決策指引';
+        const { d, t } = getNowStrings();
+
+        if (activeMode === 'liuren') {
+          const params = {
+            question,
+            date: document.getElementById('lr-date')?.value || d,
+            time: document.getElementById('lr-time')?.value || t,
+            liveNumber: document.getElementById('lr-live-num')?.value || '',
+            yueJiangRule: document.getElementById('lr-yj-rule')?.value || 'zhongqi',
+            dayNightRule: document.getElementById('lr-dn-rule')?.value || 'maoyou'
+          };
+          const res = runDaLiuRenEngine(params);
+          renderDaLiuRenUI(res);
+          currentPayload = { params, result: res };
+        } else if (activeMode === 'meihua') {
+          const method = document.getElementById('mh-method')?.value || 'time';
+          const params = {
+            question, method,
+            date: document.getElementById('mh-date')?.value || d,
+            time: document.getElementById('mh-time')?.value || t,
+            ziSplit: document.getElementById('mh-zi')?.value || 'late',
+            num1: document.getElementById('mh-num1')?.value || 18,
+            num2: document.getElementById('mh-num2')?.value || 26,
+            num3: document.getElementById('mh-num3')?.value || 4
+          };
+          const res = runMeiHuaEngine(params);
+          renderMeiHuaUI(res);
+          currentPayload = { params, result: res };
+        } else if (activeMode === 'xiaoliuren') {
+          const method = document.getElementById('xlr-method')?.value || 'lunar_now';
+          let n1 = document.getElementById('xlr-n1')?.value || 3;
+          let n2 = document.getElementById('xlr-n2')?.value || 7;
+          let n3 = document.getElementById('xlr-n3')?.value || 9;
+          if (method === 'random') {
+            const arr = new Uint32Array(3);
+            crypto.getRandomValues(arr);
+            n1 = (arr[0] % 9) + 1;
+            n2 = (arr[1] % 9) + 1;
+            n3 = (arr[2] % 9) + 1;
+          }
+          const params = {
+            question,
+            school: document.getElementById('xlr-school')?.value || '6',
+            category: document.getElementById('xlr-category')?.value || 'career',
+            method,
+            date: d, time: t,
+            lunarMonth: document.getElementById('xlr-lm')?.value,
+            lunarDay: document.getElementById('xlr-ld')?.value,
+            hourNum: document.getElementById('xlr-hn')?.value,
+            num1: n1, num2: n2, num3: n3
+          };
+          const res = runXiaoLiuRenEngine(params);
+          renderXiaoLiuRenUI(res);
+          currentPayload = { params, result: res };
+        } else {
+          const method = document.getElementById('ly-method')?.value || 'coins';
+          const params = {
+            question,
+            method,
+            date: document.getElementById('ly-date')?.value || d,
+            time: document.getElementById('ly-time')?.value || t,
+            sixValues: [...currentCoinsValues],
+            n1: document.getElementById('ly-n1')?.value || 12,
+            n2: document.getElementById('ly-n2')?.value || 28,
+            n3: document.getElementById('ly-n3')?.value || 5,
+            hexSeq: document.getElementById('ly-hex-seq')?.value || 1,
+            oracleMovingLine: document.getElementById('ly-oracle-mov')?.value || '0'
+          };
+          const res = runLiuYaoEngine(params);
+          renderLiuYaoUI(res);
+          currentPayload = { params, result: res };
+        }
+      }
+
+      function switchMode(mode, presetParams = null) {
+        activeMode = mode;
+        const area = document.getElementById('dynamic-params-area');
+
+        document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+          if (btn.dataset.mode === mode) {
+            btn.className = 'mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-cyan-600 text-white shadow-lg shadow-cyan-600/25 transition flex items-center gap-2';
+          } else {
+            btn.className = 'mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-2';
+          }
+        });
+
+        const MODE_TEXTS = {
+          liuren: {
+            lTitle: '1. 大六壬起課參數與口徑鎖定',
+            lBadge: '九宗門確定性引擎',
+            constraint: '先鎖定占時、月將過宮口徑與貴人晝夜分界，交由確定性引擎排布天地盤、四課、十二天將與九宗門三傳，並生成完整白話解析。',
+            runBtn: '⚡ 執行大六壬確定性起課',
+            saveBtn: '💾 儲存此六壬課至我的排盤',
+            rTitle: '2. 大六壬確定性排盤結果與白話斷語'
+          },
+          meihua: {
+            lTitle: '1. 梅花易數起卦參數與口徑鎖定',
+            lBadge: '64卦體用生克引擎',
+            constraint: '先鎖定起卦法門與子時換日口徑，由確定性引擎計算先天八卦數（乾1兌2離3震4巽5坎6艮7坤8）、動爻與本互變三卦，嚴格依無動爻為體、有動爻為用判定五行生克。',
+            runBtn: '⚡ 執行梅花易數起卦',
+            saveBtn: '💾 儲存此梅花卦至我的排盤',
+            rTitle: '2. 梅花易數確定性卦象與白話故事線'
+          },
+          xiaoliuren: {
+            lTitle: '1. 小六壬起課參數與流派口徑',
+            lBadge: '掌訣三傳確定性引擎',
+            constraint: '支持傳統六宮版（大安至空亡）與道家九宮版（加入病符、桃花、天德），嚴格依「月上起日、日上起時」掌上指節定位初傳、中傳、末傳，並結合經典詩訣與問事類別給出務實解析。',
+            runBtn: '⚡ 執行小六壬掌訣起課',
+            saveBtn: '💾 儲存此小六壬課至我的排盤',
+            rTitle: '2. 小六壬確定性掌訣與三傳解析結果'
+          },
+          liuyao: {
+            lTitle: '1. 六十四卦 / 六爻納甲裝卦參數',
+            lBadge: '京房八宮＋朱熹變爻引擎',
+            constraint: '支持三錢搖卦、數字報數、1~64卦求籤與手工指定六爻，自動裝配京房八宮世應、伏神、納甲干支、六親、六神與日辰旬空，並嚴格依朱熹《易學啟蒙》變爻法則鎖定核心斷卦經文。',
+            runBtn: '⚡ 執行六爻納甲裝卦',
+            saveBtn: '💾 儲存此六爻卦至我的排盤',
+            rTitle: '2. 六十四卦 / 六爻納甲確定性排盤結果'
+          }
+        };
+
+        const t = MODE_TEXTS[mode];
+        document.getElementById('left-title').textContent = t.lTitle;
+        document.getElementById('left-badge').textContent = t.lBadge;
+        document.getElementById('constraint-text').textContent = t.constraint;
+        document.getElementById('run-btn-text').textContent = t.runBtn;
+        document.getElementById('save-btn-text').textContent = t.saveBtn;
+        document.getElementById('right-title').textContent = t.rTitle;
+
+        if (mode === 'liuren') {
+          area.innerHTML = renderLiurenParams(presetParams || {});
+          bindLiurenDynamicEvents();
+        } else if (mode === 'meihua') {
+          area.innerHTML = renderMeiHuaParams(presetParams || {});
+          bindMeiHuaDynamicEvents();
+        } else if (mode === 'xiaoliuren') {
+          area.innerHTML = renderXiaoLiuRenParams(presetParams || {});
+          bindXiaoLiuRenDynamicEvents();
+        } else {
+          area.innerHTML = renderLiuYaoParams(presetParams || {});
+          bindLiuYaoDynamicEvents();
+        }
+
+        executeCalculation();
+      }
+
+      function bindLiurenDynamicEvents() {
+        document.getElementById('now-time-btn')?.addEventListener('click', () => {
+          const { d, t } = getNowStrings();
+          document.getElementById('lr-date').value = d;
+          document.getElementById('lr-time').value = t;
+          document.getElementById('lr-live-num').value = '';
+          executeCalculation();
+          showToast('⏱️ 已同步目前即時時間起課');
+        });
+        document.querySelectorAll('#dynamic-params-area input, #dynamic-params-area select').forEach(el => {
+          el.addEventListener('change', executeCalculation);
+        });
+      }
+
+      function bindMeiHuaDynamicEvents() {
+        const methodSel = document.getElementById('mh-method');
+        methodSel?.addEventListener('change', () => {
+          document.getElementById('mh-sub-inputs').innerHTML = getMeiHuaSubInputsHtml(methodSel.value);
+          bindMeiHuaSubEvents();
+          executeCalculation();
+        });
+        bindMeiHuaSubEvents();
+      }
+
+      function bindMeiHuaSubEvents() {
+        document.getElementById('mh-now-btn')?.addEventListener('click', () => {
+          const { d, t } = getNowStrings();
+          document.getElementById('mh-date').value = d;
+          document.getElementById('mh-time').value = t;
+          executeCalculation();
+          showToast('⏱️ 已同步目前時間起卦');
+        });
+        document.getElementById('mh-random-trigger')?.addEventListener('click', () => {
+          executeCalculation();
+          showToast('🎲 誠心感應起卦完成！');
+        });
+        document.querySelectorAll('#mh-sub-inputs input, #mh-sub-inputs select').forEach(el => {
+          el.addEventListener('change', executeCalculation);
+        });
+      }
+
+      function bindXiaoLiuRenDynamicEvents() {
+        const { d, t } = getNowStrings();
+        const calNow = getCalendricalData(d, t);
+        const methodSel = document.getElementById('xlr-method');
+
+        document.getElementById('xlr-school')?.addEventListener('change', executeCalculation);
+        document.getElementById('xlr-category')?.addEventListener('change', executeCalculation);
+
+        methodSel?.addEventListener('change', () => {
+          document.getElementById('xlr-sub-inputs').innerHTML = getXlrSubInputsHtml(methodSel.value, {}, calNow);
+          bindXlrSubEvents();
+          executeCalculation();
+        });
+        bindXlrSubEvents();
+      }
+
+      function bindXlrSubEvents() {
+        document.getElementById('xlr-sync-now')?.addEventListener('click', () => {
+          const { d, t } = getNowStrings();
+          const calNow = getCalendricalData(d, t);
+          document.getElementById('xlr-lm').value = calNow.lunarMonth;
+          document.getElementById('xlr-ld').value = calNow.lunarDay;
+          document.getElementById('xlr-hn').value = calNow.hourIdx + 1;
+          executeCalculation();
+          showToast('⏱️ 已同步當前農曆月日時起課');
+        });
+        document.getElementById('xlr-random-btn')?.addEventListener('click', () => {
+          executeCalculation();
+          showToast('🖐️ 已隨機抽取三數並完成小六壬推演！');
+        });
+        document.querySelectorAll('#xlr-sub-inputs input, #xlr-sub-inputs select').forEach(el => {
+          el.addEventListener('change', executeCalculation);
+        });
+      }
+
+      function bindLiuYaoDynamicEvents() {
+        const methodSel = document.getElementById('ly-method');
+        document.getElementById('ly-date')?.addEventListener('change', executeCalculation);
+        document.getElementById('ly-time')?.addEventListener('change', executeCalculation);
+
+        methodSel?.addEventListener('change', () => {
+          document.getElementById('ly-sub-inputs').innerHTML = getLiuYaoSubInputsHtml(methodSel.value);
+          bindLiuYaoSubEvents();
+          executeCalculation();
+        });
+        bindLiuYaoSubEvents();
+      }
+
+      function bindLiuYaoSubEvents() {
+        document.getElementById('toss-one-coin-btn')?.addEventListener('click', () => {
+          if (coinTossStep >= 6) coinTossStep = 0;
+          currentCoinsValues[coinTossStep] = tossThreeCoinsOnce();
+          coinTossStep++;
+          document.getElementById('ly-sub-inputs').innerHTML = getLiuYaoSubInputsHtml('coins');
+          const lbl = document.getElementById('coin-step-label');
+          if (lbl) lbl.textContent = `已完成 ${coinTossStep} / 6 爻`;
+          bindLiuYaoSubEvents();
+          executeCalculation();
+          showToast(`🪙 已完成第 ${coinTossStep} 爻擲錢！`);
+        });
+
+        document.getElementById('toss-all-coins-btn')?.addEventListener('click', () => {
+          currentCoinsValues = Array.from({ length: 6 }, () => tossThreeCoinsOnce());
+          coinTossStep = 6;
+          document.getElementById('ly-sub-inputs').innerHTML = getLiuYaoSubInputsHtml('coins');
+          bindLiuYaoSubEvents();
+          executeCalculation();
+          showToast('⚡ 已完成三錢六爻搖卦並自動裝卦！');
+        });
+
+        document.getElementById('random-64-btn')?.addEventListener('click', () => {
+          const arr = new Uint32Array(2);
+          crypto.getRandomValues(arr);
+          const randSeq = (arr[0] % 64) + 1;
+          const randMov = arr[1] % 7;
+          document.getElementById('ly-hex-seq').value = randSeq;
+          document.getElementById('ly-oracle-mov').value = randMov;
+          shengBeiCount = 0;
+          executeCalculation();
+          showToast(`🎲 已抽得第 ${randSeq} 卦！`);
+        });
+
+        document.getElementById('throw-jiaobei-btn')?.addEventListener('click', () => {
+          const arr = new Uint32Array(1);
+          crypto.getRandomValues(arr);
+          const r = arr[0] % 4;
+          const statusEl = document.getElementById('shengbei-status');
+          if (r <= 1) {
+            shengBeiCount++;
+            if (shengBeiCount >= 3) {
+              statusEl.textContent = `🎉 連得三聖杯（3/3）！神明已准允此卦象！`;
+              showToast('🎉 連得三聖杯！卦象已獲神明確認！');
+            } else {
+              statusEl.textContent = `🌙 擲出【聖杯】！目前累積 ${shengBeiCount} / 3 聖杯`;
+              showToast(`🌙 擲出聖杯（${shengBeiCount}/3）`);
+            }
+          } else if (r === 2) {
+            shengBeiCount = 0;
+            statusEl.textContent = `😊 擲出【笑杯】（神明微笑未定，歸零 0/3）`;
+            showToast('😊 擲出笑杯，請重新專心請示');
+          } else {
+            shengBeiCount = 0;
+            statusEl.textContent = `🌑 擲出【陰杯】（神明指示暫非此卦，歸零 0/3）`;
+            showToast('🌑 擲出陰杯，建議重新抽籤');
+          }
+        });
+
+        document.querySelectorAll('.manual-yao-sel').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const idx = parseInt(sel.dataset.manualYao, 10);
+            currentCoinsValues[idx] = parseInt(sel.value, 10);
+            executeCalculation();
+          });
+        });
+
+        document.querySelectorAll('#ly-sub-inputs input, #ly-sub-inputs select').forEach(el => {
+          if (!el.classList.contains('manual-yao-sel')) {
+            el.addEventListener('change', executeCalculation);
+          }
+        });
+      }
+
+      // -------------------- Toast 與剪貼簿工具 --------------------
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        document.getElementById('toast-msg').textContent = msg;
+        box.classList.remove('opacity-0', 'translate-y-2');
+        box.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.remove('opacity-100', 'translate-y-0');
+          box.classList.add('opacity-0', 'translate-y-2');
+        }, 2600);
+      }
+
+      function copyText(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('複製失敗，請手動選取');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // -------------------- 組裝結構化文字供複製問 AI --------------------
+      function buildCleanFormattedOracleText() {
+        executeCalculation();
+        const p = currentPayload;
+        const q = p.params?.question || '綜合問事指引';
+
+        if (activeMode === 'liuren') {
+          const r = p.result;
+          const scText = r.sanChuan.map(s =>
+            `  - ${s.stage}：${s.dunGan}${s.branch}（${s.wx}）｜六親：${s.sixRelative}｜天將：${s.jiang.name}（${s.jiang.nature}）${s.isKong ? ' [旬空]' : ''}${s.isYiMa ? ' [驛馬]' : ''}`
+          ).join('\n');
+          const skText = r.siKe.map(k =>
+            `  - ${k.label}：天盤${k.dunGan}${k.top} 臨 地盤${k.bottom}（天將：${k.jiang.name}，生克：${k.action}）`
+          ).join('\n');
+          return [
+            `【大六壬專業排盤占卜結果｜請依此結構化課盤為我深度解讀】`,
+            `■ 所問事項：${q}`,
+            `■ 起課時間：${r.datetime}（農曆 ${r.lunar}）`,
+            `■ 四柱干支：${r.fourPillars}`,
+            `■ 月將與貴人：${r.yueJiang}｜${r.dayNightStatus}`,
+            `■ 課體格局：${r.keTi}`,
+            `■ 核心神煞：旬空【${r.shenSha.kongWang}】｜驛馬【${r.shenSha.yiMa}】｜桃花【${r.shenSha.taoHua}】｜日祿【${r.shenSha.riLu}】｜日德【${r.shenSha.riDe}】`,
+            ``,
+            `【三傳發用（起因 → 過程 → 結果）】`,
+            scText,
+            ``,
+            `【四課結構（第一課至第四課）】`,
+            skText,
+            ``,
+            `【解讀指令】`,
+            `請嚴格根據上述已排定的大六壬四課三傳、十二天將、六親生克與旬空驛馬，針對「${q}」為我進行白話深入剖析，包含：1.目前局勢與對方心態 2.事情演變與關鍵轉折 3.最終吉凶結論、應期方位與具體行動建議。`
+          ].join('\n');
+        }
+
+        if (activeMode === 'meihua') {
+          const r = p.result;
+          const movingYaoTxt = r.ben.info.yao[r.movingLine - 1];
+          return [
+            `【梅花易數專業排盤占卜結果｜請依此卦象結構為我深度解讀】`,
+            `■ 所問事項：${q}`,
+            `■ 起卦方式：${r.methodSummary}`,
+            `■ 本卦（現狀）：第${r.ben.info.seq}卦【${r.ben.info.name}】${r.ben.info.uni}（上${r.ben.upper.name}${r.ben.upper.wx} / 下${r.ben.lower.name}${r.ben.lower.wx}）`,
+            `■ 互卦（過程）：第${r.hu.info.seq}卦【${r.hu.info.name}】${r.hu.info.uni}（上${r.hu.upper.name}${r.hu.upper.wx} / 下${r.hu.lower.name}${r.hu.lower.wx}）`,
+            `■ 變卦（結果）：第${r.bian.info.seq}卦【${r.bian.info.name}】${r.bian.info.uni}（上${r.bian.upper.name}${r.bian.upper.wx} / 下${r.bian.lower.name}${r.bian.lower.wx}）`,
+            `■ 動爻位置：${r.movingLineName}發動`,
+            `■ 體用關係：【體卦（自己）】${r.tiTrigram.name}（${r.tiTrigram.wx}） vs 【用卦（事體）】${r.yongTrigram.name}（${r.yongTrigram.wx}）`,
+            `■ 生克定性：${r.verdict.title}`,
+            `■ 月令旺衰：${r.seasonStrength}`,
+            `■ 原典經文：`,
+            `  - 本卦辭：${r.ben.info.guaci}`,
+            `  - 動爻辭：${movingYaoTxt}`,
+            `  - 變卦辭：${r.bian.info.guaci}`,
+            ``,
+            `【解讀指令】`,
+            `請嚴格根據上述梅花易數「體用生克、月令旺衰、本互變三卦演變與動爻爻辭」，針對「${q}」為我進行白話深度解讀，給出務實的判斷與行動建議。`
+          ].join('\n');
+        }
+
+        if (activeMode === 'xiaoliuren') {
+          const r = p.result;
+          return [
+            `【小六壬掌訣專業占卜結果｜請依此三傳落宮為我深度解讀】`,
+            `■ 所問事項：${q}`,
+            `■ 流派口徑：${r.school}`,
+            `■ 起課依據：${r.sourceDesc}`,
+            `■ 三傳落宮：初傳（起因）【${r.chu.name}（${r.chu.wx}·${r.chu.shen}）】 → 中傳（過程）【${r.zhong.name}（${r.zhong.wx}·${r.zhong.shen}）】 → 末傳（結果）【${r.mo.name}（${r.mo.wx}·${r.mo.shen}）】`,
+            `■ 末傳定性：${r.mo.nature}｜吉利方位：${r.mo.dir}｜主數：${r.mo.nums}`,
+            `■ 末傳詩訣：「${r.mo.poem}」`,
+            ``,
+            `【解讀指令】`,
+            `請嚴格根據上述小六壬三傳流轉（${r.chu.name} → ${r.zhong.name} → ${r.mo.name}）與五行生克，針對「${q}」為我剖析事情發展脈絡、有利契機與注意事項。`
+          ].join('\n');
+        }
+
+        const r = p.result;
+        const yaoLinesText = [...r.rows].reverse().map(y =>
+          `  - ${y.yaoLabel}｜${y.spirit}｜${y.fuShen ? '伏:' + y.fuShen + '｜' : ''}${y.benRel} ${y.benGZ}(${y.benWx})｜${y.shiYing ? '[' + y.shiYing + '爻]' : '     '}｜${y.isYang ? '陽爻' : '陰爻'}${y.isMoving ? '【動爻 ' + y.moveMark + ' → 變 ' + y.bianRel + ' ' + y.bianGZ + '(' + y.bianWx + ')】' : ''}`
+        ).join('\n');
+        return [
+          `【周易六十四卦 / 六爻納甲專業裝卦結果｜請依此卦盤為我深度解讀】`,
+          `■ 所問事項：${q}`,
+          `■ 起卦四柱：${r.fourPillars}（日辰旬空：${r.kongWang}）`,
+          `■ 八宮歸屬：${r.baGong.gongName}（${r.baGong.gongWx}）· ${r.baGong.rank}`,
+          `■ 本卦（現狀）：第${r.benHex.seq}卦【${r.benHex.name}】（卦辭：${r.benHex.guaci}）`,
+          `■ 變卦（趨勢）：第${r.bianHex.seq}卦【${r.bianHex.name}】（卦辭：${r.bianHex.guaci}）`,
+          `■ 斷卦法則：${r.zhuXiRuleTitle}`,
+          `■ 核心焦點經文：\n${r.focusTexts.map(t => '  ' + t).join('\n')}`,
+          ``,
+          `【六爻納甲裝卦表（自上爻至初爻）】`,
+          yaoLinesText,
+          ``,
+          `【解讀指令】`,
+          `請嚴格根據上述京房八宮納甲（世應、六親、六神、日辰旺衰與旬空）及朱熹變爻法則，針對「${q}」為我進行專業且白話的深度解析與行動建議。`
+        ].join('\n');
+      }
+
+      function bindBottomCopyButtons() {
+        document.querySelectorAll('.bottom-copy-oracle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            copyText(buildCleanFormattedOracleText(), '✅ 已複製完整占卜內容，可直接貼上問 AI！');
+          });
+        });
+      }
+
+      // -------------------- LocalStorage 統一存盤回看系統 --------------------
+      const SAVED_KEY = 'oracle_saved_records_v3';
+
+      function getSavedRecords() {
+        try {
+          const raw = localStorage.getItem(SAVED_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function setSavedRecords(list) {
+        try {
+          localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+          document.getElementById('saved-count-badge').textContent = list.length;
+        } catch (e) {
+          showToast('儲存失敗：瀏覽器空間不足');
+        }
+      }
+
+      const MODE_BADGE_INFO = {
+        liuren: { label: '大六壬', cls: 'bg-cyan-950 text-cyan-300 border-cyan-700/60' },
+        meihua: { label: '梅花易數', cls: 'bg-amber-950 text-amber-300 border-amber-700/60' },
+        xiaoliuren: { label: '小六壬', cls: 'bg-emerald-950 text-emerald-300 border-emerald-700/60' },
+        liuyao: { label: '六爻納甲', cls: 'bg-purple-950 text-purple-300 border-purple-700/60' }
+      };
+
+      function renderSavedModalList() {
+        const list = getSavedRecords();
+        document.getElementById('saved-count-badge').textContent = list.length;
+        const container = document.getElementById('saved-list-container');
+
+        if (list.length === 0) {
+          container.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">目前尚無存盤紀錄。排盤後點擊左側「💾 儲存此課/卦至我的排盤」即可永久保存。</div>`;
+          return;
+        }
+
+        container.innerHTML = list.map(rec => {
+          const b = MODE_BADGE_INFO[rec.mode] || MODE_BADGE_INFO.liuren;
+          return `
+            <div class="ide-card rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-cyan-600/60 transition">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${b.cls}">${b.label}</span>
+                  <span class="text-xs font-bold text-white">${escapeHtml(rec.summaryTitle)}</span>
+                </div>
+                <div class="text-xs text-slate-300">問事：${escapeHtml(rec.question)}</div>
+                <div class="text-[11px] font-mono-code text-slate-500">存盤時間：${rec.savedAt}</div>
+              </div>
+              <div class="flex items-center gap-2 self-end sm:self-center">
+                <button type="button" data-restore-id="${rec.id}" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition">載入回看</button>
+                <button type="button" data-del-id="${rec.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900 text-slate-300 hover:text-rose-200 text-xs font-semibold transition">刪除</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-restore-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = getSavedRecords().find(r => r.id === btn.dataset.restoreId);
+            if (!target) return;
+            document.getElementById('question-input').value = target.question;
+            switchMode(target.mode, target.params);
+            document.getElementById('saved-modal').classList.add('hidden');
+            document.getElementById('saved-modal').classList.remove('flex');
+            showToast(`📂 已還原紀錄：${target.summaryTitle}`);
+          });
+        });
+
+        container.querySelectorAll('[data-del-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const updated = getSavedRecords().filter(r => r.id !== btn.dataset.delId);
+            setSavedRecords(updated);
+            renderSavedModalList();
+            showToast('🗑️ 已刪除該筆存盤紀錄');
+          });
+        });
+      }
+
+      // -------------------- 綁定全局導覽與按鈕事件 --------------------
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+      });
+
+      document.querySelectorAll('.topic-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('question-input').value = btn.dataset.topic;
+          const xlrCat = document.getElementById('xlr-category');
+          if (xlrCat && btn.dataset.cat) {
+            xlrCat.value = btn.dataset.cat;
+          }
+          executeCalculation();
+        });
+      });
+
+      document.getElementById('run-engine-btn').addEventListener('click', () => {
+        executeCalculation();
+        showToast('⚡ 確定性排盤計算完成');
+      });
+
+      document.getElementById('save-record-btn').addEventListener('click', () => {
+        executeCalculation();
+        const list = getSavedRecords();
+        const { d, t } = getNowStrings();
+        let summaryTitle = '';
+
+        if (activeMode === 'liuren') {
+          summaryTitle = `${currentPayload.result.fourPillars.split(' ')[2]} · ${currentPayload.result.keTi.split('（')[0]}（${currentPayload.result.sanChuan.map(s => s.branch).join('→')}）`;
+        } else if (activeMode === 'meihua') {
+          summaryTitle = `${currentPayload.result.ben.info.name} 變 ${currentPayload.result.bian.info.name}（${currentPayload.result.verdict.title.split('·')[0].trim()}）`;
+        } else if (activeMode === 'xiaoliuren') {
+          summaryTitle = `${currentPayload.result.chu.name} → ${currentPayload.result.zhong.name} → ${currentPayload.result.mo.name}（${currentPayload.result.mo.nature}）`;
+        } else {
+          const r = currentPayload.result;
+          summaryTitle = `${r.benHex.name}${r.hasMoving ? ' 之 ' + r.bianHex.name : '（六爻皆靜）'} · ${r.baGong.gongName}`;
+        }
+
+        list.unshift({
+          id: 'rec_' + Date.now(),
+          mode: activeMode,
+          question: currentPayload.params.question,
+          params: currentPayload.params,
+          summaryTitle,
+          savedAt: `${d} ${t}`
+        });
+        setSavedRecords(list);
+        showToast('💾 已儲存至「我的問事存盤紀錄」！');
+      });
+
+      // 存盤彈窗開關
+      const savedModal = document.getElementById('saved-modal');
+      document.getElementById('open-saved-btn').addEventListener('click', () => {
+        renderSavedModalList();
+        savedModal.classList.remove('hidden');
+        savedModal.classList.add('flex');
+      });
+      document.getElementById('close-saved-btn').addEventListener('click', () => {
+        savedModal.classList.add('hidden');
+        savedModal.classList.remove('flex');
+      });
+      document.getElementById('clear-all-saved-btn').addEventListener('click', () => {
+        setSavedRecords([]);
+        renderSavedModalList();
+        showToast('已清空所有問事存盤紀錄');
+      });
+
+      // 初始化存盤計數並啟動預設大六壬引擎
+      document.getElementById('saved-count-badge').textContent = getSavedRecords().length;
+      switchMode('liuren');
+    });
+  </script>
+  <script src="./assets/illustrations.js"></script>
+  <script src="./assets/site-common.js"></script>
+</body>
+</html>

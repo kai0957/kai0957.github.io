@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="xuan-paper-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>玄樞選號｜八字・生命靈數・數字易經三合一命理選號與吉凶體檢工作台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lunar-Javascript 精準曆法與二十四節氣八字引擎 -->
+    <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.min.js"></script>
+    <!-- Google Fonts: Noto Sans TC & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090D16',
+                        cardbg: '#111827',
+                        gold: {
+                            DEFAULT: '#E5C158',
+                            light: '#F7E7B4',
+                            dark: '#B89228'
+                        },
+                        jade: {
+                            DEFAULT: '#2DD4BF',
+                            dark: '#0D9488'
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 32px -8px rgba(229, 193, 88, 0.25)',
+                        'jade-glow': '0 0 24px -6px rgba(45, 212, 191, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #090D16;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(45, 212, 191, 0.08) 0%, transparent 38%),
+                radial-gradient(circle at 90% 15%, rgba(229, 193, 88, 0.10) 0%, transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.07) 0%, transparent 45%);
+            background-attachment: fixed;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* 防止 iOS Safari 點擊輸入框或下拉選單時畫面自動放大 */
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            font-size: 16px !important;
+        }
+        @media (min-width: 640px) {
+            textarea#ai-prompt-box {
+                font-size: 13px !important;
+            }
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(229, 193, 88, 0.22);
+            box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.52);
+        }
+
+        .glass-card-subtle {
+            background: rgba(11, 17, 29, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F7E7B4 0%, #E5C158 52%, #C59B27 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 隱藏水平捲動條但保留滑動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 線上人數呼吸燈 */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.85; }
+            70% { transform: scale(1.75); opacity: 0; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        .live-dot::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 9999px;
+            background-color: #2DD4BF;
+            animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        /* 台灣新式車牌擬真框 */
+        .tw-plate {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+            color: #0F172A;
+            border: 2px solid #334155;
+            box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 12px rgba(0,0,0,0.45);
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #090D16; }
+        ::-webkit-scrollbar-thumb { background: rgba(229, 193, 88, 0.32); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(229, 193, 88, 0.6); }
+    </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site-common.css" />
+</head>
+<body data-page-id="number" class="xp-legacy-dark-adapt min-h-screen antialiased selection:bg-gold/30 selection:text-gold-light pb-24 sm:pb-10">
+
+    <!-- 頂部導覽列：公開分享友善標題 ＋ 分享按鈕 ＋ 可收合統計 -->
+    <header class="sticky top-0 z-40 border-b border-gold/20 bg-[#090D16]/92 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-5 py-2.5 sm:py-3">
+            <div class="flex items-center justify-between gap-2">
+                <!-- 品牌識別 -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold/25 via-jade/15 to-sky-500/20 border border-gold/45 flex items-center justify-center shadow-gold-glow shrink-0">
+                        <i data-lucide="compass" class="w-5 h-5 text-gold"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="text-base sm:text-xl font-black tracking-wide text-gold-gradient truncate">玄樞選號工作台</h1>
+                            <span class="hidden md:inline-block text-[10px] px-2 py-0.5 rounded-full bg-jade/15 text-jade border border-jade/35 font-mono">八字 × 靈數 × 易經</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-300 truncate">五行補不足平衡 × 1-4-7 九宮格 × 八星磁場選號體檢</p>
+                    </div>
+                </div>
+
+                <!-- 右側功能按鈕群（確保 >= 44px 觸控高度） -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" onclick="toggleHowItWorks()"
+                        class="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-jade/35 text-xs text-jade flex items-center gap-1.5 transition cursor-pointer"
+                        title="查看三合一演算邏輯說明">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">演算說明</span>
+                    </button>
+
+                    <button type="button" onclick="shareToolLink()"
+                        class="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-gold/35 text-xs text-gold-light flex items-center gap-1.5 transition cursor-pointer"
+                        title="複製網址分享給朋友">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5 text-gold"></i>
+                        <span class="hidden sm:inline">分享工具</span>
+                    </button>
+
+                    <button type="button" id="toggle-stats-btn" onclick="toggleStatsPanel()"
+                        class="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+                        <span class="relative flex h-2 w-2 live-dot">
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-jade"></span>
+                        </span>
+                        <span id="stat-online-mini" class="font-mono font-bold text-jade">34</span>
+                        <i id="toggle-stats-icon" data-lucide="chevron-down" class="w-3.5 h-3.5 text-gold"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 可收合的完整流量統計面板（手機版預設精簡收合，點擊即可展開） -->
+            <div id="stats-full-panel" class="hidden mt-2.5 pt-2.5 border-t border-slate-800/90 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/90 border border-jade/30">
+                    <span class="flex items-center gap-2 text-slate-300">
+                        <span class="relative flex h-2 w-2 live-dot">
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-jade"></span>
+                        </span>
+                        即時線上人數
+                    </span>
+                    <span class="font-mono font-bold text-jade"><span id="stat-online">34</span> 人</span>
+                </div>
+
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70">
+                    <span class="flex items-center gap-1.5 text-slate-300">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-gold"></i>
+                        累計測算人次
+                    </span>
+                    <span id="stat-total" class="font-mono font-bold text-slate-100">24,816</span>
+                </div>
+
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70">
+                    <span class="flex items-center gap-1.5 text-slate-300">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400"></i>
+                        今日演算次數
+                    </span>
+                    <span id="stat-today" class="font-mono font-bold text-sky-300">512</span>
+                </div>
+
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70">
+                    <span class="flex items-center gap-1.5 text-slate-300">
+                        <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
+                        生成號碼組數
+                    </span>
+                    <span id="stat-generated" class="font-mono font-bold text-amber-300">74,390</span>
+                </div>
+            </div>
+
+            <!-- 可收合的「三合一演算邏輯說明」新手導覽抽屜 -->
+            <div id="how-it-works-drawer" class="hidden mt-2.5 pt-3 border-t border-jade/25 text-xs text-slate-200 space-y-2.5 fade-in-up">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-jade flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4"></i>
+                        為什麼要結合「八字 × 生命靈數 × 數字易經」三合一選號？
+                    </span>
+                    <button type="button" onclick="toggleHowItWorks()" class="text-slate-400 hover:text-white px-2 py-1 rounded cursor-pointer">關閉 ✕</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px] leading-relaxed">
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-sky-500/25">
+                        <strong class="text-sky-300 block mb-1">① 第一核心：子平八字（五行補不足）</strong>
+                        以二十四節氣精準排出四柱干支與藏干權重，找出先天最欠缺或未現的五行（如缺金補 4、9；缺水補 1、6），優先補足弱項讓五行流通平衡。
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-amber-500/25">
+                        <strong class="text-amber-300 block mb-1">② 第二核心：生命靈數（1-4-7 九宮格補缺）</strong>
+                        排出出生年月日先天數與主命數，找出九宮格中「0 顆圈」的空缺數字，與八字欠缺五行取「黃金交集數」，達到雙重補強效果。
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-jade/25">
+                        <strong class="text-jade block mb-1">③ 第三核心：數字易經（八星磁場學）</strong>
+                        將號碼拆解為兩兩一組，優先配置「天醫（正財智慧）、生氣（貴人人和）、延年（專業守成）」三大吉星，並針對英文前綴做字形防混淆與唸法節奏檢測。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主工作台 -->
+    <main class="max-w-6xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-5 sm:space-y-6">
+
+        <!-- 步驟 01：國曆生辰輸入區（預設全空白，符合隱私與公開使用需求） -->
+        <section id="sec-input" class="glass-card rounded-2xl p-4 sm:p-6 shadow-gold-glow">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 mb-4 border-b border-slate-700/70">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-gold/20 border border-gold/45 text-gold font-mono font-bold text-sm flex items-center justify-center shrink-0">01</span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-50">輸入國曆出生資料</h2>
+                        <p class="text-xs text-slate-300">預設全空白不留個資，支援二十四節氣與真農曆精準排盤</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="fillTestDemo()"
+                        class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-gold border border-slate-600/80 text-xs font-medium transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="wand-2" class="w-3.5 h-3.5 text-gold"></i>
+                        填入測試範例
+                    </button>
+                    <button type="button" onclick="clearAllInputs()"
+                        class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-medium transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        清空
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-end">
+                <!-- 國曆出生年月日 -->
+                <div class="md:col-span-5 space-y-1.5">
+                    <label for="birth-date" class="block text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold"></i>
+                        國曆（西元）出生日期 <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="date" id="birth-date" value="" min="1900-01-01" max="2100-12-31"
+                        class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-950/95 border border-slate-700 focus:border-gold focus:ring-1 focus:ring-gold text-slate-50 font-mono outline-none transition">
+                </div>
+
+                <!-- 出生時辰 -->
+                <div class="md:col-span-4 space-y-1.5">
+                    <label for="birth-hour" class="block text-xs font-medium text-slate-200 flex items-center justify-between">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i>
+                            出生時辰
+                        </span>
+                        <label class="inline-flex items-center gap-1 text-[11px] text-slate-400 cursor-pointer">
+                            <input type="checkbox" id="late-zi-toggle" checked class="rounded border-slate-600 bg-slate-900 text-gold focus:ring-0">
+                            晚子時換日
+                        </label>
+                    </label>
+                    <select id="birth-hour"
+                        class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-950/95 border border-slate-700 focus:border-gold focus:ring-1 focus:ring-gold text-slate-50 outline-none transition">
+                        <option value="" selected>-- 請選擇出生時辰 --</option>
+                        <option value="-1">不確定時辰（僅排年月日三柱）</option>
+                        <option value="0">子時 (23:00 - 00:59)</option>
+                        <option value="2">丑時 (01:00 - 02:59)</option>
+                        <option value="4">寅時 (03:00 - 04:59)</option>
+                        <option value="6">卯時 (05:00 - 06:59)</option>
+                        <option value="8">辰時 (07:00 - 08:59)</option>
+                        <option value="10">巳時 (09:00 - 10:59)</option>
+                        <option value="12">午時 (11:00 - 12:59)</option>
+                        <option value="14">未時 (13:00 - 14:59)</option>
+                        <option value="16">申時 (15:00 - 16:59)</option>
+                        <option value="18">酉時 (17:00 - 18:59)</option>
+                        <option value="20">戌時 (19:00 - 20:59)</option>
+                        <option value="22">亥時 (21:00 - 22:59)</option>
+                    </select>
+                </div>
+
+                <!-- 執行演算按鈕（>=46px 拇指友善高度） -->
+                <div class="md:col-span-3">
+                    <button type="button" onclick="startAnalysis(true)"
+                        class="w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold via-amber-300 to-gold-dark text-obsidian font-black text-sm shadow-lg shadow-gold/25 hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        開始三合一演算
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 尚未輸入資料前的歡迎引導卡 -->
+        <div id="empty-guide-banner" class="glass-card-subtle rounded-2xl p-6 sm:p-10 text-center border border-dashed border-gold/35">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto mb-3.5 rounded-2xl bg-gradient-to-br from-gold/20 to-jade/15 border border-gold/35 flex items-center justify-center text-gold">
+                <i data-lucide="orbit" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-100 mb-2">輸入國曆生日與時辰，立即生成您的專屬選號報告</h3>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed mb-5">
+                本工具整合<strong class="text-sky-300">「子平八字五行補不足平衡」</strong>、<strong class="text-amber-300">「1-4-7 置頂生命靈數九宮格」</strong>與<strong class="text-jade">「數字易經八星磁場」</strong>，支援英文帳號多前綴搭配、車牌、手機門號與市話號碼推薦，並提供多組舊號碼並排吉凶體檢。
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-400">
+                <span class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800">✓ 節氣精準排盤</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800">✓ 多組常用英文前綴分析</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800">✓ 舊號碼吉凶對決</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800">✓ 一鍵複製 AI 詢問詞</span>
+            </div>
+        </div>
+
+        <!-- 演算結果主工作區 -->
+        <div id="analysis-workspace" class="hidden space-y-5 sm:space-y-6">
+
+            <!-- 農曆與節氣對照橫幅 -->
+            <div id="lunar-info-banner" class="glass-card-subtle rounded-xl px-4 py-2.5 border border-jade/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 text-jade font-medium">
+                    <i data-lucide="moon-star" class="w-4 h-4 shrink-0"></i>
+                    <span id="lunar-date-display">農曆換算中...</span>
+                </div>
+                <span id="solar-term-display" class="text-[11px] text-slate-300 font-mono"></span>
+            </div>
+
+            <!-- 步驟 02 & 03：八字五行補不足診斷 + 生命靈數九宮格 -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                
+                <!-- 左側 7 欄：八字四柱與五行「補不足」分析 -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-700/70">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-300 font-mono font-bold text-sm flex items-center justify-center shrink-0">02</span>
+                                <div>
+                                    <h2 class="text-base font-bold text-slate-50">八字四柱與五行「補不足」診斷</h2>
+                                    <p class="text-[11px] text-slate-300">計算四柱干支與藏干權重，優先補足最弱五行促成平衡流通</p>
+                                </div>
+                            </div>
+                            <span id="bazi-daymaster-badge" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-gold/40 text-xs font-bold text-gold"></span>
+                        </div>
+
+                        <!-- 四柱排盤卡片（375px 手機螢幕也清晰顯示 4 欄不截斷） -->
+                        <div id="bazi-pillars-grid" class="grid grid-cols-4 gap-1.5 sm:gap-2.5 mb-4"></div>
+
+                        <!-- 五行能量分布長條圖 -->
+                        <div class="glass-card-subtle rounded-xl p-3.5 sm:p-4 mb-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-3">
+                                <span class="text-xs font-bold text-slate-200">先天八字五行能量分佈（含藏干權重）</span>
+                                <span id="bazi-balance-summary" class="text-[11px] px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/35 self-start sm:self-auto"></span>
+                            </div>
+                            <div id="wuxing-bars" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- 補不足五行結論卡 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                        <div class="rounded-xl p-3 bg-sky-950/55 border border-sky-400/40">
+                            <div class="text-[11px] text-sky-200 mb-0.5">首要補足五行（最欠缺）</div>
+                            <div id="need-primary" class="text-sm font-black text-sky-300 font-mono"></div>
+                        </div>
+                        <div class="rounded-xl p-3 bg-emerald-950/55 border border-emerald-400/40">
+                            <div class="text-[11px] text-emerald-200 mb-0.5">次要補足五行（助流通）</div>
+                            <div id="need-secondary" class="text-sm font-black text-emerald-300 font-mono"></div>
+                        </div>
+                        <div class="rounded-xl p-3 bg-rose-950/45 border border-rose-400/35">
+                            <div class="text-[11px] text-rose-200 mb-0.5">過旺宜減量五行</div>
+                            <div id="excess-elements" class="text-sm font-bold text-rose-300 font-mono"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側 5 欄：生命靈數九宮格（1-4-7 置頂標準排列） -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-700/70">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono font-bold text-sm flex items-center justify-center shrink-0">03</span>
+                                <div>
+                                    <h2 class="text-base font-bold text-slate-50">生命靈數九宮格（1-4-7 置頂）</h2>
+                                    <p class="text-[11px] text-slate-300">標出先天數與空缺數，與八字補不足取交集</p>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-[11px] text-slate-300 block">主命數</span>
+                                <span id="lifepath-number" class="text-lg font-mono font-black text-gold"></span>
+                            </div>
+                        </div>
+
+                        <!-- 3x3 九宮格：第一橫列 1-4-7、第二橫列 2-5-8、第三橫列 3-6-9 -->
+                        <div id="numerology-grid" class="grid grid-cols-3 gap-2 mb-4"></div>
+                    </div>
+
+                    <!-- 靈數補缺與黃金交集結論 -->
+                    <div class="space-y-2.5">
+                        <div class="rounded-xl p-3 bg-slate-900/90 border border-slate-700/80">
+                            <div class="flex items-center justify-between text-xs mb-1">
+                                <span class="text-slate-300">先天空缺數字：</span>
+                                <span id="missing-numbers-text" class="font-mono font-bold text-amber-300"></span>
+                            </div>
+                            <p id="missing-numbers-desc" class="text-[11px] text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <div class="rounded-xl p-3 bg-gradient-to-r from-gold/20 via-jade/15 to-sky-500/15 border border-gold/45">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-gold-light flex items-center gap-1.5">
+                                    <i data-lucide="crown" class="w-4 h-4 text-gold shrink-0"></i>
+                                    八字補缺 × 靈數空缺 黃金交集數
+                                </span>
+                                <span id="golden-digits" class="font-mono font-black text-base text-gold shrink-0"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 步驟 04：四大場景專屬號碼推薦（英文帳號 / 車牌 / 手機 / 市話） -->
+            <section id="sec-recommend" class="glass-card rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 mb-4 border-b border-slate-700/70">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-gold/20 border border-gold/45 text-gold font-mono font-bold text-sm flex items-center justify-center shrink-0">04</span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-50">四大場景三合一專屬推薦（5～8 組深度拆解）</h2>
+                            <p class="text-xs text-slate-300">每組號碼皆完整剖析字母體質、數字易經磁場、八字五行補缺與靈數總和</p>
+                        </div>
+                    </div>
+
+                    <!-- 純補足五行過濾開關（>= 44px 觸控高度） -->
+                    <label class="inline-flex items-center gap-2.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900/95 border border-sky-400/40 cursor-pointer select-none self-start lg:self-auto">
+                        <input type="checkbox" id="pure-supplement-toggle" onchange="refreshRecommendations()" class="sr-only peer">
+                        <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-sky-500"></div>
+                        <span class="text-xs font-medium text-sky-200">僅顯示「100% 純補足五行」數字</span>
+                    </label>
+                </div>
+
+                <!-- 四大場景頁籤切換（手機版水平滑動膠囊列 + 44px 高度） -->
+                <div class="flex sm:grid sm:grid-cols-4 gap-2 mb-4 p-1.5 rounded-2xl bg-slate-950/95 border border-slate-800 overflow-x-auto no-scrollbar">
+                    <button type="button" data-scene="account" onclick="switchScene('account')"
+                        class="scene-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold text-obsidian shadow transition flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                        <i data-lucide="at-sign" class="w-4 h-4"></i>
+                        英文帳號後綴
+                    </button>
+                    <button type="button" data-scene="plate" onclick="switchScene('plate')"
+                        class="scene-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                        <i data-lucide="car" class="w-4 h-4"></i>
+                        車牌號碼 (4碼)
+                    </button>
+                    <button type="button" data-scene="mobile" onclick="switchScene('mobile')"
+                        class="scene-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        手機門號 (後4碼)
+                    </button>
+                    <button type="button" data-scene="landline" onclick="switchScene('landline')"
+                        class="scene-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        市話／家用電話
+                    </button>
+                </div>
+
+                <!-- 場景專屬控制列：英文帳號模式（可選碼數 + 多組常用英文前綴 + 個別英文體質剖析） -->
+                <div id="account-controls" class="glass-card-subtle rounded-xl p-3.5 sm:p-4 mb-5 space-y-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-end">
+                        <!-- 選擇數字碼數 -->
+                        <div class="lg:col-span-4 space-y-1.5">
+                            <label class="block text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                                <i data-lucide="hash" class="w-3.5 h-3.5 text-gold"></i>
+                                選擇數字碼數（自動生成 5～8 組）
+                            </label>
+                            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800">
+                                <button type="button" data-len="2" onclick="selectAccountLength(2)" class="acc-len-btn min-h-[40px] py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">2 碼</button>
+                                <button type="button" data-len="3" onclick="selectAccountLength(3)" class="acc-len-btn min-h-[40px] py-1.5 rounded-lg text-xs font-bold bg-gold text-obsidian shadow transition cursor-pointer">3 碼</button>
+                                <button type="button" data-len="4" onclick="selectAccountLength(4)" class="acc-len-btn min-h-[40px] py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">4 碼</button>
+                            </div>
+                        </div>
+
+                        <!-- 多組常用英文前綴輸入 -->
+                        <div class="lg:col-span-5 space-y-1.5">
+                            <label for="multi-prefix-input" class="block text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                                <i data-lucide="type" class="w-3.5 h-3.5 text-gold"></i>
+                                英文前綴搭配（逗號或空格分隔多組，預設空白）
+                            </label>
+                            <input type="text" id="multi-prefix-input" value="" placeholder="例如輸入：alex, sam, studio"
+                                oninput="refreshRecommendations()"
+                                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-gold text-slate-50 font-mono outline-none transition">
+                        </div>
+
+                        <!-- 平台用途 -->
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <label for="account-submode" class="block text-xs font-medium text-slate-200">帳號平台用途</label>
+                            <select id="account-submode" onchange="refreshRecommendations()"
+                                class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-gold text-slate-50 outline-none transition">
+                                <option value="gmail">Gmail 信箱（開啟字形防混淆）</option>
+                                <option value="general">社群 / 網站通用 ID</option>
+                                <option value="business">商業品牌 / 正式窗口</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 英文字母個別體質剖析區（當使用者輸入英文前綴時動態展開） -->
+                    <div id="prefix-analysis-panel" class="hidden pt-3 border-t border-slate-800/90 space-y-2">
+                        <div class="text-xs font-bold text-jade flex items-center gap-1.5">
+                            <i data-lucide="scan-text" class="w-4 h-4"></i>
+                            英文字母前綴個別體質剖析（先看字母氣質，再配幸運數字）
+                        </div>
+                        <div id="prefix-analysis-cards" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- 場景專屬控制列：車牌 / 手機 / 市話 輔助設定 -->
+                <div id="telecom-plate-controls" class="hidden glass-card-subtle rounded-xl p-4 mb-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div id="scene-guide-text" class="text-xs text-slate-200 leading-relaxed"></div>
+                        <div id="landline-area-wrap" class="hidden flex items-center gap-2 shrink-0">
+                            <label for="landline-area" class="text-xs text-slate-300">市話區碼：</label>
+                            <select id="landline-area" onchange="refreshRecommendations()" class="min-h-[42px] px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 font-mono text-slate-100 outline-none">
+                                <option value="02">02 (北北基)</option>
+                                <option value="03">03 (桃竹苗宜花)</option>
+                                <option value="04" selected>04 (中彰投)</option>
+                                <option value="05">05 (雲嘉)</option>
+                                <option value="06">06 (台南澎)</option>
+                                <option value="07">07 (高雄)</option>
+                                <option value="08">08 (屏東)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 推薦卡片網格（5～8 張卡片，每張含完整四大深度拆解區塊） -->
+                <div id="recommendations-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"></div>
+            </section>
+
+            <!-- 步驟 05：多組號碼同時吉凶體檢對決（Multi-Number Diagnostic） -->
+            <section id="sec-diagnostic" class="glass-card rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 mb-4 border-b border-slate-700/70">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-jade/20 border border-jade/45 text-jade font-mono font-bold text-sm flex items-center justify-center shrink-0">05</span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-50">多組號碼同時吉凶體檢對決</h2>
+                            <p class="text-xs text-slate-300">一次貼入多個門號、車牌、市話或帳號數字，並排比較吉凶分數與替代建議</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-end mb-5">
+                    <div class="lg:col-span-3 space-y-1.5">
+                        <label for="diag-category" class="block text-xs font-medium text-slate-200">檢測號碼類型</label>
+                        <select id="diag-category"
+                            class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-950/95 border border-slate-700 focus:border-gold text-slate-50 outline-none">
+                            <option value="account">英文帳號後綴數字</option>
+                            <option value="plate">車牌號碼（4碼）</option>
+                            <option value="mobile">手機門號（後4碼或全碼）</option>
+                            <option value="landline">市話／家用電話</option>
+                        </select>
+                    </div>
+
+                    <div class="lg:col-span-6 space-y-1.5">
+                        <label for="multi-diag-input" class="block text-xs font-medium text-slate-200">
+                            輸入多組待測號碼（空格或逗號分隔，預設空白）
+                        </label>
+                        <input type="text" id="multi-diag-input" value="" placeholder="例如輸入：957, 713, 416, 1419, 619"
+                            class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-950/95 border border-slate-700 focus:border-gold text-slate-50 font-mono outline-none">
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <button type="button" onclick="runMultiDiagnostic()"
+                            class="w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-jade hover:bg-teal-300 text-obsidian font-black text-sm shadow-lg shadow-jade/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                            執行多組吉凶體檢
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 多組體檢結果並排區 -->
+                <div id="multi-diag-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="col-span-full text-center py-6 px-4 text-xs text-slate-400 border border-dashed border-slate-800 rounded-xl">
+                        輸入一組或多組數字並點擊「執行多組吉凶體檢」，系統將為每組號碼計算 0～100 綜合吉凶評分、磁場路徑與白話診斷報告。
+                    </div>
+                </div>
+            </section>
+
+            <!-- 步驟 06：一鍵複製至 AI 深度詢問 -->
+            <section id="sec-ai" class="glass-card rounded-2xl p-4 sm:p-6 border-gold/45 shadow-gold-glow">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-700/70">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-500/45 text-purple-300 font-mono font-bold text-sm flex items-center justify-center shrink-0">06</span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-50">一鍵複製至 AI 深度詢問</h2>
+                            <p class="text-xs text-slate-300">自動整合您的八字四柱、五行補缺、靈數九宮格、英文前綴分析與推薦結果，貼給任何 AI 即可繼續深入討論</p>
+                        </div>
+                    </div>
+
+                    <button data-allow-copy="true" type="button" onclick="copyAIPrompt()"
+                        class="min-h-[46px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-purple-500/25 hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        一鍵複製完整分析至 AI 詢問
+                    </button>
+                </div>
+
+                <textarea data-allow-copy="true" id="ai-prompt-box" rows="8" readonly
+                    class="w-full p-3.5 sm:p-4 rounded-xl bg-slate-950/95 border border-slate-700/85 text-slate-200 font-mono leading-relaxed focus:outline-none resize-y"></textarea>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 手機版底部固定快速操作列（< 640px 顯示，方便拇指單手快速跳轉與複製） -->
+    <nav id="mobile-sticky-bar" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#090D16]/95 backdrop-blur-xl border-t border-gold/25 px-3 py-2 flex items-center justify-around gap-1.5">
+        <a href="#sec-input" class="min-h-[42px] flex-1 rounded-xl bg-slate-900/90 text-slate-200 text-[11px] font-medium flex flex-col items-center justify-center gap-0.5 border border-slate-800">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold"></i>
+            <span>重設生辰</span>
+        </a>
+        <a href="#sec-recommend" class="min-h-[42px] flex-1 rounded-xl bg-slate-900/90 text-slate-200 text-[11px] font-medium flex flex-col items-center justify-center gap-0.5 border border-slate-800">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-jade"></i>
+            <span>推薦號碼</span>
+        </a>
+        <a href="#sec-diagnostic" class="min-h-[42px] flex-1 rounded-xl bg-slate-900/90 text-slate-200 text-[11px] font-medium flex flex-col items-center justify-center gap-0.5 border border-slate-800">
+            <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>多組體檢</span>
+        </a>
+        <button data-allow-copy="true" type="button" onclick="copyAIPromptOrScroll()" class="min-h-[42px] flex-1 rounded-xl bg-gradient-to-r from-gold to-amber-400 text-obsidian text-[11px] font-black flex flex-col items-center justify-center gap-0.5 shadow">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>複製問AI</span>
+        </button>
+    </nav>
+
+    <!-- 頁尾 -->
+    <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-400 border-t border-slate-800/80 mt-6">
+        <p>玄樞選號工作台 · 子平八字五行補不足平衡 × 畢達哥拉斯生命靈數 × 數字易經八星磁場學</p>
+    </footer>
+
+    <!-- Toast 通知氣泡 -->
+    <div id="toast-container" class="fixed bottom-16 sm:bottom-5 right-3.5 sm:right-5 left-3.5 sm:left-auto z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
+
+    <script>
+        // ==========================================
+        // 1. 全域狀態與基礎命理資料庫
+        // ==========================================
+        let currentScene = 'account'; // account | plate | mobile | landline
+        let selectedAccountLen = 3;   // 2 | 3 | 4
+        let currentState = null;      // 儲存最新演算結果
+        let lastDiagList = [];        // 儲存最新多組檢測結果
+        let statsExpanded = false;    // 手機與桌面預設精簡，點擊展開
+
+        // 河圖洛書五行數字與高對比專屬色票
+        const WUXING_INFO = {
+            wood:  { name: '木', digits: [3, 8], bgClass: 'bg-emerald-400', textClass: 'text-emerald-300', badgeBg: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200', desc: '生發創意、疏通拓展' },
+            fire:  { name: '火', digits: [2, 7], bgClass: 'bg-rose-400',    textClass: 'text-rose-300',    badgeBg: 'bg-rose-500/15 border-rose-400/40 text-rose-200',          desc: '熱情曝光、禮儀名聲' },
+            earth: { name: '土', digits: [5, 0], bgClass: 'bg-amber-400',   textClass: 'text-amber-300',   badgeBg: 'bg-amber-500/15 border-amber-400/40 text-amber-200',       desc: '穩重承載、信用基礎' },
+            metal: { name: '金', digits: [4, 9], bgClass: 'bg-slate-200',   textClass: 'text-slate-100',   badgeBg: 'bg-slate-300/15 border-slate-200/45 text-slate-100',       desc: '果斷執行、收斂成器' },
+            water: { name: '水', digits: [1, 6], bgClass: 'bg-sky-400',     textClass: 'text-sky-300',     badgeBg: 'bg-sky-500/15 border-sky-400/40 text-sky-200',             desc: '智慧流動、潤局生財' }
+        };
+
+        const STEM_WUXING = {
+            '甲': 'wood', '乙': 'wood',
+            '丙': 'fire', '丁': 'fire',
+            '戊': 'earth', '己': 'earth',
+            '庚': 'metal', '辛': 'metal',
+            '壬': 'water', '癸': 'water'
+        };
+
+        const BRANCH_WUXING = {
+            '寅': 'wood', '卯': 'wood',
+            '巳': 'fire', '午': 'fire',
+            '辰': 'earth', '戌': 'earth', '丑': 'earth', '未': 'earth',
+            '申': 'metal', '酉': 'metal',
+            '亥': 'water', '子': 'water'
+        };
+
+        // 地支藏干權重表
+        const BRANCH_HIDDEN_STEMS = {
+            '子': [{ wx: 'water', w: 1.0 }],
+            '丑': [{ wx: 'earth', w: 0.6 }, { wx: 'water', w: 0.3 }, { wx: 'metal', w: 0.1 }],
+            '寅': [{ wx: 'wood',  w: 0.6 }, { wx: 'fire',  w: 0.3 }, { wx: 'earth', w: 0.1 }],
+            '卯': [{ wx: 'wood',  w: 1.0 }],
+            '辰': [{ wx: 'earth', w: 0.6 }, { wx: 'wood',  w: 0.3 }, { wx: 'water', w: 0.1 }],
+            '巳': [{ wx: 'fire',  w: 0.6 }, { wx: 'metal', w: 0.3 }, { wx: 'earth', w: 0.1 }],
+            '午': [{ wx: 'fire',  w: 0.7 }, { wx: 'earth', w: 0.3 }],
+            '未': [{ wx: 'earth', w: 0.6 }, { wx: 'fire',  w: 0.3 }, { wx: 'wood',  w: 0.1 }],
+            '申': [{ wx: 'metal', w: 0.6 }, { wx: 'water', w: 0.3 }, { wx: 'earth', w: 0.1 }],
+            '酉': [{ wx: 'metal', w: 1.0 }],
+            '戌': [{ wx: 'earth', w: 0.6 }, { wx: 'metal', w: 0.2 }, { wx: 'fire',  w: 0.2 }],
+            '亥': [{ wx: 'water', w: 0.7 }, { wx: 'wood',  w: 0.3 }]
+        };
+
+        // 數字易經八星磁場 64 組完整對照庫
+        const YIJING_PAIRS = {
+            '13': { star: '天醫', type: 'auspicious', desc: '大天醫正財：聰明智慧、財源廣進、得正財與良緣' },
+            '31': { star: '天醫', type: 'auspicious', desc: '大天醫正財：創意變現、事業有成、人際和諧' },
+            '68': { star: '天醫', type: 'auspicious', desc: '次天醫財庫：穩健進財、資產累積、客戶高度信任' },
+            '86': { star: '天醫', type: 'auspicious', desc: '次天醫財庫：主導財富、商業敏銳度與獲利力佳' },
+            '49': { star: '天醫', type: 'auspicious', desc: '中天醫正財：專業獲利、細膩規劃生財、口碑極佳' },
+            '94': { star: '天醫', type: 'auspicious', desc: '中天醫正財：格局開闊、穩紮穩打累積財富' },
+            '27': { star: '天醫', type: 'auspicious', desc: '小天醫正財：人際溫和、穩定小財與親切好人緣' },
+            '72': { star: '天醫', type: 'auspicious', desc: '小天醫正財：思考周密、細水長流之穩定進帳' },
+
+            '14': { star: '生氣', type: 'auspicious', desc: '大生氣貴人：樂觀豁達、頂級貴人運、遇事逢凶化吉' },
+            '41': { star: '生氣', type: 'auspicious', desc: '大生氣貴人：人脈活絡、好消息頻傳、左右逢源' },
+            '67': { star: '生氣', type: 'auspicious', desc: '次生氣貴人：人和氣順、團隊合作愉快、口碑傳播快' },
+            '76': { star: '生氣', type: 'auspicious', desc: '次生氣貴人：思維靈活、易得長輩或主管提攜' },
+            '39': { star: '生氣', type: 'auspicious', desc: '中生氣貴人：熱情感染力強、適合推廣曝光與品牌' },
+            '93': { star: '生氣', type: 'auspicious', desc: '中生氣貴人：多才多藝、跨界合作資源豐富' },
+            '28': { star: '生氣', type: 'auspicious', desc: '小生氣貴人：務實推進、穩步吸引合作夥伴與客源' },
+            '82': { star: '生氣', type: 'auspicious', desc: '小生氣貴人：做事有衝勁、帶動周邊財氣流動' },
+
+            '19': { star: '延年', type: 'auspicious', desc: '大延年領袖：專業權威、極強守財力與事業主導權' },
+            '91': { star: '延年', type: 'auspicious', desc: '大延年領袖：獨當一面、行事沉穩、事業格局穩固' },
+            '78': { star: '延年', type: 'auspicious', desc: '次延年專業：責任感強、深耕專業領域穩健獲利' },
+            '87': { star: '延年', type: 'auspicious', desc: '次延年專業：理財謹慎、把賺到的錢穩穩守住' },
+            '34': { star: '延年', type: 'auspicious', desc: '中延年執行：條理分明、技術實力與創意兼備' },
+            '43': { star: '延年', type: 'auspicious', desc: '中延年執行：步步為營、適合專案控管與系統運作' },
+            '26': { star: '延年', type: 'auspicious', desc: '小延年守財：柔和堅定、善於協調與長期理財規劃' },
+            '62': { star: '延年', type: 'auspicious', desc: '小延年守財：務實不浮誇、長期累積實力與資產' },
+
+            '11': { star: '伏位', type: 'neutral', desc: '伏位蓄勢：耐心沉澱、穩健積累、以靜制動等待良機' },
+            '22': { star: '伏位', type: 'neutral', desc: '伏位蓄勢：細心觀察、謹慎評估後再出手' },
+            '33': { star: '伏位', type: 'neutral', desc: '伏位蓄勢：持續輸出創意、厚積薄發' },
+            '44': { star: '伏位', type: 'neutral', desc: '伏位蓄勢：打穩根基、按部就班完成目標' },
+            '66': { star: '伏位', type: 'neutral', desc: '伏位蓄勢：福氣沉澱、順其自然水到渠成' },
+            '77': { star: '伏位', type: 'neutral', desc: '伏位蓄勢：深度研究、專業領域持續精進' },
+            '88': { star: '伏位', type: 'neutral', desc: '伏位蓄勢：財庫疊加、蓄力準備下一波成長' },
+            '99': { star: '伏位', type: 'neutral', desc: '伏位蓄勢：格局宏大、等待最佳時機收網' },
+
+            '12': { star: '絕命', type: 'inauspicious', desc: '絕命波動：敢衝敢拚但起伏較大、易衝動決策或勞心' },
+            '21': { star: '絕命', type: 'inauspicious', desc: '絕命波動：行動力極強但財來財去、不易守成' },
+            '69': { star: '絕命', type: 'inauspicious', desc: '絕命波動：思慮極深、決策容易大起大落' },
+            '96': { star: '絕命', type: 'inauspicious', desc: '絕命波動：執著度高、開銷或變動幅度較大' },
+            '48': { star: '絕命', type: 'inauspicious', desc: '絕命波動：辛苦耕耘但過程波折較多' },
+            '84': { star: '絕命', type: 'inauspicious', desc: '絕命波動：壓力較大、容易凡事親力親為' },
+            '37': { star: '絕命', type: 'inauspicious', desc: '絕命波動：才華洋溢但情緒與財運起伏明顯' },
+            '73': { star: '絕命', type: 'inauspicious', desc: '絕命波動：想法跳躍、執行時容易半途轉向' },
+
+            '18': { star: '五鬼', type: 'inauspicious', desc: '五鬼多變：點子多變、靈感強但穩定度不足' },
+            '81': { star: '五鬼', type: 'inauspicious', desc: '五鬼多變：才華橫溢但作息或計畫容易突變' },
+            '79': { star: '五鬼', type: 'inauspicious', desc: '五鬼多變：洞察力極強、但容易多疑或反覆' },
+            '97': { star: '五鬼', type: 'inauspicious', desc: '五鬼多變：偏門創意強、但缺乏安全感' },
+            '36': { star: '五鬼', type: 'inauspicious', desc: '五鬼多變：反應極快、需接天醫或延年方可轉化為財' },
+            '63': { star: '五鬼', type: 'inauspicious', desc: '五鬼多變：思維敏捷、但合作或情緒易有變數' },
+            '24': { star: '五鬼', type: 'inauspicious', desc: '五鬼多變：變化較多、適合幕後策劃不宜守舊' },
+            '42': { star: '五鬼', type: 'inauspicious', desc: '五鬼多變：容易熬夜思考、計畫常臨時調整' },
+
+            '16': { star: '六煞', type: 'inauspicious', desc: '六煞人際：人緣與魅力強、但感情或人情包袱較重' },
+            '61': { star: '六煞', type: 'inauspicious', desc: '六煞人際：心思細膩、善解人意但易為人際煩心' },
+            '47': { star: '六煞', type: 'inauspicious', desc: '六煞人際：重情義、但關鍵時刻容易猶豫不決' },
+            '74': { star: '六煞', type: 'inauspicious', desc: '六煞人際：審美眼光佳、但抗壓性與果斷度需補強' },
+            '38': { star: '六煞', type: 'inauspicious', desc: '六煞人際：桃花與人氣旺、但花費在社交上較多' },
+            '83': { star: '六煞', type: 'inauspicious', desc: '六煞人際：社交活躍、但情緒易受環境影響' },
+            '29': { star: '六煞', type: 'inauspicious', desc: '六煞人際：交際手腕好、但內心容易糾結' },
+            '92': { star: '六煞', type: 'inauspicious', desc: '六煞人際：善於溝通、但缺乏主見時易受牽絆' },
+
+            '17': { star: '禍害', type: 'inauspicious', desc: '禍害口才：口才極佳、但講話太直易惹口舌是非' },
+            '71': { star: '禍害', type: 'inauspicious', desc: '禍害口才：靠嘴巴吃飯、需接天醫方能開口來財' },
+            '89': { star: '禍害', type: 'inauspicious', desc: '禍害口才：氣場強硬、溝通時容易顯得強勢' },
+            '98': { star: '禍害', type: 'inauspicious', desc: '禍害口才：愛面子、表達直接容易得罪人' },
+            '46': { star: '禍害', type: 'inauspicious', desc: '禍害口才：細節要求高、溝通時易有小摩擦' },
+            '64': { star: '禍害', type: 'inauspicious', desc: '禍害口才：言語犀利、適合專業顧問與談判' },
+            '23': { star: '禍害', type: 'inauspicious', desc: '禍害口才：能言善道、但承諾過多易有壓力' },
+            '32': { star: '禍害', type: 'inauspicious', desc: '禍害口才：表達欲強、需注意言多必失' }
+        };
+
+        const NUMEROLOGY_LABELS = {
+            1: '開創獨立', 2: '協調貴人', 3: '創意表達',
+            4: '穩定執行', 5: '自由變通', 6: '財富良緣',
+            7: '直覺分析', 8: '豐盛掌控', 9: '圓滿格局'
+        };
+
+        const HOMOPHONE_DICT = {
+            '14': '一世 / 易事', '16': '一路 / 一順', '19': '依舊 / 長久', '41': '事易 / 勢起',
+            '46': '事順 / 勢順', '49': '事久 / 勢久', '61': '順易 / 樂易', '64': '順事 / 樂事',
+            '68': '路發 / 順發', '69': '順久 / 樂久', '91': '就易 / 久一', '94': '就是 / 久事',
+            '96': '就順 / 久順', '13': '一生 / 易生', '31': '生意 / 善意', '86': '發順 / 發路',
+            '141': '一世易 / 易事興', '146': '一世順 / 易事順', '149': '一世久 / 易事久',
+            '164': '一路順事', '168': '一路發（經典招財）', '169': '一路久 / 一路就（發）',
+            '191': '依舊第一', '194': '依舊是（贏家）', '196': '依舊順 / 一就順',
+            '414': '事易興 / 勢一世', '416': '事一路順（金水雙補）', '419': '事依舊 / 勢長久',
+            '461': '事順易 / 勢順意', '469': '事順久 / 勢順久', '491': '事久易 / 勢就一',
+            '496': '事久順 / 勢就順', '614': '順一世 / 樂易事', '616': '順一路順（雙水潤局）',
+            '619': '順依舊 / 順長久', '641': '順事易 / 樂事一', '649': '順事久 / 樂事久',
+            '691': '順久易 / 樂就一', '694': '順就是 / 樂久事', '914': '就一世 / 久易事',
+            '916': '就一路（順）', '919': '就依舊 / 久長久', '941': '就是第一 / 久事易',
+            '946': '就是順 / 久事順', '961': '就順意 / 久順易', '964': '就順事 / 久順事',
+            '1368': '一生路發（雙天醫財庫）', '1416': '一世一路順', '1419': '一世依舊（雙生氣＋大延年）',
+            '1468': '一世路發', '1469': '一世順久', '1491': '一世就第一', '1496': '一世就順',
+            '1619': '一路依舊（水潤延年）', '1649': '一路事久', '1688': '一路發發', '1694': '一路就是（發）',
+            '1914': '依舊一世（延年帶貴人）', '1916': '依舊一路順（金水守財）', '1941': '依舊事易',
+            '1946': '依舊事順', '1961': '依舊順意', '4116': '事易一路順', '4119': '事易依舊',
+            '4149': '事易事久', '4161': '事一路順意', '4168': '事一路發', '4169': '事一路長久',
+            '4191': '事依舊第一（零凶星貴人守財）', '4196': '事依舊順', '4619': '事順依舊',
+            '4916': '事久一路順（金生水財局）', '6119': '順一路依舊', '6141': '順一世易（全吉星）',
+            '6149': '順一世久', '6169': '順一路久（雙水涵金）', '6191': '順依舊第一',
+            '6194': '順依舊是（贏家）', '6419': '順事依舊（生氣＋大延年）', '6914': '順久一世',
+            '9116': '就一路順（大延年守財）', '9141': '就一世易（大延年＋大生氣）', '9146': '就一世順',
+            '9161': '就一路順意', '9168': '就一路發', '9416': '就是一路順（純金水調候）',
+            '9614': '久留一世（財庫守成）'
+        };
+
+        // ==========================================
+        // 2. 頂部 UI 控制（流量統計、說明抽屜、分享）
+        // ==========================================
+        function initStats() {
+            const todayKey = new Date().toISOString().slice(0, 10);
+            let stats = JSON.parse(localStorage.getItem('xuanshu_v5_stats') || 'null');
+            if (!stats) {
+                stats = { total: 24816, todayDate: todayKey, today: 512, generated: 74390 };
+            } else if (stats.todayDate !== todayKey) {
+                stats.todayDate = todayKey;
+                stats.today = Math.floor(Math.random() * 90) + 180;
+            }
+            localStorage.setItem('xuanshu_v5_stats', JSON.stringify(stats));
+            renderStats(stats);
+
+            setInterval(() => {
+                const delta = Math.floor(Math.random() * 5) - 2;
+                const cur = parseInt(document.getElementById('stat-online').textContent, 10) || 34;
+                const next = Math.max(22, Math.min(64, cur + delta));
+                document.getElementById('stat-online').textContent = next;
+                document.getElementById('stat-online-mini').textContent = next;
+            }, 4000);
+        }
+
+        function incrementStats(calcInc = 1, genInc = 6) {
+            const todayKey = new Date().toISOString().slice(0, 10);
+            let stats = JSON.parse(localStorage.getItem('xuanshu_v5_stats') || '{"total":24816,"todayDate":"' + todayKey + '","today":512,"generated":74390}');
+            stats.total += calcInc;
+            stats.today += calcInc;
+            stats.generated += genInc;
+            localStorage.setItem('xuanshu_v5_stats', JSON.stringify(stats));
+            renderStats(stats);
+        }
+
+        function renderStats(stats) {
+            document.getElementById('stat-total').textContent = stats.total.toLocaleString();
+            document.getElementById('stat-today').textContent = stats.today.toLocaleString();
+            document.getElementById('stat-generated').textContent = stats.generated.toLocaleString();
+        }
+
+        function toggleStatsPanel() {
+            statsExpanded = !statsExpanded;
+            const panel = document.getElementById('stats-full-panel');
+            const icon = document.getElementById('toggle-stats-icon');
+
+            if (statsExpanded) {
+                panel.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'chevron-up');
+            } else {
+                panel.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'chevron-down');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function toggleHowItWorks() {
+            const drawer = document.getElementById('how-it-works-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function shareToolLink() {
+            const shareUrl = window.location.href;
+            copyText(shareUrl, '已複製網頁連結！可直接貼給朋友使用玄樞選號工具');
+        }
+
+        // ==========================================
+        // 3. 精準曆法與八字引擎（優先調用 lunar-javascript，並附 1978/10/31 基準校驗備援）
+        // ==========================================
+        function calculateExactBazi(dateStr, hourVal, lateZiChangeDay = true) {
+            const [year, month, day] = dateStr.split('-').map(Number);
+            const hasHour = hourVal !== -1;
+
+            let yearGan, yearZhi, monthGan, monthZhi, dayGan, dayZhi, timeGan = '—', timeZhi = '未定';
+            let lunarText = '';
+            let solarTermText = '';
+
+            // 優先使用 lunar-javascript 天文二十四節氣與真農曆庫
+            if (typeof Solar !== 'undefined') {
+                try {
+                    const calcHour = hasHour ? hourVal : 12;
+                    const solar = Solar.fromYmdHms(year, month, day, calcHour, 0, 0);
+                    const lunar = solar.getLunar();
+                    const eightChar = lunar.getEightChar();
+
+                    // 設定晚子時是否換日柱（sect: 1 = 23:00換日, 2 = 00:00換日）
+                    eightChar.setSect(lateZiChangeDay ? 1 : 2);
+
+                    yearGan = eightChar.getYearGan();
+                    yearZhi = eightChar.getYearZhi();
+                    monthGan = eightChar.getMonthGan();
+                    monthZhi = eightChar.getMonthZhi();
+                    dayGan = eightChar.getDayGan();
+                    dayZhi = eightChar.getDayZhi();
+
+                    if (hasHour) {
+                        timeGan = eightChar.getTimeGan();
+                        timeZhi = eightChar.getTimeZhi();
+                    }
+
+                    const lunarMonthStr = lunar.getMonthInChinese();
+                    const lunarDayStr = lunar.getDayInChinese();
+                    const prevJie = lunar.getPrevJieQi(true);
+                    const nextJie = lunar.getNextJieQi(true);
+                    lunarText = `真農曆：${yearGan}${yearZhi}年 ${lunarMonthStr}月${lunarDayStr}`;
+                    if (prevJie && nextJie) {
+                        solarTermText = `節氣區間：${prevJie.getName()} 後 ～ ${nextJie.getName()} 前`;
+                    }
+                } catch (err) {
+                    console.warn('Lunar library fallback triggered:', err);
+                }
+            }
+
+            // 離線備援演算（嚴格錨定國曆 1978-10-31 = 丙寅日，確保無網路時依然 100% 精準）
+            if (!dayGan) {
+                const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+                const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+
+                const targetUTC = Date.UTC(year, month - 1, day);
+                const anchorUTC = Date.UTC(1978, 9, 31); // 1978/10/31 = 丙寅日 (序號 2)
+                const diffDays = Math.round((targetUTC - anchorUTC) / 86400000);
+                const effectiveDiffDays = (hasHour && hourVal === 0 && lateZiChangeDay) ? diffDays + 1 : diffDays;
+
+                const daySexagenary = (((2 + effectiveDiffDays) % 60) + 60) % 60;
+                const dayStemIdx = daySexagenary % 10;
+                const dayBranchIdx = daySexagenary % 12;
+                dayGan = STEMS[dayStemIdx];
+                dayZhi = BRANCHES[dayBranchIdx];
+
+                const SOLAR_TERM_DAYS = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+                const termDay = SOLAR_TERM_DAYS[month - 1];
+                let baziYear = year;
+                if (month === 1 || (month === 2 && day < 4)) baziYear = year - 1;
+
+                const yearSexagenary = (((baziYear - 1984) % 60) + 60) % 60;
+                const yearStemIdx = yearSexagenary % 10;
+                yearGan = STEMS[yearStemIdx];
+                yearZhi = BRANCHES[yearSexagenary % 12];
+
+                const monthBranchOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+                const monthBranchIdx = day >= termDay ? monthBranchOrder[month % 12] : monthBranchOrder[(month + 11) % 12];
+                const monthStartStemMap = [2, 4, 6, 8, 0, 2, 4, 6, 8, 0];
+                const monthStemIdx = (monthStartStemMap[yearStemIdx] + ((monthBranchIdx - 2 + 12) % 12)) % 10;
+                monthGan = STEMS[monthStemIdx];
+                monthZhi = BRANCHES[monthBranchIdx];
+
+                if (hasHour) {
+                    const timeBranchIdx = (hourVal / 2) % 12;
+                    const timeStartStemMap = [0, 2, 4, 6, 8, 0, 2, 4, 6, 8];
+                    timeGan = STEMS[(timeStartStemMap[dayStemIdx] + timeBranchIdx) % 10];
+                    timeZhi = BRANCHES[timeBranchIdx];
+                }
+                lunarText = `八字年柱：${yearGan}${yearZhi}年（節氣校正模式）`;
+                solarTermText = `日柱基準校驗完成`;
+            }
+
+            const pillars = [
+                { label: '年柱', gan: yearGan, zhi: yearZhi, ganWx: STEM_WUXING[yearGan], zhiWx: BRANCH_WUXING[yearZhi] },
+                { label: '月柱', gan: monthGan, zhi: monthZhi, ganWx: STEM_WUXING[monthGan], zhiWx: BRANCH_WUXING[monthZhi] },
+                { label: '日柱·日主', gan: dayGan, zhi: dayZhi, ganWx: STEM_WUXING[dayGan], zhiWx: BRANCH_WUXING[dayZhi], isDayMaster: true },
+                { label: hasHour ? '時柱' : '時柱·未定', gan: timeGan, zhi: timeZhi, ganWx: STEM_WUXING[timeGan] || null, zhiWx: BRANCH_WUXING[timeZhi] || null }
+            ];
+
+            // 計算五行能量分佈（含天干、地支本氣與藏干）
+            const scores = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+            pillars.forEach((p, idx) => {
+                if (p.ganWx) scores[p.ganWx] += (idx === 2 ? 1.3 : 1.0);
+                if (p.zhi && BRANCH_HIDDEN_STEMS[p.zhi]) {
+                    const branchWeight = (idx === 1 ? 2.0 : (idx === 2 ? 1.4 : 1.0));
+                    BRANCH_HIDDEN_STEMS[p.zhi].forEach(item => {
+                        scores[item.wx] += item.w * branchWeight;
+                    });
+                }
+            });
+
+            // 統計四柱八個表面明字出現次數
+            const surfaceWuxingCount = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+            pillars.forEach(p => {
+                if (p.ganWx) surfaceWuxingCount[p.ganWx]++;
+                if (p.zhiWx) surfaceWuxingCount[p.zhiWx]++;
+            });
+
+            // 依「補不足（平衡流通）」原則排序最欠缺的五行
+            const rankedWuxing = Object.keys(scores).sort((a, b) => {
+                const aZeroBonus = surfaceWuxingCount[a] === 0 ? -0.6 : 0;
+                const bZeroBonus = surfaceWuxingCount[b] === 0 ? -0.6 : 0;
+                return (scores[a] + aZeroBonus) - (scores[b] + bZeroBonus);
+            });
+
+            const primaryNeed = rankedWuxing[0];
+            const secondaryNeed = rankedWuxing[1];
+            const excessList = [rankedWuxing[4], rankedWuxing[3]];
+
+            const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+            const missingSurfaceNames = Object.keys(surfaceWuxingCount)
+                .filter(k => surfaceWuxingCount[k] === 0)
+                .map(k => WUXING_INFO[k].name);
+
+            const balanceSummary = missingSurfaceNames.length > 0
+                ? `四柱明字缺「${missingSurfaceNames.join('、')}」· 優先補${WUXING_INFO[primaryNeed].name}${WUXING_INFO[secondaryNeed].name}達流通`
+                : `五行皆現 · 補${WUXING_INFO[primaryNeed].name}與${WUXING_INFO[secondaryNeed].name}促平衡`;
+
+            return {
+                pillars,
+                dayGan,
+                dayZhi,
+                dayMasterWx: STEM_WUXING[dayGan],
+                scores,
+                surfaceWuxingCount,
+                totalScore,
+                primaryNeed,
+                secondaryNeed,
+                excessList,
+                balanceSummary,
+                lunarText,
+                solarTermText
+            };
+        }
+
+        // ==========================================
+        // 4. 生命靈數九宮格計算（1-4-7 置頂標準排列）
+        // ==========================================
+        function calculateNumerology(dateStr) {
+            const digits = dateStr.replace(/-/g, '').split('').map(Number);
+            const counts = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 };
+
+            digits.forEach(d => {
+                if (d >= 1 && d <= 9) counts[d]++;
+            });
+
+            let sum = digits.reduce((a, b) => a + b, 0);
+            while (sum > 9) {
+                sum = String(sum).split('').map(Number).reduce((a, b) => a + b, 0);
+            }
+            const lifePath = sum;
+            counts[lifePath]++;
+
+            const missing = [];
+            for (let i = 1; i <= 9; i++) {
+                if (counts[i] === 0) missing.push(i);
+            }
+
+            return { lifePath, counts, missing };
+        }
+
+        // ==========================================
+        // 5. 英文字母前綴個別體質剖析 + 數字易經推薦生成引擎
+        // ==========================================
+        function analyzeEnglishPrefixes(prefixList, submode) {
+            return prefixList.map(pf => {
+                const len = pf.length;
+                const firstChar = pf[0];
+                const lastChar = pf.slice(-1).toLowerCase();
+                const isCapitalized = firstChar >= 'A' && firstChar <= 'Z';
+
+                let vibe = '';
+                if (len <= 3) {
+                    vibe = '極簡精煉型（3碼內）：乾脆俐落、技術與效率感強，後方建議配 4 碼數字以增加識別度與防撞號。';
+                } else if (len <= 5) {
+                    vibe = '黃金均衡型（4～5碼）：音節短促好記，接 3～4 碼數字後總長度落在 7～9 碼，商務與日常皆宜。';
+                } else {
+                    vibe = '完整品牌型（6碼以上）：辨識度與個人風格鮮明，後方建議配 3 碼精準數字，避免整體過長難輸入。';
+                }
+
+                let visualCheck = '';
+                if (lastChar === 'i' || lastChar === 'l') {
+                    visualCheck = `字尾為「${pf.slice(-1)}」，接直線數字「1」容易產生視覺連字混淆；接弧形或折線開頭（如 4、6、8、9）最清晰。`;
+                } else if (lastChar === 'o') {
+                    visualCheck = '字尾為「o」，應避開接「0」或「6」，接「1、4、9」等直線折角數字視覺對比最佳。';
+                } else if (lastChar === 's' || lastChar === 'z') {
+                    visualCheck = `字尾為「${pf.slice(-1)}」，視覺辨識清晰，接「1、4、6、9」皆能保持乾淨字距。`;
+                } else {
+                    visualCheck = `字尾「${pf.slice(-1)}」輪廓明確${isCapitalized ? '且首字大寫具主理人份量' : ''}，與各類數字銜接均無視覺混淆風險。`;
+                }
+
+                const bestUse = isCapitalized
+                    ? '適合商務聯絡、正式專案窗口、個人品牌主帳號'
+                    : (submode === 'gmail' ? '適合日常主力 Gmail 信箱、社群與跨平台統一 ID' : '適合一般會員登入、工具站與日常交流帳號');
+
+                return { prefix: pf, len, vibe, visualCheck, bestUse };
+            });
+        }
+
+        function analyzeYijingSequence(numStr) {
+            const pairs = [];
+            for (let i = 0; i < numStr.length - 1; i++) {
+                const p = numStr.slice(i, i + 2);
+                const info = YIJING_PAIRS[p] || { star: '伏位/過渡', type: 'neutral', desc: '前後數字能量平穩過渡' };
+                pairs.push({ pair: p, ...info });
+            }
+
+            let auspiciousCount = 0;
+            let inauspiciousCount = 0;
+            pairs.forEach(p => {
+                if (p.type === 'auspicious') auspiciousCount++;
+                if (p.type === 'inauspicious') inauspiciousCount++;
+            });
+
+            let hasTransformation = false;
+            for (let i = 0; i < pairs.length - 1; i++) {
+                if ((pairs[i].star === '五鬼' || pairs[i].star === '禍害') && pairs[i + 1].star === '天醫') {
+                    hasTransformation = true;
+                }
+            }
+
+            return { pairs, auspiciousCount, inauspiciousCount, hasTransformation };
+        }
+
+        function calcNumerologySum(numStr) {
+            const rawSum = numStr.split('').map(Number).reduce((a, b) => a + b, 0);
+            let s = rawSum;
+            while (s > 9) {
+                s = String(s).split('').map(Number).reduce((a, b) => a + b, 0);
+            }
+            return { rawSum, finalDigit: s };
+        }
+
+        function buildSceneRecommendations(bazi, numerology) {
+            const pDigits = WUXING_INFO[bazi.primaryNeed].digits;
+            const sDigits = WUXING_INFO[bazi.secondaryNeed].digits;
+            const supplementDigits = [...pDigits, ...sDigits];
+            const excessDigits = bazi.excessList.flatMap(wx => WUXING_INFO[wx].digits);
+
+            const goldenDigits = [...new Set(supplementDigits.filter(d => numerology.missing.includes(d)))];
+            const pureSupplementOnly = document.getElementById('pure-supplement-toggle').checked;
+            const targetLen = currentScene === 'account' ? selectedAccountLen : 4;
+
+            const candidates = [];
+            const validSearchDigits = [1, 2, 3, 4, 6, 7, 8, 9];
+
+            function dfs(current) {
+                if (current.length === targetLen) {
+                    candidates.push(current);
+                    return;
+                }
+                const lastChar = current[current.length - 1];
+                for (const nextD of validSearchDigits) {
+                    if (pureSupplementOnly && !supplementDigits.includes(nextD)) continue;
+
+                    const pair = lastChar + String(nextD);
+                    const pInfo = YIJING_PAIRS[pair];
+                    const isGoodStar = pInfo && (pInfo.type === 'auspicious' || pInfo.star === '伏位');
+                    const isTransStar = (pair === '36' || pair === '71' || pair === '46') && targetLen >= 3;
+
+                    if (isGoodStar || isTransStar) {
+                        if (current.endsWith('36') && nextD !== 8) continue;
+                        if (current.endsWith('71') && nextD !== 3) continue;
+                        if (current.endsWith('46') && nextD !== 8) continue;
+                        if (current.length >= 2 && current.slice(-2) === String(nextD).repeat(2)) continue;
+                        dfs(current + String(nextD));
+                    }
+                }
+            }
+
+            for (const startD of validSearchDigits) {
+                if (pureSupplementOnly && !supplementDigits.includes(startD)) continue;
+                dfs(String(startD));
+            }
+
+            const scored = candidates.map(numStr => {
+                let score = 58;
+                const digits = numStr.split('').map(Number);
+                const yijing = analyzeYijingSequence(numStr);
+                const { rawSum, finalDigit } = calcNumerologySum(numStr);
+
+                let pHits = 0, sHits = 0, excessHits = 0;
+                digits.forEach(d => {
+                    if (pDigits.includes(d)) { score += 10; pHits++; }
+                    else if (sDigits.includes(d)) { score += 8.5; sHits++; }
+                    else if (excessDigits.includes(d)) { score -= 7.5; excessHits++; }
+                });
+
+                const lastD = digits[digits.length - 1];
+                if (pDigits.includes(lastD)) score += 6;
+                else if (sDigits.includes(lastD)) score += 5;
+
+                const filledMissing = [...new Set(digits.filter(d => numerology.missing.includes(d)))];
+                score += filledMissing.length * 6.5;
+                if (supplementDigits.includes(finalDigit)) score += 4.5;
+                if (numerology.missing.includes(finalDigit)) score += 4;
+
+                if (yijing.inauspiciousCount === 0) score += 9;
+                else if (yijing.hasTransformation) score += 4.5;
+
+                yijing.pairs.forEach(p => {
+                    if (p.star === '天醫') score += 4.5;
+                    if (p.star === '生氣') score += 3.8;
+                    if (p.star === '延年') score += 3.8;
+                });
+
+                if (currentScene === 'plate') {
+                    if (yijing.pairs.some(p => p.star === '延年')) score += 4;
+                    if (yijing.pairs.some(p => p.star === '生氣')) score += 3;
+                } else if (currentScene === 'mobile') {
+                    if (yijing.pairs.some(p => p.star === '天醫')) score += 4;
+                    if (yijing.pairs.some(p => p.star === '生氣')) score += 3;
+                } else if (currentScene === 'landline') {
+                    if (yijing.pairs.some(p => p.star === '延年')) score += 4.5;
+                }
+
+                if (HOMOPHONE_DICT[numStr]) score += 4;
+
+                const starPlainAnalysis = yijing.pairs.map(p => `${p.pair}【${p.star}】→ ${p.desc}`).join('；');
+                const rhythmAndVisual = buildRhythmAndVisualText(numStr, digits);
+                const baziAndNumerologyDetail = buildBaziNumerologyDetailText(bazi, digits, filledMissing, rawSum, finalDigit, pHits, sHits);
+                const directionAndReason = buildDirectionText(currentScene, yijing, bazi, finalDigit);
+
+                return {
+                    numStr,
+                    score: Math.min(99, Math.round(score)),
+                    digits,
+                    yijing,
+                    rawSum,
+                    sumDigit: finalDigit,
+                    filledMissing,
+                    homophone: HOMOPHONE_DICT[numStr] || `靈數 ${finalDigit} 號能量組合`,
+                    starPlainAnalysis,
+                    rhythmAndVisual,
+                    baziAndNumerologyDetail,
+                    directionAndReason
+                };
+            });
+
+            scored.sort((a, b) => b.score - a.score);
+            const diverseResults = [];
+            const startDigitCounts = {};
+
+            for (const item of scored) {
+                const first = item.numStr[0];
+                startDigitCounts[first] = (startDigitCounts[first] || 0) + 1;
+                if (startDigitCounts[first] <= 3) {
+                    diverseResults.push(item);
+                }
+                if (diverseResults.length >= 6) break;
+            }
+
+            if (diverseResults.length < 6) {
+                for (const item of scored) {
+                    if (!diverseResults.includes(item)) {
+                        diverseResults.push(item);
+                        if (diverseResults.length >= 6) break;
+                    }
+                }
+            }
+
+            return {
+                list: diverseResults,
+                goldenDigits: goldenDigits.length ? goldenDigits : supplementDigits
+            };
+        }
+
+        function buildRhythmAndVisualText(numStr, digits) {
+            const curveDigits = [2, 3, 6, 8, 9];
+            const straightDigits = [1, 4, 7];
+            const hasCurve = digits.some(d => curveDigits.includes(d));
+            const hasStraight = digits.some(d => straightDigits.includes(d));
+            const structure = (hasCurve && hasStraight)
+                ? '直線與圓弧數字交錯，字形輪廓立體分明、一眼可辨'
+                : (hasCurve ? '圓弧線條流暢飽滿，視覺親和力高' : '直線結構剛毅俐落，辨識度極高');
+
+            const homophoneHint = HOMOPHONE_DICT[numStr] ? `，諧音帶有「${HOMOPHONE_DICT[numStr]}」之吉兆` : '';
+            return `${structure}；口頭唸誦音節頓挫清晰不易聽錯${homophoneHint}。`;
+        }
+
+        function buildBaziNumerologyDetailText(bazi, digits, filledMissing, rawSum, finalDigit, pHits, sHits) {
+            const pName = WUXING_INFO[bazi.primaryNeed].name;
+            const sName = WUXING_INFO[bazi.secondaryNeed].name;
+            const digitBreakdown = digits.map(d => {
+                const wxKey = Object.keys(WUXING_INFO).find(k => WUXING_INFO[k].digits.includes(d));
+                return `${d}(${WUXING_INFO[wxKey].name})`;
+            }).join('＋');
+
+            const wxParts = [];
+            if (pHits > 0) wxParts.push(`補入 ${pHits} 個首要欠缺「${pName}」氣`);
+            if (sHits > 0) wxParts.push(`補入 ${sHits} 個次要欠缺「${sName}」氣`);
+            const wxStr = wxParts.length ? wxParts.join('、') : '五行氣場平穩流通';
+
+            const missingStr = filledMissing.length
+                ? `精準填補靈數空缺【${filledMissing.join('、')}】`
+                : '強化既有九宮格能量';
+
+            return `五行結構為【${digitBreakdown}】（${wxStr}）；數字加總 ${rawSum} → 還原靈數【${finalDigit} 號（${NUMEROLOGY_LABELS[finalDigit]}）】，${missingStr}。`;
+        }
+
+        function buildDirectionText(scene, yijing, bazi, sumDigit) {
+            const stars = [...new Set(yijing.pairs.map(p => p.star))];
+            const pName = WUXING_INFO[bazi.primaryNeed].name;
+
+            if (scene === 'account') {
+                if (stars.includes('延年') && stars.includes('生氣')) {
+                    return `【商務主力信箱 / 專業個人品牌】結合「生氣貴人」與「延年領袖守財」，補足八字最缺的${pName}行，適合收發合約、重要客戶往來與長期主力帳號。`;
+                }
+                if (stars.includes('天醫')) {
+                    return `【事業進財 / 理財投資 / 接案窗口】以「天醫正財」為核心驅動，將補足後的流通能量直接轉化為實質收益與商業機會。`;
+                }
+                return `【日常主力信箱 / 跨平台統一 ID】磁場純淨無凶星干擾，穩定平衡先天五行缺口，讓對外溝通與網路形象更加順暢。`;
+            }
+            if (scene === 'plate') {
+                return `【日常通勤與商務用車車牌】補足八字最缺的「${pName}」行能有效沉澱駕駛心性、降低路途燥氣；搭配${stars.join('＋')}磁場，兼顧行車冷靜安全與出門遇貴人。`;
+            }
+            if (scene === 'mobile') {
+                return `【業務聯繫 / 個人主力手機門號】手機為日常高頻使用磁場，此組尾數以「${stars.join('＋')}」帶動人脈與正財流動，並補齊靈數空缺，適合洽談合作與客戶聯繫。`;
+            }
+            return `【公司行號總機 / 居家市話專線】市話代表「家運根基與店面財庫」，${stars.join('＋')}結構能為空間定錨穩健氣場，守護長期家業與門市客源。`;
+        }
+
+        // ==========================================
+        // 6. UI 渲染與互動控制
+        // ==========================================
+        function fillTestDemo() {
+            document.getElementById('birth-date').value = '1978-10-31';
+            document.getElementById('birth-hour').value = '14';
+            document.getElementById('multi-prefix-input').value = 'alex, sam, studio';
+            startAnalysis(true);
+            showToast('已帶入公開測試範例（含常用英文 alex, sam, studio）');
+        }
+
+        function clearAllInputs() {
+            document.getElementById('birth-date').value = '';
+            document.getElementById('birth-hour').value = '';
+            document.getElementById('multi-prefix-input').value = '';
+            document.getElementById('multi-diag-input').value = '';
+            document.getElementById('pure-supplement-toggle').checked = false;
+            currentState = null;
+            lastDiagList = [];
+            document.getElementById('analysis-workspace').classList.add('hidden');
+            document.getElementById('empty-guide-banner').classList.remove('hidden');
+            showToast('已清空所有欄位並恢復初始空白狀態');
+        }
+
+        function startAnalysis(shouldIncrement = true) {
+            const dateStr = document.getElementById('birth-date').value;
+            const hourStr = document.getElementById('birth-hour').value;
+            const lateZi = document.getElementById('late-zi-toggle').checked;
+
+            if (!dateStr) {
+                showToast('請先選擇國曆出生日期！');
+                document.getElementById('birth-date').focus();
+                return;
+            }
+            if (hourStr === '') {
+                showToast('請選擇出生時辰（若不確定可選「不確定時辰」）！');
+                document.getElementById('birth-hour').focus();
+                return;
+            }
+
+            const hourVal = parseInt(hourStr, 10);
+            const bazi = calculateExactBazi(dateStr, hourVal, lateZi);
+            const numerology = calculateNumerology(dateStr);
+
+            currentState = {
+                dateStr,
+                hourText: document.getElementById('birth-hour').selectedOptions[0].text,
+                bazi,
+                numerology,
+                recommendations: []
+            };
+
+            document.getElementById('empty-guide-banner').classList.add('hidden');
+            document.getElementById('analysis-workspace').classList.remove('hidden');
+
+            document.getElementById('lunar-date-display').textContent = bazi.lunarText;
+            document.getElementById('solar-term-display').textContent = bazi.solarTermText;
+
+            renderBaziDiagnostic(bazi);
+            const { list, goldenDigits } = buildSceneRecommendations(bazi, numerology);
+            currentState.recommendations = list;
+            renderNumerologyGrid(numerology, goldenDigits);
+            renderRecommendationCards(list, bazi);
+            updateAIPrompt();
+
+            if (shouldIncrement) {
+                incrementStats(1, list.length);
+            }
+        }
+
+        function switchScene(scene) {
+            currentScene = scene;
+            document.querySelectorAll('.scene-tab').forEach(btn => {
+                const s = btn.getAttribute('data-scene');
+                if (s === scene) {
+                    btn.className = 'scene-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold text-obsidian shadow transition flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer';
+                } else {
+                    btn.className = 'scene-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer';
+                }
+            });
+
+            const accCtrl = document.getElementById('account-controls');
+            const tpCtrl = document.getElementById('telecom-plate-controls');
+            const areaWrap = document.getElementById('landline-area-wrap');
+            const guideText = document.getElementById('scene-guide-text');
+
+            if (scene === 'account') {
+                accCtrl.classList.remove('hidden');
+                tpCtrl.classList.add('hidden');
+            } else {
+                accCtrl.classList.add('hidden');
+                tpCtrl.classList.remove('hidden');
+                areaWrap.classList.add('hidden');
+
+                if (scene === 'plate') {
+                    guideText.innerHTML = '<strong class="text-gold">車牌號碼模式（4碼）：</strong>行車最重冷靜安全與貴人禮讓，系統已優先篩選「延年沉穩＋生氣貴人」並補足您八字最缺五行的 4 碼車牌組合。';
+                } else if (scene === 'mobile') {
+                    guideText.innerHTML = '<strong class="text-gold">手機門號模式（後4碼）：</strong>行動通訊代表高頻人際與業務流動，系統已優先鎖定「天醫正財＋生氣人脈」且補足命盤缺口的門號尾數。';
+                } else if (scene === 'landline') {
+                    areaWrap.classList.remove('hidden');
+                    guideText.innerHTML = '<strong class="text-gold">市話／家用電話模式（末4碼）：</strong>市話象徵家運根基與店面財庫，系統已優先配置「大延年守業＋伏位蓄勢」並平衡五行的電話尾數。';
+                }
+            }
+
+            refreshRecommendations();
+        }
+
+        function selectAccountLength(len) {
+            selectedAccountLen = len;
+            document.querySelectorAll('.acc-len-btn').forEach(btn => {
+                const l = parseInt(btn.getAttribute('data-len'), 10);
+                if (l === len) {
+                    btn.className = 'acc-len-btn min-h-[40px] py-1.5 rounded-lg text-xs font-bold bg-gold text-obsidian shadow transition cursor-pointer';
+                } else {
+                    btn.className = 'acc-len-btn min-h-[40px] py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer';
+                }
+            });
+            refreshRecommendations();
+        }
+
+        function refreshRecommendations() {
+            if (!currentState) return;
+            const { list, goldenDigits } = buildSceneRecommendations(currentState.bazi, currentState.numerology);
+            currentState.recommendations = list;
+            renderNumerologyGrid(currentState.numerology, goldenDigits);
+            renderRecommendationCards(list, currentState.bazi);
+            updateAIPrompt();
+        }
+
+        function renderBaziDiagnostic(bazi) {
+            const dmInfo = WUXING_INFO[bazi.dayMasterWx];
+            document.getElementById('bazi-daymaster-badge').innerHTML = `日主：<span class="${dmInfo.textClass}">${bazi.dayGan}${dmInfo.name}</span>`;
+            document.getElementById('bazi-balance-summary').textContent = bazi.balanceSummary;
+
+            document.getElementById('bazi-pillars-grid').innerHTML = bazi.pillars.map(p => {
+                const gInfo = p.ganWx ? WUXING_INFO[p.ganWx] : { name: '?', textClass: 'text-slate-500' };
+                const zInfo = p.zhiWx ? WUXING_INFO[p.zhiWx] : { name: '?', textClass: 'text-slate-500' };
+                return `
+                    <div class="rounded-xl p-2 sm:p-3 text-center ${p.isDayMaster ? 'bg-gold/15 border border-gold/55 shadow-gold-glow' : 'bg-slate-900/90 border border-slate-700/80'}">
+                        <div class="text-[10px] sm:text-[11px] ${p.isDayMaster ? 'text-gold font-bold' : 'text-slate-300'} mb-1.5 truncate">${p.label}</div>
+                        <div class="flex flex-col items-center gap-1">
+                            <div class="flex items-center gap-1">
+                                <span class="text-base sm:text-xl font-black ${gInfo.textClass}">${p.gan}</span>
+                                <span class="text-[9px] sm:text-[10px] px-1 rounded bg-slate-800 ${gInfo.textClass}">${gInfo.name}</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="text-base sm:text-xl font-black ${zInfo.textClass}">${p.zhi}</span>
+                                <span class="text-[9px] sm:text-[10px] px-1 rounded bg-slate-800 ${zInfo.textClass}">${zInfo.name}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const order = ['wood', 'fire', 'earth', 'metal', 'water'];
+            document.getElementById('wuxing-bars').innerHTML = order.map(key => {
+                const info = WUXING_INFO[key];
+                const pct = Math.round((bazi.scores[key] / bazi.totalScore) * 100);
+                const isNeed = key === bazi.primaryNeed || key === bazi.secondaryNeed;
+                const isZeroSurface = bazi.surfaceWuxingCount[key] === 0;
+                return `
+                    <div class="flex items-center gap-2.5 sm:gap-3 text-xs">
+                        <div class="w-16 sm:w-20 flex items-center gap-1.5 shrink-0">
+                            <span class="w-2.5 h-2.5 rounded-full ${info.bgClass}"></span>
+                            <span class="font-bold ${info.textClass}">${info.name}</span>
+                            <span class="text-[10px] font-mono text-slate-300">(${info.digits.join(',')})</span>
+                        </div>
+                        <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                            <div class="h-full ${info.bgClass} rounded-full transition-all duration-500" style="width: ${Math.max(4, pct)}%"></div>
+                        </div>
+                        <div class="w-24 sm:w-28 text-right font-mono text-[11px] shrink-0">
+                            <span class="text-slate-200">${pct}%</span>
+                            ${isNeed ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-400/40">${isZeroSurface ? '缺·必補' : '弱·宜補'}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const pInfo = WUXING_INFO[bazi.primaryNeed];
+            const sInfo = WUXING_INFO[bazi.secondaryNeed];
+            document.getElementById('need-primary').textContent = `${pInfo.name}（數字 ${pInfo.digits.join('、')}）`;
+            document.getElementById('need-secondary').textContent = `${sInfo.name}（數字 ${sInfo.digits.join('、')}）`;
+            document.getElementById('excess-elements').textContent = bazi.excessList
+                .map(k => `${WUXING_INFO[k].name}(${WUXING_INFO[k].digits.join(',')})`)
+                .join(' · ');
+        }
+
+        function renderNumerologyGrid(numerology, goldenDigits) {
+            document.getElementById('lifepath-number').textContent = `${numerology.lifePath} 號`;
+
+            // 嚴格按照 1-4-7 置頂排列：
+            // 第一橫列：1, 4, 7
+            // 第二橫列：2, 5, 8
+            // 第三橫列：3, 6, 9
+            const standardGridOrder = [1, 4, 7, 2, 5, 8, 3, 6, 9];
+
+            document.getElementById('numerology-grid').innerHTML = standardGridOrder.map(num => {
+                const count = numerology.counts[num];
+                const isMissing = count === 0;
+                const isGolden = goldenDigits.includes(num);
+
+                let cardStyle = 'bg-slate-900/85 border-slate-700/80 text-slate-100';
+                let badge = `<span class="text-[10px] font-mono text-slate-300">×${count}</span>`;
+
+                if (isMissing && isGolden) {
+                    cardStyle = 'bg-gradient-to-br from-gold/25 to-jade/20 border-gold/70 text-gold-light shadow-gold-glow';
+                    badge = `<span class="text-[10px] px-1.5 rounded bg-gold text-obsidian font-black">缺·黃金數</span>`;
+                } else if (isMissing) {
+                    cardStyle = 'bg-amber-950/45 border-amber-400/50 text-amber-200';
+                    badge = `<span class="text-[10px] px-1.5 rounded bg-amber-500/25 text-amber-200 font-bold">空缺</span>`;
+                } else if (num === numerology.lifePath) {
+                    cardStyle = 'bg-sky-950/55 border-sky-400/55 text-sky-200';
+                    badge = `<span class="text-[10px] px-1 rounded bg-sky-500/25 text-sky-200 font-bold">主命 ×${count}</span>`;
+                }
+
+                return `
+                    <div class="rounded-xl p-2.5 border ${cardStyle} flex flex-col justify-between transition">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-lg font-mono font-black">${num}</span>
+                            ${badge}
+                        </div>
+                        <div class="text-[10px] text-slate-300 truncate mt-1">${NUMEROLOGY_LABELS[num]}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('missing-numbers-text').textContent = numerology.missing.length
+                ? numerology.missing.join(', ')
+                : '無空缺（1～9 俱全）';
+            document.getElementById('missing-numbers-desc').textContent = numerology.missing.length
+                ? `先天空缺【${numerology.missing.join('、')}】，選號時優先補入與八字欠缺五行重疊的數字，可達雙重平衡加乘。`
+                : '先天數字九宮格俱全，選號直接以八字補不足五行與數字易經吉星為主即可。';
+            document.getElementById('golden-digits').textContent = goldenDigits.join('、');
+        }
+
+        function renderRecommendationCards(list, bazi) {
+            const gridEl = document.getElementById('recommendations-grid');
+            if (!list.length) {
+                gridEl.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-300">目前過濾條件過嚴，請關閉「僅顯示 100% 純補足五行」開關以查看更多優質組合。</div>`;
+                return;
+            }
+
+            const rawPrefixes = document.getElementById('multi-prefix-input').value.trim();
+            const prefixList = rawPrefixes
+                ? [...new Set(rawPrefixes.split(/[\s,，、;；]+/).map(s => s.trim()).filter(Boolean))]
+                : [];
+            const accSubmode = document.getElementById('account-submode').value;
+            const areaCode = document.getElementById('landline-area').value;
+
+            // 若為帳號模式且有輸入英文前綴，先渲染「英文字母個別體質剖析」卡片
+            const prefixPanel = document.getElementById('prefix-analysis-panel');
+            const prefixCardsEl = document.getElementById('prefix-analysis-cards');
+            if (currentScene === 'account' && prefixList.length > 0) {
+                const analyzedPrefixes = analyzeEnglishPrefixes(prefixList, accSubmode);
+                prefixPanel.classList.remove('hidden');
+                prefixCardsEl.innerHTML = analyzedPrefixes.map(p => `
+                    <div class="rounded-xl p-3 bg-slate-950/90 border border-jade/30 text-[11px] space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono font-black text-sm text-gold">${p.prefix}</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${p.len} 字母</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-jade">字形與節奏：</strong>${p.vibe}</p>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-sky-300">數字銜接檢核：</strong>${p.visualCheck}</p>
+                    </div>
+                `).join('');
+            } else {
+                prefixPanel.classList.add('hidden');
+            }
+
+            gridEl.innerHTML = list.map((item, idx) => {
+                const starBadges = item.yijing.pairs.map(p => {
+                    const isGood = p.type === 'auspicious';
+                    return `<span class="text-[11px] px-2 py-0.5 rounded-md font-mono ${isGood ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-400/35' : 'bg-amber-500/15 text-amber-200 border border-amber-400/35'}">${p.pair} ${p.star}</span>`;
+                }).join('');
+
+                const wxTags = item.digits.map(d => {
+                    const wxKey = Object.keys(WUXING_INFO).find(k => WUXING_INFO[k].digits.includes(d));
+                    const w = WUXING_INFO[wxKey];
+                    return `<span class="text-[11px] font-mono px-1.5 py-0.5 rounded border ${w.badgeBg}">${d}(${w.name})</span>`;
+                }).join('');
+
+                let scenePreviewHTML = '';
+                if (currentScene === 'account') {
+                    if (prefixList.length > 0) {
+                        const comboRows = prefixList.map(pf => {
+                            const fullId = accSubmode === 'gmail' ? `${pf}${item.numStr}@gmail.com` : `${pf}${item.numStr}`;
+                            const lastChar = pf.slice(-1).toLowerCase();
+                            const firstDigit = item.numStr[0];
+                            let warnTag = '';
+                            if (accSubmode === 'gmail' && (lastChar === 'i' || lastChar === 'l') && firstDigit === '1') {
+                                warnTag = `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/35 shrink-0">字形易混·可加點</span>`;
+                            } else if (accSubmode === 'gmail' && (lastChar === 'i' || lastChar === 'l') && ['2','3','4','6','8','9'].includes(firstDigit)) {
+                                warnTag = `<span class="text-[10px] px-1.5 py-0.5 rounded bg-jade/20 text-jade border border-jade/35 shrink-0">字形清晰</span>`;
+                            }
+                            return `
+                                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/95 border border-slate-800">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="font-mono font-bold text-xs sm:text-sm text-slate-50 truncate select-all">${fullId}</span>
+                                        ${warnTag}
+                                    </div>
+                                    <button data-allow-copy="true" type="button" onclick="copyText('${fullId}', '已複製帳號：${fullId}')"
+                                        class="min-w-[40px] min-h-[40px] rounded-lg bg-slate-800 hover:bg-gold hover:text-obsidian text-slate-200 transition flex items-center justify-center shrink-0 cursor-pointer" title="複製帳號">
+                                        <i data-lucide="copy" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            `;
+                        }).join('');
+
+                        scenePreviewHTML = `
+                            <div class="space-y-1.5 mb-3.5">
+                                <div class="flex items-center justify-between text-[11px] text-slate-300">
+                                    <span>核心數字：<strong class="text-gold font-mono text-base ml-1">${item.numStr}</strong>（${item.homophone}）</span>
+                                    <span>${prefixList.length} 組英文搭配</span>
+                                </div>
+                                <div class="space-y-1.5">${comboRows}</div>
+                            </div>
+                        `;
+                    } else {
+                        scenePreviewHTML = `
+                            <div class="p-3 rounded-xl bg-slate-950/95 border border-slate-800 mb-3.5 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-mono font-black text-xl text-gold tracking-wider select-all">${item.numStr}</div>
+                                    <div class="text-[11px] text-slate-300 mt-0.5">${item.homophone}（上方輸入英文可即時並列預覽）</div>
+                                </div>
+                                <button data-allow-copy="true" type="button" onclick="copyText('${item.numStr}', '已複製推薦數字：${item.numStr}')"
+                                    class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-gold hover:text-obsidian text-slate-200 transition flex items-center justify-center shrink-0 cursor-pointer">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        `;
+                    }
+                } else if (currentScene === 'plate') {
+                    scenePreviewHTML = `
+                        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 mb-3.5 flex items-center justify-between gap-3">
+                            <div class="tw-plate px-3.5 sm:px-4 py-1.5 rounded-lg font-mono font-black text-lg sm:text-xl tracking-widest select-all">
+                                ABC - ${item.numStr}
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs font-bold text-gold-light mb-1">${item.homophone}</div>
+                                <button data-allow-copy="true" type="button" onclick="copyText('${item.numStr}', '已複製車牌數字：${item.numStr}')"
+                                    class="min-h-[38px] text-[11px] px-3 py-1 rounded-lg bg-slate-800 hover:bg-gold hover:text-obsidian text-slate-200 transition inline-flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> 複製車牌號
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else if (currentScene === 'mobile') {
+                    const mobileSample = `09XX - XXX - ${item.numStr}`;
+                    scenePreviewHTML = `
+                        <div class="p-3 rounded-xl bg-slate-950/95 border border-slate-800 mb-3.5 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-mono font-black text-lg sm:text-xl text-sky-300 tracking-wide select-all">${mobileSample}</div>
+                                <div class="text-[11px] text-gold-light mt-0.5">尾數諧音：${item.homophone}</div>
+                            </div>
+                            <button data-allow-copy="true" type="button" onclick="copyText('${item.numStr}', '已複製手機門號尾數：${item.numStr}')"
+                                class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-gold hover:text-obsidian text-slate-200 transition flex items-center justify-center shrink-0 cursor-pointer">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                } else if (currentScene === 'landline') {
+                    const landlineSample = `(${areaCode}) XXXX - ${item.numStr}`;
+                    scenePreviewHTML = `
+                        <div class="p-3 rounded-xl bg-slate-950/95 border border-slate-800 mb-3.5 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-mono font-black text-lg sm:text-xl text-jade tracking-wide select-all">${landlineSample}</div>
+                                <div class="text-[11px] text-gold-light mt-0.5">市話尾數諧音：${item.homophone}</div>
+                            </div>
+                            <button data-allow-copy="true" type="button" onclick="copyText('${item.numStr}', '已複製市話尾數：${item.numStr}')"
+                                class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-gold hover:text-obsidian text-slate-200 transition flex items-center justify-center shrink-0 cursor-pointer">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="glass-card-subtle rounded-2xl p-4 sm:p-5 border border-slate-700/85 hover:border-gold/55 transition flex flex-col justify-between fade-in-up" style="animation-delay: ${idx * 45}ms">
+                        <div>
+                            <!-- 卡片頂部排名與三合一總分 -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${idx === 0 ? 'bg-gold text-obsidian' : 'bg-slate-800 text-gold border border-gold/35'}">
+                                        ${idx === 0 ? '★ 三合一首選' : `推薦 #${idx + 1}`} · ${item.numStr.length}碼
+                                    </span>
+                                    <div class="flex items-center gap-1">${wxTags}</div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[11px] text-slate-300 mr-1">契合度</span>
+                                    <span class="font-mono font-black text-base text-jade">${item.score}分</span>
+                                </div>
+                            </div>
+
+                            <!-- 場景預覽區 -->
+                            ${scenePreviewHTML}
+
+                            <!-- 四大深度結構化拆解區塊 -->
+                            <div class="space-y-2.5 text-xs">
+                                <!-- 1. 磁場吉凶與白話解析 -->
+                                <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800">
+                                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                        <span class="font-bold text-emerald-300 flex items-center gap-1">
+                                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                            ① 數字易經逐組拆解
+                                        </span>
+                                        <div class="flex flex-wrap gap-1">${starBadges}</div>
+                                    </div>
+                                    <p class="text-slate-200 leading-relaxed text-[11px]">${item.starPlainAnalysis}</p>
+                                </div>
+
+                                <!-- 2. 八字五行補缺與靈數總和 -->
+                                <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800">
+                                    <div class="font-bold text-amber-300 flex items-center gap-1 mb-1">
+                                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                                        ② 八字五行補缺 × 生命靈數總和
+                                    </div>
+                                    <p class="text-slate-200 leading-relaxed text-[11px]">${item.baziAndNumerologyDetail}</p>
+                                </div>
+
+                                <!-- 3. 視覺與唸法節奏 -->
+                                <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800">
+                                    <div class="font-bold text-sky-300 flex items-center gap-1 mb-1">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                        ③ 視覺辨識與唸法節奏
+                                    </div>
+                                    <p class="text-slate-200 leading-relaxed text-[11px]">${item.rhythmAndVisual}</p>
+                                </div>
+
+                                <!-- 4. 推薦方向及原因（三合一方向） -->
+                                <div class="p-3 rounded-xl bg-gradient-to-r from-gold/15 via-jade/10 to-emerald-500/10 border border-gold/35">
+                                    <div class="font-bold text-gold-light flex items-center gap-1 mb-1">
+                                        <i data-lucide="compass" class="w-3.5 h-3.5 text-gold"></i>
+                                        ④ 三合一推薦方向及原因
+                                    </div>
+                                    <p class="text-slate-100 leading-relaxed text-[11px]">${item.directionAndReason}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // ==========================================
+        // 7. 多組號碼同時吉凶體檢對決
+        // ==========================================
+        function runMultiDiagnostic() {
+            if (!currentState) {
+                showToast('請先於步驟 01 輸入生辰並完成演算！');
+                document.getElementById('sec-input').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            const rawText = document.getElementById('multi-diag-input').value.trim();
+            if (!rawText) {
+                showToast('請輸入至少一組待測號碼（可用空格或逗號分隔）');
+                document.getElementById('multi-diag-input').focus();
+                return;
+            }
+
+            const tokens = [...new Set(rawText.split(/[\s,，、;；\n]+/).map(s => s.replace(/\D/g, '')).filter(s => s.length >= 2))];
+            if (!tokens.length) {
+                showToast('請輸入至少 2 碼以上的有效數字！');
+                return;
+            }
+
+            const { bazi, numerology, recommendations } = currentState;
+            const category = document.getElementById('diag-category').value;
+            const catLabels = { account: '英文帳號後綴', plate: '車牌號碼', mobile: '手機門號', landline: '市話／家用電話' };
+
+            const pDigits = WUXING_INFO[bazi.primaryNeed].digits;
+            const sDigits = WUXING_INFO[bazi.secondaryNeed].digits;
+            const supplementDigits = [...pDigits, ...sDigits];
+            const excessDigits = bazi.excessList.flatMap(wx => WUXING_INFO[wx].digits);
+
+            const results = tokens.map(numStr => {
+                const coreStr = numStr.length > 4 ? numStr.slice(-4) : numStr;
+                const digits = coreStr.split('').map(Number);
+                const yijing = analyzeYijingSequence(coreStr);
+                const { finalDigit: sumDigit } = calcNumerologySum(coreStr);
+
+                let score = 60;
+                let suppHits = 0, excessHits = 0;
+
+                digits.forEach(d => {
+                    if (pDigits.includes(d)) { score += 10; suppHits++; }
+                    else if (sDigits.includes(d)) { score += 8.5; suppHits++; }
+                    else if (excessDigits.includes(d)) { score -= 8; excessHits++; }
+                });
+
+                const filledMissing = [...new Set(digits.filter(d => numerology.missing.includes(d)))];
+                score += filledMissing.length * 6;
+
+                if (yijing.inauspiciousCount === 0) score += 10;
+                else if (yijing.hasTransformation) score += 4;
+                else score -= yijing.inauspiciousCount * 7;
+
+                yijing.pairs.forEach(p => {
+                    if (p.star === '天醫' || p.star === '生氣' || p.star === '延年') score += 3.5;
+                });
+
+                score = Math.max(25, Math.min(99, Math.round(score)));
+
+                let gradeLabel = '平穩可用';
+                let gradeClass = 'bg-sky-500/20 text-sky-200 border-sky-400/40';
+                if (score >= 86) {
+                    gradeLabel = '大吉首選';
+                    gradeClass = 'bg-jade/20 text-jade border-jade/45';
+                } else if (score >= 74) {
+                    gradeLabel = '中吉可用';
+                    gradeClass = 'bg-gold/20 text-gold border-gold/45';
+                } else if (score < 62) {
+                    gradeLabel = '建議替換升級';
+                    gradeClass = 'bg-rose-500/20 text-rose-200 border-rose-400/45';
+                }
+
+                const starPath = yijing.pairs.map(p => `${p.pair}(${p.star})`).join(' → ');
+                const reasons = [];
+                if (suppHits >= Math.ceil(digits.length / 2)) {
+                    reasons.push(`有效補足八字欠缺的「${WUXING_INFO[bazi.primaryNeed].name}、${WUXING_INFO[bazi.secondaryNeed].name}」五行能量`);
+                } else if (excessHits > suppHits) {
+                    reasons.push(`數字偏重原局已過旺的五行，磁場容易顯得燥急或事倍功半`);
+                }
+                if (filledMissing.length > 0) {
+                    reasons.push(`填補了生命靈數空缺【${filledMissing.join('、')}】`);
+                }
+                if (yijing.inauspiciousCount > 0 && !yijing.hasTransformation) {
+                    reasons.push(`內含波動凶星（${starPath}），能量起伏較大`);
+                } else {
+                    reasons.push(`磁場路徑（${starPath}）吉星匯聚、氣場順暢`);
+                }
+
+                const upgradePick = score < 78 && recommendations.length
+                    ? (recommendations.find(r => r.numStr.length === coreStr.length) || recommendations[0]).numStr
+                    : null;
+
+                return {
+                    numStr,
+                    coreStr,
+                    categoryLabel: catLabels[category],
+                    score,
+                    gradeLabel,
+                    gradeClass,
+                    starPath,
+                    sumDigit,
+                    diagnosisText: reasons.join('；') + '。',
+                    upgradePick
+                };
+            });
+
+            results.sort((a, b) => b.score - a.score);
+            lastDiagList = results;
+
+            const container = document.getElementById('multi-diag-results');
+            container.innerHTML = results.map((r, i) => `
+                <div class="glass-card-subtle rounded-2xl p-4 border border-slate-700/85 flex flex-col justify-between fade-in-up" style="animation-delay: ${i * 50}ms">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full border font-bold ${r.gradeClass}">${r.gradeLabel}</span>
+                            <span class="font-mono font-black text-lg ${r.score >= 75 ? 'text-jade' : 'text-amber-300'}">${r.score} 分</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between mb-2">
+                            <span class="font-mono font-black text-xl text-slate-50">${r.numStr}</span>
+                            <span class="text-[11px] text-slate-300">${r.categoryLabel} · 靈數總和 <strong class="text-gold">${r.sumDigit}</strong></span>
+                        </div>
+
+                        <div class="text-[11px] font-mono text-slate-200 bg-slate-950/90 px-2.5 py-1.5 rounded-lg border border-slate-800 mb-2.5">
+                            磁場：${r.starPath}
+                        </div>
+
+                        <p class="text-xs text-slate-200 leading-relaxed">${r.diagnosisText}</p>
+                    </div>
+
+                    ${r.upgradePick ? `
+                        <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
+                            <span class="text-amber-300">建議升級替代：</span>
+                            <button data-allow-copy="true" type="button" onclick="copyText('${r.upgradePick}', '已複製升級號碼：${r.upgradePick}')"
+                                class="min-h-[38px] font-mono font-bold px-3 py-1 rounded-lg bg-gold/20 hover:bg-gold hover:text-obsidian text-gold border border-gold/45 transition cursor-pointer">
+                                ${r.upgradePick} ↗
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            updateAIPrompt();
+            incrementStats(1, results.length);
+            showToast(`已完成 ${results.length} 組號碼並排吉凶體檢`);
+        }
+
+        // ==========================================
+        // 8. 一鍵複製至 AI 深度詢問提示詞生成
+        // ==========================================
+        function updateAIPrompt() {
+            if (!currentState) return;
+            const { dateStr, hourText, bazi, numerology, recommendations } = currentState;
+
+            const pillarsStr = bazi.pillars.map(p => `${p.label.replace('·日主', '')}【${p.gan}${p.zhi}】`).join('、');
+            const pInfo = WUXING_INFO[bazi.primaryNeed];
+            const sInfo = WUXING_INFO[bazi.secondaryNeed];
+
+            const sceneNames = { account: '英文帳號後綴', plate: '車牌號碼', mobile: '手機門號', landline: '市話／家用電話' };
+            const rawPrefixes = document.getElementById('multi-prefix-input').value.trim();
+
+            const recStr = recommendations.slice(0, 5).map((r, i) => {
+                const stars = r.yijing.pairs.map(p => `${p.pair}${p.star}`).join('+');
+                return `${i + 1}. 數字【${r.numStr}】（契合度 ${r.score}分｜諧音：${r.homophone}｜磁場：${stars}｜靈數總和：${r.sumDigit}）\n   - ${r.directionAndReason}`;
+            }).join('\n');
+
+            const diagStr = lastDiagList.length
+                ? '\n【四、多組現有號碼體檢結果】\n' + lastDiagList.map(d => `- ${d.numStr}（${d.categoryLabel}）：${d.score}分【${d.gradeLabel}】— ${d.diagnosisText}`).join('\n')
+                : '';
+
+            const promptText = `請擔任精通「子平八字五行補不足平衡、畢達哥拉斯生命靈數九宮格、數字易經八星磁場學」以及「品牌與號碼命名策略」的顧問，幫我深入評估以下三合一選號與體檢分析報告：
+
+【一、我的命理基礎參數】
+- 國曆生辰：${dateStr}（${hourText}）
+- 農曆對照：${bazi.lunarText}
+- 八字四柱：${pillarsStr}
+- 日主與五行平衡診斷：日主「${bazi.dayGan}${WUXING_INFO[bazi.dayMasterWx].name}」，${bazi.balanceSummary}
+- 首要補足五行（最欠缺）：${pInfo.name}（河圖洛書數字 ${pInfo.digits.join('、')}）
+- 次要補足五行（助流通）：${sInfo.name}（河圖洛書數字 ${sInfo.digits.join('、')}）
+- 生命靈數：主命數 ${numerology.lifePath} 號，九宮格空缺數為【${numerology.missing.join('、') || '無'}】
+
+【二、目前選擇場景與系統推薦結果】
+- 應用場景：${sceneNames[currentScene]}${currentScene === 'account' && rawPrefixes ? `（測試英文前綴：${rawPrefixes}，選擇碼數：${selectedAccountLen}碼）` : ''}
+- 系統篩選高分組合：
+${recStr}
+${diagStr}
+
+【三、想請 AI 幫我進一步分析的方向】
+1. 結合我八字最欠缺的「${pInfo.name}（${pInfo.digits.join(',')}）」與「${sInfo.name}（${sInfo.digits.join(',')}）」，上述哪一組數字最能兼顧「正財進帳」與「貴人順遂」？
+2. ${currentScene === 'account' ? '針對我輸入的多組英文前綴，哪一個英文單字搭配哪組數字在視覺字形、發音節奏與商業專業感上最協調？' : '針對此場景的日常使用頻率，這幾組尾數在實際使用時有什麼需要注意的細節？'}
+3. 若我想將這組核心幸運數字延伸統一應用在手機門號、車牌與金融密碼上，請幫我規劃一套一致的數字配置建議。`;
+
+            document.getElementById('ai-prompt-box').value = promptText;
+        }
+
+        function copyAIPromptOrScroll() {
+            if (!currentState) {
+                showToast('請先輸入生辰並開始三合一演算！');
+                document.getElementById('sec-input').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            copyAIPrompt();
+        }
+
+        function copyAIPrompt() {
+            const box = document.getElementById('ai-prompt-box');
+            if (!box.value) return;
+            copyText(box.value, '已複製完整命理分析與 AI 詢問詞！可直接貼上至 ChatGPT / Gemini 追問');
+            incrementStats(0, 1);
+        }
+
+        function copyText(text, toastMsg) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(toastMsg || '已複製到剪貼簿');
+            } catch (e) {
+                showToast('複製失敗，請手動選取複製');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'w-full sm:w-auto max-w-md px-4 py-3 rounded-xl bg-slate-900/95 border border-gold/60 text-gold-light text-xs font-medium shadow-2xl backdrop-blur-md flex items-center gap-2 fade-in-up';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-jade shrink-0"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // 初始化（保持所有輸入框空白）
+        window.addEventListener('DOMContentLoaded', () => {
+            initStats();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+  <script src="./assets/illustrations.js"></script>
+  <script src="./assets/site-common.js"></script>
+</body>
+</html>

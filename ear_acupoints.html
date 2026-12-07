@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="xuan-paper-theme">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動式耳穴圖解｜單一 SVG 工筆標準耳廓與 79 穴中醫護理地圖｜玄樞雅集</title>
+  <meta name="description" content="修正版標準左耳/右耳可切換工筆矢量耳穴圖解，單一 600x800 SVG 座標系零跑版，完整收錄 79 個耳穴、氣血波紋動效、14 組情境懶人包與中醫體質×子午流注聯動高亮。" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site-common.css" />
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .svg-zone-area {
+      transition: filter 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+    .svg-zone-area:hover {
+      filter: brightness(0.95);
+    }
+
+    /* 單一 SVG 座標系內互動穴位節點 */
+    .svg-acu-node {
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+    .svg-acu-node.is-dimmed {
+      opacity: 0.22;
+    }
+    .svg-acu-node .acu-core {
+      transition: r 0.18s ease, fill 0.18s ease, stroke-width 0.18s ease;
+    }
+    .svg-acu-node:hover .acu-core {
+      stroke-width: 3;
+    }
+
+    /* 氣血波紋動效（純 SVG 向量同心波紋，任意縮放永遠居中零偏移） */
+    @keyframes qiBloodRipple {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.92;
+      }
+      75% {
+        transform: scale(2.85);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(2.85);
+        opacity: 0;
+      }
+    }
+
+    .qi-ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: qiBloodRipple 2.1s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+
+    .qi-ripple-delay {
+      animation-delay: 0.85s;
+    }
+
+    .paper-card {
+      background: #FCF9F2;
+      border: 1px solid #DFD5C3;
+      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+    }
+  </style>
+</head>
+<body data-page-id="ear" class="min-h-screen flex flex-col antialiased">
+
+  <!-- ==================== 頂部工具標題、搜尋與 14 組情境懶人包 ==================== -->
+  <header class="bg-[#FCF9F2]/95 border-b border-[#DFD5C3] shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="ear-header-emblem" class="w-11 h-11 shrink-0"></div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="xp-serif text-lg sm:text-xl font-black text-[#1C1917] tracking-tight">互動式耳穴圖解・工筆標準耳廓</h1>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/30">
+              收錄 <span id="total-count-badge">79</span> 穴
+            </span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30">
+              單一 SVG 座標系・零跑版
+            </span>
+          </div>
+          <p class="text-xs text-[#786E63] hidden sm:block mt-0.5">
+            已修正標準左耳正面視角（支援一鍵鏡像右耳對照），點選穴位或 14 組情境懶人包，檢視精準定位與王不留行籽護理手法
+          </p>
+        </div>
+      </div>
+
+      <!-- 全功能症狀與穴名即時搜尋欄 -->
+      <div class="relative w-full md:w-80 lg:w-96">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+          <svg class="w-4 h-4 text-[#8E8376]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="搜尋穴名或症狀（如：失眠、飢點、便秘、戒菸、水腫）..."
+          class="w-full pl-10 pr-9 py-2 text-sm rounded-xl bg-white border border-[#C9B99B] text-[#1C1917] placeholder-[#8E8376] focus:outline-none focus:border-[#B8332A] focus:ring-2 focus:ring-[#B8332A]/20 transition-all"
+        />
+        <button type="button" id="clear-search" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-[#8E8376] hover:text-[#1C1917]" title="清除搜尋">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 14 組情境懶人包分類與網格 -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 pb-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold text-[#B8332A] flex items-center gap-1 mr-1">
+            ❖ 情境懶人包 (14組)：
+          </span>
+          <button type="button" data-combo-cat="all" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#1C1917] text-[#FCF9F2] transition">全部 (14)</button>
+          <button type="button" data-combo-cat="mind" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">助眠舒壓</button>
+          <button type="button" data-combo-cat="digest" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">腸胃代謝</button>
+          <button type="button" data-combo-cat="pain" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">止痛婦科</button>
+          <button type="button" data-combo-cat="daily" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">五官日常</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="apply-current-shichen-btn" class="text-[11px] font-bold text-[#246A46] hover:text-[#1C1917] px-2.5 py-0.5 rounded-md bg-[#E1EFE7] border border-[#246A46]/30 transition">
+            ⏱ 亮起此刻子午流注穴位
+          </button>
+          <button type="button" id="toggle-combos-expand" class="text-[11px] font-bold text-[#9E7B2F] hover:text-[#1C1917] flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F3E9D2] border border-[#9E7B2F]/30 transition">
+            <span id="toggle-combos-text">收合懶人包</span>
+            <svg id="toggle-combos-icon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="combos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-1.5 transition-all">
+        <button type="button" data-combo="sleep" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">🌙 安神助眠・自律神經</button>
+        <button type="button" data-combo="diet" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#7D5E1D] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🥗 餐前控食・健康減重</button>
+        <button type="button" data-combo="digest" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">🌿 腸胃脹氣・順暢排便</button>
+        <button type="button" data-combo="headache" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">💆 緩解頭痛・偏頭痛</button>
+        <button type="button" data-combo="period" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🌸 舒緩生理痛・婦科</button>
+        <button type="button" data-combo="spine" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#7D5E1D] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🦴 上班族肩頸腰背痠痛</button>
+        <button type="button" data-combo="eye_ear" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">👁️ 3C護眼・耳鳴頭暈</button>
+        <button type="button" data-combo="allergy" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">🍃 過敏鼻炎・鼻塞喉痛</button>
+        <button type="button" data-combo="fire" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🔥 熬夜上火・口腔潰瘍</button>
+        <button type="button" data-combo="liver_wine" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">🍷 應酬解酒・護肝消脂</button>
+        <button type="button" data-combo="edema" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">💧 下半身水腫・代謝</button>
+        <button type="button" data-combo="bp_heart" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🫀 穩壓護心・情緒焦慮</button>
+        <button type="button" data-combo="quit_smoke" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EFECE4] text-[#4F473F] border border-[#C9B99B] hover:brightness-95 transition truncate">🚬 戒菸戒斷・克制口慾</button>
+        <button type="button" data-combo="motion" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#7D5E1D] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🤢 暈車暈船・噁心急救</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容雙欄區 ==================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- 左側：單一 <svg viewBox="0 0 600 800"> 工筆耳廓與 79 互動穴位 (佔 7 欄) -->
+    <section class="lg:col-span-7 paper-card rounded-3xl p-4 sm:p-5">
+      <!-- 控制列 -->
+      <div class="flex flex-col gap-3 pb-3 mb-3 border-b border-[#DFD5C3]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 顯示點位開關 -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#F7F3EA] px-2.5 py-1.5 rounded-xl border border-[#DFD5C3]">
+              <input type="checkbox" id="toggle-dots-checkbox" checked class="sr-only peer" />
+              <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#246A46] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+              <span class="text-xs font-bold text-[#1C1917]">穴點</span>
+            </label>
+            <!-- 顯示圖面字標開關（工筆模式預設隱藏以保持畫面純淨，可隨時展開） -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#F7F3EA] px-2.5 py-1.5 rounded-xl border border-[#DFD5C3]">
+              <input type="checkbox" id="toggle-labels-checkbox" class="sr-only peer" />
+              <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#9E7B2F] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+              <span class="text-xs font-bold text-[#1C1917]">顯示全部字標</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 底圖風格切換：工筆彩繪（AI 高精圖） / 六大分區線圖 -->
+            <div class="inline-flex rounded-xl bg-[#F7F3EA] p-0.5 border border-[#DFD5C3]" role="group" aria-label="底圖風格切換">
+              <button type="button" id="btn-style-gongbi" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#246A46] text-[#FCF9F2] transition">工筆彩繪</button>
+              <button type="button" id="btn-style-zones" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">分區線圖</button>
+            </div>
+
+            <!-- 左耳 / 右耳標準視角切換（預設已修正為標準左耳正面視角） -->
+            <div class="inline-flex rounded-xl bg-[#F7F3EA] p-0.5 border border-[#DFD5C3]" role="group" aria-label="耳廓方向切換">
+              <button type="button" id="btn-ear-left" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#B8332A] text-[#FCF9F2] transition">標準左耳</button>
+              <button type="button" id="btn-ear-right" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">鏡像右耳</button>
+            </div>
+
+            <button type="button" id="reset-all-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold text-[#4F473F] hover:text-[#B8332A] bg-[#F7F3EA] hover:bg-[#F6E4E1] border border-[#DFD5C3] transition">
+              重置
+            </button>
+          </div>
+        </div>
+
+        <!-- 六大解剖分區篩選 -->
+        <div class="flex flex-wrap items-center gap-1.5 pb-1" id="zone-filters">
+          <button type="button" data-zone="all" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1C1917] text-[#FCF9F2] border border-[#1C1917] transition">全部分區</button>
+          <button type="button" data-zone="helix" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F9EBC8] text-[#1C1917] border border-[#C9B99B] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E8C87D] border border-[#4F473F]"></span>耳輪區</button>
+          <button type="button" data-zone="scapha" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#DDEEF8] text-[#1C1917] border border-[#9CCCE8] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9CCCE8] border border-[#4F473F]"></span>耳舟區</button>
+          <button type="button" data-zone="antihelix" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F6D6E2] text-[#1C1917] border border-[#E69CB8] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E69CB8] border border-[#4F473F]"></span>對耳輪/三角窩</button>
+          <button type="button" data-zone="concha" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#C8D0EA] text-[#1C1917] border border-[#8FA1D4] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#8FA1D4] border border-[#4F473F]"></span>耳甲艇/腔</button>
+          <button type="button" data-zone="tragus" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#CFC7E6] text-[#1C1917] border border-[#978BC7] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#978BC7] border border-[#4F473F]"></span>耳屏/對耳屏</button>
+          <button type="button" data-zone="lobe" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#BCE0DA] text-[#1C1917] border border-[#6FB5AB] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#6FB5AB] border border-[#4F473F]"></span>耳垂九宮格</button>
+        </div>
+      </div>
+
+      <!-- 體質 × 子午流注跳轉高亮橫幅 -->
+      <div id="linkage-banner" class="hidden mb-3.5 p-3.5 rounded-2xl bg-[#E1EFE7] border border-[#246A46]/35">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="linkage-title" class="xp-serif text-sm font-extrabold text-[#246A46]">體質 × 子午流注專屬配穴高亮</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#246A46] text-[#FCF9F2]">氣血波紋已啟動</span>
+            </div>
+            <p id="linkage-desc" class="text-xs text-[#2D4A3A] mt-1 leading-relaxed"></p>
+            <div id="linkage-pills" class="flex flex-wrap gap-1.5 mt-2"></div>
+          </div>
+          <button type="button" id="close-linkage" class="p-1 rounded-lg text-[#246A46] hover:bg-white/70 shrink-0" title="關閉聯動高亮">✕</button>
+        </div>
+      </div>
+
+      <!-- 情境懶人包橫幅 -->
+      <div id="combo-banner" class="hidden mb-3.5 p-3.5 rounded-2xl bg-[#F3E9D2]/85 border border-[#9E7B2F]/40">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="combo-title" class="xp-serif text-sm font-extrabold text-[#B8332A]"></span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#1E4E8C] text-[#FCF9F2]">已點亮配伍穴位</span>
+            </div>
+            <p id="combo-desc" class="text-xs text-[#4F473F] mt-1 leading-relaxed"></p>
+            <div id="combo-pills" class="flex flex-wrap gap-1.5 mt-2"></div>
+          </div>
+          <button type="button" id="close-combo" class="p-1 rounded-lg text-[#786E63] hover:text-[#1C1917] hover:bg-white/80 shrink-0" title="關閉情境提示">✕</button>
+        </div>
+      </div>
+
+      <!-- 單一 <svg viewBox="0 0 600 800"> 整合底圖、六大解剖分區、引線文字、79 個可點擊穴位與氣血波紋 -->
+      <div class="w-full rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3] p-2 sm:p-3 flex flex-col items-center justify-center">
+        <div id="map-stage" style="aspect-ratio: 3 / 4; width: 100%; max-width: 580px; margin: 0 auto;" class="select-none overflow-hidden rounded-xl border border-[#DFD5C3] bg-[#FCF9F2]">
+          <svg id="ear-master-svg" viewBox="0 0 600 800" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="ear-outer-clip">
+                                <path d="M 325 162 C 215 162, 128 245, 118 368 C 110 468, 148 565, 198 632 C 228 672, 238 725, 295 742 C 355 758, 412 720, 422 652 C 428 605, 415 568, 396 545 L 386 520 C 384 495, 378 468, 388 446 C 402 422, 392 385, 376 378 C 398 355, 436 332, 444 275 C 452 212, 398 162, 325 162 Z"/>
+                            </clipPath>
+              <radialGradient id="paper-vignette" cx="50%" cy="48%" r="60%">
+                <stop offset="0%" stop-color="#FCF9F2"/>
+                <stop offset="100%" stop-color="#F4EDE0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- 宣紙底圖 -->
+            <rect width="600" height="800" fill="url(#paper-vignette)"/>
+            <rect x="12" y="12" width="576" height="776" rx="18" fill="none" stroke="#DFD5C3" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+            <!-- 頂部金石標題與方向標註 -->
+            <text x="300" y="64" text-anchor="middle" font-size="31" font-weight="800" fill="#B8332A" letter-spacing="5" font-family="Noto Serif TC, serif">工筆耳穴全息圖</text>
+            <text id="svg-orientation-subtitle" x="300" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#786E63">標準左耳正面視角（左側朝向臉頰耳屏・右側為外耳輪）</text>
+            <line x1="150" y1="100" x2="288" y2="100" stroke="#B8332A" stroke-width="1.6" stroke-dasharray="6,4" opacity="0.7"/>
+            <line x1="312" y1="100" x2="450" y2="100" stroke="#246A46" stroke-width="1.6" stroke-dasharray="6,4" opacity="0.7"/>
+
+            <!-- 方向指示角標 -->
+            <text id="svg-side-left-hint" x="32" y="142" text-anchor="start" font-size="12" font-weight="700" fill="#9E7B2F">◀ 臉頰・耳屏側</text>
+            <text id="svg-side-right-hint" x="568" y="142" text-anchor="end" font-size="12" font-weight="700" fill="#9E7B2F">耳廓外輪側 ▶</text>
+
+            <!-- 0. AI 生成工筆水墨淡彩標準左耳去背底圖（同屬 600x800 SVG 座標系，無縫融入宣紙） -->
+            <g id="ear-image-layer" transform="">
+              <image
+                id="ear-gongbi-image"
+                href="./assets/ear-gongbi-base.png"
+                x="-2"
+                y="42"
+                width="600"
+                height="804"
+                preserveAspectRatio="none"
+              />
+            </g>
+
+            <!-- 1. 耳廓六大解剖分區圖層（工筆模式下透明保留六區點擊熱區無重影，分區線圖模式下完整顯示） -->
+            <g id="ear-anatomy-layer" transform="translate(600, 0) scale(-1, 1)" opacity="0">
+              <g clip-path="url(#ear-outer-clip)">
+                            <!-- 1. 耳輪區底色 (淡米黃 #F9F2D4) -->
+                            <rect x="100" y="150" width="360" height="600" fill="#F9F2D4" class="svg-zone-area cursor-pointer" data-zone-click="helix"/>
+
+                            <!-- 2. 耳舟區底色 (淡天藍 #E0F0F7) -->
+                            <path d="M 322 186 C 232 186, 152 260, 144 370 C 136 462, 168 542, 212 602 L 245 582 C 204 525, 178 455, 184 372 C 192 278, 255 214, 326 214 C 378 214, 412 246, 412 288 C 412 315, 392 332, 376 346 L 396 364 C 418 345, 436 318, 436 282 C 436 226, 388 186, 322 186 Z" fill="#E0F0F7" stroke="#3D352E" stroke-width="2" class="svg-zone-area cursor-pointer" data-zone-click="scapha"/>
+
+                            <!-- 3. 對耳輪與三角窩區 (淡粉紅 #F6D8E4) -->
+                            <path d="M 324 202 C 245 202, 174 268, 168 372 C 162 458, 192 528, 232 586 L 265 568 L 368 532 L 385 452 L 372 378 C 392 356, 416 325, 416 284 C 416 234, 378 202, 324 202 Z" fill="#F6D8E4" stroke="#3D352E" stroke-width="2.2" class="svg-zone-area cursor-pointer" data-zone-click="antihelix"/>
+
+                            <!-- 4a. 耳甲艇與耳甲腔內臟區底色 (淡紫藍 #C2C7DF) -->
+                            <path d="M 398 312 C 345 322, 282 346, 246 382 C 216 412, 206 468, 224 522 C 238 564, 276 584, 326 578 L 348 616 C 362 634, 388 628, 394 602 C 398 582, 384 555, 378 532 L 386 446 C 396 420, 392 385, 376 376 C 392 356, 405 335, 398 312 Z" fill="#C2C7DF" stroke="#3D352E" stroke-width="2.2" class="svg-zone-area cursor-pointer" data-zone-click="concha"/>
+
+                            <!-- 4b. 耳輪腳周圍消化道環繞區 (淡草綠 #E1EEDB) -->
+                            <path d="M 404 356 C 352 372, 294 388, 258 412 C 234 428, 228 466, 254 484 C 282 502, 342 486, 384 468 L 380 426 C 342 440, 292 454, 276 446 C 266 440, 272 426, 292 416 C 325 400, 368 386, 406 374 Z" fill="#E1EEDB" stroke="#3D352E" stroke-width="1.8" class="svg-zone-area cursor-pointer" data-zone-click="concha"/>
+
+                            <!-- 4c. 耳輪腳中央軟骨舌片 (淡米黃 #F9F2D4 延伸至耳中/胃) -->
+                            <path d="M 412 364 C 362 380, 305 398, 275 416 C 258 426, 260 444, 278 444 C 302 444, 355 424, 408 402" fill="#F9F2D4" stroke="#3D352E" stroke-width="2.2" class="svg-zone-area cursor-pointer" data-zone-click="concha"/>
+
+                            <!-- 5. 耳屏與對耳屏區 (淡藍紫 #C8BEDC) -->
+                            <path d="M 226 572 C 258 552, 298 552, 326 568 L 348 614 C 362 632, 386 626, 392 604 L 384 532 C 374 522, 362 528, 360 546 L 352 572 L 320 554 C 292 538, 252 540, 220 562 Z" fill="#C8BEDC" stroke="#3D352E" stroke-width="2" class="svg-zone-area cursor-pointer" data-zone-click="tragus"/>
+
+                            <!-- 6. 耳垂 3x3 九宮格區 (淡青綠 #A8D5CB) -->
+                            <path d="M 185 608 C 236 562, 292 554, 336 588 C 354 602, 368 625, 396 616 L 440 605 L 435 760 L 210 760 Z" fill="#A8D5CB" stroke="#3D352E" stroke-width="2.2" class="svg-zone-area cursor-pointer" data-zone-click="lobe"/>
+
+                            <!-- ==================== 內部解剖分區虛線網格 ==================== -->
+                            <g stroke="#3D352E" stroke-width="1.5" stroke-dasharray="4,4" fill="none" class="pointer-events-none">
+                                <!-- 耳輪外緣分段虛線 -->
+                                <line x1="270" y1="162" x2="274" y2="192"/>
+                                <line x1="175" y1="226" x2="202" y2="245"/>
+                                <line x1="126" y1="322" x2="156" y2="328"/>
+                                <line x1="118" y1="418" x2="148" y2="416"/>
+                                <line x1="138" y1="510" x2="168" y2="500"/>
+                                <line x1="178" y1="592" x2="208" y2="576"/>
+
+                                <!-- 耳舟內部分段虛線 -->
+                                <line x1="196" y1="242" x2="224" y2="262"/>
+                                <line x1="158" y1="312" x2="188" y2="322"/>
+                                <line x1="145" y1="395" x2="176" y2="396"/>
+                                <line x1="162" y1="485" x2="194" y2="478"/>
+
+                                <!-- 三角窩與對耳輪上/下腳分界實線與虛線 -->
+                                <path d="M 278 312 C 308 265, 355 245, 405 268" stroke-dasharray="none" stroke-width="2"/>
+                                <path d="M 278 312 C 315 316, 362 312, 404 298" stroke-dasharray="none" stroke-width="2"/>
+                                <line x1="336" y1="258" x2="342" y2="312"/>
+                                <line x1="286" y1="286" x2="398" y2="284"/>
+
+                                <!-- 對耳輪上腳虛線 -->
+                                <line x1="312" y1="204" x2="314" y2="248"/>
+                                <line x1="264" y1="226" x2="298" y2="256"/>
+                                <line x1="234" y1="256" x2="282" y2="285"/>
+                                <line x1="210" y1="292" x2="274" y2="314"/>
+
+                                <!-- 對耳輪體部虛線（區分外帶脊椎與內帶軀幹） -->
+                                <path d="M 246 355 C 216 408, 214 478, 248 542"/>
+                                <line x1="172" y1="362" x2="232" y2="378"/>
+                                <line x1="178" y1="458" x2="234" y2="452"/>
+                                <line x1="205" y1="528" x2="255" y2="512"/>
+
+                                <!-- 耳甲艇與消化帶內部分段虛線 -->
+                                <line x1="336" y1="322" x2="344" y2="368"/>
+                                <line x1="292" y1="342" x2="306" y2="384"/>
+                                <line x1="242" y1="386" x2="274" y2="412"/>
+                                <line x1="216" y1="448" x2="254" y2="448"/>
+                                <line x1="305" y1="395" x2="314" y2="426"/>
+                                <line x1="354" y1="378" x2="364" y2="408"/>
+                                <line x1="278" y1="446" x2="282" y2="486"/>
+                                <line x1="322" y1="436" x2="328" y2="482"/>
+                                <line x1="362" y1="422" x2="368" y2="468"/>
+
+                                <!-- 耳甲腔心穴虛線圓圈與氣管/三焦線 -->
+                                <circle cx="302" cy="488" r="22"/>
+                                <line x1="324" y1="468" x2="324" y2="508"/>
+                                <line x1="286" y1="538" x2="365" y2="538"/>
+
+                                <!-- 耳垂 3x3 九宮格虛線 -->
+                                <line x1="204" y1="628" x2="418" y2="628"/>
+                                <line x1="216" y1="678" x2="412" y2="678"/>
+                                <line x1="242" y1="718" x2="392" y2="718"/>
+                                <line x1="268" y1="576" x2="268" y2="718"/>
+                                <line x1="332" y1="588" x2="332" y2="718"/>
+                                <line x1="298" y1="576" x2="298" y2="628"/>
+                            </g>
+                        </g>
+
+                        <!-- 耳廓外輪廓與耳屏細部描邊 -->
+                        <path d="M 325 162 C 215 162, 128 245, 118 368 C 110 468, 148 565, 198 632 C 228 672, 238 725, 295 742 C 355 758, 412 720, 422 652 C 428 605, 415 568, 396 545 L 386 520 C 384 495, 378 468, 388 446 C 402 422, 392 385, 376 378 C 398 355, 436 332, 444 275 C 452 212, 398 162, 325 162 Z" fill="none" stroke="#1C1917" stroke-width="3.2" class="pointer-events-none"/>
+                        <path d="M 208 576 C 166 518, 140 448, 146 368 C 154 258, 234 186, 324 186 C 386 186, 434 226, 434 280 C 434 322, 405 352, 376 376" fill="none" stroke="#1C1917" stroke-width="2.4" class="pointer-events-none"/>
+            </g>
+
+            <!-- 2. 正向文字標籤與外部引線圖層（永遠正向易讀，不隨鏡像倒字） -->
+            <g id="ear-leaders-layer" class="pointer-events-none"></g>
+            <g id="ear-labels-layer" class="pointer-events-none"></g>
+
+            <!-- 3. 79 個可點擊互動穴位與氣血波紋圖層（同屬 viewBox="0 0 600 800" 零落差） -->
+            <g id="ear-hotspots-layer"></g>
+
+            <!-- 4. SVG 內部動態懸停/當前穴位名牌 -->
+            <g id="ear-tooltip-layer" class="pointer-events-none"></g>
+          </svg>
+        </div>
+
+        <!-- 底部圖例說明 -->
+        <div class="w-full mt-3 pt-2.5 border-t border-[#DFD5C3] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4F473F]">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9E7B2F] ring-2 ring-white inline-block"></span>可點擊穴點</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B8332A] ring-2 ring-[#F3E9D2] inline-block"></span>檢視中（硃砂波紋）</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#1E4E8C] ring-2 ring-white inline-block"></span>14組懶人包</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#246A46] ring-2 ring-white inline-block"></span>體質/時辰跳轉</span>
+          </div>
+          <span class="text-[#786E63]">點擊耳廓六大礦物色塊亦可直接篩選分區</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側：詳細穴位百科與三段式清單切換 (佔 5 欄) -->
+    <section class="lg:col-span-5 paper-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[600px] lg:sticky lg:top-6">
+      <div id="detail-panel">
+        <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#DFD5C3]">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="detail-zone-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F6D6E2] text-[#1C1917] border border-[#C9B99B]">對耳輪 / 三角窩</span>
+              <span id="detail-code-badge" class="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3]">TF4</span>
+              <span id="detail-alias-badge" class="hidden px-2 py-0.5 rounded-md text-xs font-bold bg-[#F3E9D2] text-[#7D5E1D] border border-[#9E7B2F]/35"></span>
+            </div>
+            <h2 id="detail-name" class="xp-serif text-2xl sm:text-3xl font-black text-[#1C1917] tracking-tight">神門 (耳神門)</h2>
+            <p id="detail-subzone" class="text-xs text-[#786E63] mt-0.5">三角窩後上方</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="prev-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="上一個穴位">◀</button>
+            <button type="button" id="next-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="下一個穴位">▶</button>
+          </div>
+        </div>
+
+        <div class="space-y-3.5 mt-4">
+          <div class="p-3.5 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]">
+            <h3 class="text-xs font-extrabold text-[#B8332A] mb-1.5">◎ 精準解剖定位</h3>
+            <p id="detail-location" class="text-sm text-[#3F3A34] leading-relaxed"></p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]">
+            <h3 class="text-xs font-extrabold text-[#9E7B2F] mb-2">✦ 主治功效與調理作用</h3>
+            <ul id="detail-effects" class="space-y-1.5 text-sm text-[#3F3A34]"></ul>
+            <div class="mt-3 pt-2.5 border-t border-[#DFD5C3]">
+              <span class="text-[11px] text-[#786E63] block mb-1.5">點擊症狀標籤反查同類調理穴位：</span>
+              <div id="detail-tags" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#E1EFE7]/75 border border-[#246A46]/30">
+            <h3 class="text-xs font-extrabold text-[#246A46] mb-1.5">❖ 日常按壓與王不留行籽貼壓護理手法</h3>
+            <p id="detail-method" class="text-sm text-[#2D4A3A] leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部三段式清單快速切換 -->
+      <div class="mt-5 pt-4 border-t border-[#DFD5C3]">
+        <div class="flex flex-col gap-2 mb-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#1C1917]">當前清單快速切換：</span>
+            <span id="filtered-count-label" class="text-xs font-bold text-[#B8332A]">顯示 79 穴</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#F7F3EA] border border-[#DFD5C3]" id="quick-mode-tabs">
+            <button type="button" data-qmode="all" class="qmode-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-[#FCF9F2] text-[#1C1917] shadow-2xs transition truncate">全部 (79)</button>
+            <button type="button" data-qmode="zone" class="qmode-btn py-1.5 px-2 rounded-lg text-xs font-medium text-[#786E63] hover:text-[#1C1917] transition truncate" id="qmode-zone-btn">所點區域全部</button>
+            <button type="button" data-qmode="common" class="qmode-btn py-1.5 px-2 rounded-lg text-xs font-medium text-[#786E63] hover:text-[#1C1917] transition truncate">常用的 (20)</button>
+          </div>
+        </div>
+        <div id="quick-pills" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 中醫護理安全禁忌提示卡 -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-2">
+    <div class="p-4 rounded-2xl bg-[#F3E9D2]/85 border border-[#9E7B2F]/40 text-xs text-[#3F3A34] leading-relaxed space-y-1">
+      <p class="xp-serif font-extrabold text-sm text-[#B8332A]">⚠ 耳穴護理安全注意事項與禁忌症提醒</p>
+      <p>
+        1. <strong>皮膚破損禁忌：</strong>耳廓局部若有濕疹、潰瘍、凍瘡、傷口或紅腫發炎者嚴禁貼壓揉按。<br />
+        2. <strong>孕婦慎用：</strong>孕婦（尤其懷孕前三個月與習慣性流產史者）應避開「內生殖器、盆腔、腹、內分泌、腎」等敏感穴位。<br />
+        3. <strong>垂直點按原則：</strong>採「垂直點按、一壓一放」產生微痠脹熱感即可，切忌用力來回摩擦搓破表皮；本圖譜僅供健康保健參考，不能替代專業醫師診斷。
+      </p>
+    </div>
+  </section>
+
+  <script src="./assets/illustrations.js"></script>
+  <script src="./assets/site-common.js"></script>
+  <script>
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    const ZONE_META = {
+            helix:     { name: '耳輪區',         bg: '#F9EBC8' },
+            scapha:    { name: '耳舟區',         bg: '#DDEEF8' },
+            antihelix: { name: '對耳輪/三角窩',  bg: '#F6D6E2' },
+            concha:    { name: '耳甲艇/耳甲腔',  bg: '#B9C4E4' },
+            tragus:    { name: '耳屏/對耳屏區',  bg: '#BDB5DB' },
+            lobe:      { name: '耳垂九宮格',     bg: '#AED8D2' }
+        };
+
+        /**
+         * 精準對齊「耳朵穴位圖」(600x800比例) 的 77 個耳穴座標與完整中醫護理百科資料
+         * 每一組 (x%, y%) 皆與內嵌 SVG 紅點圓心與分區格線中央 100% 精準重合
+         */
+        const ACUPOINTS_DB = [
+            // ==================== 1. 耳輪區 (helix) ====================
+            {
+                id: 'fengxi', name: '風溪', alias: '過敏點', code: 'SF1,2i', zone: 'helix', subzone: '耳輪結節內側 / 指與腕之間紅點',
+                x: 34.5, y: 26.25,
+                tags: ['過敏', '鼻塞', '過敏性鼻炎', '蕁麻疹', '皮膚癢', '打噴嚏', '氣喘'],
+                location: '位於耳輪結節前內側、耳舟「指穴」與「腕穴」之間的紅點處。',
+                effects: [
+                    '祛風止癢、抗過敏，是中醫耳穴調理過敏性鼻炎、換季打噴嚏、蕁麻疹與皮膚搔癢的核心要穴。',
+                    '配合「外鼻、肺、腎上線、內分泌」按壓，能有效穩定肥大細胞、降低過敏發作頻率。'
+                ],
+                method: '以探棒或小指指尖垂直點壓紅點處，每次 1～2 分鐘，過敏發作期每日按壓 3～4 次，雙耳交替貼壓王不留行籽效果更佳。'
+            },
+            {
+                id: 'jiejie', name: '結節', alias: '耳尖區・肝陽點', code: 'HX8', zone: 'helix', subzone: '耳輪後上方結節處',
+                x: 25.8, y: 29.5,
+                tags: ['清熱解毒', '頭暈', '眼睛紅腫', '熬夜上火', '血壓調節'],
+                location: '位於耳輪後上方的耳輪結節（達爾文結節）區域。',
+                effects: [
+                    '清熱瀉火、平肝明目，改善熬夜上火引起的頭暈目眩、眼睛紅腫充血與咽喉腫痛。',
+                    '具有調節肝陽上亢、輔助平穩血壓波動的保健作用。'
+                ],
+                method: '以拇指與食指捏揉耳輪後上方結節處，每次 1～2 分鐘，直到耳朵微微發熱。'
+            },
+            {
+                id: 'lun1', name: '輪1', code: 'HX9', zone: 'helix', subzone: '耳輪後緣上部',
+                x: 21.3, y: 38.5,
+                tags: ['清熱消炎', '扁桃體', '咽喉腫痛', '發熱'],
+                location: '位於耳輪後緣上部，在「結節」下方（自耳輪結節下緣至耳垂下緣等分為輪1至輪4）。',
+                effects: [
+                    '清熱解毒、消腫止痛，常與「輪2～輪4」及扁桃體穴配伍，緩解上呼吸道發炎與咽喉腫痛。'
+                ],
+                method: '用拇指與食指沿耳輪外緣由上往下分段垂直點捏（輪1至輪4），每點按壓 30 秒。'
+            },
+            {
+                id: 'lun2', name: '輪2', code: 'HX10', zone: 'helix', subzone: '耳輪後緣中上部',
+                x: 19.2, y: 48.5,
+                tags: ['清熱消炎', '咽喉保養', '扁桃體'],
+                location: '位於耳輪後緣中上部，在「輪1」的下方。',
+                effects: [
+                    '疏風清熱、消炎利咽，輔助舒緩感冒初期發熱、喉嚨腫痛與耳廓周圍不適。'
+                ],
+                method: '以拇指與食指對捏耳輪外緣中上部 30～60 秒，力道適中勿搓破表皮。'
+            },
+            {
+                id: 'lun3', name: '輪3', code: 'HX11', zone: 'helix', subzone: '耳輪後緣中下部',
+                x: 20.7, y: 58.8,
+                tags: ['清熱消炎', '扁桃體', '口腔潰瘍', '熬夜上火'],
+                location: '位於耳輪後緣中下部，在「輪2」的下方。',
+                effects: [
+                    '清瀉胃火與肺熱，輔助緩解扁桃體發炎、牙齦腫痛與口舌生瘡。'
+                ],
+                method: '以拇指與食指對捏耳輪外緣中下部 30～60 秒。'
+            },
+            {
+                id: 'lun4', name: '輪4', code: 'HX12', zone: 'helix', subzone: '耳輪後緣下部',
+                x: 25.8, y: 68.8,
+                tags: ['清熱消炎', '扁桃體', '咽喉保養'],
+                location: '位於耳輪後緣下部，靠近耳垂後上緣交界處。',
+                effects: [
+                    '利咽消腫，配合輪1～輪3由上往下分段捏壓耳輪邊緣，有助提升頭面部抗炎與循環。'
+                ],
+                method: '用拇指與食指從輪1一路向下分段點捏至輪4，重複 5～8 遍。'
+            },
+            {
+                id: 'zhichang', name: '直腸', code: 'HX2', zone: 'helix', subzone: '近屏上切跡耳輪處',
+                x: 64.0, y: 46.8,
+                tags: ['便秘', '痔瘡保健', '排便不順', '腹瀉'],
+                location: '位於耳輪腳起始部上方、靠近屏上切跡的耳輪處（與大腸穴內外相對）。',
+                effects: [
+                    '通調大腸與直腸氣血，改善習慣性便秘、排便費力、裏急後重與痔瘡日常保養。'
+                ],
+                method: '以指尖或棉棒垂直點壓耳輪腳起始處上方，每次 1 分鐘，每日 3 次。'
+            },
+            {
+                id: 'bianmidian', name: '便秘點', alias: '經驗要穴・直腸大腸相應區', code: 'HX-Exp1', zone: 'helix', subzone: '耳輪內側上方 / 直腸大腸相應區',
+                x: 62.2, y: 47.6,
+                tags: ['便秘', '腸胃蠕動', '排便不順', '腹脹', '減重'],
+                location: '經驗要穴，位於耳輪內側直腸與大腸相應交界處。',
+                effects: [
+                    '直接促進大腸傳導與腸道規律蠕動，有效緩解習慣性便秘與宿便囤積。',
+                    '配合「大腸、小腸、三焦、胃」按壓，幫助減少腹部脹氣與提升代謝順暢度。'
+                ],
+                method: '早晨起床飲用溫開水後，用拇指與食指捏住該處耳輪內緣垂直點壓 1～2 分鐘，每日 2～3 次。'
+            },
+            {
+                id: 'niaodao', name: '尿道', code: 'HX3', zone: 'helix', subzone: '耳輪處平對耳輪下腳',
+                x: 69.2, y: 41.8,
+                tags: ['頻尿', '排尿不順', '泌尿保健', '水腫'],
+                location: '位於耳輪前緣，約與對耳輪下腳同一水平線處（膀胱穴前方）。',
+                effects: [
+                    '清利下焦濕熱、通利水道，輔助改善頻尿、排尿不暢與泌尿道日常保健。'
+                ],
+                method: '用拇指與食指輕捏該處耳輪前緣點按 1 分鐘，每日 2～3 次。'
+            },
+            {
+                id: 'waishengzhiqi', name: '外生殖器', code: 'HX4', zone: 'helix', subzone: '耳輪處平對耳輪下腳上緣',
+                x: 72.5, y: 34.25,
+                tags: ['泌尿生殖', '下焦濕熱', '坐骨神經'],
+                location: '位於耳輪前緣紅點處，約與對耳輪下腳上緣同一水平線（交感穴前方）。',
+                effects: [
+                    '清熱利濕、疏通下焦經絡，輔助改善外陰部搔癢不適與局部血液循環。'
+                ],
+                method: '以拇指與食指輕捏耳輪前緣紅點處點壓 1 分鐘。'
+            },
+
+            // ==================== 2. 耳舟區 (scapha) ====================
+            {
+                id: 'zhi_finger', name: '指', code: 'SF1', zone: 'scapha', subzone: '耳舟最上方',
+                x: 39.0, y: 26.8,
+                tags: ['手指麻木', '末梢循環', '滑鼠手'],
+                location: '位於耳舟（耳輪與對耳輪之間的淡藍色凹溝）最上方，在「風溪穴」上方。',
+                effects: [
+                    '疏通手指經絡氣血，改善長期打字、滑手機引起的手指關節僵硬、末梢冰冷與麻木感。'
+                ],
+                method: '以食指指尖或棉棒點按耳舟最頂端凹溝處，每次 1 分鐘。'
+            },
+            {
+                id: 'wan', name: '腕', code: 'SF2', zone: 'scapha', subzone: '耳舟上部',
+                x: 32.0, y: 32.2,
+                tags: ['手腕痠痛', '媽媽手', '滑鼠手', '腕隧道'],
+                location: '位於耳舟上部，「風溪穴」的下方。',
+                effects: [
+                    '舒筋活絡、消腫止痛，緩解長時間使用滑鼠、抱小孩或做家事引起的手腕關節痠痛。'
+                ],
+                method: '用拇指與食指夾住耳舟上部，垂直點壓並微幅按動 1～2 分鐘。'
+            },
+            {
+                id: 'zhou', name: '肘', code: 'SF3', zone: 'scapha', subzone: '耳舟中部',
+                x: 26.3, y: 40.5,
+                tags: ['手肘痠痛', '網球肘', '高爾夫球肘'],
+                location: '位於耳舟中部，介於「腕穴」與「肩穴」之間。',
+                effects: [
+                    '疏通肘部經氣，輔助改善網球肘、手臂提重物拉傷與前臂肌肉緊繃。'
+                ],
+                method: '以探棒或指尖點按耳舟中部凹溝處，尋找壓痛敏感點按壓 1～2 分鐘。'
+            },
+            {
+                id: 'jian', name: '肩', code: 'SF4,5', zone: 'scapha', subzone: '耳舟中下部',
+                x: 24.7, y: 49.8,
+                tags: ['肩膀痠痛', '五十肩', '肩頸腰背', '肌肉緊繃'],
+                location: '位於耳舟中下方，約與胸椎、耳輪腳水平線齊平的淡藍色區域。',
+                effects: [
+                    '活血通絡、鬆解肩周筋膜，緩解久坐辦公引起的肩膀僵硬、五十肩與抬手受限。'
+                ],
+                method: '用拇指與食指夾住耳舟中下方，尋找明顯痠痛敏感點垂直點按 1～2 分鐘，配合活動肩膀效果更佳。'
+            },
+            {
+                id: 'suogu', name: '鎖骨', code: 'SF6', zone: 'scapha', subzone: '耳舟最下部',
+                x: 30.3, y: 66.8,
+                tags: ['肩頸前側緊繃', '鎖骨痠痛', '肩頸腰背'],
+                location: '位於耳舟最下部，約與輪屏切跡、頸椎同一水平線處。',
+                effects: [
+                    '放鬆鎖骨下肌與頸肩前側肌群，改善圓肩駝背造成的胸前緊繃與肩頸交界痠痛。'
+                ],
+                method: '以食指指尖或棉棒點壓耳舟最下端，每次 1 分鐘。'
+            },
+
+            // ==================== 3. 對耳輪與三角窩區 (antihelix) ====================
+            {
+                id: 'zhi', name: '趾', code: 'AH1', zone: 'antihelix', subzone: '對耳輪上腳前上部紅點',
+                x: 57.83, y: 23.0,
+                tags: ['足趾痠痛', '末梢循環', '痛風保健'],
+                location: '位於對耳輪上腳的外上角紅點處，靠近耳輪內側緣最頂端。',
+                effects: [
+                    '疏通足趾經絡氣血，緩解久站、穿高跟鞋引起的足趾麻木、腫痛與末梢循環不良。'
+                ],
+                method: '用拇指與食指對捏對耳輪上腳頂端，每次 1 分鐘。'
+            },
+            {
+                id: 'gen', name: '跟', code: 'AH1a', zone: 'antihelix', subzone: '對耳輪上腳內上角紅點',
+                x: 52.5, y: 23.25,
+                tags: ['足跟痛', '足底筋膜炎', '久站疲勞'],
+                location: '位於對耳輪上腳的內上角紅點處，與「趾穴」並列於對耳輪上腳頂端。',
+                effects: [
+                    '活血通絡止痛，改善足跟痛、足底筋膜緊繃與長時間走路後的腳跟痠痛。'
+                ],
+                method: '以指尖或探棒點按對耳輪上腳頂端紅點處，尋找壓痛敏感點按壓 1～2 分鐘。'
+            },
+            {
+                id: 'huai', name: '踝', code: 'AH2', zone: 'antihelix', subzone: '對耳輪上腳中上部',
+                x: 47.7, y: 27.0,
+                tags: ['腳踝扭傷', '關節痠痛', '水腫'],
+                location: '位於對耳輪上腳的中上部，在「趾、跟」穴的下方。',
+                effects: [
+                    '消腫止痛、舒筋活絡，輔助緩解踝關節扭傷恢復期痠痛與下肢水腫。'
+                ],
+                method: '以拇指與食指捏揉對耳輪上腳中上部，每次 1 分鐘。'
+            },
+            {
+                id: 'xi', name: '膝', code: 'AH3', zone: 'antihelix', subzone: '對耳輪上腳中部',
+                x: 45.3, y: 29.8,
+                tags: ['膝蓋痠痛', '退化性關節炎', '爬樓梯膝痛'],
+                location: '位於對耳輪上腳的中部，約與三角窩上緣齊平。',
+                effects: [
+                    '通利關節、強筋健骨，改善膝關節痠軟無力、上下樓梯膝痛與天氣變化關節不適。'
+                ],
+                method: '用拇指在耳背支撐、食指按壓對耳輪上腳中部，尋找明顯痠痛點加強點按 1～2 分鐘。'
+            },
+            {
+                id: 'kuan', name: '髖', code: 'AH4', zone: 'antihelix', subzone: '對耳輪上腳下部',
+                x: 41.7, y: 34.2,
+                tags: ['髖關節痛', '久坐骨盆緊繃', '下肢痠麻'],
+                location: '位於對耳輪上腳的下部，在「膝穴」的下方、靠近對耳輪主幹分叉處。',
+                effects: [
+                    '舒緩久坐辦公室引起的髖關節僵硬、鼠蹊部緊繃與下肢氣血不暢。'
+                ],
+                method: '以指腹垂直按揉對耳輪上腳下部，每次 1 分鐘。'
+            },
+            {
+                id: 'jiaowoshang', name: '角窩上', alias: '降壓點', code: 'TF1', zone: 'antihelix', subzone: '三角窩前上方紅點',
+                x: 63.17, y: 31.25,
+                tags: ['血壓調節', '高血壓保健', '頭暈', '平肝降火', '穩壓護心'],
+                location: '位於三角窩前1/3的上部紅點處，靠近耳輪內側緣上角（又稱降壓點）。',
+                effects: [
+                    '平肝潛陽、清熱降火，是中醫耳穴輔助調節血壓波動、緩解肝陽上亢型頭暈頭脹的要穴。'
+                ],
+                method: '以指腹或探棒輕柔點壓三角窩前上角紅點處，每次 1～2 分鐘，每日 2～3 次。'
+            },
+            {
+                id: 'jiaowozhong', name: '角窩中', code: 'TF3', zone: 'antihelix', subzone: '三角窩中1/3處',
+                x: 55.7, y: 34.2,
+                tags: ['喘息', '胸悶', '肝氣鬱結'],
+                location: '位於三角窩中1/3處，介於「神門」與「內生殖器」之間。',
+                effects: [
+                    '疏肝理氣、寬胸平喘，舒緩情緒緊繃造成的胸悶嘆氣與呼吸不暢。'
+                ],
+                method: '以食指指腹或棉棒溫和點壓三角窩中央，每次 1 分鐘。'
+            },
+            {
+                id: 'shenmen', name: '神門', alias: '耳神門', code: 'TF4', zone: 'antihelix', subzone: '三角窩後上方',
+                x: 49.0, y: 36.2,
+                tags: ['失眠', '焦慮', '自律神經', '頭痛', '止痛', '減重', '生理痛', '心悸', '戒菸'],
+                location: '位於三角窩後1/3的上部，即對耳輪上、下腳分叉處稍前方的凹陷處。',
+                effects: [
+                    '鎮靜安神、調節大腦皮層興奮與抑制平衡，是改善失眠多夢、焦慮煩躁的首選核心大穴。',
+                    '調節自律神經系統，舒緩壓力引起的緊張、心悸與神經衰弱。',
+                    '具備優良的鎮痛、消炎與抗過敏作用，幾乎所有疼痛、減重與戒斷配伍皆以此穴為主帥。'
+                ],
+                method: '以食指指腹或圓頭探棒垂直點按，力道以感到「微痠、微脹、微熱」為宜，切忌用力揉搓破皮。每次按壓 1～2 分鐘，睡前 30 分鐘加強按壓效果最佳。'
+            },
+            {
+                id: 'penqiang', name: '盆腔', code: 'TF5', zone: 'antihelix', subzone: '三角窩後下方',
+                x: 50.7, y: 39.0,
+                tags: ['生理痛', '婦科保養', '下腹墜脹', '骨盆循環'],
+                location: '位於三角窩後1/3的下部，即「神門穴」的下方、對耳輪下腳上方緣。',
+                effects: [
+                    '活血化瘀、理氣止痛，改善骨盆腔循環不良引起的下腹墜脹、腰痠與生理痛。'
+                ],
+                method: '以探棒或指尖垂直點按神門穴下方凹陷處，每次 1 分鐘，每日 3 次。（注意：孕婦慎用）'
+            },
+            {
+                id: 'neishengzhiqi', name: '內生殖器', alias: '子宮穴', code: 'TF2', zone: 'antihelix', subzone: '三角窩前下方紅點',
+                x: 67.17, y: 30.75,
+                tags: ['生理痛', '月經不調', '婦科保養', '更年期', '經前症候群'],
+                location: '位於三角窩前1/3的下部紅點處，即耳輪內側緣與對耳輪下腳交界上方。',
+                effects: [
+                    '調經止痛、溫經散寒，專門調理痛經、月經週期不規律、經量異常與經前症候群。',
+                    '改善子宮與卵巢微循環，輔助調理更年期不適。'
+                ],
+                method: '用棉棒或小指指尖輕柔點按三角窩前下方紅點處，經期前 5 天開始每日按壓 3 次，每次 1～2 分鐘。（注意：孕婦嚴禁按壓此穴）'
+            },
+            {
+                id: 'tun', name: '臀', code: 'AH5', zone: 'antihelix', subzone: '對耳輪下腳後1/2',
+                x: 50.3, y: 42.0,
+                tags: ['臀部痠痛', '梨狀肌症候群', '久坐'],
+                location: '位於對耳輪下腳的後1/2處，即三角窩正下方的軟骨脊上。',
+                effects: [
+                    '疏通臀部經絡，緩解久坐引起的臀肌痠痛、梨狀肌緊繃與下肢牽引不適。'
+                ],
+                method: '以食指指腹或探棒點按對耳輪下腳後段，每次 1～2 分鐘。'
+            },
+            {
+                id: 'zuogushenjing', name: '坐骨神經', code: 'AH6', zone: 'antihelix', subzone: '對耳輪下腳前1/2',
+                x: 59.7, y: 40.2,
+                tags: ['坐骨神經痛', '下肢放射痛', '腰腿痠麻'],
+                location: '位於對耳輪下腳的前1/2處，介於「臀穴」與「交感穴」之間。',
+                effects: [
+                    '通絡止痛，緩解沿臀部、大腿後側至小腿的坐骨神經牽引痠麻痛。'
+                ],
+                method: '使用探棒或指尖沿對耳輪下腳前段尋找最敏感壓痛點，垂直點壓 1～2 分鐘。'
+            },
+            {
+                id: 'jiaogan', name: '交感', code: 'AH6a', zone: 'antihelix', subzone: '對耳輪下腳末端紅點',
+                x: 66.5, y: 34.75,
+                tags: ['自律神經', '失眠', '胃痛', '生理痛', '便秘', '心悸', '盜汗', '戒菸'],
+                location: '位於對耳輪下腳的末端與耳輪內側緣相交處（隱蔽於耳輪內側轉折凹陷紅點中）。',
+                effects: [
+                    '雙向調節交感與副交感神經機能，緩解自律神經失調引起的胸悶、手腳冰冷與出汗異常。',
+                    '解除內臟平滑肌痙攣，對胃腸絞痛、膽絞痛及原發性痛經有顯著止痛效果。'
+                ],
+                method: '因位於耳輪內側轉折深處，建議用棉棒或探棒輕柔垂直點按，或貼敷王不留行籽每日按壓 3～4 次，每次 1 分鐘。'
+            },
+            {
+                id: 'yaodizhui', name: '腰骶椎', code: 'AH9', zone: 'antihelix', subzone: '對耳輪體上部外帶',
+                x: 36.0, y: 41.2,
+                tags: ['腰痛', '下背痛', '久坐腰痠', '肩頸腰背'],
+                location: '位於對耳輪主幹（軟骨脊）的上部，在對耳輪上、下腳分叉處下方。',
+                effects: [
+                    '強腰壯腎、活血止痛，緩解久坐、搬重物或姿勢不良引起的下背痛、腰肌勞損與腰痠。'
+                ],
+                method: '用拇指在耳背支撐、食指指腹在對耳輪上段軟骨脊上由上往下垂直點按，遇到痛點停留按壓 10 秒，重複 1～2 分鐘。'
+            },
+            {
+                id: 'fu', name: '腹', code: 'AH8', zone: 'antihelix', subzone: '對耳輪體上部內側緣',
+                x: 40.3, y: 46.5,
+                tags: ['腹痛', '腹脹', '腸胃不適', '生理痛'],
+                location: '位於對耳輪主幹上部的前側緣（靠近耳甲艇一側），與「腰骶椎」內外相對。',
+                effects: [
+                    '理氣止痛，緩解腹部脹痛、受涼腹痛與經期下腹不適。（孕婦慎按）'
+                ],
+                method: '以指尖或棉棒點按對耳輪上部前側緣，每次 1 分鐘。'
+            },
+            {
+                id: 'xiongzhui', name: '胸椎', code: 'AH11', zone: 'antihelix', subzone: '對耳輪體中部外帶',
+                x: 32.0, y: 52.2,
+                tags: ['上背痛', '膏肓痛', '駝背緊繃', '肩頸腰背'],
+                location: '位於對耳輪主幹的中部，介於「腰骶椎」與「頸椎」之間。',
+                effects: [
+                    '舒緩長期使用電腦、駝背引起的上背部僵硬、肩胛骨內側（膏肓區）痠痛與胸悶。'
+                ],
+                method: '以拇指與食指夾住對耳輪中段軟骨脊，分段垂直點按痠痛點 1～2 分鐘。'
+            },
+            {
+                id: 'xiong', name: '胸', code: 'AH10', zone: 'antihelix', subzone: '對耳輪體中部內側緣紅點',
+                x: 30.5, y: 51.25,
+                tags: ['胸悶', '肋間痛', '乳腺脹痛', '呼吸不暢'],
+                location: '位於對耳輪主幹中部的前側緣紅點處，與「胸椎」內外相對。',
+                effects: [
+                    '寬胸理氣、通絡止痛，改善壓力引起的胸口悶脹、脅肋疼痛與經前乳房脹痛。'
+                ],
+                method: '以食指指腹輕柔按壓對耳輪中部前側緣紅點處 1～2 分鐘。'
+            },
+            {
+                id: 'jingzhui', name: '頸椎', code: 'AH13', zone: 'antihelix', subzone: '對耳輪體下部外帶',
+                x: 36.3, y: 62.8,
+                tags: ['肩頸痠痛', '落枕', '低頭族', '頸椎僵硬', '肩頸腰背', '頭痛'],
+                location: '位於對耳輪主幹的下部，靠近對耳屏上方交界處（輪屏切跡上方）。',
+                effects: [
+                    '疏通頸部經絡氣血，緩解低頭滑手機、看電腦引起的脖子僵硬、肩頸緊繃與落枕不適。',
+                    '改善頸源性頭暈與後腦勺緊痛。'
+                ],
+                method: '以拇指與食指對捏對耳輪下段軟骨脊，由下往上分段點按 1～2 分鐘。'
+            },
+            {
+                id: 'jing', name: '頸', code: 'AH12', zone: 'antihelix', subzone: '對耳輪體下部內側緣紅點',
+                x: 31.83, y: 62.5,
+                tags: ['脖子緊繃', '甲狀腺保健', '喉部緊縮', '肩頸腰背'],
+                location: '位於對耳輪主幹下部的前側緣紅點處，與「頸椎」內外相對。',
+                effects: [
+                    '放鬆頸前肌肉與筋膜張力，緩解頸部緊繃感與咽喉壓迫感。'
+                ],
+                method: '以指尖輕柔點壓對耳輪下部前側緣紅點處，每次 1 分鐘。'
+            },
+
+            // ==================== 4. 耳甲艇與耳甲腔 (concha) ====================
+            {
+                id: 'pangguang', name: '膀胱', code: 'CO9', zone: 'concha', subzone: '對耳輪下腳前下方',
+                x: 60.7, y: 43.8,
+                tags: ['頻尿', '水腫', '排尿不順', '下背痛'],
+                location: '位於耳甲艇前上部，在「腎穴」的前方、對耳輪下腳前下方處。',
+                effects: [
+                    '通調水道、利尿消腫，改善下半身水腫、頻尿或小便不暢。'
+                ],
+                method: '以棉棒垂直點壓耳甲艇前上部，每次 1 分鐘。'
+            },
+            {
+                id: 'shen_kidney', name: '腎', code: 'CO10', zone: 'concha', subzone: '對耳輪下腳正下方',
+                x: 53.0, y: 45.0,
+                tags: ['腰痠', '耳鳴', '頭暈', '失眠', '生理痛', '水腫', '肩頸腰背', '護眼'],
+                location: '位於耳甲艇上部，即對耳輪下腳正下方凹陷處（神門穴下方）。',
+                effects: [
+                    '補腎益精、強壯腰膝，改善久坐或過度勞累引起的腰膝痠軟與下肢水腫。',
+                    '中醫「腎開竅於耳」，能緩解耳鳴、聽力減退、頭暈腦脹與熬夜耗損。',
+                    '固本培元，常與「內生殖器、內分泌」配伍調理婦科與生殖機能。（孕婦慎按）'
+                ],
+                method: '用棉棒或小指指尖向上頂壓對耳輪下腳正下方凹陷處，每次 1～2 分鐘，每日 2～3 次。'
+            },
+            {
+                id: 'shuniaoguan', name: '輸尿管', code: 'CO9a', zone: 'concha', subzone: '腎與膀胱之間紅點',
+                x: 56.17, y: 44.25,
+                tags: ['泌尿保健', '水腫', '下腹隱痛'],
+                location: '位於耳甲艇上部，「腎穴」與「膀胱穴」之間的紅點處。',
+                effects: [
+                    '疏通泌尿道氣機，輔助緩解泌尿系統痙攣不適與水分滯留。'
+                ],
+                method: '以棉棒輕柔點按腎與膀胱之間紅點區域 1 分鐘。'
+            },
+            {
+                id: 'yidan', name: '胰膽', code: 'CO11', zone: 'concha', subzone: '耳甲艇後上部',
+                x: 45.3, y: 47.8,
+                tags: ['消化不良', '油膩腹脹', '口苦', '代謝', '解酒護肝'],
+                location: '位於耳甲艇後上部，在「肝穴」與「腎穴」之間（右耳偏膽、左耳偏胰）。',
+                effects: [
+                    '疏肝利膽、助消化，改善進食油膩食物與飲酒後的腹脹、噁心、口苦與消化酵素分泌不足。'
+                ],
+                method: '以棉棒垂直點壓肝與腎之間區域 1～2 分鐘，餐後腹脹時按壓效果佳。'
+            },
+            {
+                id: 'gan', name: '肝', code: 'CO12', zone: 'concha', subzone: '耳甲艇後下部',
+                x: 37.3, y: 52.8,
+                tags: ['眼睛疲勞', '護眼', '熬夜', '壓力', '易怒', '頭暈', '解酒護肝', '生理痛'],
+                location: '位於耳甲艇後下部，在「胃穴」與「脾穴」的後方、對耳輪主幹內側緣處。',
+                effects: [
+                    '疏肝理氣、解鬱明目，中醫「肝開竅於目」，能有效緩解長期看電腦螢幕與熬夜引起的眼睛乾澀、疲勞與視物模糊。',
+                    '促進肝臟解毒代謝，舒緩飲酒應酬負擔、情緒鬱悶與經前乳房脹痛。'
+                ],
+                method: '以食指指尖或棉棒點按耳甲艇後下部，配合「眼穴」同時按壓護眼效果倍增，每次 1～2 分鐘。'
+            },
+            {
+                id: 'tingjiao', name: '艇角', code: 'CO8', zone: 'concha', subzone: '耳甲艇前上角紅點',
+                x: 63.0, y: 39.5,
+                tags: ['頻尿', '前列腺保健', '水腫', '泌尿保健'],
+                location: '位於耳甲艇最前上角紅點處，即對耳輪下腳與耳輪內側緣相交的夾角。',
+                effects: [
+                    '清利下焦濕熱，改善夜尿頻繁、排尿不順與前列腺日常保養。'
+                ],
+                method: '用棉棒或小指尖點按耳甲艇前上角紅點凹陷，每次 1 分鐘。'
+            },
+            {
+                id: 'tingzhong', name: '艇中', code: 'CO6a', zone: 'concha', subzone: '耳甲艇中央紅點',
+                x: 60.17, y: 44.25,
+                tags: ['腹脹', '腹痛', '膽道保健', '腸胃脹氣'],
+                location: '位於耳甲艇正中央紅點處，即「小腸穴」與「腎穴」之間。',
+                effects: [
+                    '理氣消脹、止痛解痙，緩解中上腹部脹滿與腸胃氣滯不適。'
+                ],
+                method: '以棉棒或探棒輕壓耳甲艇中央紅點 1 分鐘。'
+            },
+            {
+                id: 'kou', name: '口', code: 'CO1', zone: 'concha', subzone: '耳輪腳下方前1/3',
+                x: 57.7, y: 56.8,
+                tags: ['口腔潰瘍', '口乾', '戒菸', '控制食慾', '熬夜上火'],
+                location: '位於耳輪腳下方前1/3處（淡綠色消化帶前端），緊鄰外耳道開口後上方。',
+                effects: [
+                    '清熱生津，改善熬夜上火引起的口舌生瘡、口腔潰瘍與口乾舌燥。',
+                    '亦是戒菸、戒酒及克制過度零食口慾的重要核心穴位。'
+                ],
+                method: '以食指指尖或棉棒點按外耳道後上方邊緣，每次 1 分鐘。'
+            },
+            {
+                id: 'shiguan', name: '食管', code: 'CO2', zone: 'concha', subzone: '耳輪腳下方中1/3',
+                x: 50.8, y: 58.0,
+                tags: ['胃酸逆流', '吞嚥異物感', '咽喉保養', '打嗝'],
+                location: '位於耳輪腳下方中1/3處，介於「賁門」與「口」之間。',
+                effects: [
+                    '寬胸利膈、降逆止嘔，緩解吞嚥不暢、喉嚨異物感與胃酸上逆不適。'
+                ],
+                method: '以棉棒輕柔點按耳輪腳下方中段 1 分鐘。'
+            },
+            {
+                id: 'benmen', name: '賁門', code: 'CO3', zone: 'concha', subzone: '耳輪腳下方後1/3',
+                x: 45.3, y: 58.5,
+                tags: ['胃酸逆流', '火燒心', '打嗝', '噁心', '暈車'],
+                location: '位於耳輪腳下方後1/3處，在「胃穴」的前下方。',
+                effects: [
+                    '增強食道下括約肌張力、和胃降逆，改善胃食道逆流、火燒心與暈車噁心反胃。'
+                ],
+                method: '以棉棒輕壓耳輪腳下方後段 1～2 分鐘，餐後避免立即平躺並配合按壓。'
+            },
+            {
+                id: 'wei', name: '胃', alias: '胃點', code: 'CO4', zone: 'concha', subzone: '耳輪腳消失處',
+                x: 40.7, y: 55.5,
+                tags: ['胃痛', '胃脹氣', '消化不良', '減重', '控制食慾', '胃酸逆流', '暈車', '解酒護肝'],
+                location: '位於耳輪腳（耳朵中央橫向軟骨脊）末端消失處，約在耳朵正中央。',
+                effects: [
+                    '和胃降逆、促進消化酶分泌，有效舒緩胃痛、胃脹氣、消化不良與打嗝反酸。',
+                    '餐前按壓可調節胃部蠕動、減少腹部脂肪囤積與暴飲暴食衝動，是消化與減重的核心穴位。'
+                ],
+                method: '以食指指腹在耳朵中央耳輪腳末端處垂直點按，餐前 15 分鐘或飯後脹氣時按壓 1～2 分鐘。'
+            },
+            {
+                id: 'shierzhichang', name: '十二指腸', code: 'CO5', zone: 'concha', subzone: '耳輪腳上方後1/3',
+                x: 45.8, y: 52.8,
+                tags: ['胃脹氣', '消化不良', '飢餓胃痛'],
+                location: '位於耳輪腳上方後1/3處，介於「胃穴」與「小腸穴」之間。',
+                effects: [
+                    '促進小腸上段消化吸收，緩解空腹胃部隱痛與餐後上腹飽脹感。'
+                ],
+                method: '以棉棒沿耳輪腳上方輕壓 1 分鐘。'
+            },
+            {
+                id: 'xiaochang', name: '小腸', code: 'CO6', zone: 'concha', subzone: '耳輪腳上方中1/3',
+                x: 53.7, y: 50.5,
+                tags: ['腸胃脹氣', '消化不良', '吸收不良', '腹鳴', '心悸'],
+                location: '位於耳輪腳上方中1/3處，在「十二指腸」與「大腸」之間。',
+                effects: [
+                    '分清泌濁、理氣消脹，專門改善腸道氣體過多、腹鳴腹脹與消化吸收不良。',
+                    '中醫「心與小腸相表裡」，亦有助清心火、舒緩心煩口渴。'
+                ],
+                method: '用棉棒或食指指尖點按耳輪腳上方中段凹溝，每次 1～2 分鐘，飯後 30 分鐘按壓效果最佳。'
+            },
+            {
+                id: 'dachang', name: '大腸', code: 'CO7', zone: 'concha', subzone: '耳輪腳上方前1/3紅點',
+                x: 60.5, y: 48.25,
+                tags: ['便秘', '腹瀉', '排便不順', '腸胃脹氣', '減重'],
+                location: '位於耳輪腳上方前1/3紅點處，靠近耳輪內側緣（直腸穴內側）。',
+                effects: [
+                    '促進腸道規律蠕動，改善習慣性便秘、排便不淨或腸躁腹瀉。',
+                    '配合「便秘點、三焦、胃」可顯著提升腸道排空順暢度。'
+                ],
+                method: '以棉棒沿耳輪腳上方前段垂直點按 1～2 分鐘，每日早晨按壓 1 次。'
+            },
+            {
+                id: 'lanwei', name: '闌尾', code: 'CO6,7i', zone: 'concha', subzone: '小腸與大腸之間紅點',
+                x: 57.83, y: 46.75,
+                tags: ['右下腹悶脹', '腸胃蠕動', '消化不良'],
+                location: '位於耳輪腳上方，「小腸穴」與「大腸穴」交界紅點處。',
+                effects: [
+                    '調和迴盲部腸道機能，緩解右下腹氣滯悶脹與腸道蠕動失調。（若急性劇烈腹痛請立即就醫）'
+                ],
+                method: '以棉棒輕柔點按小腸與大腸交界紅點處 1 分鐘。'
+            },
+            {
+                id: 'erzhong', name: '耳中', alias: '膈穴', code: 'HX1', zone: 'concha', subzone: '耳輪腳中部',
+                x: 52.7, y: 54.2,
+                tags: ['打嗝', '呃逆', '胃痙攣', '皮膚癢', '暈車', '解酒護肝'],
+                location: '位於耳輪腳（耳朵中央橫向軟骨脊）的中部。',
+                effects: [
+                    '和胃降逆、解除膈肌痙攣，對連續打嗝（呃逆）、胃氣上逆與暈車噁心有快速止嘔止嗝效果。',
+                    '具有養血祛風作用，輔助緩解皮膚搔癢與蕁麻疹。'
+                ],
+                method: '打嗝或反胃時可用指尖或棉棒垂直點壓耳輪腳正中央 1～2 分鐘，配合深呼吸效果更佳。'
+            },
+            {
+                id: 'xin', name: '心', code: 'CO15', zone: 'concha', subzone: '耳甲腔正中央虛線圓圈處',
+                x: 50.33, y: 61.0,
+                tags: ['失眠', '心悸', '焦慮', '胸悶', '自律神經', '多夢', '熬夜上火', '穩壓護心', '水腫'],
+                location: '位於耳甲腔正中央最凹陷處（原圖虛線圓圈正中心）。',
+                effects: [
+                    '養心安神、寧心定志，改善心煩失眠、多夢易醒與精神緊張。',
+                    '調節心血管循環，舒緩壓力引起的胸悶、心悸、血壓波動與末梢循環不良。'
+                ],
+                method: '將食指指腹輕放入耳甲腔中央最凹陷處，溫和垂直點按 1～2 分鐘，力道不宜過猛。'
+            },
+            {
+                id: 'fei', name: '肺', code: 'CO14', zone: 'concha', subzone: '耳甲腔心穴周圍',
+                x: 44.33, y: 62.0,
+                tags: ['過敏', '鼻塞', '咳嗽', '皮膚癢', '咽喉保養', '胸悶', '戒菸'],
+                location: '位於耳甲腔中央「心穴」的上下及後方區域。',
+                effects: [
+                    '宣肺理氣、止咳平喘，改善換季過敏、鼻塞打噴嚏、氣管敏感與戒菸期呼吸道不適。',
+                    '中醫「肺主皮毛」，有助調節皮膚屏障、改善皮膚乾燥與蕁麻疹。'
+                ],
+                method: '以食指指腹在耳甲腔中央心穴後方溫和點壓，配合深長呼吸 1～2 分鐘。'
+            },
+            {
+                id: 'qiguan', name: '氣管', code: 'CO16', zone: 'concha', subzone: '耳甲腔心穴與外耳道之間',
+                x: 55.67, y: 61.5,
+                tags: ['咳嗽', '氣管敏感', '痰多', '過敏', '咽喉保養'],
+                location: '位於耳甲腔內，「心穴」與外耳道開口之間。',
+                effects: [
+                    '化痰止咳、平喘利氣，緩解冷空氣刺激引起的乾咳、喉癢與氣管不適。'
+                ],
+                method: '以棉棒輕柔點壓心穴前方凹陷處 1 分鐘。'
+            },
+            {
+                id: 'pi', name: '脾', code: 'CO13', zone: 'concha', subzone: '耳甲腔後上方',
+                x: 37.3, y: 59.0,
+                tags: ['脹氣', '水腫', '濕氣', '疲倦', '消化不良', '減重'],
+                location: '位於耳甲腔後上方，即「胃穴」的正下方、靠近對耳輪內側緣處。',
+                effects: [
+                    '健脾益氣、運化水濕，改善飯後容易昏沉疲倦、腹脹與大便溏軟。',
+                    '協助排除體內多餘濕氣，改善早晨臉部與下半身水腫。'
+                ],
+                method: '以棉棒或指尖點壓胃穴下方區域 1～2 分鐘，每日早晚各 1 次。'
+            },
+            {
+                id: 'sanjiao', name: '三焦', code: 'CO17', zone: 'concha', subzone: '耳甲腔底部外耳道下方',
+                x: 55.67, y: 70.75,
+                tags: ['便秘', '水腫', '減重', '腸胃蠕動', '代謝', '內分泌'],
+                location: '位於耳甲腔底部，外耳道口下方與「內分泌穴」上方之間。',
+                effects: [
+                    '通調水道、運行氣機，增加腸胃蠕動並促進全身水分與新陳代謝，改善便秘與下半身浮腫。',
+                    '協調上、中、下三焦臟腑機能，是減重代謝與順暢排便的重要樞紐穴位。'
+                ],
+                method: '以食指指尖或棉棒向下垂直按壓耳甲腔底部 1～2 分鐘，每日 3 次。'
+            },
+            {
+                id: 'neifenmi', name: '內分泌', alias: '內分泌點', code: 'CO18', zone: 'concha', subzone: '耳甲腔底部屏間切跡內紅點',
+                x: 60.17, y: 72.5,
+                tags: ['減重', '代謝', '生理痛', '內分泌失調', '痘痘', '水腫', '過敏', '戒菸', '熬夜上火'],
+                location: '位於耳甲腔最底部、屏間切跡（耳屏與對耳屏之間凹槽）內側紅點處。',
+                effects: [
+                    '調節荷爾蒙與內分泌系統平衡，改善生理痛、月經不調、更年期燥熱與內分泌型痘痘。',
+                    '增加飽足感、促進新陳代謝與水分排除，是體重控制不可或缺的穴位。',
+                    '具有抗過敏與調節免疫反應之輔助效果。（注意：孕婦慎用）'
+                ],
+                method: '用食指指尖或棉棒垂直向下點壓屏間切跡內側紅點凹陷，每次 1～2 分鐘，餐前按壓有助提升代謝。'
+            },
+
+            // ==================== 5. 耳屏與對耳屏區 (tragus) ====================
+            {
+                id: 'waier', name: '外耳', code: 'TG1u', zone: 'tragus', subzone: '屏上切跡微前上方紅點',
+                x: 64.17, y: 52.5,
+                tags: ['耳鳴', '聽力保健', '耳悶', '頭暈'],
+                location: '位於屏上切跡（耳屏與耳輪腳之間的凹陷）微前上方紅點處。',
+                effects: [
+                    '疏通耳部經絡氣血，緩解耳悶塞感、耳鳴與聽覺疲勞。'
+                ],
+                method: '以食指指尖或棉棒點壓耳屏上緣紅點處 1 分鐘。'
+            },
+            {
+                id: 'kedian', name: '渴點', alias: '經驗要穴・耳屏前上方', code: 'TG-Exp2', zone: 'tragus', subzone: '耳屏外側面中部偏上',
+                x: 62.5, y: 57.5,
+                tags: ['減重', '口乾', '含糖飲料', '代謝', '熬夜上火'],
+                location: '經驗要穴，位於耳屏外側面中部偏上方，即「外鼻」與「飢點」上方處。',
+                effects: [
+                    '生津止渴、調節口渴中樞，改善異常口乾舌燥與習慣喝手搖含糖飲料的慾望。'
+                ],
+                method: '與飢點一同在餐前按壓耳屏外側面 1～2 分鐘。'
+            },
+            {
+                id: 'waibi', name: '外鼻', code: 'TG1,2i', zone: 'tragus', subzone: '耳屏外側面中部紅點',
+                x: 62.83, y: 61.25,
+                tags: ['鼻塞', '過敏性鼻炎', '打噴嚏', '流鼻水'],
+                location: '位於耳屏外側面中部紅點處（介於耳屏上、下兩尖之間的中央隆起處）。',
+                effects: [
+                    '宣通鼻竅、改善鼻黏膜循環，迅速緩解過敏性鼻炎、鼻塞、流鼻水與鼻部發炎不適。'
+                ],
+                method: '鼻塞時用食指指腹垂直點按耳屏正中央紅點，配合深呼吸 1～2 分鐘，雙側交替按壓。'
+            },
+            {
+                id: 'shenshangxian', name: '腎上線', alias: '腎上腺', code: 'TG2p', zone: 'tragus', subzone: '耳屏游離緣下部尖端紅點',
+                x: 59.17, y: 63.0,
+                tags: ['過敏', '鼻塞', '抗發炎', '疲勞', '低血壓', '氣喘'],
+                location: '位於耳屏游離緣下部尖端紅點處（下耳屏尖）。',
+                effects: [
+                    '激發體內天然抗發炎與抗過敏調節機制，緩解急性鼻過敏、蕁麻疹與呼吸道發炎。',
+                    '提振精神、調節血管張力，改善慢性疲勞與體位性頭暈。'
+                ],
+                method: '用拇指與食指對捏耳屏下方尖端紅點處，每次點壓 1 分鐘，每日 3 次。'
+            },
+            {
+                id: 'pingjian', name: '屏尖', alias: '珠頂', code: 'TG1p', zone: 'tragus', subzone: '耳屏游離緣上部尖端紅點',
+                x: 61.83, y: 64.25,
+                tags: ['退熱止痛', '牙痛', '消炎', '發熱'],
+                location: '位於耳屏游離緣上部尖端紅點處。',
+                effects: [
+                    '清熱解毒、消炎止痛，輔助緩解低熱、牙痛與頭面部發炎腫痛。'
+                ],
+                method: '以拇指與食指對捏耳屏尖端紅點處 1 分鐘。'
+            },
+            {
+                id: 'jidian', name: '飢點', alias: '經驗要穴・耳屏外側面偏下', code: 'TG-Exp1', zone: 'tragus', subzone: '耳屏外側面中部偏下 / 外鼻下側',
+                x: 61.5, y: 66.8,
+                tags: ['減重', '控制食慾', '嘴饞', '暴飲暴食', '宵夜'],
+                location: '經驗要穴，位於耳屏外側面中部偏下方、「外鼻」穴下方（核心減重耳穴）。',
+                effects: [
+                    '抑制過度旺盛的食慾，向大腦飽食中樞傳遞訊號，減少餐間嘴饞、愛吃甜食與宵夜的衝動。',
+                    '配合「胃、內分泌、神門、三焦」是中醫耳穴體重管理最核心的黃金配伍。'
+                ],
+                method: '正餐前 15～20 分鐘，或感到嘴饞想吃零食時，用食指指腹垂直按壓耳屏外側面偏下方 1～2 分鐘，直到產生微痠熱感。'
+            },
+            {
+                id: 'pingjianqian', name: '屏間前', alias: '目1', code: 'TG2l', zone: 'tragus', subzone: '屏間切跡前方紅點',
+                x: 65.17, y: 74.5,
+                tags: ['眼睛疲勞', '護眼', '眼壓高', '鼻塞'],
+                location: '位於屏間切跡（耳屏與對耳屏之間凹槽）的前下方紅點處，靠近耳屏最下緣（又稱目1）。',
+                effects: [
+                    '清肝明目、舒緩眼壓過高引起的眼球脹痛與視覺疲勞。'
+                ],
+                method: '以食指指尖垂直點按屏間切跡前下方紅點 1 分鐘，每日 2～3 次。'
+            },
+            {
+                id: 'pingjianhou', name: '屏間後', alias: '目2', code: 'AT1l', zone: 'tragus', subzone: '屏間切跡後方紅點',
+                x: 62.5, y: 75.5,
+                tags: ['眼睛疲勞', '護眼', '視力模糊', '乾眼'],
+                location: '位於屏間切跡的後下方紅點處，緊鄰對耳屏前緣下方（又稱目2）。',
+                effects: [
+                    '調節睫狀肌緊張，改善長時間近距離看螢幕引起的視力模糊、眼睛乾澀與眼痠。'
+                ],
+                method: '與「屏間前」配合，以指尖輕柔點壓屏間切跡前後兩側紅點各 1 分鐘。'
+            },
+            {
+                id: 'duipingjian', name: '對屏尖', alias: '平喘', code: 'AT1,2,4i', zone: 'tragus', subzone: '對耳屏游離緣頂端紅點',
+                x: 57.17, y: 66.75,
+                tags: ['過敏', '氣喘', '止癢', '腮腺炎保健'],
+                location: '位於對耳屏游離緣（上方軟骨脊）的最高頂端紅點處。',
+                effects: [
+                    '平喘止咳、抗過敏止癢，緩解支氣管痙攣、喘息與過敏性皮膚不適。'
+                ],
+                method: '以拇指與食指對捏對耳屏頂端紅點軟骨 1 分鐘。'
+            },
+            {
+                id: 'pizhixia', name: '皮質下', code: 'AT4', zone: 'tragus', subzone: '對耳屏內側面紅點',
+                x: 48.83, y: 65.5,
+                tags: ['失眠', '頭痛', '偏頭痛', '自律神經', '頭暈', '健忘', '止痛', '戒菸', '暈車'],
+                location: '位於對耳屏（屏間切跡後方的軟骨突起）的內側面紅點處（靠耳甲腔一側的斜坡上）。',
+                effects: [
+                    '調節大腦皮層與神經系統平衡，改善失眠多夢、神經衰弱、記憶力減退與情緒焦慮。',
+                    '具有卓越的止痛與血管調節作用，能緩解緊張性頭痛、偏頭痛、暈車眩暈與戒斷煩躁。'
+                ],
+                method: '用拇指與食指對捏對耳屏（拇指在外、食指伸入內側面紅點處），輕柔垂直捏壓 1～2 分鐘。'
+            },
+            {
+                id: 'yuanzhong', name: '緣中', alias: '腦點', code: 'AT2,3,4i', zone: 'tragus', subzone: '對耳屏游離緣後端紅點',
+                x: 39.83, y: 65.75,
+                tags: ['頭暈', '內分泌', '遺尿保健', '失眠'],
+                location: '位於對耳屏游離緣後端紅點處，「對屏尖」與「輪屏切跡」之間。',
+                effects: [
+                    '調節腦下垂體與內分泌功能，改善頭暈、體液代謝失衡與神經衰弱。'
+                ],
+                method: '用拇指與食指對捏對耳屏後上緣紅點 1 分鐘。'
+            },
+            {
+                id: 'naogan', name: '腦幹', code: 'AT3,4i', zone: 'tragus', subzone: '輪屏切跡紅點處',
+                x: 35.5, y: 66.5,
+                tags: ['頭暈', '頭痛', '平衡感', '頸源性頭暈'],
+                location: '位於輪屏切跡（對耳屏與對耳輪之間的凹陷紅點處）。',
+                effects: [
+                    '鎮靜止暈、調節腦部循環，改善後腦勺疼痛、眩暈與平衡失調。'
+                ],
+                method: '以指尖或棉棒點按對耳屏後方凹槽紅點處 1 分鐘。'
+            },
+            {
+                id: 'zhen', name: '枕', code: 'AT3', zone: 'tragus', subzone: '對耳屏外側面後部',
+                x: 40.3, y: 76.2,
+                tags: ['頭痛', '後腦勺痛', '頭暈', '失眠', '落枕', '護眼'],
+                location: '位於對耳屏外側面後部（耳垂上緣外側上方）。',
+                effects: [
+                    '鎮靜止痛、清利頭目，專門緩解後腦勺緊痛、頸源性頭痛、眩暈與暈車不適。'
+                ],
+                method: '用拇指與食指捏住對耳屏後下方區域點壓 1～2 分鐘。'
+            },
+            {
+                id: 'nie', name: '顳', alias: '太陽', code: 'AT2', zone: 'tragus', subzone: '對耳屏外側面中部',
+                x: 47.2, y: 76.2,
+                tags: ['偏頭痛', '頭痛', '太陽穴痛', '熬夜頭脹'],
+                location: '位於對耳屏外側面中部（介於「枕」與「額」之間）。',
+                effects: [
+                    '疏風止痛，專門緩解單側或雙側偏頭痛、太陽穴跳痛與用腦過度引起的頭脹。'
+                ],
+                method: '偏頭痛發作時，用拇指與食指對捏對耳屏外側面正中區域，力道微痠脹持續點壓 2 分鐘。'
+            },
+            {
+                id: 'e', name: '額', code: 'AT1', zone: 'tragus', subzone: '對耳屏外側面前部',
+                x: 52.7, y: 77.0,
+                tags: ['頭痛', '前額痛', '失眠', '鼻竇炎頭痛', '用腦過度'],
+                location: '位於對耳屏外側面前部（屏間切跡後方區域）。',
+                effects: [
+                    '清頭明目、安神止痛，改善前額眉稜骨疼痛、用腦過度頭昏與入睡困難。'
+                ],
+                method: '以拇指與食指對捏對耳屏前下方區域 1～2 分鐘。'
+            },
+
+            // ==================== 6. 耳垂 3x3 九宮格區 (lobe) ====================
+            {
+                id: 'ya', name: '牙', code: 'LO1', zone: 'lobe', subzone: '耳垂九宮格第1區 (內上區)',
+                x: 60.3, y: 82.2,
+                tags: ['牙痛', '牙齦腫痛', '敏感性牙齒', '熬夜上火'],
+                location: '位於耳垂中段內側（耳垂九宮格內上區，靠近臉頰側）。',
+                effects: [
+                    '清胃瀉火、消腫止痛，暫時緩解牙痛、牙齦浮腫與牙周不適（仍需配合牙醫治療）。'
+                ],
+                method: '牙痛時用拇指與食指用力點捏耳垂中段內側 1～2 分鐘。'
+            },
+            {
+                id: 'she', name: '舌', code: 'LO2', zone: 'lobe', subzone: '耳垂九宮格第2區 (中上區)',
+                x: 49.7, y: 82.2,
+                tags: ['口腔潰瘍', '舌破', '熬夜上火', '口乾'],
+                location: '位於耳垂正中偏上方（耳垂九宮格中上區）。',
+                effects: [
+                    '清心瀉火，緩解熬夜上火引起的舌尖紅痛、口腔潰瘍與味覺異常。'
+                ],
+                method: '以拇指與食指對捏耳垂正中偏上區域 1 分鐘。'
+            },
+            {
+                id: 'he', name: '頜', code: 'LO3', zone: 'lobe', subzone: '耳垂九宮格第3區 (外上區)',
+                x: 39.0, y: 82.2,
+                tags: ['牙痛', '顳顎關節痛', '咬合緊繃', '磨牙'],
+                location: '位於耳垂中段外側（耳垂九宮格外上區）。',
+                effects: [
+                    '疏通下頜經絡，緩解壓力大夜間磨牙、顳顎關節緊繃痠痛與下排牙齒不適。'
+                ],
+                method: '以拇指與食指捏壓耳垂中段外側 1～2 分鐘。'
+            },
+            {
+                id: 'chuiqian', name: '垂前', alias: '失眠點・神經衰弱點', code: 'LO4', zone: 'lobe', subzone: '耳垂九宮格第4區 (內中區)',
+                x: 60.3, y: 87.8,
+                tags: ['失眠', '入睡困難', '多夢', '神經衰弱', '自律神經'],
+                location: '位於耳垂下段內側（耳垂九宮格內中區，即「眼穴」的前方、靠近臉頰邊緣處）。',
+                effects: [
+                    '寧心安神、鎮靜催眠，專門調理入睡困難、思緒停不下來與淺眠多夢。',
+                    '配合「神門、皮質下、心」睡前按壓，能有效縮短入睡時間。'
+                ],
+                method: '睡前躺在床上時，用雙手拇指與食指輕捏兩側耳垂前下方，節奏緩慢垂直點壓 2～3 分鐘。'
+            },
+            {
+                id: 'yan', name: '眼', code: 'LO5', zone: 'lobe', subzone: '耳垂九宮格第5區 (正中央)',
+                x: 49.7, y: 87.8,
+                tags: ['眼睛疲勞', '護眼', '乾眼', '視力模糊', '3C疲勞'],
+                location: '位於耳垂中下部正中央（耳垂九宮格正中區，即傳統耳垂正中打耳洞處）。',
+                effects: [
+                    '養肝明目、放鬆眼周睫狀肌，改善長期看電腦與滑手機造成的眼睛乾澀、痠痛與視力疲勞。',
+                    '配合「肝、腎、屏間前、屏間後」使用，是 3C 族群日常護眼必按大穴。'
+                ],
+                method: '工作每 1 小時休息時，用雙手拇指與食指同時捏壓兩側耳垂正中央 1～2 分鐘，直到耳垂微熱。'
+            },
+            {
+                id: 'mianjia', name: '面頰', code: 'LO5,6i', zone: 'lobe', subzone: '眼與內耳交界紅點處',
+                x: 43.5, y: 85.5,
+                tags: ['臉部緊繃', '三叉神經保健', '美容循環', '痘痘'],
+                location: '位於耳垂「眼穴」與「內耳穴」交界線紅點處。',
+                effects: [
+                    '促進顏面氣血循環、放鬆臉部咀嚼肌，改善臉部浮腫與氣色暗沉。'
+                ],
+                method: '以拇指與食指輕柔點壓耳垂中下部紅點處 1～2 分鐘。'
+            },
+            {
+                id: 'neier', name: '內耳', code: 'LO6', zone: 'lobe', subzone: '耳垂九宮格第6區 (外中區)',
+                x: 39.0, y: 87.8,
+                tags: ['耳鳴', '頭暈', '暈車', '聽力保健'],
+                location: '位於耳垂下段外側（耳垂九宮格外中區）。',
+                effects: [
+                    '調節內耳前庭平衡與聽覺循環，改善耳鳴、眩暈、美尼爾氏症保健與搭車暈車暈船。'
+                ],
+                method: '搭車前 30 分鐘或耳鳴頭暈時，用拇指與食指按壓耳垂下段外側 1～2 分鐘。'
+            },
+            {
+                id: 'biantaoti', name: '扁桃體', code: 'LO7,8,9', zone: 'lobe', subzone: '耳垂九宮格最下緣邊帶',
+                x: 52.5, y: 92.2,
+                tags: ['喉嚨痛', '扁桃體發炎', '咽喉保養', '清熱消炎'],
+                location: '位於耳垂最下緣的弧形邊帶（耳垂九宮格最下方第 7、8、9 區邊緣）。',
+                effects: [
+                    '清熱解毒、利咽消腫，緩解扁桃體紅腫、吞嚥疼痛與反覆咽喉發炎。'
+                ],
+                method: '以拇指與食指沿耳垂最下緣邊緣分段點捏 1～2 分鐘，配合「輪1～輪4」效果更佳。'
+            }
+        ];
+
+        /**
+         * 14 組中醫臨床與日常「情境懶人包」
+         */
+        const COMBOS_DB = {
+            sleep: {
+                title: '🌙 安神助眠・自律神經調理',
+                desc: '鎮靜安神、調節大腦皮層興奮與抑制平衡，改善壓力大、思緒停不下來、入睡困難與淺眠多夢。建議睡前 30 分鐘依序輕柔點按。',
+                points: ['shenmen', 'pizhixia', 'xin', 'jiaogan', 'chuiqian']
+            },
+            diet: {
+                title: '🥗 餐前控食・健康減重代謝',
+                desc: '三餐前 15～20 分鐘按壓，有助抑制過度食慾、增加飽足感、促進消化酶分泌與水液代謝，避免飲食過量。',
+                points: ['jidian', 'wei', 'neifenmi', 'sanjiao', 'shenmen']
+            },
+            digest: {
+                title: '🌿 腸胃脹氣・順暢排便調理',
+                desc: '促進腸道規律蠕動、緩解飯後腹脹消化不良與排便不順，早晨飲用溫水後按壓效果更佳。',
+                points: ['dachang', 'xiaochang', 'wei', 'sanjiao', 'bianmidian', 'jiaogan']
+            },
+            headache: {
+                title: '💆 緩解頭痛・偏頭痛舒緩',
+                desc: '調節血管神經平衡與腦部循環，舒緩前額痛、太陽穴偏頭痛與後腦緊繃。',
+                points: ['shenmen', 'pizhixia', 'nie', 'zhen', 'e', 'jiaogan']
+            },
+            period: {
+                title: '🌸 舒緩生理痛・婦科週期調理',
+                desc: '疏肝理氣、促進骨盆腔血液循環，緩解經痛與經前症候群。（註：孕婦嚴禁使用此組合）',
+                points: ['neishengzhiqi', 'penqiang', 'neifenmi', 'jiaogan', 'shenmen', 'gan']
+            },
+            spine: {
+                title: '🦴 上班族肩頸僵硬與腰背痠痛',
+                desc: '針對久坐低頭族與搬重物族群，直接對應脊椎與肩關節反射區，放鬆局部肌肉筋膜與神經痛點。',
+                points: ['jingzhui', 'jian', 'yaodizhui', 'shenmen', 'pizhixia', 'gan']
+            },
+            eye_ear: {
+                title: '👁️ 3C 護眼乾澀・耳鳴頭暈保養',
+                desc: '中醫「肝開竅於目、腎開竅於耳」，舒緩長時間看電腦滑手機引起的眼壓高、乾澀疲勞，以及熬夜勞累引起的耳鳴暈眩。',
+                points: ['yan', 'gan', 'shen_kidney', 'neier', 'zhen', 'shenmen']
+            },
+            allergy: {
+                title: '🍃 過敏性鼻炎・鼻塞喉嚨痛保養',
+                desc: '宣肺通竅、抗過敏止癢（風溪為過敏點），改善早晚換季打噴嚏、鼻塞流鼻水與喉嚨乾癢不適。',
+                points: ['waibi', 'fei', 'qiguan', 'shenshangxian', 'fengxi', 'neifenmi']
+            },
+            fire: {
+                title: '🔥 熬夜上火・口乾舌燥與口腔潰瘍',
+                desc: '清心瀉火、生津止渴，舒緩熬夜工作引起的嘴破、舌尖紅痛、牙齦腫痛與口臭口乾。',
+                points: ['kou', 'she', 'xin', 'wei', 'neifenmi', 'shenmen']
+            },
+            liver_wine: {
+                title: '🍷 應酬解酒・護肝消脂保養',
+                desc: '疏肝利膽、和胃降逆，減輕飲酒應酬後的頭暈噁心、胃氣上逆與高油膩飲食造成的肝膽消化負擔。',
+                points: ['gan', 'yidan', 'wei', 'shenmen', 'pizhixia', 'erzhong']
+            },
+            edema: {
+                title: '💧 下半身水腫・循環代謝促進',
+                desc: '健脾利濕、通調三焦水道，改善久坐久站引起的下肢水腫、早晨臉部浮腫與濕氣重疲倦感。',
+                points: ['shen_kidney', 'pangguang', 'sanjiao', 'pi', 'neifenmi', 'xin']
+            },
+            bp_heart: {
+                title: '🫀 穩壓護心・情緒焦慮舒緩',
+                desc: '平肝潛陽、寧心定志（角窩上為降壓點），舒緩壓力焦慮、胸悶心悸與血壓波動不適。',
+                points: ['jiaowoshang', 'xin', 'shenmen', 'jiaogan', 'pizhixia', 'gan']
+            },
+            quit_smoke: {
+                title: '🚬 戒菸戒斷・克制口慾煩躁',
+                desc: '宣肺清熱、鎮靜安神，減輕戒菸過程中的焦躁煩悶、口乾口慾與咽喉乾癢不適。',
+                points: ['shenmen', 'fei', 'kou', 'pizhixia', 'neifenmi', 'jiaogan']
+            },
+            motion: {
+                title: '🤢 暈車暈船・噁心反胃急救',
+                desc: '和胃降逆、調節內耳前庭平衡，搭車搭船前 30 分鐘按壓，有效緩解頭暈目眩與噁心嘔吐感。',
+                points: ['wei', 'erzhong', 'neier', 'pizhixia', 'shenmen', 'benmen']
+            }
+        };
+
+        // ==================== 20 大高頻常用核心耳穴清單 ====================
+        const COMMON_POINT_IDS = [
+            'shenmen', 'pizhixia', 'jiaogan', 'neifenmi', 'wei',
+            'pi', 'gan', 'shen_kidney', 'xin', 'fei',
+            'dachang', 'xiaochang', 'sanjiao', 'jidian', 'kedian',
+            'bianmidian', 'jingzhui', 'yaodizhui', 'yan', 'neishengzhiqi'
+        ];
+
+    const INNER_TEXTS = [[155.0, 236.0, 13.0, "結節"], [128.0, 308.0, 13.0, "輪1"], [115.0, 388.0, 13.0, "輪2"], [124.0, 470.0, 13.0, "輪3"], [155.0, 550.0, 13.0, "輪4"], [415.0, 334.0, 13.0, "尿道"], [434.0, 274.0, 11.5, "外生"], [434.0, 288.0, 11.5, "殖器"], [234.0, 214.0, 13.0, "指"], [192.0, 258.0, 13.0, "腕"], [158.0, 324.0, 13.0, "肘"], [148.0, 398.0, 13.0, "肩"], [182.0, 534.0, 12.5, "鎖骨"], [286.0, 216.0, 13.0, "踝"], [315.0, 210.0, 13.0, "跟"], [272.0, 238.0, 13.0, "膝"], [250.0, 274.0, 13.0, "髖"], [216.0, 330.0, 13.0, "腰骶椎"], [242.0, 372.0, 12.5, "腹"], [192.0, 418.0, 13.0, "胸椎"], [218.0, 502.0, 13.0, "頸椎"], [334.0, 274.0, 12.5, "角窩中"], [294.0, 290.0, 12.5, "神門"], [304.0, 312.0, 12.5, "盆腔"], [302.0, 336.0, 13.0, "臀"], [358.0, 322.0, 12.5, "坐骨神經"], [364.0, 350.0, 13.0, "膀胱"], [318.0, 360.0, 13.0, "腎"], [272.0, 382.0, 13.0, "胰膽"], [224.0, 422.0, 13.0, "肝"], [224.0, 472.0, 13.0, "脾"], [322.0, 404.0, 12.0, "小腸"], [275.0, 422.0, 11.5, "十二指腸"], [244.0, 444.0, 12.5, "胃"], [316.0, 434.0, 12.5, "耳中"], [272.0, 468.0, 12.0, "賁門"], [305.0, 464.0, 12.0, "食管"], [346.0, 454.0, 13.0, "口"], [266.0, 496.0, 13.0, "肺"], [302.0, 493.0, 13.0, "心"], [334.0, 492.0, 12.0, "氣管"], [334.0, 566.0, 13.0, "三焦"], [242.0, 610.0, 13.0, "枕"], [283.0, 610.0, 13.0, "顳"], [316.0, 616.0, 13.0, "額"], [234.0, 658.0, 13.0, "頜"], [298.0, 658.0, 13.0, "舌"], [362.0, 658.0, 13.0, "牙"], [234.0, 702.0, 13.0, "內耳"], [298.0, 702.0, 13.0, "眼"], [362.0, 702.0, 13.0, "垂前"], [315.0, 738.0, 13.0, "扁桃體"]];
+    const EXT_LINES = [["polyline", [[92.0, 226.0], [196.0, 226.0], [207.0, 210.0]]], ["line", [[92.0, 410.0], [183.0, 410.0]]], ["line", [[92.0, 500.0], [191.0, 500.0]]], ["polyline", [[92.0, 554.0], [185.0, 554.0], [213.0, 532.0]]], ["polyline", [[92.0, 588.0], [195.0, 588.0], [239.0, 526.0]]], ["polyline", [[188.0, 714.0], [235.0, 714.0], [261.0, 684.0]]], ["line", [[347.0, 184.0], [474.0, 184.0]]], ["line", [[379.0, 250.0], [474.0, 250.0]]], ["line", [[399.0, 278.0], [474.0, 278.0]]], ["line", [[378.0, 316.0], [474.0, 316.0]]], ["line", [[337.0, 354.0], [474.0, 338.0]]], ["line", [[361.0, 354.0], [474.0, 364.0]]], ["line", [[363.0, 386.0], [474.0, 386.0]]], ["line", [[347.0, 374.0], [474.0, 408.0]]], ["line", [[385.0, 420.0], [474.0, 428.0]]], ["line", [[377.0, 490.0], [474.0, 482.0]]], ["line", [[355.0, 504.0], [474.0, 504.0]]], ["line", [[371.0, 514.0], [474.0, 520.0]]], ["line", [[343.0, 534.0], [474.0, 542.0]]], ["line", [[361.0, 580.0], [474.0, 580.0]]], ["polyline", [[391.0, 596.0], [435.0, 622.0], [474.0, 622.0]]], ["polyline", [[375.0, 604.0], [425.0, 648.0], [474.0, 648.0]]], ["line", [[382, 264], [403, 246]]], ["line", [[274, 554], [293, 524]]]];
+    const EXT_LABELS = [[86.0, 231.0, "end", "風溪"], [86.0, 415.0, "end", "胸"], [86.0, 505.0, "end", "頸"], [86.0, 559.0, "end", "腦幹"], [86.0, 593.0, "end", "緣中"], [182.0, 719.0, "end", "面頰"], [480.0, 189.0, "start", "趾"], [480.0, 255.0, "start", "角窩上"], [480.0, 283.0, "start", "交感"], [480.0, 321.0, "start", "艇角"], [480.0, 343.0, "start", "輸尿管"], [480.0, 369.0, "start", "艇中"], [480.0, 391.0, "start", "大腸"], [480.0, 413.0, "start", "闌尾"], [480.0, 433.0, "start", "外耳"], [480.0, 487.0, "start", "外鼻"], [480.0, 509.0, "start", "腎上線"], [480.0, 525.0, "start", "屏尖"], [480.0, 547.0, "start", "對屏尖"], [480.0, 585.0, "start", "內分泌"], [480.0, 627.0, "start", "屏間前"], [480.0, 653.0, "start", "屏間後"]];
+    const INTERNAL_LABELS = [[380, 279, 12.2, "內生殖器"], [272, 569, 12.2, "皮質下"]];
+
+    const SHICHEN_QUICK_MAP = [
+      { branch: '子時', meridian: '足少陽膽經', points: ['神門', '胰膽', '心', '皮質下'] },
+      { branch: '丑時', meridian: '足厥陰肝經', points: ['肝', '神門', '眼', '交感'] },
+      { branch: '寅時', meridian: '手太陰肺經', points: ['肺', '氣管', '外鼻', '風溪'] },
+      { branch: '卯時', meridian: '手陽明大腸經', points: ['大腸', '便秘點', '直腸', '三焦'] },
+      { branch: '辰時', meridian: '足陽明胃經', points: ['胃', '脾', '賁門', '交感'] },
+      { branch: '巳時', meridian: '足太陰脾經', points: ['脾', '胃', '三焦', '內分泌'] },
+      { branch: '午時', meridian: '手少陰心經', points: ['心', '神門', '小腸', '皮質下'] },
+      { branch: '未時', meridian: '手太陽小腸經', points: ['小腸', '十二指腸', '頸椎', '肩'] },
+      { branch: '申時', meridian: '足太陽膀胱經', points: ['膀胱', '腰骶椎', '腎', '三焦'] },
+      { branch: '酉時', meridian: '足少陰腎經', points: ['腎', '內耳', '內分泌', '腰骶椎'] },
+      { branch: '戌時', meridian: '手厥陰心包經', points: ['心', '神門', '胸', '交感'] },
+      { branch: '亥時', meridian: '手少陽三焦經', points: ['三焦', '神門', '垂前', '皮質下'] }
+    ];
+
+    const state = {
+      earSide: 'left',       // 'left' (修正版標準左耳正面視角) | 'right' (鏡像右耳對照)
+      mapStyle: 'gongbi',    // 'gongbi' (AI 工筆彩繪底圖) | 'zones' (六大分區線圖)
+      showStaticLabels: false,
+      selectedId: 'shenmen',
+      hoveredId: null,
+      zoneFilter: 'all',
+      searchQuery: '',
+      activeCombo: null,
+      linkedPointIds: [],    // 來自體質 / 子午流注跳轉高亮的穴位 IDs
+      linkedMeta: null,
+      showDots: true,
+      quickListMode: 'all',
+      comboCategory: 'all',
+      combosExpanded: true
+    };
+
+    function svgEl(tag, attrs) {
+      const el = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(k => el.setAttribute(k, attrs[k]));
+      }
+      return el;
+    }
+
+    // 原始座標原為右耳（外輪在左 x≈118、耳屏在右 x≈400）；標準左耳做 x' = 600 - x 鏡像
+    function mapSvgX(origX) {
+      return state.earSide === 'left' ? (600 - origX) : origX;
+    }
+
+    function pointToSvgXY(pt) {
+      const origX = (pt.x / 100) * 600;
+      const origY = (pt.y / 100) * 800;
+      return { x: mapSvgX(origX), y: origY };
+    }
+
+    function renderStaticLabelsAndLeaders() {
+      const imageLayer = document.getElementById('ear-image-layer');
+      const anatomyLayer = document.getElementById('ear-anatomy-layer');
+      const leadersLayer = document.getElementById('ear-leaders-layer');
+      const labelsLayer = document.getElementById('ear-labels-layer');
+      const isLeft = state.earSide === 'left';
+      const isGongbi = state.mapStyle === 'gongbi';
+
+      // AI 工筆原圖為自然標準左耳；切換鏡像右耳時同步水平翻轉
+      if (imageLayer) {
+        imageLayer.style.display = isGongbi ? 'inline' : 'none';
+        imageLayer.setAttribute('transform', isLeft ? '' : 'translate(600, 0) scale(-1, 1)');
+      }
+
+      anatomyLayer.setAttribute('transform', isLeft ? 'translate(600, 0) scale(-1, 1)' : '');
+      anatomyLayer.setAttribute('opacity', isGongbi ? '0' : '1');
+
+      document.getElementById('svg-orientation-subtitle').textContent = isLeft
+        ? '標準左耳正面視角（左側朝向臉頰耳屏・右側為外耳輪）'
+        : '鏡像右耳對照視角（左側為外耳輪・右側朝向臉頰耳屏）';
+      document.getElementById('svg-side-left-hint').textContent = isLeft ? '◀ 臉頰・耳屏側' : '◀ 耳廓外輪側';
+      document.getElementById('svg-side-right-hint').textContent = isLeft ? '耳廓外輪側 ▶' : '臉頰・耳屏側 ▶';
+
+      leadersLayer.innerHTML = '';
+      labelsLayer.innerHTML = '';
+
+      if (!state.showStaticLabels) {
+        return;
+      }
+
+      // 外部與內部引線
+      EXT_LINES.forEach(item => {
+        const [kind, pts] = item;
+        if (kind === 'line') {
+          leadersLayer.appendChild(svgEl('line', {
+            x1: mapSvgX(pts[0][0]).toFixed(1),
+            y1: pts[0][1].toFixed(1),
+            x2: mapSvgX(pts[1][0]).toFixed(1),
+            y2: pts[1][1].toFixed(1),
+            stroke: '#B8332A',
+            'stroke-width': '1.2',
+            opacity: '0.78'
+          }));
+        } else {
+          const mapped = pts.map(p => `${mapSvgX(p[0]).toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+          leadersLayer.appendChild(svgEl('polyline', {
+            points: mapped,
+            fill: 'none',
+            stroke: '#B8332A',
+            'stroke-width': '1.2',
+            opacity: '0.78'
+          }));
+        }
+      });
+
+      // 區域名稱文字
+      INNER_TEXTS.forEach(([x, y, fs, txt]) => {
+        const t = svgEl('text', {
+          x: mapSvgX(x).toFixed(1),
+          y: y.toFixed(1),
+          'text-anchor': 'middle',
+          'font-size': fs,
+          'font-weight': '700',
+          fill: '#2C2621',
+          'font-family': 'Noto Sans TC, sans-serif'
+        });
+        t.textContent = txt;
+        labelsLayer.appendChild(t);
+      });
+
+      // 內部指標文字
+      INTERNAL_LABELS.forEach(([x, y, fs, txt]) => {
+        const t = svgEl('text', {
+          x: mapSvgX(x).toFixed(1),
+          y: y.toFixed(1),
+          'text-anchor': 'middle',
+          'font-size': fs,
+          'font-weight': '700',
+          fill: '#2C2621',
+          'font-family': 'Noto Sans TC, sans-serif'
+        });
+        t.textContent = txt;
+        labelsLayer.appendChild(t);
+      });
+
+      // 外部引線文字標籤（鏡像時同步反轉 text-anchor 避免重疊耳廓）
+      EXT_LABELS.forEach(([x, y, anchor, txt]) => {
+        const mappedAnchor = isLeft
+          ? (anchor === 'end' ? 'start' : (anchor === 'start' ? 'end' : 'middle'))
+          : anchor;
+        const t = svgEl('text', {
+          x: mapSvgX(x).toFixed(1),
+          y: y.toFixed(1),
+          'text-anchor': mappedAnchor,
+          'font-size': '13',
+          'font-weight': '700',
+          fill: '#1C1917',
+          'font-family': 'Noto Sans TC, sans-serif'
+        });
+        t.textContent = txt;
+        labelsLayer.appendChild(t);
+      });
+    }
+
+    function getFilteredPoints() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return ACUPOINTS_DB.filter(pt => {
+        if (state.zoneFilter !== 'all' && pt.zone !== state.zoneFilter) return false;
+        if (!q) return true;
+        return (
+          pt.name.toLowerCase().includes(q) ||
+          (pt.alias && pt.alias.toLowerCase().includes(q)) ||
+          pt.code.toLowerCase().includes(q) ||
+          pt.subzone.toLowerCase().includes(q) ||
+          pt.tags.some(t => t.toLowerCase().includes(q)) ||
+          pt.effects.some(e => e.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    function renderSvgHotspots() {
+      const layer = document.getElementById('ear-hotspots-layer');
+      layer.innerHTML = '';
+
+      const filtered = getFilteredPoints();
+      const filteredSet = new Set(filtered.map(p => p.id));
+      const comboPoints = state.activeCombo ? COMBOS_DB[state.activeCombo].points : null;
+      const comboSet = comboPoints ? new Set(comboPoints) : null;
+      const linkedSet = state.linkedPointIds.length ? new Set(state.linkedPointIds) : null;
+
+      ACUPOINTS_DB.forEach(pt => {
+        const { x, y } = pointToSvgXY(pt);
+        const isSelected = pt.id === state.selectedId;
+        const isCombo = Boolean(comboSet && comboSet.has(pt.id));
+        const isLinked = Boolean(linkedSet && linkedSet.has(pt.id));
+        const isHighlighted = isSelected || isCombo || isLinked;
+
+        const isVisible = comboSet
+          ? isCombo
+          : (linkedSet ? isLinked : filteredSet.has(pt.id));
+
+        const g = svgEl('g', {
+          class: `svg-acu-node${(!isVisible && !isSelected) ? ' is-dimmed' : ''}`,
+          'data-id': pt.id,
+          role: 'button',
+          tabindex: '0',
+          'aria-label': `${pt.name} (${ZONE_META[pt.zone].name})`
+        });
+
+        // 氣血波紋動效（選中：硃砂紅；懶人包：黛藍；體質/時辰跳轉：竹青）
+        if (isHighlighted) {
+          const rippleColor = isSelected ? '#B8332A' : (isLinked ? '#246A46' : '#1E4E8C');
+          g.appendChild(svgEl('circle', {
+            cx: x.toFixed(1), cy: y.toFixed(1), r: '8',
+            fill: 'none', stroke: rippleColor, 'stroke-width': '2.2',
+            class: 'qi-ripple'
+          }));
+          g.appendChild(svgEl('circle', {
+            cx: x.toFixed(1), cy: y.toFixed(1), r: '8',
+            fill: 'none', stroke: rippleColor, 'stroke-width': '1.6',
+            class: 'qi-ripple qi-ripple-delay'
+          }));
+        }
+
+        // 觸控友善透明熱區 (r=14 in 600x800 viewBox)
+        g.appendChild(svgEl('circle', {
+          cx: x.toFixed(1), cy: y.toFixed(1), r: '14',
+          fill: 'transparent'
+        }));
+
+        // 核心穴點圓
+        const showCore = state.showDots || isHighlighted;
+        const coreFill = isSelected ? '#B8332A' : (isLinked ? '#246A46' : (isCombo ? '#1E4E8C' : (showCore ? '#B68A35' : 'transparent')));
+        const coreStroke = isSelected ? '#F3E9D2' : (showCore ? '#FCF9F2' : 'transparent');
+        const coreR = isSelected ? '7.5' : (isCombo || isLinked ? '6.5' : '4.8');
+
+        g.appendChild(svgEl('circle', {
+          cx: x.toFixed(1), cy: y.toFixed(1), r: coreR,
+          fill: coreFill, stroke: coreStroke,
+          'stroke-width': isSelected ? '2.6' : '1.8',
+          class: 'acu-core'
+        }));
+
+        // 懶人包或體質聯動編號徽章
+        const badgeList = comboPoints || (state.linkedPointIds.length ? state.linkedPointIds : null);
+        if (badgeList && badgeList.includes(pt.id)) {
+          const num = badgeList.indexOf(pt.id) + 1;
+          const badgeColor = comboPoints ? '#1E4E8C' : '#246A46';
+          g.appendChild(svgEl('circle', {
+            cx: (x + 10).toFixed(1), cy: (y - 10).toFixed(1), r: '8',
+            fill: badgeColor, stroke: '#FCF9F2', 'stroke-width': '1.4'
+          }));
+          const numText = svgEl('text', {
+            x: (x + 10).toFixed(1), y: (y - 6.5).toFixed(1),
+            'text-anchor': 'middle', 'font-size': '10', 'font-weight': '800',
+            fill: '#FCF9F2', 'font-family': 'Noto Sans TC, sans-serif'
+          });
+          numText.textContent = String(num);
+          g.appendChild(numText);
+        }
+
+        g.addEventListener('click', e => {
+          e.stopPropagation();
+          selectPoint(pt.id);
+        });
+        g.addEventListener('mouseenter', () => {
+          state.hoveredId = pt.id;
+          renderSvgTooltip();
+        });
+        g.addEventListener('mouseleave', () => {
+          if (state.hoveredId === pt.id) state.hoveredId = null;
+          renderSvgTooltip();
+        });
+
+        layer.appendChild(g);
+      });
+
+      renderSvgTooltip();
+    }
+
+    function renderSvgTooltip() {
+      const tipLayer = document.getElementById('ear-tooltip-layer');
+      tipLayer.innerHTML = '';
+      const targetId = state.hoveredId || state.selectedId;
+      const pt = ACUPOINTS_DB.find(p => p.id === targetId);
+      if (!pt) return;
+
+      const { x, y } = pointToSvgXY(pt);
+      const label = pt.alias ? `${pt.name}・${pt.alias.split('・')[0]}` : pt.name;
+      const boxW = Math.max(66, label.length * 13 + 22);
+      const boxH = 26;
+      const bx = Math.min(Math.max(x - boxW / 2, 16), 584 - boxW);
+      const by = y > 135 ? (y - 38) : (y + 16);
+
+      tipLayer.appendChild(svgEl('rect', {
+        x: bx.toFixed(1), y: by.toFixed(1), width: boxW, height: boxH, rx: '7',
+        fill: '#1C1917', 'fill-opacity': '0.94', stroke: '#9E7B2F', 'stroke-width': '1.2'
+      }));
+      const t = svgEl('text', {
+        x: (bx + boxW / 2).toFixed(1), y: (by + 17.5).toFixed(1),
+        'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '700',
+        fill: '#FCF9F2', 'font-family': 'Noto Sans TC, sans-serif'
+      });
+      t.textContent = label;
+      tipLayer.appendChild(t);
+    }
+
+    function renderDetailCard(pt) {
+      const zoneInfo = ZONE_META[pt.zone];
+      const zoneBadge = document.getElementById('detail-zone-badge');
+      zoneBadge.textContent = zoneInfo.name;
+      zoneBadge.style.backgroundColor = zoneInfo.bg;
+
+      document.getElementById('detail-code-badge').textContent = pt.code;
+
+      const aliasBadge = document.getElementById('detail-alias-badge');
+      if (pt.alias) {
+        aliasBadge.textContent = `別名：${pt.alias}`;
+        aliasBadge.classList.remove('hidden');
+      } else {
+        aliasBadge.classList.add('hidden');
+      }
+
+      document.getElementById('detail-name').textContent = pt.alias ? `${pt.name} (${pt.alias.split('・')[0]})` : pt.name;
+      document.getElementById('detail-subzone').textContent = `解剖分區位置：${pt.subzone}`;
+      document.getElementById('detail-location').textContent = pt.location;
+      document.getElementById('detail-method').textContent = pt.method;
+
+      document.getElementById('detail-effects').innerHTML = pt.effects.map(eff => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#B8332A] mt-2 shrink-0"></span>
+          <span class="leading-relaxed">${eff}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('detail-tags').innerHTML = pt.tags.map(tag => `
+        <button type="button" onclick="searchByTag('${tag}')" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FCF9F2] hover:bg-[#F6E4E1] text-[#4F473F] hover:text-[#B8332A] border border-[#DFD5C3] transition">
+          #${tag}
+        </button>
+      `).join('');
+    }
+
+    function renderQuickPills(list) {
+      document.getElementById('filtered-count-label').textContent = `顯示 ${list.length} 穴`;
+      const container = document.getElementById('quick-pills');
+      if (!list.length) {
+        container.innerHTML = `<span class="text-xs text-[#786E63] py-1">無符合條件的穴位，請嘗試其他關鍵字或點擊重置。</span>`;
+        return;
+      }
+      container.innerHTML = list.map(pt => {
+        const active = pt.id === state.selectedId;
+        return `
+          <button type="button" onclick="selectPoint('${pt.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+            active
+              ? 'bg-[#B8332A] text-[#FCF9F2] shadow-2xs'
+              : 'bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#3F3A34] border border-[#DFD5C3]'
+          }">
+            ${pt.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function syncUI() {
+      document.getElementById('total-count-badge').textContent = ACUPOINTS_DB.length;
+      const allBtn = document.querySelector('[data-qmode="all"]');
+      if (allBtn) allBtn.textContent = `全部 (${ACUPOINTS_DB.length})`;
+
+      renderSvgHotspots();
+
+      const current = ACUPOINTS_DB.find(p => p.id === state.selectedId) || ACUPOINTS_DB[0];
+      renderDetailCard(current);
+
+      const currentZonePoints = ACUPOINTS_DB.filter(p => p.zone === current.zone);
+      const qmodeZoneBtn = document.getElementById('qmode-zone-btn');
+      if (qmodeZoneBtn) {
+        qmodeZoneBtn.textContent = `所點區域・${ZONE_META[current.zone].name.replace('區', '')} (${currentZonePoints.length})`;
+      }
+
+      const filtered = getFilteredPoints();
+      const comboPoints = state.activeCombo ? COMBOS_DB[state.activeCombo].points : null;
+
+      let listForPills = [];
+      if (state.quickListMode === 'common') {
+        listForPills = COMMON_POINT_IDS.map(pid => ACUPOINTS_DB.find(p => p.id === pid)).filter(Boolean);
+      } else if (state.quickListMode === 'zone') {
+        listForPills = currentZonePoints;
+      } else if (comboPoints) {
+        listForPills = comboPoints.map(pid => ACUPOINTS_DB.find(p => p.id === pid)).filter(Boolean);
+      } else if (state.linkedPointIds.length) {
+        listForPills = state.linkedPointIds.map(pid => ACUPOINTS_DB.find(p => p.id === pid)).filter(Boolean);
+      } else {
+        listForPills = filtered;
+      }
+      renderQuickPills(listForPills);
+    }
+
+    function selectPoint(id) {
+      state.selectedId = id;
+      syncUI();
+    }
+
+    function searchByTag(tag) {
+      const searchInput = document.getElementById('search-input');
+      searchInput.value = tag;
+      state.searchQuery = tag;
+      state.zoneFilter = 'all';
+      state.activeCombo = null;
+      state.linkedPointIds = [];
+      document.getElementById('clear-search').classList.remove('hidden');
+      document.getElementById('combo-banner').classList.add('hidden');
+      document.getElementById('linkage-banner').classList.add('hidden');
+      updateZoneButtonsUI();
+      const filtered = getFilteredPoints();
+      if (filtered.length && !filtered.some(p => p.id === state.selectedId)) {
+        state.selectedId = filtered[0].id;
+      }
+      syncUI();
+    }
+
+    function updateZoneButtonsUI() {
+      document.querySelectorAll('#zone-filters .zone-btn').forEach(btn => {
+        const z = btn.getAttribute('data-zone');
+        const active = z === state.zoneFilter;
+        if (z === 'all') {
+          btn.classList.toggle('bg-[#1C1917]', active);
+          btn.classList.toggle('text-[#FCF9F2]', active);
+          btn.classList.toggle('bg-[#F7F3EA]', !active);
+          btn.classList.toggle('text-[#4F473F]', !active);
+        } else {
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-[#B8332A]', active);
+        }
+      });
+    }
+
+    function matchPointNameToId(rawName) {
+      const clean = String(rawName || '').trim().replace(/[穴點]$/g, '').replace(/（.*?）|\(.*?\)/g, '');
+      if (!clean) return null;
+      let found = ACUPOINTS_DB.find(p => p.name === rawName || p.name === clean);
+      if (found) return found.id;
+      found = ACUPOINTS_DB.find(p => p.name.includes(clean) || (p.alias && p.alias.includes(clean)));
+      if (found) return found.id;
+      if (clean.includes('膽') || clean.includes('胰')) return 'yidan';
+      if (clean.includes('腎上')) return 'shenshangxian';
+      if (clean.includes('子宮')) return 'neishengzhiqi';
+      if (clean.includes('降壓')) return 'jiaowoshang';
+      return null;
+    }
+
+    function activateLinkageHighlight(title, desc, pointNames) {
+      const matchedIds = [];
+      pointNames.forEach(name => {
+        const id = matchPointNameToId(name);
+        if (id && !matchedIds.includes(id)) matchedIds.push(id);
+      });
+      if (!matchedIds.length) return;
+
+      state.activeCombo = null;
+      state.zoneFilter = 'all';
+      state.linkedPointIds = matchedIds;
+      state.selectedId = matchedIds[0];
+      updateZoneButtonsUI();
+      document.getElementById('combo-banner').classList.add('hidden');
+
+      document.getElementById('linkage-title').textContent = title;
+      document.getElementById('linkage-desc').textContent = desc;
+      document.getElementById('linkage-pills').innerHTML = matchedIds.map((pid, idx) => {
+        const p = ACUPOINTS_DB.find(item => item.id === pid);
+        return `<button type="button" onclick="selectPoint('${pid}')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#FCF9F2] hover:bg-[#F3E9D2] text-[#246A46] border border-[#246A46]/35 transition">${idx + 1}. ${p.name}</button>`;
+      }).join('');
+      document.getElementById('linkage-banner').classList.remove('hidden');
+      syncUI();
+    }
+
+    function checkUrlLinkageParams() {
+      const params = new URLSearchParams(window.location.search);
+      const ptsParam = params.get('points');
+      const shichen = params.get('shichen');
+      const meridian = params.get('meridian');
+      const constName = params.get('constitution_name') || params.get('constitution');
+
+      if (!ptsParam && !shichen && !constName) return;
+
+      const rawNames = ptsParam ? ptsParam.split(/[,、，\s]+/).filter(Boolean) : [];
+      const titleParts = [];
+      if (constName) titleParts.push(`【${constName}】`);
+      if (shichen) titleParts.push(`${shichen}${meridian ? '・' + meridian : ''}`);
+      const title = `體質 × 子午流注跳轉高亮：${titleParts.join(' × ') || '專屬配穴'}`;
+      const desc = `已自動接收來自「九種體質 × 子午流注」的聯動參數，並於單一 SVG 耳廓上啟動竹青色氣血波紋標示。建議依序垂直點按各穴 1～2 分鐘。`;
+
+      if (rawNames.length) {
+        activateLinkageHighlight(title, desc, rawNames);
+      } else if (shichen) {
+        const sc = SHICHEN_QUICK_MAP.find(item => item.branch === shichen);
+        if (sc) activateLinkageHighlight(title, desc, sc.points);
+      }
+    }
+
+    function setEarSide(side) {
+      state.earSide = side;
+      const btnL = document.getElementById('btn-ear-left');
+      const btnR = document.getElementById('btn-ear-right');
+      const isLeft = side === 'left';
+      btnL.className = isLeft
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#B8332A] text-[#FCF9F2] transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition';
+      btnR.className = !isLeft
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#B8332A] text-[#FCF9F2] transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition';
+
+      renderStaticLabelsAndLeaders();
+      renderSvgHotspots();
+    }
+
+    function setMapStyle(style) {
+      state.mapStyle = style;
+      const isGongbi = style === 'gongbi';
+      const btnG = document.getElementById('btn-style-gongbi');
+      const btnZ = document.getElementById('btn-style-zones');
+      btnG.className = isGongbi
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#246A46] text-[#FCF9F2] transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition';
+      btnZ.className = !isGongbi
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#246A46] text-[#FCF9F2] transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition';
+
+      // 切換分區線圖時自動顯示靜態字標方便對照；切回工筆彩繪預設隱藏雜亂字標
+      state.showStaticLabels = !isGongbi;
+      const lblCb = document.getElementById('toggle-labels-checkbox');
+      if (lblCb) lblCb.checked = state.showStaticLabels;
+
+      renderStaticLabelsAndLeaders();
+    }
+
+    // 綁定所有互動事件
+    document.getElementById('btn-style-gongbi').addEventListener('click', () => setMapStyle('gongbi'));
+    document.getElementById('btn-style-zones').addEventListener('click', () => setMapStyle('zones'));
+    document.getElementById('toggle-labels-checkbox').addEventListener('change', e => {
+      state.showStaticLabels = e.target.checked;
+      renderStaticLabelsAndLeaders();
+    });
+    document.getElementById('btn-ear-left').addEventListener('click', () => setEarSide('left'));
+    document.getElementById('btn-ear-right').addEventListener('click', () => setEarSide('right'));
+
+    document.getElementById('apply-current-shichen-btn').addEventListener('click', () => {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const idx = (mins >= 23 * 60 || mins < 60) ? 0 : Math.floor((mins + 60) / 120);
+      const sc = SHICHEN_QUICK_MAP[idx];
+      activateLinkageHighlight(
+        `當令子午流注高亮：${sc.branch}・${sc.meridian}`,
+        `目前為 ${sc.branch}（${sc.meridian}當令），已為您點亮此時辰最建議按壓保健的對應耳穴。`,
+        sc.points
+      );
+    });
+
+    document.getElementById('close-linkage').addEventListener('click', () => {
+      state.linkedPointIds = [];
+      document.getElementById('linkage-banner').classList.add('hidden');
+      syncUI();
+    });
+
+    document.querySelectorAll('#zone-filters .zone-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.zoneFilter = btn.getAttribute('data-zone');
+        state.activeCombo = null;
+        state.linkedPointIds = [];
+        document.getElementById('combo-banner').classList.add('hidden');
+        document.getElementById('linkage-banner').classList.add('hidden');
+        updateZoneButtonsUI();
+        const filtered = getFilteredPoints();
+        if (filtered.length && !filtered.some(p => p.id === state.selectedId)) {
+          state.selectedId = filtered[0].id;
+        }
+        syncUI();
+      });
+    });
+
+    document.querySelectorAll('.svg-zone-area').forEach(el => {
+      el.addEventListener('click', () => {
+        const targetZone = el.getAttribute('data-zone-click');
+        if (!targetZone) return;
+        state.zoneFilter = targetZone;
+        state.activeCombo = null;
+        state.linkedPointIds = [];
+        document.getElementById('combo-banner').classList.add('hidden');
+        document.getElementById('linkage-banner').classList.add('hidden');
+        updateZoneButtonsUI();
+        const filtered = getFilteredPoints();
+        if (filtered.length && !filtered.some(p => p.id === state.selectedId)) {
+          state.selectedId = filtered[0].id;
+        }
+        syncUI();
+      });
+    });
+
+    document.getElementById('toggle-dots-checkbox').addEventListener('change', e => {
+      state.showDots = e.target.checked;
+      syncUI();
+    });
+
+    document.getElementById('prev-point-btn').addEventListener('click', () => {
+      const pool = getFilteredPoints();
+      const list = pool.length ? pool : ACUPOINTS_DB;
+      const idx = list.findIndex(p => p.id === state.selectedId);
+      selectPoint(list[idx <= 0 ? list.length - 1 : idx - 1].id);
+    });
+
+    document.getElementById('next-point-btn').addEventListener('click', () => {
+      const pool = getFilteredPoints();
+      const list = pool.length ? pool : ACUPOINTS_DB;
+      const idx = list.findIndex(p => p.id === state.selectedId);
+      selectPoint(list[idx === -1 || idx >= list.length - 1 ? 0 : idx + 1].id);
+    });
+
+    document.querySelectorAll('.qmode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quickListMode = btn.getAttribute('data-qmode');
+        document.querySelectorAll('.qmode-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-[#FCF9F2]', active);
+          b.classList.toggle('text-[#1C1917]', active);
+          b.classList.toggle('font-bold', active);
+          b.classList.toggle('shadow-2xs', active);
+          b.classList.toggle('text-[#786E63]', !active);
+          b.classList.toggle('font-medium', !active);
+        });
+        syncUI();
+      });
+    });
+
+    document.querySelectorAll('.combo-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-combo-cat');
+        state.comboCategory = cat;
+        document.querySelectorAll('.combo-cat-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-[#1C1917]', active);
+          b.classList.toggle('text-[#FCF9F2]', active);
+          b.classList.toggle('font-bold', active);
+          b.classList.toggle('bg-[#F7F3EA]', !active);
+          b.classList.toggle('text-[#4F473F]', !active);
+        });
+        document.querySelectorAll('#combos-grid .combo-btn').forEach(card => {
+          card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-cat') !== cat);
+        });
+      });
+    });
+
+    document.getElementById('toggle-combos-expand').addEventListener('click', () => {
+      state.combosExpanded = !state.combosExpanded;
+      document.getElementById('combos-grid').classList.toggle('hidden', !state.combosExpanded);
+      document.getElementById('toggle-combos-text').textContent = state.combosExpanded ? '收合懶人包' : '展開全部 14 組';
+      document.getElementById('toggle-combos-icon').style.transform = state.combosExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    document.querySelectorAll('.combo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-combo');
+        const combo = COMBOS_DB[key];
+        if (!combo) return;
+        state.activeCombo = key;
+        state.linkedPointIds = [];
+        state.zoneFilter = 'all';
+        updateZoneButtonsUI();
+        document.getElementById('linkage-banner').classList.add('hidden');
+        state.selectedId = combo.points[0];
+
+        document.getElementById('combo-title').textContent = combo.title;
+        document.getElementById('combo-desc').textContent = combo.desc;
+        document.getElementById('combo-pills').innerHTML = combo.points.map((pid, idx) => {
+          const p = ACUPOINTS_DB.find(item => item.id === pid);
+          return `<button type="button" onclick="selectPoint('${pid}')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#FCF9F2] hover:bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/30 transition">${idx + 1}. ${p.name}</button>`;
+        }).join('');
+        document.getElementById('combo-banner').classList.remove('hidden');
+        syncUI();
+      });
+    });
+
+    document.getElementById('close-combo').addEventListener('click', () => {
+      state.activeCombo = null;
+      document.getElementById('combo-banner').classList.add('hidden');
+      syncUI();
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search');
+    searchInput.addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      state.activeCombo = null;
+      state.linkedPointIds = [];
+      document.getElementById('combo-banner').classList.add('hidden');
+      document.getElementById('linkage-banner').classList.add('hidden');
+      const filtered = getFilteredPoints();
+      if (filtered.length && !filtered.some(p => p.id === state.selectedId)) {
+        state.selectedId = filtered[0].id;
+      }
+      syncUI();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      syncUI();
+    });
+
+    document.getElementById('reset-all-btn').addEventListener('click', () => {
+      state.zoneFilter = 'all';
+      state.searchQuery = '';
+      state.activeCombo = null;
+      state.linkedPointIds = [];
+      state.quickListMode = 'all';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      document.getElementById('combo-banner').classList.add('hidden');
+      document.getElementById('linkage-banner').classList.add('hidden');
+      document.querySelectorAll('.qmode-btn').forEach((b, i) => {
+        const active = i === 0;
+        b.classList.toggle('bg-[#FCF9F2]', active);
+        b.classList.toggle('text-[#1C1917]', active);
+        b.classList.toggle('font-bold', active);
+        b.classList.toggle('text-[#786E63]', !active);
+      });
+      updateZoneButtonsUI();
+      syncUI();
+    });
+
+    // 初始化：掛載耳廓徽章、渲染標準左耳與全部 79 穴、檢查體質/時辰跳轉參數
+    if (window.SiteIllustrations) {
+      window.SiteIllustrations.mount('#ear-header-emblem', window.SiteIllustrations.toolBadges.ear);
+    }
+    renderStaticLabelsAndLeaders();
+    updateZoneButtonsUI();
+    syncUI();
+    checkUrlLinkageParams();
+  </script>
+</body>
+</html>

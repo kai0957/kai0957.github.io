@@ -1,91 +1,77 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="xuan-paper-theme">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>隱私權政策｜OnWorks (onworks.cc)</title>
-  <meta name="description" content="OnWorks (onworks.cc) 隱私權保護政策，說明資料處理方式、Cookie 使用及 Google AdSense 第三方廣告服務相關條款。">
-  <link rel="canonical" href="https://onworks.cc/privacy.html">
-  <link rel="stylesheet" href="/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱私權與 Cookie 政策｜玄樞雅集</title>
+  <meta name="description" content="了解玄樞雅集如何保護您的個人隱私、本機 localStorage 資料運作方式，以及 Google AdSense 第三方 Cookie 與廣告個人化設定說明。" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site-common.css" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark">OW</span>
-        <span>OnWorks</span>
-      </a>
-      <nav class="nav-links" aria-label="主導覽列">
-        <a href="/">首頁</a>
-        <a href="/#tools">工具目錄</a>
-        <a href="/about.html">關於我們</a>
-        <a href="/privacy.html" class="active">隱私權政策</a>
-      </nav>
-    </div>
-  </header>
+<body data-page-id="privacy" class="min-h-screen flex flex-col">
+  <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <article class="bg-[#FCF9F2] border border-[#DFD5C3] rounded-3xl p-6 sm:p-9 shadow-sm space-y-6">
+      <div class="border-b border-[#DFD5C3] pb-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#E3ECF6] text-[#1E4E8C] text-xs font-bold">PRIVACY &amp; COOKIES・隱私權與廣告政策</span>
+        <h1 class="xp-serif text-3xl font-black text-[#1C1917] mt-3">隱私權與 Cookie 廣告使用說明</h1>
+        <p class="text-sm text-[#786E63] mt-2">生效日期：2026 年 12 月｜發布商識別：<code>ca-pub-4817000041913480</code></p>
+      </div>
 
-  <main class="section">
-    <div class="container">
-      <article class="prose-card">
-        <h1>隱私權政策（Privacy Policy）</h1>
-        <div class="prose-meta">最後更新日期：2026 年 11 月 25 日 · 適用網域：onworks.cc 及其所有子網域</div>
-
+      <section class="space-y-2.5 text-sm sm:text-base text-[#3F3A34] leading-relaxed">
+        <h2 class="xp-sec-heading">一、資料蒐集與純本機運算聲明</h2>
         <p>
-          歡迎您使用 <strong>OnWorks</strong>（以下簡稱「本網站」，網址為 <code>https://onworks.cc</code> 及相關子網域）。我們非常重視您的隱私權與個人資料保護，以下說明本網站如何處理與保護相關資訊。
+          玄樞雅集高度重視訪客隱私。本網站所有命理排盤、選號體檢、易數起卦、MBTI 64 型測評與中醫體質自測，皆於您的瀏覽器端以 JavaScript 即時運算，<strong>我們不會將您輸入的出生年月日時、姓名、手機號碼、健康自評選項或問事內容上傳或儲存至任何遠端資料庫</strong>。
         </p>
+      </section>
 
-        <h2>一、資料蒐集與工具運算方式</h2>
-        <ul>
-          <li><strong>瀏覽器本機端處理：</strong>本網站提供的文字格式化、編碼轉換、時間換算等工具，主要於您的瀏覽器本機端直接運算，您所貼上或輸入的內容不會傳送至本網站伺服器進行長期保存。</li>
-          <li><strong>資料查詢類工具：</strong>若部分子網域工具提供公開資料查詢功能，系統僅會在執行查詢當下傳送您輸入的查詢條件，並不會將查詢內容與您的個人身分綁定。</li>
-          <li><strong>主動聯繫資訊：</strong>當您透過電子郵件聯繫我們時，我們僅會使用您的電子郵件地址與來信內容來回覆您的問題或處理網站建議。</li>
+      <section class="space-y-2.5 text-sm sm:text-base text-[#3F3A34] leading-relaxed">
+        <h2 class="xp-sec-heading">二、瀏覽器 LocalStorage 使用目的</h2>
+        <p>為了讓您在重新開啟網頁時保留作業進度，本網站會在您的裝置本機儲存空間（<code>localStorage</code>）紀錄以下非雲端資訊：</p>
+        <ul class="list-disc pl-5 space-y-1 text-sm text-[#4F473F]">
+          <li>主控台自訂快捷卡片與工具釘選排序。</li>
+          <li>易數問事存盤紀錄、體質自測作答進度與 MBTI 歷史測驗紀錄。</li>
+          <li>耳穴圖解自訂本機底圖偏好設定（若您曾自行上傳本機圖檔）。</li>
+          <li>本頁與全站瀏覽次數的本機統計摘要。</li>
         </ul>
+        <p class="text-sm text-[#4F473F]">
+          您隨時可透過瀏覽器「清除網站資料」功能，或於本網站首頁的「本機紀錄中心」匯出備份或重設相關項目。
+        </p>
+      </section>
 
-        <h2>二、Cookie 與網站存取紀錄</h2>
+      <section class="space-y-2.5 text-sm sm:text-base text-[#3F3A34] leading-relaxed">
+        <h2 class="xp-sec-heading">三、Google AdSense 與第三方 Cookie 說明</h2>
         <p>
-          本網站託管於 GitHub Pages 等靜態網頁基礎設施，伺服器在您造訪頁面時可能會依法規或系統安全機制記錄標準的存取日誌（例如 IP 位址、瀏覽器類型、造訪時間與來源頁面），用於維持服務穩定與防範惡意攻擊。
+          為維持本網站免費運作與持續開發，我們使用 <strong>Google AdSense</strong>（發布商代碼 <code>ca-pub-4817000041913480</code>）提供廣告服務：
         </p>
-        <p>
-          本網站亦可能使用瀏覽器 Cookie 或 LocalStorage 來保存您的介面偏好設定。您可以隨時透過瀏覽器設定限制或清除 Cookie，但部分功能體驗可能會因此受限。
-        </p>
-
-        <h2>三、Google AdSense 與第三方廣告服務</h2>
-        <p>
-          本網站使用 <strong>Google AdSense</strong> 作為第三方廣告放送服務。Google 及其合作夥伴會使用 Cookie（包含 DART / DoubleClick Cookie）來根據使用者先前造訪本網站或其他網站的紀錄，投放符合興趣的個人化廣告。
-        </p>
-        <ul>
-          <li>第三方廣告供應商（包含 Google）會利用 Cookie 根據使用者過往造訪紀錄顯示相關廣告。</li>
-          <li>使用者可前往 <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 廣告設定</a> 頁面選擇停用個人化廣告。</li>
-          <li>您也可以造訪 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google 隱私權與條款</a> 或 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a> 了解如何管理第三方供應商對 Cookie 的使用。</li>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#4F473F]">
+          <li>包含 Google 在內的第三方供應商，會使用 Cookie（例如 DoubleClick Cookie）依據您過去造訪本網站或其他網站的紀錄放送廣告。</li>
+          <li>Google 使用廣告 Cookie 可讓 Google 及其合作夥伴根據您造訪本網站及／或網際網路上其他網站的紀錄向您放送合適的廣告。</li>
+          <li>您隨時可以前往 <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" class="text-[#1E4E8C] font-bold underline">Google 廣告設定（My Ad Center）</a> 停用個人化廣告，或前往 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-[#1E4E8C] font-bold underline">aboutads.info</a> 停用第三方供應商用於個人化廣告的 Cookie。</li>
+          <li>您亦可透過瀏覽器隱私權設定封鎖或刪除第三方 Cookie；停用 Cookie 不會影響本網站核心排盤與耳穴圖解功能之使用。</li>
         </ul>
+      </section>
 
-        <h2>四、第三方網站連結</h2>
-        <p>
-          本網站部分頁面可能包含連往外部網站的連結。該等外部網站並非由本網站控制，其隱私權保護規範請參閱各該網站所公布的政策，本網站不對第三方網站的內容或隱私實務負責。
+      <section class="space-y-2.5 text-sm sm:text-base text-[#3F3A34] leading-relaxed">
+        <h2 class="xp-sec-heading">四、外部字體與靜態資源載入</h2>
+        <p class="text-sm text-[#4F473F]">
+          本網站透過 Google Fonts 載入 <code>Noto Serif TC</code> 與 <code>Noto Sans TC</code> 字體，並透過公開 CDN 載入基礎前端樣式與曆法函式庫。這些第三方服務在傳輸資源時可能會記錄標準 HTTP 連線資訊（如 IP 位址與瀏覽器類型），其處理方式受各服務供應商之隱私權政策規範。
         </p>
+      </section>
 
-        <h2>五、隱私權政策之修訂</h2>
-        <p>
-          本網站得因應服務功能調整或法規變更隨時修訂本隱私權政策，修訂後的條款將直接公佈於本頁面並更新生效日期。
+      <section class="space-y-2.5 text-sm sm:text-base text-[#3F3A34] leading-relaxed">
+        <h2 class="xp-sec-heading">五、政策修訂與聯絡管道</h2>
+        <p class="text-sm text-[#4F473F]">
+          本隱私權與 Cookie 政策可能因應法規調整或網站功能更新而修訂，最新版內容將直接公告於本頁。若您有任何隱私權疑問，請前往 <a href="./about.html" class="text-[#B8332A] font-bold underline">關於我們</a> 查看聯絡資訊。
         </p>
-
-        <h2>六、聯絡方式</h2>
-        <p>
-          如對本隱私權政策有任何疑問，或欲提出資料相關請求，請來信至：<a href="mailto:houck45@gmail.com">houck45@gmail.com</a>。
-        </p>
-      </article>
-    </div>
+      </section>
+    </article>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>© 2026 OnWorks (onworks.cc)</div>
-      <div class="footer-links">
-        <a href="/">回到首頁</a>
-        <a href="/about.html">關於我們</a>
-        <a href="/terms.html">使用條款與免責聲明</a>
-      </div>
-    </div>
-  </footer>
+  <script src="./assets/illustrations.js"></script>
+  <script src="./assets/site-common.js"></script>
 </body>
 </html>

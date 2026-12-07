@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="xuan-paper-theme">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER 64 // MBTI 六十四型人格光譜與認知圖譜終極版</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Noto Sans TC, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070913',
+            cyberCyan: '#38bdf8',
+            cyberViolet: '#a855f7',
+            cyberAmber: '#f59e0b',
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 8s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070913;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* 背景星雲光暈 */
+    .nebula-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, #10152e 0%, #070913 72%);
+    }
+    .orb-1 {
+      position: absolute;
+      top: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 70%);
+      filter: blur(60px);
+    }
+    .orb-2 {
+      position: absolute;
+      bottom: -15%;
+      right: -10%;
+      width: 55vw;
+      height: 55vw;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(168, 85, 247, 0) 70%);
+      filter: blur(70px);
+    }
+    .orb-3 {
+      position: absolute;
+      top: 40%;
+      left: 55%;
+      width: 35vw;
+      height: 35vw;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0) 70%);
+      filter: blur(60px);
+    }
+
+    /* 細微網格線條 */
+    .cyber-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* 液態玻璃卡片 */
+    .glass-panel {
+      background: rgba(15, 20, 38, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-card-hover {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-hover:hover {
+      background: rgba(24, 32, 58, 0.85);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.14);
+    }
+
+    .scale-btn {
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scale-btn:active {
+      transform: scale(0.985);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site-common.css" />
+</head>
+<body data-page-id="mbti" class="xp-legacy-dark-adapt min-h-screen flex flex-col justify-between antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- 背景層 -->
+  <div class="nebula-bg cyber-grid">
+    <div class="orb-1 animate-pulse-slow"></div>
+    <div class="orb-2 animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="orb-3 animate-float"></div>
+  </div>
+
+  <!-- 頂部導覽列 -->
+  <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between z-10">
+    <div onclick="app.goHome()" class="flex items-center gap-2.5 cursor-pointer group">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-purple-500 to-amber-500 p-[1.5px] shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform">
+        <div class="w-full h-full bg-obsidian rounded-[10.5px] flex items-center justify-center">
+          <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+            <line x1="12" y1="2" x2="12" y2="9"></line>
+            <line x1="12" y1="15" x2="12" y2="22"></line>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <span class="font-mono font-bold tracking-wider text-sm sm:text-base bg-gradient-to-r from-sky-300 via-purple-300 to-amber-200 bg-clip-text text-transparent">AETHER // 64</span>
+        <span class="hidden sm:inline-block text-[11px] font-mono text-slate-400 ml-2 px-2 py-0.5 rounded bg-white/5 border border-white/10">64題完整光譜終極版</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button onclick="app.openExplorerDirect()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-purple-300 hover:text-white transition-all">
+        <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span class="hidden xs:inline">64型圖鑑</span>
+      </button>
+
+      <button onclick="app.toggleHistoryModal(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>歷史圖譜</span>
+        <span id="history-badge" class="hidden ml-0.5 px-1.5 py-0.2 text-[10px] font-mono rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主要動態內容區 -->
+  <main id="app-container" class="flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-7 flex flex-col justify-center">
+    <!-- 由 JavaScript 動態渲染頁面視圖 -->
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500 border-t border-white/5 mt-8">
+    <p class="font-mono">AETHER 64 COGNITIVE ENGINE • 64-ITEM SPECTRUM + SUBTYPE (A/O & H/C) + JUNGIAN STACK</p>
+    <p class="mt-1 text-slate-600">測驗結果結合六維連續光譜與年齡／性別社會角色校準，僅供深度自我探索與人際理解參考。</p>
+  </footer>
+
+  <!-- 跳題導覽格 Modal (1~64 題快速檢視與跳轉) -->
+  <div id="jump-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-2xl rounded-3xl p-6 sm:p-8 max-h-[88vh] flex flex-col fade-in border border-sky-400/25">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+            64 題作答進度導覽矩陣
+          </h3>
+          <p id="jump-modal-subtitle" class="text-xs text-slate-400 mt-0.5">點擊任意題號可立即跳轉檢視或修改答案</p>
+        </div>
+        <button onclick="app.toggleJumpModal(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 圖例說明 -->
+      <div class="flex flex-wrap items-center gap-4 py-3 text-xs text-slate-400 border-b border-white/5">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500/30 border border-sky-400"></span> 已作答</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500/30 border border-amber-400"></span> 目前所在題目</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white/5 border border-white/15"></span> 尚未作答</span>
+      </div>
+
+      <div id="jump-grid-container" class="flex-grow overflow-y-auto py-4 space-y-5 no-scrollbar">
+        <!-- 依六大維度分組渲染 1~64 題按鈕 -->
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+        <button onclick="app.jumpToFirstUnanswered()" class="px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-medium transition">
+          跳至第一題未答
+        </button>
+        <button onclick="app.toggleJumpModal(false)" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium text-white transition">
+          返回作答
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 歷史紀錄與比較 Modal -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-2xl rounded-3xl p-6 sm:p-8 max-h-[85vh] flex flex-col fade-in border border-white/15">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            64 型歷史測驗檔案庫
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">點擊紀錄可重新檢視完整報告，或勾選兩筆進行六維演化對比</p>
+        </div>
+        <button onclick="app.toggleHistoryModal(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="history-list-container" class="flex-grow overflow-y-auto py-4 space-y-3 no-scrollbar">
+        <!-- 歷史清單動態生成 -->
+      </div>
+
+      <div id="history-compare-box" class="hidden mt-2 p-4 rounded-2xl bg-slate-900/90 border border-purple-500/30 text-xs">
+        <!-- 雙紀錄比較結果 -->
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+        <button onclick="app.clearHistory()" class="text-xs text-rose-400 hover:text-rose-300 px-3 py-1.5 rounded-lg hover:bg-rose-500/10 transition">
+          清除全部紀錄
+        </button>
+        <button onclick="app.toggleHistoryModal(false)" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium text-white transition">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配對解析彈窗 Modal -->
+  <div id="match-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-6 sm:p-7 fade-in border border-purple-500/30">
+      <div id="match-modal-content"></div>
+      <div class="mt-6 flex justify-end">
+        <button onclick="app.closeMatchModal()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-purple-600 text-white text-sm font-semibold shadow-lg shadow-purple-500/20 hover:opacity-90 transition">
+          理解共鳴機制
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全域 Toast 提示框 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div class="px-5 py-3 rounded-2xl bg-slate-900/95 border border-sky-400/40 text-sky-200 text-sm font-medium shadow-2xl shadow-sky-500/20 flex items-center gap-2.5 backdrop-blur-xl">
+      <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+      <span id="toast-msg">已複製到剪貼簿</span>
+    </div>
+  </div>
+
+  <!-- 隱藏的 Canvas 用於生成下載圖卡 -->
+  <canvas id="share-canvas" width="1080" height="1560" class="hidden"></canvas>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. 完整 64 題情境式五段光譜題庫 (扎實原創 64 題，無重複占位)
+     * 分布：
+     * - EI (外向 vs. 內向): 12 題 (id 1~12)
+     * - SN (實感 vs. 直覺): 12 題 (id 13~24)
+     * - TF (思考 vs. 情感): 12 題 (id 25~36)
+     * - JP (判斷 vs. 感知): 12 題 (id 37~48)
+     * - AO (果斷 Assertive vs. 糾結 Oscillating): 8 題 (id 49~56)
+     * - HC (溫暖 Warm vs. 高冷 Cool): 8 題 (id 57~64)
+     * optA 代表左側特質 (-2, -1)，optB 代表右側特質 (+1, +2)
+     * =========================================================================
+     */
+    const QUESTIONS = [
+      // ==================== E vs I (12 題) ====================
+      {
+        id: 1, dim: 'EI', left: 'E', right: 'I',
+        scenario: '經歷連續五天高強度工作或課業後，週五晚上的你最渴望怎麼度過？',
+        optA: '約幾位聊得來的朋友聚餐小酌，透過熱鬧互動把壓力釋放出來',
+        optB: '徹底切斷外界訊息通知，獨自待在房間追劇、看書或放空回血'
+      },
+      {
+        id: 2, dim: 'EI', left: 'E', right: 'I',
+        scenario: '在一個超過十人的跨部門腦力激盪會議中，你的自然發言模式是：',
+        optA: '邊說邊整理思緒，想到點子就先拋出來跟大家即時碰撞',
+        optB: '先安靜觀察全局，在腦中反覆推演成熟後才精準開口'
+      },
+      {
+        id: 3, dim: 'EI', left: 'E', right: 'I',
+        scenario: '受邀參加一場大半都不認識的聚會或產業交流活動時，你的狀態是：',
+        optA: '覺得是拓展人脈與聽新鮮故事的好機會，能自然主動開啟話題',
+        optB: '容易感到社交耗電，通常只找一兩位熟人深聊或找時機提早離場'
+      },
+      {
+        id: 4, dim: 'EI', left: 'E', right: 'I',
+        scenario: '當你剛完成一個令自己非常滿意的作品或突破時，你的第一反應是：',
+        optA: '立刻分享到社群或告訴身邊的人，享受即時的互動與慶祝回饋',
+        optB: '內心感到平靜的滿足，只會挑選極少數真正懂的人低調分享'
+      },
+      {
+        id: 5, dim: 'EI', left: 'E', right: 'I',
+        scenario: '面對一個卡關許久的複雜難題，哪種方式最能幫你理出頭緒？',
+        optA: '找人直接討論、把問題大聲講出來，在對話中突然豁然開朗',
+        optB: '一個人散步、寫筆記或靜坐沉思，不受打擾地向內梳理邏輯'
+      },
+      {
+        id: 6, dim: 'EI', left: 'E', right: 'I',
+        scenario: '關於「朋友圈」的組成與維繫，下列哪種描述更貼近你的真實寫照？',
+        optA: '認識各行各業的朋友，社交圈廣闊且很容易與新朋友打成一片',
+        optB: '交友圈精簡深厚，比起泛泛之交更在意靈魂層次的深度默契'
+      },
+      {
+        id: 7, dim: 'EI', left: 'E', right: 'I',
+        scenario: '如果臨時多出一個完全沒有安排的週末下午，你直覺會怎麼利用？',
+        optA: '滑手機看看誰有空，臨時起意約出門逛街、看展或喝咖啡',
+        optB: '暗自慶幸獲得一段不被打擾的「Me Time」，享受絕對的獨處自由'
+      },
+      {
+        id: 8, dim: 'EI', left: 'E', right: 'I',
+        scenario: '在開放式辦公室或咖啡廳等有背景人聲的環境裡工作或讀書時：',
+        optA: '適度的環境熱鬧感反而讓我更有精神，完全無聲會覺得太冷清',
+        optB: '周遭的談話聲容易干擾我的專注力，戴上降噪耳機或獨立空間最好'
+      },
+      {
+        id: 9, dim: 'EI', left: 'E', right: 'I',
+        scenario: '剛進入一個全新的團隊或社團環境的前兩週，你通常如何建立定位？',
+        optA: '主動跟周圍的人打招呼、參與午餐或下班聚會，快速融入群體節奏',
+        optB: '先低調觀察每個人的互動風格與組織文化，等熟悉後再逐步展開交流'
+      },
+      {
+        id: 10, dim: 'EI', left: 'E', right: 'I',
+        scenario: '當你遇見一位久未聯絡的老朋友，在捷運站或街頭巧遇時：',
+        optA: '眼睛一亮熱情喊住對方，就算只有五分鐘也要開心寒暄近況',
+        optB: '若當下沒做好社交準備，有時會猶豫要不要打招呼而選擇微笑點頭帶過'
+      },
+      {
+        id: 11, dim: 'EI', left: 'E', right: 'I',
+        scenario: '結束一場長達三小時、氣氛熱絡的好友聚會回到家後，你的真實感受是：',
+        optA: '精神亢奮、意猶未盡，甚至還想繼續傳訊息延續剛剛聊到的話題',
+        optB: '雖然玩得很開心，但回到家必須靜音躺平一陣子才能恢復能量'
+      },
+      {
+        id: 12, dim: 'EI', left: 'E', right: 'I',
+        scenario: '對於「電話語音通話」與「文字訊息」兩種溝通工具的偏好：',
+        optA: '事情講不清楚時直接打電話最快，聽聲音互動比打字更有溫度效率',
+        optB: '能用文字訊息溝通就絕不突然打電話，文字能讓我先整理好思緒再回覆'
+      },
+
+      // ==================== S vs N (12 題) ====================
+      {
+        id: 13, dim: 'SN', left: 'S', right: 'N',
+        scenario: '接觸一套全新的軟體工具或複雜桌遊時，你習慣怎麼上手？',
+        optA: '先看清楚規則說明與基本操作步驟，照著範例一步步做最踏實',
+        optB: '先掌握核心目標與底層邏輯，直接開局邊玩邊摸索隱藏玩法'
+      },
+      {
+        id: 14, dim: 'SN', left: 'S', right: 'N',
+        scenario: '與人討論一項新計畫時，你最容易對哪種發言感到不耐煩？',
+        optA: '講得天花亂墜卻沒有具體執行細節、預算與時間表的空泛願景',
+        optB: '過度糾結瑣碎枝節與過往慣例，卻看不見未來趨勢與大局突破'
+      },
+      {
+        id: 15, dim: 'SN', left: 'S', right: 'N',
+        scenario: '欣賞一部電影或小說後，最常留在你腦海裡的是什麼？',
+        optA: '逼真的畫面質感、演員細膩演技、服裝場景與寫實的情節鋪陳',
+        optB: '故事背後的隱喻象徵、世界觀設定，以及對人性或未來的哲學思考'
+      },
+      {
+        id: 16, dim: 'SN', left: 'S', right: 'N',
+        scenario: '當你向朋友形容一次難忘的旅行經歷時，你通常會怎麼描述？',
+        optA: '具體描述吃了什麼美食、風景有多壯觀、交通路線與當下感官體驗',
+        optB: '描述那趟旅程帶給你的靈感啟發、氛圍聯想與心境上的深層轉變'
+      },
+      {
+        id: 17, dim: 'SN', left: 'S', right: 'N',
+        scenario: '在日常思考中，你的大腦更常停留在哪個時間軸與維度上？',
+        optA: '立足「當下與過去經驗」，關注眼前可驗證的事實與實用效益',
+        optB: '跳躍至「未來與假設情境」，常思考「如果……將會演變成怎樣？」'
+      },
+      {
+        id: 18, dim: 'SN', left: 'S', right: 'N',
+        scenario: '閱讀一篇專業分析文章時，你最看重文章具備哪種核心特質？',
+        optA: '紮實的數據統計、真實案例佐證與明確可落地的行動清單',
+        optB: '原創性的觀點框架、跨領域的類比洞察與前瞻性的趨勢預測'
+      },
+      {
+        id: 19, dim: 'SN', left: 'S', right: 'N',
+        scenario: '當別人稱讚你「很有能力」時，你內心最希望是因為哪一點？',
+        optA: '你辦事精準可靠、細節零失誤，能把複雜現實問題穩妥解決',
+        optB: '你總能提出別人想不到的創新視角，看見事情背後的深層規律'
+      },
+      {
+        id: 20, dim: 'SN', left: 'S', right: 'N',
+        scenario: '在走一條每天通勤的熟悉街道時，你的注意力通常放在哪裡？',
+        optA: '立刻注意到路邊新開了一家店、天氣溫度變化或周圍行人的穿著細節',
+        optB: '完全沉浸在自己的思緒或白日夢裡，有時走到目的地才發現剛剛一路放空'
+      },
+      {
+        id: 21, dim: 'SN', left: 'S', right: 'N',
+        scenario: '如果由你負責策劃一場公司或社團的年度活動，你會從哪裡開始構思？',
+        optA: '先盤點去年的成功經驗、場地預算限制與各項硬體執行清單',
+        optB: '先發想一個從未有人做過的破格主題概念與沉浸式體驗故事線'
+      },
+      {
+        id: 22, dim: 'SN', left: 'S', right: 'N',
+        scenario: '聽別人講解一個抽象理論或新概念時，你最希望對方怎麼表達？',
+        optA: '直接舉三個生活中的實際例子，讓我知道這東西到底怎麼用',
+        optB: '用精妙的比喻或架構圖把核心邏輯串起來，細節我自己推演就好'
+      },
+      {
+        id: 23, dim: 'SN', left: 'S', right: 'N',
+        scenario: '在記憶過往發生過的事情時，你的記憶庫通常呈現什麼樣貌？',
+        optA: '記得當時的日期、對話原話、環境擺設與具體發生的先後順序',
+        optB: '不太記得瑣碎細節，但對當時的整體氛圍、直覺印象與事情意義印象極深'
+      },
+      {
+        id: 24, dim: 'SN', left: 'S', right: 'N',
+        scenario: '面對「成熟穩定的傳統做法」與「尚未驗證但充滿潛力的新方法」：',
+        optA: '只要舊方法依然有效可靠，就沒有必要為了創新而冒無謂的風險',
+        optB: '就算舊方法還能用，我也忍不住想測試新方法能不能帶來十倍突破'
+      },
+
+      // ==================== T vs F (12 題) ====================
+      {
+        id: 25, dim: 'TF', left: 'T', right: 'F',
+        scenario: '摯友因為感情受挫或職場委屈跑來找你傾訴，你的第一直覺反應是：',
+        optA: '冷靜幫他分析局勢利弊、指出問題盲點並提供客觀解決方案',
+        optB: '先接住他的情緒、給予無條件的陪伴與同理，確認他感覺被理解'
+      },
+      {
+        id: 26, dim: 'TF', left: 'T', right: 'F',
+        scenario: '在團隊合作中，一位成員因私人家庭因素導致進度嚴重落後：',
+        optA: '對事不對人，優先重新分配任務以確保專案如期達標與制度公平',
+        optB: '先關心他的身心狀況，盡力協調彈性空間，避免讓他承受過大愧疚'
+      },
+      {
+        id: 27, dim: 'TF', left: 'T', right: 'F',
+        scenario: '面臨人生重大抉擇（如轉職或搬遷），最終拍板定案的關鍵往往是：',
+        optA: '理性評估長期回報率、風險成本與邏輯上最合理的最佳解',
+        optB: '傾聽內心最真實的渴望，選擇符合個人核心價值與情感歸屬的方向'
+      },
+      {
+        id: 28, dim: 'TF', left: 'T', right: 'F',
+        scenario: '當你發現朋友的新計畫有明顯邏輯漏洞時，你通常會怎麼開口？',
+        optA: '直接點出風險所在，認為「真誠的實話」比表面客套更有幫助',
+        optB: '先肯定他的熱情與優點，再用委婉建議的方式引導他自己發現盲點'
+      },
+      {
+        id: 29, dim: 'TF', left: 'T', right: 'F',
+        scenario: '在爭論一個公共議題或作品好壞時，你更難以接受哪種論點？',
+        optA: '缺乏事實根據、雙重標準或純粹靠情緒勒索來博取同情的說法',
+        optB: '過度冷酷功利、忽視弱勢處境與人情溫度的純理性算計'
+      },
+      {
+        id: 30, dim: 'TF', left: 'T', right: 'F',
+        scenario: '在一段關係或合作裡，哪一種特質會讓你對對方產生深層敬佩？',
+        optA: '頭腦清晰、情緒穩定、講道理且具備強大的邏輯思辨能力',
+        optB: '真誠善良、敏銳體貼、懂得尊重他人感受並堅守內心原則'
+      },
+      {
+        id: 31, dim: 'TF', left: 'T', right: 'F',
+        scenario: '如果必須在「完全公平但略顯無情」與「充滿人情但打破規則」間二選一：',
+        optA: '傾向維護規則與客觀公平，否則系統長期運作會陷入混亂',
+        optB: '傾向體諒特殊處境的彈性，認為制度終究是為了服務人而存在'
+      },
+      {
+        id: 32, dim: 'TF', left: 'T', right: 'F',
+        scenario: '在觀看新聞報導或真實紀錄片時，什麼內容最容易觸動你的大腦反應？',
+        optA: '剖析事件背後的制度成因、權力博弈與因果邏輯鏈條',
+        optB: '帶入當事人的處境感受，為他們的遭遇感到心疼、憤慨或深受感動'
+      },
+      {
+        id: 33, dim: 'TF', left: 'T', right: 'F',
+        scenario: '當你必須拒絕別人的請求時，你的內心狀態與處理方式通常是：',
+        optA: '只要理由正當合理，就能乾脆俐落地拒絕，不會因此產生心理負擔',
+        optB: '會反覆斟酌措辭怕傷害對方感情，拒絕後有時還會感到些許內疚'
+      },
+      {
+        id: 34, dim: 'TF', left: 'T', right: 'F',
+        scenario: '在評價一場簡報或創意提案的優劣時，你最看重的標準是什麼？',
+        optA: '論點是否嚴密、數據是否經得起推敲、執行路徑是否高效可行',
+        optB: '內容是否真誠動人、能否引起受眾的情感共鳴與價值認同'
+      },
+      {
+        id: 35, dim: 'TF', left: 'T', right: 'F',
+        scenario: '當團隊會議陷入意見分歧、氣氛變得有些緊繃僵持時，你傾向扮演：',
+        optA: '抽離情緒的客觀裁判，把雙方論點拆解成優缺點清單來比對裁決',
+        optB: '氣氛潤滑的協調者，先安撫雙方情緒並尋找讓大家都有台階下的共識'
+      },
+      {
+        id: 36, dim: 'TF', left: 'T', right: 'F',
+        scenario: '對你而言，一個人「成熟」最核心的標誌是什麼？',
+        optA: '能夠客觀冷靜地看待現實，不被個人情緒左右判斷與效率',
+        optB: '具備深厚的同理心與包容力，懂得溫柔對待自己與他人的脆弱'
+      },
+
+      // ==================== J vs P (12 題) ====================
+      {
+        id: 37, dim: 'JP', left: 'J', right: 'P',
+        scenario: '規劃一趟五天四夜的出國自由行時，你的理想準備狀態是：',
+        optA: '出發前就把交通接駁、餐廳訂位與每日動線排好，心裡才踏實',
+        optB: '只訂好機票跟第一晚住宿，保留大把空白隨心情與當地靈感探索'
+      },
+      {
+        id: 38, dim: 'JP', left: 'J', right: 'P',
+        scenario: '面對一項兩週後才截止的重要報告或專案，你的推進節奏通常是：',
+        optA: '拆解成階段性進度表，提早完成初稿，預留充足時間檢查收尾',
+        optB: '前期持續蒐集靈感與發散思考，在截止前夕腎上腺素爆發時高效衝刺'
+      },
+      {
+        id: 39, dim: 'JP', left: 'J', right: 'P',
+        scenario: '當你已經安排好的週末計畫，在當天早上突然被變數打亂時：',
+        optA: '會感到明顯煩躁與失控感，需要趕快重新建立新的備案秩序',
+        optB: '覺得「計畫趕不上變化」很正常，甚至有點期待突發狀況帶來的新驚喜'
+      },
+      {
+        id: 40, dim: 'JP', left: 'J', right: 'P',
+        scenario: '觀察你的電腦桌面、瀏覽器分頁或日常工作環境，比較接近哪種畫面？',
+        optA: '資料夾分類清晰、用完的視窗隨手關閉，喜歡乾淨俐落的掌控感',
+        optB: '同時開著幾十個分頁與進行中的點子，在看似隨性的混亂中有自己的秩序'
+      },
+      {
+        id: 41, dim: 'JP', left: 'J', right: 'P',
+        scenario: '在購物或做日常決定時，你通常如何結束挑選過程？',
+        optA: '設定好條件篩選後果斷下單定案，不喜歡事情懸而未決的感覺',
+        optB: '總覺得「再多看看也許有更好的選擇」，喜歡把選項保留到最後一刻'
+      },
+      {
+        id: 42, dim: 'JP', left: 'J', right: 'P',
+        scenario: '你對「規則、清單與標準作業流程（SOP）」的真實態度是：',
+        optA: '非常實用，能大幅減少內耗並確保事情穩定向前推進',
+        optB: '僅供參考，如果遇到更聰明或更有趣的新做法，隨時可以繞道而行'
+      },
+      {
+        id: 43, dim: 'JP', left: 'J', right: 'P',
+        scenario: '結束忙碌的一天準備就寢前，哪種狀態會讓你睡得最安穩？',
+        optA: '確認今天的待辦事項都已打勾結案，明天的行程也心裡有數',
+        optB: '沒有被死板的日程綁架，今天順著好奇心與當下狀態自由度過'
+      },
+      {
+        id: 44, dim: 'JP', left: 'J', right: 'P',
+        scenario: '在學習一門新技能或閱讀一本厚書時，你的推進習慣比較像：',
+        optA: '從第一章按部就班讀到最後一章，把一本徹底消化完再開下一本',
+        optB: '同時翻閱三四本不同領域的書，哪段有趣就先跳著看，隨靈感切換'
+      },
+      {
+        id: 45, dim: 'JP', left: 'J', right: 'P',
+        scenario: '跟朋友約見面吃飯時，關於時間與餐廳的敲定過程，你通常：',
+        optA: '習慣提前一兩天確認好精準時間與餐廳訂位，不喜歡臨時變卦',
+        optB: '傾向先約個大概時段，見面後再看當時兩個人想吃什麼隨興決定'
+      },
+      {
+        id: 46, dim: 'JP', left: 'J', right: 'P',
+        scenario: '當手頭上有三件不同性質的任務需要處理時，你習慣怎麼安排？',
+        optA: '依輕重緩急排好優先順序，專心做完一件再進行下一件',
+        optB: '看當下的心情與能量狀態，交替推進三件事，讓大腦保持新鮮感'
+      },
+      {
+        id: 47, dim: 'JP', left: 'J', right: 'P',
+        scenario: '對於生活與職涯的「長期規劃」，你內心真實的看法是：',
+        optA: '清楚知道未來三到五年的里程碑方向，能讓我感到安心且有動力',
+        optB: '世界變化太快，把未來框死反而會錯過路上意想不到的奇遇與機會'
+      },
+      {
+        id: 48, dim: 'JP', left: 'J', right: 'P',
+        scenario: '打包出差或旅遊行李時，你的執行時間點與風格通常是：',
+        optA: '至少提前一兩天列好清單分門別類收好，出發前從容檢查一遍',
+        optB: '往往在出發前幾小時甚至前一晚深夜才憑直覺快速塞進行李箱'
+      },
+
+      // ==================== A vs O (果斷 Assertive vs. 糾結 Oscillating：8 題) ====================
+      {
+        id: 49, dim: 'AO', left: 'A', right: 'O',
+        scenario: '當你已經做出一個重要決定並付諸行動後，回頭看這個選擇時：',
+        optA: '很少回頭後悔，認為既然選了就全力以赴，錯了再修正就好',
+        optB: '常在心裡反覆推演「如果當初選另一條路會不會更好？」'
+      },
+      {
+        id: 50, dim: 'AO', left: 'A', right: 'O',
+        scenario: '在公開場合發表意見或交出作品後，如果收到他人的質疑或負評：',
+        optA: '能客觀過濾有建設性的建議，不會因為別人的否定而動搖自我價值',
+        optB: '表面上保持鎮定，但內心會反覆咀嚼那句批評好幾天、自我懷疑'
+      },
+      {
+        id: 51, dim: 'AO', left: 'A', right: 'O',
+        scenario: '面對餐廳菜單、網購比價或週末行程二選一等日常決策時：',
+        optA: '憑直覺在幾秒內就能乾脆拍板，不會在微小的選項差異上消耗能量',
+        optB: '容易陷入選擇困難，反覆比較評價與細節，怕選錯而錯失最佳解'
+      },
+      {
+        id: 52, dim: 'AO', left: 'A', right: 'O',
+        scenario: '在突發危機或高度不確定的高壓環境中，你的內在心理狀態是：',
+        optA: '越到緊要關頭越冷靜穩健，對自己掌控局面的能力抱有高度自信',
+        optB: '大腦會同時冒出許多最壞情境的擔憂，需要花較多力氣安撫內在焦慮'
+      },
+      {
+        id: 53, dim: 'AO', left: 'A', right: 'O',
+        scenario: '回想過去曾經犯過的尷尬失誤或溝通口誤，你現在的反應通常是：',
+        optA: '早就翻篇忘記了，人非聖賢，沒必要拿過去的小事折磨現在的自己',
+        optB: '偶爾在深夜或安靜時突然想起，還是會忍不住感到一陣懊惱與羞恥'
+      },
+      {
+        id: 54, dim: 'AO', left: 'A', right: 'O',
+        scenario: '當你在群組或社交軟體發出一則重要訊息，對方卻已讀很久沒回時：',
+        optA: '預設對方正在忙，完全不會多想，繼續專注做自己的事情',
+        optB: '忍不住開始猜測「是不是我剛剛哪句話講得不夠妥當、惹對方不開心？」'
+      },
+      {
+        id: 55, dim: 'AO', left: 'A', right: 'O',
+        scenario: '在追求一個高難度目標的過程中，你對「完美主義」的態度更接近：',
+        optA: '先求完成並快速迭代，不允許完美主義變成拖延行動的絆腳石',
+        optB: '對細節與潛在風險要求極高，常因為覺得「還沒準備到最好」而猶豫不前'
+      },
+      {
+        id: 56, dim: 'AO', left: 'A', right: 'O',
+        scenario: '整體而言，你如何形容自己日常的「內心戲與自我拉扯」頻率？',
+        optA: '思考直接明快，內心很少出現兩個聲音互相打架的內耗狀態',
+        optB: '內心小劇場豐富且細膩，經常同時看見正反兩面而陷入深度權衡'
+      },
+
+      // ==================== H vs C (溫暖 Warm vs. 高冷 Cool：8 題) ====================
+      {
+        id: 57, dim: 'HC', left: 'H', right: 'C',
+        scenario: '剛認識的新朋友或新同事對你的「第一印象」，最常出現哪種形容？',
+        optA: '親切好相處、笑容很有感染力，讓人覺得沒有距離感、很容易親近',
+        optB: '冷靜沉穩、帶點神祕距離感，熟了之後才發現其實很有內涵或反差萌'
+      },
+      {
+        id: 58, dim: 'HC', left: 'H', right: 'C',
+        scenario: '在日常文字訊息或通訊軟體對話中，你的表達習慣比較偏向：',
+        optA: '常使用語助詞、貼圖或表情符號，讓文字讀起來充滿溫度與情緒色彩',
+        optB: '用詞精簡克制、標點符號清楚，習慣直接把重點講完，較少用表情符號'
+      },
+      {
+        id: 59, dim: 'HC', left: 'H', right: 'C',
+        scenario: '當你走進一個氣氛略顯尷尬或冷場的聚會空間時，你通常會怎麼做？',
+        optA: '會自然想主動釋出善意、找話題破冰或照顧落單的人，讓大家感到自在',
+        optB: '覺得安靜也沒什麼不好，不會刻意勉強自己去炒熱氣氛或迎合社交'
+      },
+      {
+        id: 60, dim: 'HC', left: 'H', right: 'C',
+        scenario: '在人際交往中，關於「個人心理邊界」與「親近速度」的真實寫照：',
+        optA: '很容易對人產生信任與好感，願意主動分享生活日常與內心感受',
+        optB: '對個人邊界感要求很高，需要很長的時間觀察才會讓人真正走進心裡'
+      },
+      {
+        id: 61, dim: 'HC', left: 'H', right: 'C',
+        scenario: '當身邊的同事或朋友今天看起來臉色不太好、心情低落時：',
+        optA: '會主動遞上一杯飲料或傳訊息溫柔關心一句「還好嗎？需要聊聊嗎？」',
+        optB: '尊重對方的私人情緒空間，除非對方主動開口求助，否則不會貿然打探'
+      },
+      {
+        id: 62, dim: 'HC', left: 'H', right: 'C',
+        scenario: '當你對某件事感到非常開心、驚喜或感動時，你的外在情緒流露程度：',
+        optA: '喜怒哀樂都寫在臉上與語氣裡，身邊的人一眼就能感受到你的熱情',
+        optB: '內心可能已經波濤洶湧，但臉上依然保持淡定微笑，情緒表現相當內斂'
+      },
+      {
+        id: 63, dim: 'HC', left: 'H', right: 'C',
+        scenario: '在與不熟的店員、司機或服務人員互動時，你的自然態度通常是：',
+        optA: '會主動微笑點頭、說聲「辛苦了、謝謝」，享受人與人之間微小的善意交流',
+        optB: '保持禮貌客氣但精簡的互動，完成交易流程即可，不習慣多餘的寒暄'
+      },
+      {
+        id: 64, dim: 'HC', left: 'H', right: 'C',
+        scenario: '如果由你帶領一個團隊或照顧新人，你更傾向展現哪種領導氣場？',
+        optA: '充滿鼓勵與人情味的導師風格，重視每個人的心理安全感與歸屬感',
+        optB: '冷靜專業、賞罰分明的架構師風格，用清晰的標準與尊重專業來建立信任'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. 亞型組合資料庫 (AC / AH / OC / OH -> 4 種人格亞型氣質)
+     * =========================================================================
+     */
+    const SUBTYPES = {
+      AC: {
+        code: 'AC',
+        name: '果斷高冷型',
+        en: 'Assertive • Cool',
+        badge: '冷靜破局者',
+        color: '#38bdf8',
+        tagline: '情緒穩如磐石，行動俐落不拖泥帶水',
+        desc: '你擁有極高的心理邊界感與自我掌控力。做決定時憑藉核心邏輯與直覺快速拍板，不輕易被外界評價或情緒浪潮動搖；對人禮貌克制但保持清醒距離，給人極強的專業信任感與獨立氣場。',
+        edge: '抗壓性極強、執行與決斷效率頂尖，在混亂危機中能成為全場最冷靜的定海神針。',
+        watchout: '有時因過度克制情緒與快速推進，容易讓敏感型夥伴感到難以親近或壓力過大。'
+      },
+      AH: {
+        code: 'AH',
+        name: '果斷溫暖型',
+        en: 'Assertive • Warm',
+        badge: '暖陽領航者',
+        color: '#f59e0b',
+        tagline: '內核堅定自信，外在充滿感染力與善意',
+        desc: '你兼具「不內耗的果決行動力」與「讓人如沐春風的親和溫度」。你清楚知道自己要什麼，遇到挫折能迅速復原；同時願意主動釋出善意、凝聚團隊氣氛，是極具號召力與正面能量的存在。',
+        edge: '兼具決斷力與人際凝聚力，既能把事情推進落地，又能讓身邊的人感到被支持與鼓舞。',
+        watchout: '因為看起來總是充滿能量且情緒穩定，容易在無意間承擔過多別人的依賴與期待。'
+      },
+      OC: {
+        code: 'OC',
+        name: '糾結高冷型',
+        en: 'Oscillating • Cool',
+        badge: '深海推演者',
+        color: '#a855f7',
+        tagline: '外表淡定克制，內在思緒精密如深海暗流',
+        desc: '你習慣把所有複雜的權衡、風險推演與自我檢視都藏在平靜無波的外表之下。你不輕易向外傾訴焦慮，也不喜歡無謂的社交寒暄；雖然在重大抉擇前容易反覆思考，但這也讓你看穿許多別人忽略的盲點。',
+        edge: '思維極度縝密、具備強大的風險預判與自我反思深度，不會盲目衝動行事。',
+        watchout: '容易陷入「獨自一人在腦中過度內耗」的循環，適度向信任的人敞開脆弱能大幅減輕心理負荷。'
+      },
+      OH: {
+        code: 'OH',
+        name: '糾結溫暖型',
+        en: 'Oscillating • Warm',
+        badge: '共情織夢者',
+        color: '#ec4899',
+        tagline: '感知力極度敏銳，對世界懷抱溫柔與深思',
+        desc: '你擁有極細膩的情感雷達與強烈的共情能力，總能第一時間察覺他人情緒的微妙變化並給予溫暖回應。同時你對選擇與關係抱持高度謹慎與責任感，常在「顧全大局感受」與「忠於自我需求」之間反覆權衡。',
+        edge: '極具人文洞察力、同理深度與創造性細節感知，是團隊與親密關係中最溫柔的靈魂黏著劑。',
+        watchout: '容易過度在意他人看法或因怕傷害別人而陷入選擇困難，建立清晰的「情緒課題分離」是你的重要功課。'
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 3. 年齡 × 性別 情境校準資料庫 (客觀分析人生階段面具與文化期待偏差)
+     * =========================================================================
+     */
+    const AGE_OPTIONS = [
+      { value: 'u18', label: '18 歲以下' },
+      { value: '18-24', label: '18 – 24 歲' },
+      { value: '25-34', label: '25 – 34 歲' },
+      { value: '35-44', label: '35 – 44 歲' },
+      { value: '45-54', label: '45 – 54 歲' },
+      { value: '55p', label: '55 歲以上' }
+    ];
+
+    const GENDER_OPTIONS = [
+      { value: 'female', label: '女性' },
+      { value: 'male', label: '男性' },
+      { value: 'nonbinary', label: '非二元 / 多元性別' },
+      { value: 'private', label: '不透露' }
+    ];
+
+    const AGE_INSIGHTS = {
+      'u18': {
+        stage: '自我探索與同儕認同期（18 歲以下）',
+        maskAlert: '此階段大腦前額葉與價值觀仍在快速塑形，作答時容易受到「校園同儕氛圍」或「理想中的自己」影響。',
+        dimensionShift: '統計上此年齡層在探索（P）與糾結（O）維度的分數通常較高，這並非性格缺陷，而是正在廣泛試探世界邊界的自然現象。建議每半年重新測驗一次，觀察自己的認知功能如何逐步穩定。'
+      },
+      '18-24': {
+        stage: '校園轉銜與初入社會期（18 – 24 歲）',
+        maskAlert: '剛離開標準化升學體制、開始面對職涯選擇與人際重組，容易出現「本我傾向」與「求職面具」的拉扯。',
+        dimensionShift: '許多原本偏感知（P）或情感（F）的年輕人，在面臨履歷、實習與同儕比較壓力時，會暫時拉高自我批判與糾結度（O）。請留意你在作答時，選的是「你真正享受的方式」，還是「你覺得這樣比較有競爭力」。'
+      },
+      '25-34': {
+        stage: '職場角色塑形與獨立承擔期（25 – 34 歲）',
+        maskAlert: '這是「社會化面具（Persona）」最強烈的階段！職場 KPI、專案管理與跨部門溝通會迫使你大量使用非慣用功能。',
+        dimensionShift: '統計顯示，25–34 歲族群的判斷（J）與思考（T）傾向常因工作訓練而顯著上升；原本內向（I）的人也可能因業務或帶人需求表現出外向行為。若你的 E/I 或 J/P 落在 50% 附近，代表你已練就成熟的「職場雙棲適應力」。'
+      },
+      '35-44': {
+        stage: '多重責任整合與中堅決策期（35 – 44 歲）',
+        maskAlert: '同時肩負組織管理、專業深耕或家庭照顧等多重角色，作答時容易把「責任感要求」誤認為「天生性格偏好」。',
+        dimensionShift: '隨人生歷練累積，此階段在果斷度（A）與實感（S）／判斷（J）的穩定度通常顯著高於二十代。同時，榮格心理學指出 35 歲後「第三功能」開始覺醒，原本純理性者會更重視人情意義，原本感性者則更講求結構效率。'
+      },
+      '45-54': {
+        stage: '去偽存真與核心價值回歸期（45 – 54 歲）',
+        maskAlert: '經歷過足夠的社會歷練後，對外界評價的敏感度大幅下降，更能分辨「別人期待我成為誰」與「我真正是誰」。',
+        dimensionShift: '此階段在亞型維度上往往展現更高的內在定力（A 傾向提升），不再輕易為無謂的社交消耗能量（H/C 更趨向真實本色）。這份測驗結果通常非常貼近你最純粹的心理底色。'
+      },
+      '55p': {
+        stage: '智慧整合與自在通透期（55 歲以上）',
+        maskAlert: '社會角色壓力逐步卸下，認知功能進入全光譜整合階段，許多維度會呈現「隨心所欲而不逾矩」的平衡狀態。',
+        dimensionShift: '若你在多個維度出現接近 50% 的「臨界平衡」，代表你已能依照情境自由切換思維工具，不再被單一性格慣性所限制。'
+      }
+    };
+
+    const GENDER_INSIGHTS = {
+      'female': {
+        title: '女性視角與文化期待校準',
+        body: '跨文化心理統計顯示，女性在自評量表中往往在共情（F）與溫暖互動（H）獲得較高分數——這部分源於真實的情感敏銳度，但也常混雜了從小被鼓勵「體貼、圓融、顧全氣氛」的社會期待。若你是偏 T（思考）或 C（高冷）的女性，有時會因不符合傳統刻板印象而產生額外的自我懷疑（拉高 O 分數）；請記住，冷靜邏輯與清晰邊界正是你極具辨識度的核心魅力。'
+      },
+      'male': {
+        title: '男性視角與文化期待校準',
+        body: '群體統計中，男性在思考（T）、果斷（A）與高冷克制（C）的自評比例普遍較高。然而，傳統文化常要求男性「有淚不輕彈、快速解決問題」，這會讓許多天生具備深厚情感（F）或高敏共情（H）的男性，在作答時下意識選擇「理應更理性冷靜」的選項。若你的 T/F 或 H/C 接近臨界值，不妨檢視自己在卸下防備的親密關係中，是否其實擁有極為柔軟細膩的一面。'
+      },
+      'nonbinary': {
+        title: '非二元／多元性別視角校準',
+        body: '跳脫傳統二元性別框架的受測者，在心理測驗中往往展現出更低的「刻板角色迎合度」，因此更能如實反映內在真實的認知偏好，也常在 T/F 或 H/C 等維度呈現打破常規的獨特組合。你的作答結果不受傳統性別劇本束縛，極具真實自我參照價值。'
+      },
+      'private': {
+        title: '無標籤純粹認知視角',
+        body: '你選擇不以性別作為前置標籤，這讓本次分析完全聚焦於你純粹的認知功能運作與行為光譜。無論任何性別背景，十六型與六十四型人格的核心價值都在於幫助你理解自己的能量來源與決策盲點，而非定義你的上限。'
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 4. 榮格八維認知功能資料庫
+     * =========================================================================
+     */
+    const COGNITIVE_FUNCTIONS = {
+      Ni: { code: 'Ni', name: '內傾直覺', tagline: '深海雷達與終局推演', desc: '擅長在潛意識中將零碎線索收斂為單一核心洞察，能自然預見事物發展的長遠趨勢與背後本質。' },
+      Ne: { code: 'Ne', name: '外傾直覺', tagline: '全息發散與可能性星圖', desc: '大腦如同高速運轉的點子生成器，能瞬間從眼前事物聯想到無數跨界連結與未來劇本，熱衷探索未知。' },
+      Si: { code: 'Si', name: '內傾實感', tagline: '高解析度記憶與經驗錨點', desc: '擅長精準比對當下細節與過往經驗資料庫，對環境變化、歷史脈絡與身體感受極為敏銳，是可靠品質的基石。' },
+      Se: { code: 'Se', name: '外傾實感', tagline: '全感官沉浸與當下掌控力', desc: '與現實物理世界高度同步，能敏銳捕捉眼前的機會、美感細節與動態變化，具備極強的臨場反應與行動魄力。' },
+      Ti: { code: 'Ti', name: '內傾思考', tagline: '第一性原理與精密解構', desc: '追求邏輯上的絕對自洽與底層原理，習慣將複雜系統拆解到最小零件重新檢視，只服膺無懈可擊的推理。' },
+      Te: { code: 'Te', name: '外傾思考', tagline: '系統架構與高效落地執行', desc: '擅長用客觀指標、結構化流程與資源配置來解決現實問題，目光鎖定結果與效率，迅速整合混亂局面。' },
+      Fi: { code: 'Fi', name: '內傾情感', tagline: '內在羅盤與純粹價值信仰', desc: '擁有極其深邃且獨立的內在道德與美學標準，對虛偽極度敏感，行事忠於自我靈魂的真實感受。' },
+      Fe: { code: 'Fe', name: '外傾情感', tagline: '群體共鳴場與氛圍調和', desc: '天然能感知周遭他人的情緒流動與社交需求，擅長建立信任連結、凝聚團隊士氣並營造和諧支持環境。' }
+    };
+
+    /**
+     * =========================================================================
+     * 5. 16 主型人格深度資料庫 (搭配 4 亞型組成 64 型完整畫像)
+     * =========================================================================
+     */
+    const PROFILES = {
+      INTJ: {
+        code: 'INTJ', title: '星圖建築師', group: '分析家', groupEn: 'ANALYSTS',
+        stack: ['Ni', 'Te', 'Fi', 'Se'],
+        quote: '「在棋局尚未開始之前，我已在腦海中推演完所有通往終局的路徑。」',
+        talent: '你擁有極罕見的「戰略遠見」與「系統重構能力」。面對複雜混亂的資訊，主導功能 Ni 會自動過濾雜訊，直指問題最深層的結構規律；輔以 Te 的冷靜執行力，你不僅能看見未來趨勢，更能親手設計出讓願景落地的精密藍圖。',
+        blindspot: '當長期處於高壓、資訊過載或被迫應付繁瑣無意義的社交規則時，劣勢功能 Se 可能引發「報復性放縱」或讓你變得極度尖銳疏離。此外，你容易預設別人都跟得上你的思維跳躍，忽略了同步溝通背景脈絡的重要性。',
+        work: '最適合擔任策略規劃、系統架構、研發主導或獨立顧問角色。你尊重專業能力遠勝於頭銜，給予你高度自主權與明確大目標，你能交出遠超預期的成果；微管理與朝令夕改的會議會迅速耗盡你的熱情。',
+        love: '感情世界外冷內熱、極度專一。你不浪費時間在淺層曖昧，一旦認定對方是靈魂與智識上的伴侶，會默默為兩人的未來做好周全規劃。你需要一個尊重你獨處空間、能進行深度思想對話的伴侶。',
+        matches: [
+          { type: 'ENFP', label: '靈魂共振', reason: 'ENFP 的外傾直覺（Ne）能為 INTJ 打開意想不到的創意視角，而 INTJ 的深邃洞察（Ni）與執行力則能幫 ENFP 將點子落地。' },
+          { type: 'ENTP', label: '智識雙子', reason: '兩者共享直覺與理性語言，對話能跨越表面寒暄直達系統本質，彼此激盪出驚人的創造力且互不干涉空間。' },
+          { type: 'INFJ', label: '深海同頻', reason: '同為 Ni 主導者，無需過多言語就能理解彼此對世界本質的直覺洞察，在精神高度上擁有極深默契。' }
+        ]
+      },
+      INTP: {
+        code: 'INTP', title: '真理煉金師', group: '分析家', groupEn: 'ANALYSTS',
+        stack: ['Ti', 'Ne', 'Si', 'Fe'],
+        quote: '「世界是一座等待被拆解的精密鐘錶，而我只對它真正運作的原理感興趣。」',
+        talent: '你具備刀鋒般銳利的邏輯解構力（Ti）與無邊際的聯想跳躍力（Ne）。你總能一眼看穿主流觀點中的邏輯矛盾，並用第一性原理重新推導出更優雅的解釋模型，對知識純度與原創思維有著極高追求。',
+        blindspot: '容易陷入「分析癱瘓」——因為想把所有變數都推演完美，導致遲遲無法跨出執行的第一步。在極度壓力下，劣勢功能 Fe 可能讓你突然對人際評價過度敏感，或出現突發性的孤立感。',
+        work: '最適合演算法研究、理論設計、產品架構或需要解決高難度「非標準化問題」的領域。你需要彈性工時、寬容試錯的環境，以及能與你進行純粹邏輯辯論的夥伴。',
+        love: '在親密關係中真誠、不愛玩心機，且給予伴侶極大的自由度。你表達愛的方式往往是「分享你最珍視的知識發現」與「幫對方解決難題」，需要一位理解你偶爾需要縮回思維洞穴充電的伴侶。',
+        matches: [
+          { type: 'ENTJ', label: '黃金互補', reason: 'INTP 提供無懈可擊的底層邏輯與創新點子，ENTJ 則擅長將理論轉化為商業模式與現實成果。' },
+          { type: 'ENFJ', label: '溫暖引導', reason: 'ENFJ 強大的情感溫度（Fe）能溫柔化解 INTP 的社交抽離感，INTP 的冷靜理性則為 ENFJ 提供客觀支點。' },
+          { type: 'INTJ', label: '理智共鳴', reason: '雙方都重視智識誠實與獨立空間，討論問題不帶無謂的情緒包袱，相處起來輕鬆而深刻。' }
+        ]
+      },
+      ENTJ: {
+        code: 'ENTJ', title: '帝國指揮官', group: '分析家', groupEn: 'ANALYSTS',
+        stack: ['Te', 'Ni', 'Se', 'Fi'],
+        quote: '「沒有現成的路，就用資源、意志與結構親手開闢一條。」',
+        talent: '你是天生的戰略統帥與資源整合大師。主導功能 Te 讓你具備將混亂局勢迅速條理化、設定清晰目標並推動團隊高速前進的魄力；輔以 Ni 的長線預判，你總能比別人早一步看到結構性機會。',
+        blindspot: '在高速推進目標的過程中，容易在無意間忽略團隊成員或伴侶的情感承受度，顯得過度強勢或缺乏耐心。當遭遇重大挫敗時，劣勢功能 Fi 可能引發深層的自我懷疑與孤獨感。',
+        work: '適合站在決策核心、創業領軍、組織變革或大型專案統籌的位置。面對危機時你反而越發冷靜果斷，只要學會適時傾聽團隊的情感回饋，你的領導力將無可阻擋。',
+        love: '把感情視為兩位強者並肩作戰的長期聯盟。你大方、果斷、願意為伴侶遮風擋雨並共同規劃未來，最欣賞有主見、有自己熱愛事業、能與你直球對決溝通的伴侶。',
+        matches: [
+          { type: 'INTP', label: '智庫聯盟', reason: 'INTP 的深度推演補齊了 ENTJ 快速決策時可能遺漏的細節盲點，ENTJ 則賦予 INTP 強大的現實推動力。' },
+          { type: 'INFP', label: '靈魂錨點', reason: 'INFP 純粹而堅定的內在價值（Fi）能喚醒 ENTJ 內心最柔軟的初心，而 ENTJ 的果斷保護力則給了 INFP 十足安全感。' },
+          { type: 'ISTP', label: '高效戰友', reason: '兩者皆為務實結果導向，溝通簡潔精準不拖泥帶水，在危機處理上默契十足。' }
+        ]
+      },
+      ENTP: {
+        code: 'ENTP', title: '維度辯論家', group: '分析家', groupEn: 'ANALYSTS',
+        stack: ['Ne', 'Ti', 'Fe', 'Si'],
+        quote: '「規則是用來測試邊界的，而最好的點子永遠誕生在下一次思想碰撞中。」',
+        talent: '你的思維敏捷度與跨界聯想力（Ne）堪稱一絕，配合內傾思考（Ti）的邏輯拆解，你能從任何平凡事物中看出荒謬與新商機。你幽默機智、擅長逆向思考，是破局創新的全場靈魂人物。',
+        blindspot: '熱愛「從 0 到 1」的開創快感，但一旦進入「從 1 到 100」的重複維護階段就容易感到厭倦而半途轉向。壓力過大時，劣勢功能 Si 可能讓你突然陷入對身體健康或過往失誤的焦慮。',
+        work: '適合創新孵化、商業模式設計、內容策展、策略顧問或危機公關。與執行力強的夥伴搭檔，你負責開闢新航道，對方負責穩固航程，將發揮最大價值。',
+        love: '與你戀愛就像一場永不冷場的冒險。你喜歡帶伴侶嘗試新鮮體驗、進行深夜哲學或荒誕話題的辯論，最抗拒一成不變的無聊日常與控制欲過強的關係。',
+        matches: [
+          { type: 'INFJ', label: '宿命互補', reason: 'ENTP 向外發散無數可能性（Ne），INFJ 向內收斂為深刻意義（Ni），兩人能進行極具靈魂深度的對話。' },
+          { type: 'INTJ', label: '高維共振', reason: '兩者皆不喜歡世俗教條，思維速度快且充滿智慧火花，能一起構築宏大而有趣的未來藍圖。' },
+          { type: 'ENFP', label: '靈感狂歡', reason: '共同的 Ne 引擎讓你們永遠有聊不完的新點子與冒險計畫，生活充滿笑聲與驚喜。' }
+        ]
+      },
+      INFJ: {
+        code: 'INFJ', title: '深海先知者', group: '外交家', groupEn: 'DIPLOMATS',
+        stack: ['Ni', 'Fe', 'Ti', 'Se'],
+        quote: '「我看見你微笑背後的疲憊，也看見人類靈魂渴望被理解的微光。」',
+        talent: '結合了極度敏銳的直覺洞察（Ni）與深沉溫暖的人文關懷（Fe）。你能輕易讀懂言外之意與潛藏的情緒暗流，擅長透過文字、藝術或深度對話引導他人看見自我盲點，是稀有的「溫柔哲學家」。',
+        blindspot: '因為過度吸收周遭人的情緒能量，極易陷入「共情耗竭」。當界線被反覆踐踏時，可能會啟動「INFJ 關門機制」在內心無聲切斷連結。高壓下劣勢功能 Se 也會讓你對環境噪音變得極度敏感。',
+        work: '適合心理諮詢、品牌敘事、教育引導、使用者體驗研究或文化創意領域。你需要一份「有意義、能真正幫助他人或推動正向改變」的工作。',
+        love: '渴望的是靈魂交融而非表面的熱鬧。你非常懂得照顧伴侶的情緒細節，但也常把真實脆弱藏在心底，需要一個願意主動走進你內心世界、真誠且情緒穩定的靈魂伴侶。',
+        matches: [
+          { type: 'ENTP', label: '靈魂鏡像', reason: 'ENTP 的幽默與開放思維能把 INFJ 從沉重的內在思考中拉出來，而 INFJ 的深度理解則給了 ENTP 難得的歸屬感。' },
+          { type: 'ENFP', label: '星光共振', reason: '兩者都對人性與意義充滿熱情，ENFP 的陽光活力能溫暖 INFJ，雙方能建立無話不談的深度信任。' },
+          { type: 'INTJ', label: '靜謐默契', reason: '同樣擁有深邃的 Ni 視角，懂得尊重彼此的邊界與精神世界，是安靜卻堅不可摧的組合。' }
+        ]
+      },
+      INFP: {
+        code: 'INFP', title: '星塵詩行者', group: '外交家', groupEn: 'DIPLOMATS',
+        stack: ['Fi', 'Ne', 'Si', 'Te'],
+        quote: '「即使世界喧囂功利，我依然要在內心保留一座永不妥協的理想花園。」',
+        talent: '擁有極為豐富細膩的情感宇宙與堅不可摧的內在道德羅盤（Fi），搭配天馬行空的想像力（Ne），使你具備驚人的共情深度與藝術創造力，擅長在平凡日常中捕捉詩意並療癒身邊靈魂。',
+        blindspot: '容易對自己與現實世界抱持過高的理想標準，當現實與理想落差過大時，容易陷入內耗與逃避。在極度壓力下，劣勢功能 Te 可能爆發為對自己無能的嚴苛批判。',
+        work: '適合文學創作、視覺設計、心理助人、獨立品牌或任何允許你注入個人靈魂與價值觀的領域。在充滿尊重、不強迫虛偽社交的團隊中，你的創造力會驚艷所有人。',
+        love: '對愛情抱持純粹而浪漫的信仰，一旦愛上就會全心全意投入，記住對方說過的每一句微小的話。你需要一位溫柔耐心、尊重你敏感內心、且能幫你把生活瑣事打理得井井有條的伴侶。',
+        matches: [
+          { type: 'ENFJ', label: '靈魂燈塔', reason: 'ENFJ 懂得欣賞並引導 INFP 內在的寶藏，給予堅定的支持與方向感；INFP 則以最純粹的真誠回報。' },
+          { type: 'ENTJ', label: '剛柔並濟', reason: 'ENTJ 的果斷與結構力能幫 INFP 落地夢想，而 INFP 的善良與情感智慧則能柔化 ENTJ 的鋒芒。' },
+          { type: 'INFJ', label: '詩意共鳴', reason: '兩者都重視心靈契合與真誠，能一起創造一個遠離世俗喧囂的溫柔小宇宙。' }
+        ]
+      },
+      ENFJ: {
+        code: 'ENFJ', title: '極光引路人', group: '外交家', groupEn: 'DIPLOMATS',
+        stack: ['Fe', 'Ni', 'Se', 'Ti'],
+        quote: '「每個人心中都沉睡著一顆星辰，而我天生懂得如何將它點亮。」',
+        talent: '具備極具感染力的領袖魅力與人際洞察力（Fe + Ni）。你能精準察覺每個人的潛能與未被說出口的需求，並用充滿熱情與遠見的溝通凝聚眾人，是天生的導師與組織凝聚者。',
+        blindspot: '太習慣把別人的責任與情緒扛在自己肩上，導致過度付出甚至無意間產生控制傾向。在極度疲憊或被誤解時，劣勢功能 Ti 會讓你陷入自我懷疑與冷酷的邏輯批判。',
+        work: '適合人才發展、團隊領導、品牌公關、教育培訓或社會創新領域。只要團隊目標與你的核心價值一致，你就能發揮出令人驚嘆的號召力與執行協調力。',
+        love: '在感情中是極度用心、浪漫且願意為關係成長全力以赴的伴侶。允許自己在伴侶面前適時示弱與被照顧，關係會更加平衡長久。',
+        matches: [
+          { type: 'INFP', label: '心靈歸宿', reason: 'ENFJ 的溫暖包容讓 INFP 敢於敞開心扉，INFP 的深邃真誠則讓習慣照顧別人的 ENFJ 感受到被無條件接納。' },
+          { type: 'ISFP', label: '美學共舞', reason: 'ISFP 的當下感官敏銳與隨和氣質，能讓總是操心未來的 ENFJ 學會放鬆享受此刻的美好。' },
+          { type: 'INTP', label: '互補雙星', reason: 'ENFJ 帶來人際溫度與方向凝聚，INTP 帶來客觀冷靜的邏輯校準，彼此在差異中大幅成長。' }
+        ]
+      },
+      ENFP: {
+        code: 'ENFP', title: '星火造夢家', group: '外交家', groupEn: 'DIPLOMATS',
+        stack: ['Ne', 'Fi', 'Te', 'Si'],
+        quote: '「人生不是一張按部就班的考卷，而是一場充滿無限可能性的奇幻漫遊。」',
+        talent: '你的熱情、好奇心與創意發散力（Ne）彷彿永不枯竭，加上真誠溫暖的價值判斷（Fi），讓你總能迅速與人建立深刻連結並點燃團隊靈感，是打破僵局的催化劑。',
+        blindspot: '因為對太多新事物感到興奮，容易同時開啟十個專案卻難以收尾，對日常重複瑣事缺乏耐性。當長期受困於死板規則或情緒低潮時，劣勢功能 Si 會讓你陷入對細節的過度焦慮。',
+        work: '適合創意總監、跨界行銷、內容創作、心理諮詢或新創業務開發。你需要自由度高、鼓勵腦力激盪的舞台，並搭配擅長收尾執行的夥伴。',
+        love: '你的愛熱烈、真誠且充滿驚喜。渴望與伴侶成為彼此最好的朋友與冒險夥伴，一起探索世界也探索彼此的內心深處，最害怕失去新鮮感與被條條框框束縛。',
+        matches: [
+          { type: 'INTJ', label: '經典天作', reason: 'ENFP 負責點燃無數靈感星火，INTJ 負責挑選最璀璨的一顆並建成堅固城堡，彼此高度互補。' },
+          { type: 'INFJ', label: '靈魂知己', reason: '同樣重視精神交流與人性溫度，ENFP 帶來歡笑與活力，INFJ 帶來深邃理解與穩定陪伴。' },
+          { type: 'ENTP', label: '快樂共振', reason: '兩顆高速運轉的 Ne 大腦相遇，永遠不缺新話題與瘋狂點子，相處充滿自由與火花。' }
+        ]
+      },
+      ISTJ: {
+        code: 'ISTJ', title: '秩序基石者', group: '守護者', groupEn: 'SENTINELS',
+        stack: ['Si', 'Te', 'Fi', 'Ne'],
+        quote: '「承諾不是口頭上的浪漫，而是把每一個細節做到無可挑剔的行動。」',
+        talent: '你是整個社會與團隊中最可靠的定海神針。主導功能 Si 賦予你驚人的細節記憶力與經驗整合能力，搭配 Te 的務實結構化執行，你能把複雜混亂的事務整理得井井有條、準時零失誤地交付。',
+        blindspot: '習慣依賴已被驗證的經驗與規則，面對突如其來的劇烈變革時容易產生抗拒感。在極度失控的高壓下，劣勢功能 Ne 可能引發「災難化想像」，腦中不斷浮現各種最壞的失控劇本。',
+        work: '適合專案管理、財務審計、法務合規、系統維運或精密工程領域。你的誠信、自律與極高標準，會讓你成為組織中最受信任的核心支柱。',
+        love: '不擅長花言巧語，但會用十年如一日的穩定陪伴、記住對方的生活習慣與默默解決實際問題來表達深愛。你需要一位真誠守信、不愛製造無謂戲劇化衝突的伴侶。',
+        matches: [
+          { type: 'ESFP', label: '互補調色盤', reason: 'ESFP 的樂觀即興能幫嚴謹的 ISTJ 放鬆緊繃神經、享受當下樂趣；ISTJ 則給了 ESFP 穩固的生活靠山。' },
+          { type: 'ESTP', label: '務實拍檔', reason: '兩者皆重視眼見為憑的現實行動，溝通直接坦率不繞彎子，在處理實際問題上效率極高。' },
+          { type: 'ISFJ', label: '安穩堡壘', reason: '共享 Si 的細膩與責任感，兩人能共同經營一個極具安全感、條理分明且溫暖的家。' }
+        ]
+      },
+      ISFJ: {
+        code: 'ISFJ', title: '靜謐守護者', group: '守護者', groupEn: 'SENTINELS',
+        stack: ['Si', 'Fe', 'Ti', 'Ne'],
+        quote: '「真正的溫柔，是記得你隨口提過的小事，並在你需要時早已準備好。」',
+        talent: '結合了極其細膩的觀察記憶（Si）與溫暖體貼的共情能力（Fe）。你總能注意到別人忽略的情緒細節與生活需求，默默付出卻不張揚，具備極強的責任感，是身邊人最安心的避風港。',
+        blindspot: '太習慣優先滿足他人期待而壓抑自己的真實需求，容易在不知不覺中累積委屈。當長期過度負荷時，劣勢功能 Ne 會讓你對未來充滿莫名不安，或突然對身邊的人產生疏離感。',
+        work: '適合醫療照護、客戶關係、行政統籌、教育輔導或品質管理。在一個氛圍友善、付出能被看見與尊重的團隊中，你會展現驚人的韌性與細心。',
+        love: '你的愛細水長流、無微不至，會用心經營每一個紀念日與生活細節。學會勇敢向伴侶表達你的底線與需求，會讓你的親密關係更加對等而幸福。',
+        matches: [
+          { type: 'ESTP', label: '動靜相宜', reason: 'ESTP 帶領 ISFJ 走出舒適圈體驗世界刺激，ISFJ 則用細膩溫暖照顧 ESTP 的生活細節，形成絕妙平衡。' },
+          { type: 'ESFP', label: '溫暖陽光', reason: 'ESFP 的開朗熱情能感染內斂的 ISFJ，兩者都重視人情溫度與當下陪伴，相處溫馨愉快。' },
+          { type: 'ISTJ', label: '默契守護', reason: '同樣重承諾、重細節，無需多言就能理解彼此對責任與安穩生活的重視。' }
+        ]
+      },
+      ESTJ: {
+        code: 'ESTJ', title: '鐵律執行官', group: '守護者', groupEn: 'SENTINELS',
+        stack: ['Te', 'Si', 'Ne', 'Fi'],
+        quote: '「與其空談一百種可能，不如現在就建立標準、分配責任並做到最好。」',
+        talent: '具備強大的組織調度能力（Te）與對實務細節的精準掌握（Si）。你果斷、講求效率、言出必行，擅長在混亂中迅速建立明確規則與責任分工，確保團隊以最高效率達成具體目標。',
+        blindspot: '容易用自己的高標準要求所有人，在溝通時因過於直接而無意間傷到敏感型夥伴的自尊。在承受巨大情感壓力時，劣勢功能 Fi 會讓你感到內心孤立無援，卻又不知如何開口尋求安慰。',
+        work: '適合營運管理、供應鏈統籌、財務控管、大型活動執行或公部門治理。面對需要強力落地與紀律維持的任務，你是無可取代的指揮核心。',
+        love: '在感情中極具擔當與保護欲，一旦承諾就會全力扛起責任。你最欣賞真誠坦率、做事有條理且願意與你共同經營現實生活的伴侶。',
+        matches: [
+          { type: 'ISFP', label: '剛柔互補', reason: 'ISFP 的藝術美感與溫和隨性能柔化 ESTJ 的緊繃節奏，而 ESTJ 的果斷規劃則幫 ISFP 解決現實難題。' },
+          { type: 'ISTP', label: '高效聯盟', reason: '雙方都講求實際行動與邏輯效率，不喜歡無謂的情緒內耗，合作與相處都極為俐落。' },
+          { type: 'ISTJ', label: '雙核引擎', reason: '共享務實、守信與秩序價值觀，兩人攜手能建立極其穩固且高產出的生活與事業版圖。' }
+        ]
+      },
+      ESFJ: {
+        code: 'ESFJ', title: '暖陽凝聚者', group: '守護者', groupEn: 'SENTINELS',
+        stack: ['Fe', 'Si', 'Ne', 'Ti'],
+        quote: '「人與人之間的溫暖連結，才是讓這個世界真正運轉起來的核心力量。」',
+        talent: '天生的社交協調者與群體黏著劑。主導功能 Fe 讓你對人際氛圍極為敏銳，搭配 Si 對細節與人情脈絡的記憶，你總能把聚會、團隊或家庭打理得妥妥貼貼，讓每個人都感受到被重視與歸屬感。',
+        blindspot: '非常在意他人的肯定與和諧氛圍，有時會為了迎合群體而過度妥協自我。在遭遇無法化解的人際衝突或被否定時，劣勢功能 Ti 會讓你陷入冷酷的自我批判或對他人的過度猜疑。',
+        work: '適合人力資源、公關活動、客戶成功、社群營運或教育醫療領域。在重視團隊合作與人際溫度的組織裡，你能發揮極大的凝聚價值。',
+        love: '全心全意投入感情，喜歡透過儀式感、陪伴與實際照顧來表達愛意。你需要一位懂得感恩、給予你明確情緒回饋與安全感的伴侶。',
+        matches: [
+          { type: 'ISFP', label: '溫柔共振', reason: 'ESFJ 的熱情周到能讓內斂的 ISFP 感到安心自在，ISFP 的真誠與生活美學則能帶給 ESFJ 滿滿靈感。' },
+          { type: 'ISTP', label: '互補拍檔', reason: 'ISTP 的冷靜理性在危機時能穩定 ESFJ 的情緒，ESFJ 則為 ISTP 帶來溫暖豐富的人際生活。' },
+          { type: 'ESFP', label: '派對雙星', reason: '兩者都熱愛生活與人際互動，相處充滿笑聲、儀式感與滿滿的正向能量。' }
+        ]
+      },
+      ISTP: {
+        code: 'ISTP', title: '冷鋒解構師', group: '探險家', groupEn: 'EXPLORERS',
+        stack: ['Ti', 'Se', 'Ni', 'Fe'],
+        quote: '「少說廢話，把工具遞給我，我現在就讓你看看它怎麼運作。」',
+        talent: '結合了冷靜精密的邏輯分析（Ti）與極致的現實感官反應（Se）。面對突發危機，別人還在慌亂討論時，你已精準找出系統故障點並動手解決，具備極強的實戰與工具掌控力。',
+        blindspot: '習慣把情緒鎖在理性外殼之下，在人際溝通中可能顯得過於冷淡或難以預測。在長期高壓與人際誤解下，劣勢功能 Fe 可能引發突然的情緒爆發，或對「自己是否被在乎」產生深層不安。',
+        work: '適合系統工程、資安攻防、硬體研發、急診醫療、飛行駕駛或任何需要高度臨場應變與實戰技術的領域。給予你自由空間與清晰問題，你就是最強的終結者。',
+        love: '你的愛低調而務實，比起甜言蜜語，你更習慣幫伴侶解決實際問題或在危急時刻挺身而出。你需要一位獨立自主、尊重你個人空間且溝通直接的伴侶。',
+        matches: [
+          { type: 'ESFJ', label: '冷暖互補', reason: 'ESFJ 擅長處理人際情感與生活細節，補齊了 ISTP 最不擅長的社交瑣事；ISTP 則在關鍵時刻展現超強冷靜靠山力。' },
+          { type: 'ESTJ', label: '實戰強者', reason: '兩者皆為務實行動派，不愛空談理論，合作處理現實目標時效率驚人。' },
+          { type: 'ENTJ', label: '戰略與執行', reason: 'ENTJ 提供宏觀戰略方向，ISTP 提供精準的技術拆解與臨場突破，彼此欣賞對方的能力。' }
+        ]
+      },
+      ISFP: {
+        code: 'ISFP', title: '流光美學家', group: '探險家', groupEn: 'EXPLORERS',
+        stack: ['Fi', 'Se', 'Ni', 'Te'],
+        quote: '「我不需要向世界宣告我是誰，我的每一次選擇與創作就是答案。」',
+        talent: '擁有極為敏銳的當下感官審美（Se）與深沉純粹的內在價值觀（Fi）。你對色彩、聲音、氛圍與人性的微妙真實有著天然的捕捉力，溫和隨性卻骨子裡極具主見，能將日常過成一首流動的詩。',
+        blindspot: '不喜歡衝突與長期死板的規劃，容易在面臨重大現實決策時拖延逃避。在極度壓力下，劣勢功能 Te 可能讓你變得異常急躁、自我苛責，甚至對周遭人展現出罕見的強硬批判。',
+        work: '適合視覺藝術、空間設計、攝影音樂、精品工藝、自然療癒或自由接案工作。在尊重個人風格、不強迫無意義內卷的環境中，你的美學天賦會自然綻放。',
+        love: '在感情中溫柔、真誠且全心投入當下。你透過精心挑選的禮物、共同體驗的美好時光與無聲的陪伴表達愛意，需要一位能欣賞你獨特氣質、給予你自由呼吸空間的伴侶。',
+        matches: [
+          { type: 'ENFJ', label: '靈魂引導', reason: 'ENFJ 能看見 ISFP 內斂外表下的豐富才華並給予鼓勵，ISFP 則讓 ENFJ 學會放慢腳步享受當下純粹。' },
+          { type: 'ESFJ', label: '暖心陪伴', reason: '兩者都重視真誠與生活質感，ESFJ 的主動熱情能溫柔打開 ISFP 的心扉，相處自然舒適。' },
+          { type: 'ESTJ', label: '互補平衡', reason: 'ESTJ 幫 ISFP 建立穩固的現實架構與規劃，ISFP 則為 ESTJ 帶來柔軟的生活美學與彈性。' }
+        ]
+      },
+      ESTP: {
+        code: 'ESTP', title: '破風領航員', group: '探險家', groupEn: 'EXPLORERS',
+        stack: ['Se', 'Ti', 'Fe', 'Ni'],
+        quote: '「機會只留給敢在浪頭上直接起跳的人，規則可以在奔跑中重新改寫。」',
+        talent: '具備極致的現實感知力（Se）與快速冷靜的局勢判斷力（Ti）。你精力充沛、膽大心細、擅長讀懂現場微妙的人際與商業訊號，在談判桌、危機現場與高壓競技中總能抓準最佳時機出手。',
+        blindspot: '熱愛即時回饋與感官刺激，容易忽略行動背後的長期連鎖效應或細微情感代價。在長期受限或遭遇重大人生迷惘時，劣勢功能 Ni 會讓你陷入對未來意義的過度焦慮與多疑。',
+        work: '適合商業談判、風險投資、創業拓展、緊急救援、運動競技或大型活動統籌。在變化快速、結果立見真章的戰場上，你就是天生的贏家。',
+        love: '與你談戀愛充滿活力、刺激與大方浪漫。你喜歡帶伴侶體驗各種新鮮好玩的事物，行動力滿分，需要一位自信開朗、跟得上你冒險節奏且不愛翻舊帳的伴侶。',
+        matches: [
+          { type: 'ISFJ', label: '極致互補', reason: 'ESTP 帶來外界的精彩冒險與果斷保護，ISFJ 帶來最細膩穩定的後方港灣，彼此補齊最欠缺的一塊拼圖。' },
+          { type: 'ISTJ', label: '務實聯盟', reason: '兩者皆尊重客觀事實與行動結果，相處直接爽快，能一起把生活與目標經營得紮實有力。' },
+          { type: 'ESFP', label: '當下狂歡', reason: '共享強大的 Se 能量，兩人永遠活在最精彩的當下，充滿感染力與生活熱情。' }
+        ]
+      },
+      ESFP: {
+        code: 'ESFP', title: '霓虹聚光燈', group: '探險家', groupEn: 'EXPLORERS',
+        stack: ['Se', 'Fi', 'Te', 'Ni'],
+        quote: '「生命就是一場盛大的現場演出，而我決定把每一秒都活得耀眼盡興。」',
+        talent: '天生的舞台焦點與快樂感染源。主導功能 Se 讓你對生活樂趣、時尚美感與現場氛圍有著極致敏銳度，搭配真誠善良的內在情感（Fi），你總能用最自然的方式拉近人與人的距離。',
+        blindspot: '傾向逃避沉重嚴肅的長期規劃與枯燥細節，容易因即時享樂而忽略長遠準備。在遭遇深層挫折或被迫獨自面對未來不確定性時，劣勢功能 Ni 會讓你突然陷入悲觀的宿命感。',
+        work: '適合演藝創作、品牌行銷、公關主持、體驗設計、旅遊美食或任何需要高度人際魅力與現場感染力的領域。只要能與人互動並看見即時成果，你的表現就會無比耀眼。',
+        love: '你的愛熱情洋溢、大方慷慨且充滿生活情趣，極度重視與伴侶在一起的「當下快樂體驗」。你需要一位懂得欣賞你的幽默活力、能陪你一起玩也能在關鍵時刻幫你穩住大局的伴侶。',
+        matches: [
+          { type: 'ISTJ', label: '動靜絕配', reason: 'ISTJ 的穩重規劃為 ESFP 撐起安全感保護傘，ESFP 的陽光熱情則融化了 ISTJ 的嚴肅外殼。' },
+          { type: 'ISFJ', label: '溫暖雙星', reason: '兩者都具備真誠善良的心與對生活細節的重視，相處起來輕鬆愉快、充滿人情味。' },
+          { type: 'ESTP', label: '活力共振', reason: '兩位行動派與體驗派相遇，生活永遠充滿新鮮感、笑聲與說走就走的精彩回憶。' }
+        ]
+      }
+    };
+
+    const DRAFT_STORAGE_KEY = 'mbti64_draft_v1';
+    const HISTORY_STORAGE_KEY = 'mbti64_history_v1';
+
+    /**
+     * =========================================================================
+     * 6. 應用程式狀態與核心邏輯控制器
+     * =========================================================================
+     */
+    const app = {
+      state: {
+        view: 'home', // 'home' | 'quiz' | 'result' | 'explorer'
+        currentIdx: 0,
+        answers: new Array(QUESTIONS.length).fill(null), // -2, -1, 0, 1, 2
+        ageGroup: '25-34',
+        gender: 'private',
+        draftInfo: null, // { currentIdx, answers, ageGroup, gender, updatedAt, answeredCount }
+        autoSaveStatus: 'idle', // 'idle' | 'saving' | 'saved'
+        currentResult: null,
+        activeTab: 'overview', // 'overview' | 'demographics' | 'jungian' | 'explorer'
+        explorerBaseType: 'INTJ',
+        explorerSubType: 'AC',
+        history: [],
+        selectedCompareIds: []
+      },
+
+      init() {
+        this.loadHistory();
+        this.loadDraft();
+        this.render();
+        this.bindKeyboardShortcuts();
+      },
+
+      // 綁定鍵盤 1~5 與左右方向鍵快捷操作
+      bindKeyboardShortcuts() {
+        document.addEventListener('keydown', (e) => {
+          if (this.state.view !== 'quiz') return;
+          if (!document.getElementById('history-modal').classList.contains('hidden')) return;
+          if (!document.getElementById('jump-modal').classList.contains('hidden')) return;
+
+          const keyMap = { '1': -2, '2': -1, '3': 0, '4': 1, '5': 2 };
+          if (keyMap.hasOwnProperty(e.key)) {
+            e.preventDefault();
+            this.selectAnswer(keyMap[e.key]);
+          } else if (e.key === 'ArrowLeft' && this.state.currentIdx > 0) {
+            e.preventDefault();
+            this.prevQuestion();
+          } else if (e.key === 'ArrowRight' && this.state.currentIdx < QUESTIONS.length - 1) {
+            e.preventDefault();
+            this.nextQuestion();
+          }
+        });
+      },
+
+      // ==================== 自動暫存與續答機制 (Auto-Save & Resume) ====================
+      loadDraft() {
+        try {
+          const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+          if (!raw) {
+            this.state.draftInfo = null;
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.answers) && parsed.answers.length === QUESTIONS.length) {
+            const answeredCount = parsed.answers.filter(v => v !== null && v !== undefined).length;
+            if (answeredCount > 0) {
+              this.state.draftInfo = {
+                ...parsed,
+                answeredCount
+              };
+              if (parsed.ageGroup) this.state.ageGroup = parsed.ageGroup;
+              if (parsed.gender) this.state.gender = parsed.gender;
+            } else {
+              this.state.draftInfo = null;
+            }
+          }
+        } catch (err) {
+          console.error('讀取作答草稿失敗:', err);
+          this.state.draftInfo = null;
+        }
+      },
+
+      saveDraft() {
+        try {
+          this.state.autoSaveStatus = 'saving';
+          const now = new Date();
+          const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+          const answeredCount = this.state.answers.filter(v => v !== null && v !== undefined).length;
+          const payload = {
+            currentIdx: this.state.currentIdx,
+            answers: this.state.answers,
+            ageGroup: this.state.ageGroup,
+            gender: this.state.gender,
+            updatedAt: timeStr,
+            answeredCount
+          };
+          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+          this.state.draftInfo = answeredCount > 0 ? payload : null;
+          this.state.autoSaveStatus = 'saved';
+          this.updateSaveIndicatorUI();
+        } catch (err) {
+          console.error('自動暫存草稿失敗:', err);
+        }
+      },
+
+      clearDraft() {
+        try {
+          localStorage.removeItem(DRAFT_STORAGE_KEY);
+          this.state.draftInfo = null;
+        } catch (err) {
+          console.error('清除草稿失敗:', err);
+        }
+      },
+
+      updateSaveIndicatorUI() {
+        const el = document.getElementById('autosave-indicator');
+        if (!el) return;
+        if (this.state.autoSaveStatus === 'saved') {
+          el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>已自動暫存 ✓</span>`;
+          el.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[11px] font-mono text-sky-300 transition-all';
+        }
+      },
+
+      // 首頁選擇年齡或性別時同步暫存
+      setDemographic(field, val) {
+        this.state[field] = val;
+        if (this.state.draftInfo) {
+          this.saveDraft();
+        }
+        this.render();
+      },
+
+      // 從首頁啟動全新測驗
+      startNewQuiz() {
+        this.clearDraft();
+        this.state.view = 'quiz';
+        this.state.currentIdx = 0;
+        this.state.answers = new Array(QUESTIONS.length).fill(null);
+        this.saveDraft();
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      // 繼續未完成的暫存草稿
+      resumeDraft() {
+        if (!this.state.draftInfo) {
+          this.startNewQuiz();
+          return;
+        }
+        const d = this.state.draftInfo;
+        this.state.answers = [...d.answers];
+        this.state.ageGroup = d.ageGroup || this.state.ageGroup;
+        this.state.gender = d.gender || this.state.gender;
+        // 優先跳到儲存的題號，若該題已答則找下一題未答
+        const firstUnanswered = this.state.answers.findIndex(v => v === null);
+        this.state.currentIdx = firstUnanswered !== -1 ? firstUnanswered : Math.min(d.currentIdx || 0, QUESTIONS.length - 1);
+        this.state.view = 'quiz';
+        this.state.autoSaveStatus = 'saved';
+        this.render();
+        this.showToast(`已恢復進度（已完成 ${d.answeredCount} / ${QUESTIONS.length} 題）`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      discardDraftAndReset() {
+        this.clearDraft();
+        this.render();
+        this.showToast('已清除未完成作答草稿');
+      },
+
+      // 歷史紀錄存取
+      loadHistory() {
+        try {
+          const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+          if (raw) {
+            this.state.history = JSON.parse(raw);
+          }
+        } catch (err) {
+          console.error('載入歷史紀錄失敗:', err);
+          this.state.history = [];
+        }
+        this.updateHistoryBadge();
+      },
+
+      saveHistory(resultObj) {
+        try {
+          if (this.state.history.some(item => item.id === resultObj.id)) return;
+          this.state.history.unshift(resultObj);
+          if (this.state.history.length > 25) {
+            this.state.history = this.state.history.slice(0, 25);
+          }
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(this.state.history));
+          this.updateHistoryBadge();
+        } catch (err) {
+          console.error('儲存歷史紀錄失敗:', err);
+        }
+      },
+
+      updateHistoryBadge() {
+        const badge = document.getElementById('history-badge');
+        if (!badge) return;
+        const count = this.state.history.length;
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      },
+
+      goHome() {
+        this.loadDraft();
+        this.state.view = 'home';
+        this.render();
+      },
+
+      openExplorerDirect() {
+        this.state.view = 'explorer';
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      // 作答選項點擊
+      selectAnswer(val) {
+        this.state.answers[this.state.currentIdx] = val;
+        this.saveDraft();
+        this.render();
+
+        setTimeout(() => {
+          if (this.state.currentIdx < QUESTIONS.length - 1) {
+            this.state.currentIdx++;
+            this.saveDraft();
+            this.render();
+          } else {
+            // 已到最後一題，檢查是否全部 64 題皆已作答
+            const unansweredIdx = this.state.answers.findIndex(v => v === null);
+            if (unansweredIdx !== -1) {
+              this.showToast(`還有題目尚未作答，已為你開啟進度導覽矩陣`);
+              this.toggleJumpModal(true);
+            } else {
+              this.finishQuiz();
+            }
+          }
+        }, 160);
+      },
+
+      prevQuestion() {
+        if (this.state.currentIdx > 0) {
+          this.state.currentIdx--;
+          this.saveDraft();
+          this.render();
+        }
+      },
+
+      nextQuestion() {
+        if (this.state.currentIdx < QUESTIONS.length - 1) {
+          this.state.currentIdx++;
+          this.saveDraft();
+          this.render();
+        }
+      },
+
+      // ==================== 跳題導覽矩陣 Modal ====================
+      toggleJumpModal(show) {
+        const modal = document.getElementById('jump-modal');
+        if (show) {
+          this.renderJumpGrid();
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        } else {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      },
+
+      renderJumpGrid() {
+        const container = document.getElementById('jump-grid-container');
+        const subtitle = document.getElementById('jump-modal-subtitle');
+        const answeredCount = this.state.answers.filter(v => v !== null).length;
+        subtitle.textContent = `目前進度：已完成 ${answeredCount} / ${QUESTIONS.length} 題（點擊題號可立即跳轉）`;
+
+        const groups = [
+          { dim: 'EI', title: 'I. 能量流向 E / I（第 1–12 題）', color: 'text-sky-400' },
+          { dim: 'SN', title: 'II. 認知視角 S / N（第 13–24 題）', color: 'text-purple-400' },
+          { dim: 'TF', title: 'III. 決策準則 T / F（第 25–36 題）', color: 'text-amber-400' },
+          { dim: 'JP', title: 'IV. 生活秩序 J / P（第 37–48 題）', color: 'text-sky-300' },
+          { dim: 'AO', title: 'V. 決策果斷度 A / O（第 49–56 題）', color: 'text-purple-300' },
+          { dim: 'HC', title: 'VI. 互動態度 H / C（第 57–64 題）', color: 'text-pink-300' }
+        ];
+
+        container.innerHTML = groups.map(g => {
+          const items = QUESTIONS.map((q, idx) => ({ q, idx })).filter(x => x.q.dim === g.dim);
+          return `
+            <div>
+              <div class="text-xs font-mono font-bold ${g.color} mb-2">${g.title}</div>
+              <div class="grid grid-cols-6 sm:grid-cols-8 gap-2">
+                ${items.map(({ q, idx }) => {
+                  const isCurrent = idx === this.state.currentIdx;
+                  const isDone = this.state.answers[idx] !== null;
+                  let btnClass = 'bg-white/5 border-white/15 text-slate-400 hover:bg-white/10 hover:text-white';
+                  if (isCurrent) {
+                    btnClass = 'bg-amber-500/30 border-amber-400 text-amber-200 font-bold ring-2 ring-amber-400/40';
+                  } else if (isDone) {
+                    btnClass = 'bg-sky-500/20 border-sky-400/50 text-sky-200 font-semibold';
+                  }
+                  return `
+                    <button onclick="app.jumpToQuestion(${idx})"
+                      class="py-2 rounded-xl border font-mono text-xs transition ${btnClass}">
+                      ${String(q.id).padStart(2, '0')}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      jumpToQuestion(idx) {
+        this.state.currentIdx = idx;
+        this.saveDraft();
+        this.toggleJumpModal(false);
+        this.render();
+      },
+
+      jumpToFirstUnanswered() {
+        const idx = this.state.answers.findIndex(v => v === null);
+        if (idx !== -1) {
+          this.jumpToQuestion(idx);
+        } else {
+          this.toggleJumpModal(false);
+          this.showToast('全部 64 題皆已完成作答！');
+        }
+      },
+
+      /**
+       * =====================================================================
+       * 7. 核心 64 型演算法：六大維度連續光譜 + 臨界波動偵測 + 榮格八維堆疊
+       * =====================================================================
+       */
+      finishQuiz() {
+        const rawScores = { EI: 0, SN: 0, TF: 0, JP: 0, AO: 0, HC: 0 };
+        const maxScores = { EI: 24, SN: 24, TF: 24, JP: 24, AO: 16, HC: 16 }; // 12題*2=24, 8題*2=16
+
+        QUESTIONS.forEach((q, i) => {
+          const ans = this.state.answers[i] ?? 0;
+          rawScores[q.dim] += ans;
+        });
+
+        const calcDimension = (dimKey, leftCode, rightCode, leftName, rightName) => {
+          let score = rawScores[dimKey];
+          const maxScore = maxScores[dimKey];
+          const isExactTie = score === 0;
+
+          if (isExactTie) {
+            const firstIdx = QUESTIONS.findIndex(q => q.dim === dimKey);
+            const firstAns = this.state.answers[firstIdx] || 0;
+            score = firstAns !== 0 ? (firstAns > 0 ? 0.4 : -0.4) : 0.4;
+          }
+
+          const rightPct = Math.min(98, Math.max(2, Math.round(((score + maxScore) / (2 * maxScore)) * 100)));
+          const leftPct = 100 - rightPct;
+          const winner = rightPct > leftPct ? rightCode : leftCode;
+          const dominantPct = Math.max(leftPct, rightPct);
+
+          let strength = '臨界平衡';
+          let isBorderline = false;
+          if (dominantPct >= 75) {
+            strength = '極致顯著';
+          } else if (dominantPct >= 62) {
+            strength = '明確傾向';
+          } else if (dominantPct >= 55) {
+            strength = '溫和傾向';
+          } else {
+            strength = '臨界波動';
+            isBorderline = true;
+          }
+
+          return {
+            dimKey,
+            leftCode, rightCode,
+            leftName, rightName,
+            leftPct, rightPct,
+            winner,
+            dominantPct,
+            strength,
+            isBorderline
+          };
+        };
+
+        const dimensions = [
+          calcDimension('EI', 'E', 'I', '外傾能量 E', '內傾能量 I'),
+          calcDimension('SN', 'S', 'N', '實感細節 S', '直覺洞察 N'),
+          calcDimension('TF', 'T', 'F', '理性邏輯 T', '價值共情 F'),
+          calcDimension('JP', 'J', 'P', '秩序決斷 J', '彈性探索 P'),
+          calcDimension('AO', 'A', 'O', '果斷自信 A', '糾結權衡 O'),
+          calcDimension('HC', 'H', 'C', '溫暖親和 H', '高冷克制 C')
+        ];
+
+        const baseType = dimensions.slice(0, 4).map(d => d.winner).join('');
+        const subType = dimensions.slice(4, 6).map(d => d.winner).join('');
+        const fullCode = `${baseType}-${subType}`;
+        const profile = PROFILES[baseType];
+        const subProfile = SUBTYPES[subType];
+
+        // 榮格八維堆疊計算
+        const snStrength = dimensions[1].dominantPct;
+        const tfStrength = dimensions[2].dominantPct;
+        const aoStrength = dimensions[4].winner === 'A' ? 3 : -2;
+        const stackRoles = ['主導功能 (Hero)', '輔助功能 (Parent)', '第三功能 (Child)', '劣勢功能 (Inferior)'];
+        const baseWeights = [93, 81, 63, 41];
+
+        const stackDetails = profile.stack.map((fnCode, idx) => {
+          const fnInfo = COGNITIVE_FUNCTIONS[fnCode];
+          let mod = aoStrength;
+          if (fnCode.startsWith('N') || fnCode.startsWith('S')) mod += Math.round((snStrength - 50) * 0.14);
+          if (fnCode.startsWith('T') || fnCode.startsWith('F')) mod += Math.round((tfStrength - 50) * 0.14);
+          const score = Math.min(99, Math.max(28, baseWeights[idx] + mod));
+          return {
+            ...fnInfo,
+            role: stackRoles[idx],
+            score
+          };
+        });
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        const resultObj = {
+          id: Date.now(),
+          date: dateStr,
+          baseType,
+          subType,
+          fullCode,
+          ageGroup: this.state.ageGroup,
+          gender: this.state.gender,
+          dimensions,
+          stackDetails
+        };
+
+        // 交卷後清除進行中草稿並寫入歷史紀錄
+        this.clearDraft();
+        this.state.currentResult = resultObj;
+        this.state.explorerBaseType = baseType;
+        this.state.explorerSubType = subType;
+        this.state.activeTab = 'overview';
+        this.state.view = 'result';
+        this.saveHistory(resultObj);
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      setTab(tabKey) {
+        this.state.activeTab = tabKey;
+        this.render();
+      },
+
+      setExplorerSelection(baseType, subType) {
+        if (baseType) this.state.explorerBaseType = baseType;
+        if (subType) this.state.explorerSubType = subType;
+        this.render();
+      },
+
+      showToast(msg) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-msg');
+        msgEl.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-4');
+        }, 2600);
+      },
+
+      // 一鍵複製 64 型完整報告摘要
+      copyResultSummary() {
+        const res = this.state.currentResult;
+        if (!res) return;
+        const p = PROFILES[res.baseType];
+        const sub = SUBTYPES[res.subType];
+        const dimLines = res.dimensions.map(d => {
+          const winStr = d.winner === d.leftCode ? `${d.leftCode} ${d.leftPct}%` : `${d.rightCode} ${d.rightPct}%`;
+          return `▪ ${d.leftCode}/${d.rightCode}：${winStr}（${d.strength}）`;
+        }).join('\n');
+
+        const shareText = `🔮【AETHER // 64型人格光譜終極報告】
+我的 64 型代碼：【${res.fullCode}】
+專屬原型：${p.title} × ${sub.name}（${sub.badge}）
+${p.quote}
+
+📊 六大維度光譜比例：
+${dimLines}
+
+✨ 亞型氣質特寫：
+${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
+
+        const textarea = document.createElement('textarea');
+        textarea.value = shareText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          this.showToast('已複製 64 型完整人格摘要，可直接貼上分享！');
+        } catch (err) {
+          this.showToast('複製失敗，請手動選取文字複製');
+        }
+        document.body.removeChild(textarea);
+      },
+
+      /**
+       * =====================================================================
+       * 8. HTML5 Canvas 動態繪製 1080×1560 高解析度 64 型診斷卡 PNG
+       * =====================================================================
+       */
+      downloadResultCard() {
+        const res = this.state.currentResult;
+        if (!res) return;
+        const p = PROFILES[res.baseType];
+        const sub = SUBTYPES[res.subType];
+        const canvas = document.getElementById('share-canvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;   // 1080
+        const H = canvas.height;  // 1560
+
+        ctx.fillStyle = '#070913';
+        ctx.fillRect(0, 0, W, H);
+
+        // 星雲光暈
+        const g1 = ctx.createRadialGradient(200, 220, 20, 200, 220, 680);
+        g1.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+        g1.addColorStop(1, 'rgba(7, 9, 19, 0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, H);
+
+        const g2 = ctx.createRadialGradient(880, 1250, 20, 880, 1250, 720);
+        g2.addColorStop(0, 'rgba(168, 85, 247, 0.26)');
+        g2.addColorStop(1, 'rgba(7, 9, 19, 0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, H);
+
+        // 網格
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 45) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y < H; y += 45) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        // 外框玻璃卡片
+        const pad = 60;
+        this.roundRect(ctx, pad, pad, W - pad * 2, H - pad * 2, 44);
+        ctx.fillStyle = 'rgba(15, 20, 38, 0.8)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        const borderGrad = ctx.createLinearGradient(pad, pad, W - pad, H - pad);
+        borderGrad.addColorStop(0, 'rgba(56, 189, 248, 0.55)');
+        borderGrad.addColorStop(0.5, 'rgba(168, 85, 247, 0.45)');
+        borderGrad.addColorStop(1, 'rgba(245, 158, 11, 0.5)');
+        ctx.strokeStyle = borderGrad;
+        ctx.stroke();
+
+        // 頂部標題
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 23px "JetBrains Mono", monospace';
+        ctx.fillText('AETHER // 64-TYPE COGNITIVE SPECTRUM', 115, 140);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '21px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(res.date.split(' ')[0], W - 115, 140);
+        ctx.textAlign = 'left';
+
+        // 族群與亞型徽章
+        this.roundRect(ctx, 115, 178, 430, 46, 23);
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.22)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#e9d5ff';
+        ctx.font = 'bold 21px "Noto Sans TC", sans-serif';
+        ctx.fillText(`${p.group}族群 • ${sub.badge} (${sub.en})`, 140, 209);
+
+        // 超大 64 型代碼 (例如 INTJ-AC)
+        const titleGrad = ctx.createLinearGradient(115, 250, 780, 365);
+        titleGrad.addColorStop(0, '#ffffff');
+        titleGrad.addColorStop(0.55, '#38bdf8');
+        titleGrad.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = titleGrad;
+        ctx.font = '900 104px "JetBrains Mono", sans-serif';
+        ctx.fillText(res.fullCode, 112, 345);
+
+        // 雙層稱號
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 46px "Noto Sans TC", sans-serif';
+        ctx.fillText(`${p.title} × ${sub.name}`, 115, 415);
+
+        // 箴言
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '25px "Noto Sans TC", sans-serif';
+        this.wrapText(ctx, p.quote, 115, 475, W - 230, 38);
+
+        // 分隔線
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(115, 565); ctx.lineTo(W - 115, 565); ctx.stroke();
+
+        // 六大維度光譜條
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+        ctx.fillText('六大維度雙向連續光譜（64 題精算）', 115, 612);
+
+        let barY = 660;
+        res.dimensions.forEach((d, idx) => {
+          const isLeftWin = d.leftPct >= d.rightPct;
+          const isSubtypeDim = idx >= 4;
+          ctx.font = isLeftWin ? 'bold 22px "Noto Sans TC", sans-serif' : '22px "Noto Sans TC", sans-serif';
+          ctx.fillStyle = isLeftWin ? (isSubtypeDim ? '#fbbf24' : '#38bdf8') : '#64748b';
+          ctx.fillText(`${d.leftName} ${d.leftPct}%`, 115, barY);
+
+          ctx.textAlign = 'right';
+          ctx.font = !isLeftWin ? 'bold 22px "Noto Sans TC", sans-serif' : '22px "Noto Sans TC", sans-serif';
+          ctx.fillStyle = !isLeftWin ? (isSubtypeDim ? '#f472b6' : '#c084fc') : '#64748b';
+          ctx.fillText(`${d.rightPct}% ${d.rightName}`, W - 115, barY);
+          ctx.textAlign = 'left';
+
+          const trackY = barY + 12;
+          const trackW = W - 230;
+          this.roundRect(ctx, 115, trackY, trackW, 16, 8);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+          ctx.fill();
+
+          if (isLeftWin) {
+            const fillW = (d.leftPct / 100) * trackW;
+            this.roundRect(ctx, 115, trackY, fillW, 16, 8);
+            ctx.fillStyle = isSubtypeDim ? '#f59e0b' : '#38bdf8';
+            ctx.fill();
+          } else {
+            const fillW = (d.rightPct / 100) * trackW;
+            this.roundRect(ctx, 115 + (trackW - fillW), trackY, fillW, 16, 8);
+            ctx.fillStyle = isSubtypeDim ? '#ec4899' : '#a855f7';
+            ctx.fill();
+          }
+
+          barY += 74;
+        });
+
+        // 亞型氣質特寫框
+        const subBoxY = 1125;
+        this.roundRect(ctx, 115, subBoxY, W - 230, 145, 24);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.1)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+        ctx.fillText(`亞型氣質特寫 // ${sub.name}：${sub.tagline}`, 142, subBoxY + 42);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '21px "Noto Sans TC", sans-serif';
+        this.wrapText(ctx, sub.desc.slice(0, 74) + '…', 142, subBoxY + 82, W - 284, 34);
+
+        // 榮格八維簡列
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 21px "JetBrains Mono", monospace';
+        const stackLine = res.stackDetails.map(s => `${s.code}(${s.name})`).join('  ➔  ');
+        ctx.fillText(`JUNGIAN STACK: ${stackLine}`, 115, 1330);
+
+        // 底部簽章
+        ctx.fillStyle = '#64748b';
+        ctx.font = '19px "JetBrains Mono", monospace';
+        ctx.fillText('AETHER 64 PSYCHE ENGINE • 64-QUESTION FULL SPECTRUM DIAGNOSTIC', 115, 1445);
+
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.download = `AETHER64_${res.fullCode}_${p.title}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          this.showToast(`已匯出「${res.fullCode}」高畫質 64 型診斷卡！`);
+        } catch (err) {
+          this.showToast('圖卡匯出發生異常，請稍後再試');
+        }
+      },
+
+      roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      },
+
+      wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+        const chars = text.split('');
+        let line = '';
+        for (let n = 0; n < chars.length; n++) {
+          const testLine = line + chars[n];
+          const metrics = ctx.measureText(testLine);
+          if (metrics.width > maxWidth && n > 0) {
+            ctx.fillText(line, x, y);
+            line = chars[n];
+            y += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line, x, y);
+      },
+
+      openMatchModal(targetCode, label, reason) {
+        const target = PROFILES[targetCode];
+        const current = PROFILES[this.state.currentResult.baseType];
+        const content = document.getElementById('match-modal-content');
+        content.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              ${label} • 認知功能交互分析
+            </span>
+            <span class="font-mono text-xs text-slate-400">${current.code} × ${target.code}</span>
+          </div>
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 mb-4">
+            <div class="text-center">
+              <div class="font-mono text-2xl font-black text-sky-400">${current.code}</div>
+              <div class="text-xs text-slate-400 mt-0.5">${current.title}</div>
+            </div>
+            <div class="flex-grow flex items-center justify-center">
+              <div class="h-[1px] w-full bg-gradient-to-r from-sky-400 via-purple-400 to-amber-400 relative">
+                <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded bg-obsidian text-[10px] font-mono text-amber-300 border border-amber-400/30">RESONANCE</span>
+              </div>
+            </div>
+            <div class="text-center">
+              <div class="font-mono text-2xl font-black text-purple-400">${target.code}</div>
+              <div class="text-xs text-slate-400 mt-0.5">${target.title}</div>
+            </div>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">為什麼你們能產生深度化學反應？</h4>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">${reason}</p>
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/5 text-xs text-slate-400">
+            <span class="text-amber-300 font-semibold">對方核心原型：</span>${target.quote}
+          </div>
+        `;
+        const modal = document.getElementById('match-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      },
+
+      closeMatchModal() {
+        const modal = document.getElementById('match-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      },
+
+      toggleHistoryModal(show) {
+        const modal = document.getElementById('history-modal');
+        if (show) {
+          this.state.selectedCompareIds = [];
+          this.renderHistoryList();
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        } else {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      },
+
+      renderHistoryList() {
+        const container = document.getElementById('history-list-container');
+        const compareBox = document.getElementById('history-compare-box');
+        compareBox.classList.add('hidden');
+
+        if (this.state.history.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12 text-slate-500">
+              <p class="text-sm">尚無 64 型測驗圖譜紀錄</p>
+              <p class="text-xs mt-1">完成 64 題完整光譜測驗後，系統將自動為你封存檔案。</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = this.state.history.map((item) => {
+          const p = PROFILES[item.baseType];
+          const sub = SUBTYPES[item.subType];
+          const isChecked = this.state.selectedCompareIds.includes(item.id);
+          return `
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border ${isChecked ? 'border-purple-400 bg-purple-500/10' : 'border-white/10'} transition">
+              <div class="flex items-center gap-3.5">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="app.toggleCompareSelect(${item.id})"
+                  class="w-4 h-4 rounded accent-purple-500 cursor-pointer" title="勾選兩筆進行比較" />
+                <div onclick="app.loadHistoryResult(${item.id})" class="cursor-pointer">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono font-bold text-base sm:text-lg text-sky-400">${item.fullCode}</span>
+                    <span class="text-xs sm:text-sm font-bold text-white">${p.title} × ${sub.name}</span>
+                  </div>
+                  <div class="text-xs font-mono text-slate-400 mt-0.5">${item.date}</div>
+                </div>
+              </div>
+              <button onclick="app.loadHistoryResult(${item.id})" class="shrink-0 px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-medium border border-sky-500/30 transition">
+                檢視報告
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        if (this.state.selectedCompareIds.length === 2) {
+          const r1 = this.state.history.find(h => h.id === this.state.selectedCompareIds[0]);
+          const r2 = this.state.history.find(h => h.id === this.state.selectedCompareIds[1]);
+          if (r1 && r2) {
+            compareBox.classList.remove('hidden');
+            compareBox.innerHTML = `
+              <div class="font-bold text-purple-300 mb-2 flex items-center justify-between flex-wrap gap-1">
+                <span>雙時空六維光譜對比</span>
+                <span class="font-mono text-[11px] text-slate-400">${r1.fullCode} (${r1.date.split(' ')[0]}) vs ${r2.fullCode} (${r2.date.split(' ')[0]})</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${r1.dimensions.map((d1, i) => {
+                  const d2 = r2.dimensions[i];
+                  return `
+                    <div class="p-2 rounded-xl bg-white/5 border border-white/5">
+                      <div class="text-slate-400 font-mono text-[11px]">${d1.leftCode} / ${d1.rightCode}</div>
+                      <div class="text-sky-300 font-mono mt-0.5">前：${d1.winner} ${d1.dominantPct}%</div>
+                      <div class="text-amber-300 font-mono">後：${d2.winner} ${d2.dominantPct}%</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }
+        }
+      },
+
+      toggleCompareSelect(id) {
+        const idx = this.state.selectedCompareIds.indexOf(id);
+        if (idx > -1) {
+          this.state.selectedCompareIds.splice(idx, 1);
+        } else {
+          if (this.state.selectedCompareIds.length >= 2) {
+            this.state.selectedCompareIds.shift();
+          }
+          this.state.selectedCompareIds.push(id);
+        }
+        this.renderHistoryList();
+      },
+
+      loadHistoryResult(id) {
+        const found = this.state.history.find(h => h.id === id);
+        if (found) {
+          this.state.currentResult = found;
+          this.state.explorerBaseType = found.baseType;
+          this.state.explorerSubType = found.subType;
+          this.state.activeTab = 'overview';
+          this.state.view = 'result';
+          this.toggleHistoryModal(false);
+          this.render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      },
+
+      clearHistory() {
+        this.state.history = [];
+        localStorage.removeItem(HISTORY_STORAGE_KEY);
+        this.updateHistoryBadge();
+        this.renderHistoryList();
+        this.showToast('已清除全部歷史測驗紀錄');
+      },
+
+      /**
+       * =====================================================================
+       * 9. 視圖渲染器 (Home / Quiz / Result / Explorer)
+       * =====================================================================
+       */
+      render() {
+        const container = document.getElementById('app-container');
+        if (this.state.view === 'home') {
+          container.innerHTML = this.renderHomeView();
+        } else if (this.state.view === 'quiz') {
+          container.innerHTML = this.renderQuizView();
+        } else if (this.state.view === 'result') {
+          container.innerHTML = this.renderResultView();
+        } else if (this.state.view === 'explorer') {
+          container.innerHTML = this.renderStandaloneExplorerView();
+        }
+      },
+
+      // --- 視圖 A：首頁入場與年齡/性別前置校準 ---
+      renderHomeView() {
+        const draft = this.state.draftInfo;
+
+        return `
+          <div class="fade-in max-w-4xl mx-auto w-full space-y-5">
+            ${draft ? `
+              <!-- 未完成作答草稿續答橫幅 -->
+              <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-amber-400/45 bg-amber-500/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg shadow-amber-500/10">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm sm:text-base font-bold text-amber-200 flex items-center gap-2 flex-wrap">
+                      <span>偵測到未完成測驗草稿（已完成 ${draft.answeredCount} / ${QUESTIONS.length} 題）</span>
+                      <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300">
+                        ${Math.round((draft.answeredCount / QUESTIONS.length) * 100)}%
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-1">上次自動暫存時間：<span class="font-mono text-amber-200/90">${draft.updatedAt}</span></p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 w-full sm:w-auto shrink-0">
+                  <button onclick="app.resumeDraft()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-amber-500/20 transition">
+                    繼續作答
+                  </button>
+                  <button onclick="app.discardDraftAndReset()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 text-xs sm:text-sm font-medium transition">
+                    清除草稿重新開始
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 via-purple-500 to-amber-400"></div>
+
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-mono mb-5">
+                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                64-ITEM FULL SPECTRUM • 16 TYPES × 4 SUBTYPES (AC / AH / OC / OH)
+              </div>
+
+              <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+                解碼你的<span class="bg-gradient-to-r from-sky-400 via-purple-400 to-amber-300 bg-clip-text text-transparent">六十四型心智光譜</span><br/>
+                與真實角色面具校準
+              </h1>
+
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-7 max-w-3xl">
+                超越傳統 16 型的粗糙歸類。本系統透過 <span class="text-white font-semibold">64 道情境式五段光譜題</span>，精算六大核心維度（E/I、S/N、T/F、J/P、果斷度 A/O、互動溫度 H/C），並結合你的<span class="text-amber-300 font-semibold">年齡階段與性別文化視角</span>，還原最立體的人格畫像。
+              </p>
+
+              <!-- 年齡區間與性別前置選擇區 -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/10 mb-7 space-y-5">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <div class="text-sm font-bold text-white flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    Step 1 // 選擇人生階段與性別視角（用於報告偏差校準）
+                  </div>
+                  <span class="text-[11px] font-mono text-slate-400">不影響原始計分，僅用於深度解析對照</span>
+                </div>
+
+                <!-- 年齡區間 -->
+                <div>
+                  <label class="block text-xs font-mono text-slate-400 mb-2">年齡區間 AGE STAGE</label>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+                    ${AGE_OPTIONS.map(opt => {
+                      const active = this.state.ageGroup === opt.value;
+                      return `
+                        <button type="button" onclick="app.setDemographic('ageGroup', '${opt.value}')"
+                          class="px-3 py-2.5 rounded-xl text-xs font-semibold border transition ${
+                            active
+                              ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow-sm shadow-sky-500/20'
+                              : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:bg-white/[0.08]'
+                          }">
+                          ${opt.label}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- 性別視角 -->
+                <div>
+                  <label class="block text-xs font-mono text-slate-400 mb-2">性別視角 GENDER PERSPECTIVE</label>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    ${GENDER_OPTIONS.map(opt => {
+                      const active = this.state.gender === opt.value;
+                      return `
+                        <button type="button" onclick="app.setDemographic('gender', '${opt.value}')"
+                          class="px-3 py-2.5 rounded-xl text-xs font-semibold border transition ${
+                            active
+                              ? 'bg-purple-500/20 border-purple-400 text-purple-200 shadow-sm shadow-purple-500/20'
+                              : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:bg-white/[0.08]'
+                          }">
+                          ${opt.label}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- 特色亮點矩陣 -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-8">
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+                  <div class="font-mono text-xs text-sky-400 mb-1">01 // 64-ITEM FULL SCALE</div>
+                  <div class="text-sm font-bold text-white">六大維度完整 64 題</div>
+                  <div class="text-xs text-slate-400 mt-1">含果斷/糾結 (A/O) 與溫暖/高冷 (H/C) 雙亞型精算</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+                  <div class="font-mono text-xs text-purple-400 mb-1">02 // AUTO-SAVE & MATRIX</div>
+                  <div class="text-sm font-bold text-white">自動暫存與跳題導覽</div>
+                  <div class="text-xs text-slate-400 mt-1">隨時中斷皆自動保留進度，支援 1~64 題矩陣檢視修改</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+                  <div class="font-mono text-xs text-amber-400 mb-1">03 // PERSONA CALIBRATION</div>
+                  <div class="text-sm font-bold text-white">年齡 × 性別偏差校準</div>
+                  <div class="text-xs text-slate-400 mt-1">拆解社會期待面具，並提供 64 型全圖鑑探索與 PNG 匯出</div>
+                </div>
+              </div>
+
+              <!-- 行動按鈕區 -->
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <button onclick="app.startNewQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-purple-600 to-purple-500 hover:from-sky-400 hover:to-purple-400 text-white font-bold text-base shadow-xl shadow-purple-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                  <span>${draft ? '開啟全新 64 題測驗' : '啟動 64 型深度光譜測驗'}</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+
+                <div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
+                  <span>約 5–7 分鐘</span>
+                  <span>•</span>
+                  <span>每題自動暫存</span>
+                  <span>•</span>
+                  <span>支援鍵盤 [1~5]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // --- 視圖 B：64 題情境五段光譜作答區 ---
+      renderQuizView() {
+        const idx = this.state.currentIdx;
+        const q = QUESTIONS[idx];
+        const total = QUESTIONS.length;
+        const answeredCount = this.state.answers.filter(v => v !== null).length;
+        const progressPct = Math.round((answeredCount / total) * 100);
+        const currentAns = this.state.answers[idx];
+        const allAnswered = answeredCount === total;
+
+        const dimNames = {
+          EI: '維度 I // 能量流向光譜 (E / I)',
+          SN: '維度 II // 認知視角光譜 (S / N)',
+          TF: '維度 III // 決策準則光譜 (T / F)',
+          JP: '維度 IV // 生活秩序光譜 (J / P)',
+          AO: '維度 V // 決策果斷度光譜 (A / O)',
+          HC: '維度 VI // 互動態度光譜 (H / C)'
+        };
+
+        const scaleOptions = [
+          { val: -2, label: '非常傾向情境 A', key: '1', accent: 'border-sky-400/65 bg-sky-500/20 text-sky-200', dot: 'bg-sky-400' },
+          { val: -1, label: '略微傾向情境 A', key: '2', accent: 'border-sky-400/40 bg-sky-500/10 text-sky-200', dot: 'bg-sky-400/70' },
+          { val: 0,  label: '中立 / 視情況而定', key: '3', accent: 'border-slate-400/50 bg-white/10 text-white', dot: 'bg-slate-300' },
+          { val: 1,  label: '略微傾向情境 B', key: '4', accent: 'border-purple-400/40 bg-purple-500/10 text-purple-200', dot: 'bg-purple-400/70' },
+          { val: 2,  label: '非常傾向情境 B', key: '5', accent: 'border-purple-400/65 bg-purple-500/20 text-purple-200', dot: 'bg-purple-400' }
+        ];
+
+        return `
+          <div class="fade-in max-w-3xl mx-auto w-full">
+            <!-- 頂部狀態列：自動暫存指示燈 + 跳題導覽矩陣按鈕 -->
+            <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span id="autosave-indicator" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[11px] font-mono text-sky-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                  <span>已自動暫存 ✓</span>
+                </span>
+                <span class="text-xs font-mono text-slate-400">已完成 ${answeredCount}/${total}</span>
+              </div>
+
+              <button onclick="app.toggleJumpModal(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-medium text-slate-200 transition">
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                </svg>
+                <span>跳題導覽格 (1–64)</span>
+              </button>
+            </div>
+
+            <!-- 進度條 -->
+            <div class="mb-5">
+              <div class="flex items-center justify-between text-xs font-mono mb-2">
+                <span class="text-sky-300 font-semibold">${dimNames[q.dim]}</span>
+                <span class="text-slate-300">
+                  第 <strong class="text-white text-sm">${String(idx + 1).padStart(2, '0')}</strong> / ${total} 題
+                </span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden p-[1px]">
+                <div class="h-full rounded-full bg-gradient-to-r from-sky-400 via-purple-500 to-amber-400 transition-all duration-300" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+
+            <!-- 題目主卡片 -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-9">
+              <h2 class="text-lg sm:text-2xl font-bold text-white leading-snug mb-6">
+                ${q.scenario}
+              </h2>
+
+              <!-- 情境 A 與情境 B 對照卡 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
+                <div class="p-4 sm:p-5 rounded-2xl bg-sky-950/30 border border-sky-400/25">
+                  <div class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sky-400 mb-2">
+                    <span class="w-5 h-5 rounded-md bg-sky-500/20 flex items-center justify-center">A</span>
+                    傾向光譜左端
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${q.optA}</p>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-purple-950/30 border border-purple-400/25">
+                  <div class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-purple-400 mb-2">
+                    <span class="w-5 h-5 rounded-md bg-purple-500/20 flex items-center justify-center">B</span>
+                    傾向光譜右端
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${q.optB}</p>
+                </div>
+              </div>
+
+              <!-- 五段光譜選項 -->
+              <div class="space-y-2.5">
+                <div class="text-xs text-slate-400 font-mono mb-1 flex justify-between">
+                  <span>選擇最貼近你第一直覺的程度：</span>
+                  <span class="hidden sm:inline">快捷鍵 [1] ~ [5] / 方向鍵切換</span>
+                </div>
+                ${scaleOptions.map(opt => {
+                  const isSelected = currentAns === opt.val;
+                  return `
+                    <button onclick="app.selectAnswer(${opt.val})"
+                      class="scale-btn w-full p-3.5 sm:px-5 rounded-2xl border text-left flex items-center justify-between transition-all ${
+                        isSelected
+                          ? `${opt.accent} ring-2 ring-sky-400/50 shadow-lg`
+                          : 'bg-white/[0.03] hover:bg-white/[0.08] border-white/10 text-slate-300 hover:text-white'
+                      }">
+                      <div class="flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full ${isSelected ? opt.dot : 'bg-white/20'}"></span>
+                        <span class="text-sm sm:text-base font-medium">${opt.label}</span>
+                      </div>
+                      <span class="hidden sm:inline-flex w-6 h-6 rounded-lg bg-white/5 border border-white/10 items-center justify-center font-mono text-xs text-slate-400">
+                        ${opt.key}
+                      </span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- 底部控制列 -->
+              <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-2">
+                <button onclick="app.prevQuestion()" ${idx === 0 ? 'disabled' : ''}
+                  class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
+                    idx === 0
+                      ? 'text-slate-600 cursor-not-allowed'
+                      : 'text-slate-300 hover:text-white bg-white/5 hover:bg-white/10'
+                  }">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                  <span>上一題</span>
+                </button>
+
+                ${allAnswered ? `
+                  <button onclick="app.finishQuiz()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-purple-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-purple-500/25 transition">
+                    生成 64 型完整報告 ➔
+                  </button>
+                ` : `
+                  <button onclick="app.nextQuestion()" ${idx === total - 1 ? 'disabled' : ''}
+                    class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
+                      idx === total - 1
+                        ? 'text-slate-600 cursor-not-allowed'
+                        : 'text-slate-300 hover:text-white bg-white/5 hover:bg-white/10'
+                    }">
+                    <span>下一題</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // --- 視圖 C：64 型完整結果儀表板 ---
+      renderResultView() {
+        const res = this.state.currentResult;
+        const p = PROFILES[res.baseType];
+        const sub = SUBTYPES[res.subType];
+        const tab = this.state.activeTab;
+
+        const borderlineDims = res.dimensions.filter(d => d.isBorderline);
+        const ageLabel = AGE_OPTIONS.find(a => a.value === res.ageGroup)?.label || '未指定';
+        const genderLabel = GENDER_OPTIONS.find(g => g.value === res.gender)?.label || '不透露';
+
+        const tabs = [
+          { key: 'overview', label: '1. 總覽與六維光譜' },
+          { key: 'demographics', label: '2. 年齡 × 性別校準解析' },
+          { key: 'jungian', label: '3. 榮格八維與深度剖析' },
+          { key: 'explorer', label: '4. 64 型全圖鑑探索器' }
+        ];
+
+        let tabBodyHtml = '';
+
+        // Tab 1: 總覽與六維光譜
+        if (tab === 'overview') {
+          tabBodyHtml = `
+            <div class="space-y-6 fade-in">
+              <!-- 亞型氣質專屬特寫卡 -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 via-purple-500/10 to-sky-500/10 border border-amber-400/30">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-mono font-bold text-amber-300">SUBTYPE ARCHETYPE // ${sub.code} (${sub.en})</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-400/30">${sub.badge}</span>
+                </div>
+                <h4 class="text-lg sm:text-xl font-bold text-white mb-1.5">${sub.name}：${sub.tagline}</h4>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">${sub.desc}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
+                    <span class="text-sky-300 font-bold block mb-1">✦ 亞型高光優勢</span>
+                    <span class="text-slate-300 leading-relaxed">${sub.edge}</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
+                    <span class="text-amber-300 font-bold block mb-1">⚠ 亞型內耗提醒</span>
+                    <span class="text-slate-300 leading-relaxed">${sub.watchout}</span>
+                  </div>
+                </div>
+              </div>
+
+              ${borderlineDims.length > 0 ? `
+                <!-- 臨界波動提示 -->
+                <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-400/30 text-xs sm:text-sm text-sky-200 flex items-start gap-3">
+                  <span class="text-lg leading-none">🌊</span>
+                  <div>
+                    <strong class="text-white">偵測到「臨界波動維度」：</strong>
+                    你在 <span class="font-mono font-bold text-amber-300">${borderlineDims.map(d => `${d.leftCode}/${d.rightCode} (${d.leftPct}%:${d.rightPct}%)`).join('、')}</span> 的傾向非常接近中線。這代表你具備極佳的情境切換彈性，在不同環境（如職場 vs. 私下）可能會展現出跨型特質。
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- 六大維度雙向能量條 -->
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <h4 class="text-base font-bold text-white flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    六大維度雙向連續光譜（64 題精算比例）
+                  </h4>
+                  <span class="font-mono text-[11px] text-slate-400">6-DIMENSION SPECTRUM</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${res.dimensions.map((d, idx) => {
+                    const isLeftWin = d.leftPct >= d.rightPct;
+                    const isSub = idx >= 4;
+                    const leftBarClass = isSub ? 'bg-gradient-to-r from-amber-600 to-amber-400' : 'bg-gradient-to-r from-sky-600 to-sky-400';
+                    const rightBarClass = isSub ? 'bg-gradient-to-l from-pink-600 to-pink-400' : 'bg-gradient-to-l from-purple-600 to-purple-400';
+                    const leftTextClass = isLeftWin ? (isSub ? 'text-amber-300 font-bold' : 'text-sky-300 font-bold') : 'text-slate-400';
+                    const rightTextClass = !isLeftWin ? (isSub ? 'text-pink-300 font-bold' : 'text-purple-300 font-bold') : 'text-slate-400';
+
+                    return `
+                      <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                        <div class="flex items-center justify-between text-xs mb-2">
+                          <span class="${leftTextClass}">${d.leftName} ${d.leftPct}%</span>
+                          <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px] ${d.isBorderline ? 'text-amber-300 border border-amber-400/30' : 'text-slate-300'}">
+                            ${d.strength}
+                          </span>
+                          <span class="${rightTextClass}">${d.rightPct}% ${d.rightName}</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden flex ${isLeftWin ? 'justify-start' : 'justify-end'}">
+                          <div class="h-full rounded-full ${isLeftWin ? leftBarClass : rightBarClass}" style="width: ${d.dominantPct}%"></div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Tab 2: 年齡 × 性別校準解析
+        if (tab === 'demographics') {
+          const ageData = AGE_INSIGHTS[res.ageGroup] || AGE_INSIGHTS['25-34'];
+          const genderData = GENDER_INSIGHTS[res.gender] || GENDER_INSIGHTS['private'];
+
+          tabBodyHtml = `
+            <div class="space-y-5 fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <div>
+                  <span class="text-xs font-mono text-amber-400">CONTEXTUAL CALIBRATION // 社會角色與人生階段校準</span>
+                  <h4 class="text-lg sm:text-xl font-bold text-white mt-0.5">當【${res.fullCode}】遇見你的人生階段與性別視角</h4>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-mono">
+                  <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-400/30">${ageLabel}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-400/30">${genderLabel}</span>
+                </div>
+              </div>
+
+              <!-- 年齡層影響卡片 -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-sky-950/25 border border-sky-400/25 space-y-3">
+                <div class="text-xs font-mono font-bold text-sky-400">STAGE ANALYSIS // ${ageData.stage}</div>
+                <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
+                  <div class="text-xs font-bold text-amber-300 mb-1">🎭 社會角色面具（Persona）檢視</div>
+                  <p class="text-sm text-slate-200 leading-relaxed">${ageData.maskAlert}</p>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed">${ageData.dimensionShift}</p>
+              </div>
+
+              <!-- 性別視角影響卡片 -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-purple-950/25 border border-purple-400/25 space-y-3">
+                <div class="text-xs font-mono font-bold text-purple-400">CULTURAL LENS // ${genderData.title}</div>
+                <p class="text-sm text-slate-300 leading-relaxed">${genderData.body}</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-xs text-slate-400 leading-relaxed">
+                <strong class="text-slate-200">校準建議：</strong>心理統計反映的是群體平均趨勢，而非限制個人的框架。當你發現某些維度（如職場需要的 J 或社交需要的 H）與內心真實渴望產生拉扯時，請給自己留出無須扮演任何社會角色的獨處修復時間。
+              </div>
+            </div>
+          `;
+        }
+
+        // Tab 3: 榮格八維與深度剖析
+        if (tab === 'jungian') {
+          tabBodyHtml = `
+            <div class="space-y-6 fade-in">
+              <!-- 榮格八維功能堆疊 -->
+              <div>
+                <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                  <h4 class="text-base font-bold text-white flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                    榮格八維認知功能堆疊活性
+                  </h4>
+                  <span class="font-mono text-xs text-purple-300 bg-purple-500/15 px-3 py-1 rounded-full border border-purple-500/30">
+                    ${res.stackDetails.map(s => s.code).join(' ➔ ')}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  ${res.stackDetails.map((fn, idx) => {
+                    const isPrimary = idx === 0;
+                    return `
+                      <div class="p-4 rounded-2xl border ${isPrimary ? 'bg-sky-500/15 border-sky-400/40' : 'bg-white/[0.03] border-white/10'}">
+                        <div class="flex items-center justify-between text-[11px] font-mono mb-1">
+                          <span class="${isPrimary ? 'text-sky-300 font-bold' : 'text-slate-400'}">${fn.role.split(' ')[0]}</span>
+                          <span class="text-amber-300 font-bold">${fn.score}%</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-1">
+                          <span class="font-mono text-2xl font-black text-white">${fn.code}</span>
+                          <span class="text-sm font-bold text-slate-200">${fn.name}</span>
+                        </div>
+                        <div class="text-[11px] text-sky-300/90 mb-1.5">${fn.tagline}</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">${fn.desc}</p>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- 四維深度生活解析 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="text-xs font-mono text-sky-400 mb-1">01 // CORE STRENGTHS</div>
+                  <h5 class="text-base font-bold text-white mb-2">核心天賦與思維武器</h5>
+                  <p class="text-sm text-slate-300 leading-relaxed">${p.talent}</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="text-xs font-mono text-amber-400 mb-1">02 // SHADOW & STRESS</div>
+                  <h5 class="text-base font-bold text-white mb-2">壓力觸發與劣勢功能盲點</h5>
+                  <p class="text-sm text-slate-300 leading-relaxed">${p.blindspot}</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="text-xs font-mono text-purple-400 mb-1">03 // WORK SYNERGY</div>
+                  <h5 class="text-base font-bold text-white mb-2">職場生態定位與最佳協作</h5>
+                  <p class="text-sm text-slate-300 leading-relaxed">${p.work}</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="text-xs font-mono text-pink-400 mb-1">04 // INTIMACY STYLE</div>
+                  <h5 class="text-base font-bold text-white mb-2">親密關係依附與情感需求</h5>
+                  <p class="text-sm text-slate-300 leading-relaxed">${p.love}</p>
+                </div>
+              </div>
+
+              <!-- 靈魂共鳴配對推薦 -->
+              <div>
+                <div class="text-xs font-mono text-amber-300 mb-3">05 // SOUL RESONANCE MATCHES（點擊查看共鳴機制）</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  ${p.matches.map(m => {
+                    const mp = PROFILES[m.type];
+                    return `
+                      <div onclick="app.openMatchModal('${m.type}', '${m.label}', \`${m.reason}\`)"
+                        class="glass-card-hover cursor-pointer p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                        <div class="flex items-center justify-between mb-1.5">
+                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">${m.label}</span>
+                          <span class="font-mono text-xs text-slate-400">查看解析 ↗</span>
+                        </div>
+                        <div class="font-mono text-xl font-black text-white">${mp.code} <span class="text-sm font-bold text-sky-300">${mp.title}</span></div>
+                        <p class="text-xs text-slate-400 mt-2 line-clamp-2">${m.reason}</p>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Tab 4: 64 型全圖鑑探索器
+        if (tab === 'explorer') {
+          tabBodyHtml = this.renderExplorerContent();
+        }
+
+        return `
+          <div class="fade-in space-y-6 w-full">
+            <!-- 頂部 64 型主視覺卡片 -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-purple-500 to-amber-400"></div>
+
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                      ${p.group}族群 • ${p.groupEn}
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                      ${sub.badge} (${sub.en})
+                    </span>
+                    <span class="font-mono text-xs text-slate-400">${res.date}</span>
+                  </div>
+
+                  <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
+                    <h1 class="font-mono text-4xl sm:text-6xl font-black tracking-tight bg-gradient-to-r from-white via-sky-300 to-amber-300 bg-clip-text text-transparent">
+                      ${res.fullCode}
+                    </h1>
+                    <span class="text-xl sm:text-3xl font-extrabold text-white tracking-wide">
+                      ${p.title} × ${sub.name}
+                    </span>
+                  </div>
+
+                  <p class="mt-4 text-sm sm:text-base text-slate-200 font-medium italic border-l-2 border-amber-400 pl-4 py-0.5">
+                    ${p.quote}
+                  </p>
+                </div>
+
+                <!-- 互動操作按鈕組 -->
+                <div class="flex flex-row lg:flex-col gap-2.5 shrink-0">
+                  <button onclick="app.downloadResultCard()" class="flex-1 lg:w-48 px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-purple-600 hover:from-sky-400 hover:to-purple-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    <span>下載 64 型診斷卡</span>
+                  </button>
+
+                  <button data-allow-copy="true" onclick="app.copyResultSummary()" class="flex-1 lg:w-48 px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
+                    <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span>複製分享摘要</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 深度分頁儀表板 -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8">
+              <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 border-b border-white/10 no-scrollbar">
+                ${tabs.map(t => {
+                  const active = tab === t.key;
+                  return `
+                    <button onclick="app.setTab('${t.key}')"
+                      class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                        active
+                          ? 'bg-gradient-to-r from-sky-500/25 to-purple-500/25 text-white border border-sky-400/50 shadow-md shadow-sky-500/10'
+                          : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
+                      }">
+                      ${t.label}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div>${tabBodyHtml}</div>
+            </div>
+
+            <!-- 底部重新測驗 -->
+            <div class="flex justify-center pt-1">
+              <button onclick="app.startNewQuiz()" class="px-6 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-sm font-medium flex items-center gap-2 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>重新進行 64 題光譜校準測驗</span>
+              </button>
+            </div>
+          </div>
+        `;
+      },
+
+      // --- 共用元件：64 型全圖鑑探索器內容 (16 主型 × 4 亞型) ---
+      renderExplorerContent() {
+        const baseCodes = Object.keys(PROFILES);
+        const subCodes = Object.keys(SUBTYPES);
+        const selBase = this.state.explorerBaseType;
+        const selSub = this.state.explorerSubType;
+        const p = PROFILES[selBase];
+        const sub = SUBTYPES[selSub];
+
+        return `
+          <div class="space-y-6 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-mono text-purple-400">64-TYPE ARCHETYPE MATRIX // 16 主型 × 4 亞型交互圖鑑</span>
+                <h4 class="text-lg sm:text-xl font-bold text-white mt-0.5">探索任意 64 型人格組合畫像</h4>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-amber-300">
+                當前預覽：${selBase}-${selSub}
+              </span>
+            </div>
+
+            <!-- 16 主型選擇矩陣 -->
+            <div>
+              <div class="text-xs font-mono text-slate-400 mb-2">STEP A // 選擇 16 基礎認知原型</div>
+              <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                ${baseCodes.map(code => {
+                  const active = code === selBase;
+                  return `
+                    <button onclick="app.setExplorerSelection('${code}', null)"
+                      class="py-2 px-2 rounded-xl font-mono text-xs sm:text-sm font-bold border transition ${
+                        active
+                          ? 'bg-sky-500/25 border-sky-400 text-white shadow-md shadow-sky-500/20'
+                          : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:bg-white/[0.08]'
+                      }">
+                      ${code}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 4 亞型選擇器 -->
+            <div>
+              <div class="text-xs font-mono text-slate-400 mb-2">STEP B // 疊加 4 種決策與互動亞型 (A/O × H/C)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${subCodes.map(sc => {
+                  const sObj = SUBTYPES[sc];
+                  const active = sc === selSub;
+                  return `
+                    <button onclick="app.setExplorerSelection(null, '${sc}')"
+                      class="p-3 rounded-2xl border text-left transition ${
+                        active
+                          ? 'bg-purple-500/25 border-purple-400 text-white shadow-md shadow-purple-500/20'
+                          : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:bg-white/[0.08]'
+                      }">
+                      <div class="font-mono text-sm font-black ${active ? 'text-amber-300' : 'text-slate-300'}">-${sc}</div>
+                      <div class="text-xs font-bold mt-0.5">${sObj.name}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 組合預覽詳情卡 -->
+            <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-slate-900/90 to-obsidian border border-white/15 space-y-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-3 flex-wrap">
+                  <span class="font-mono text-3xl sm:text-4xl font-black text-sky-400">${selBase}-${selSub}</span>
+                  <span class="text-lg sm:text-2xl font-bold text-white">${p.title} × ${sub.name}</span>
+                </div>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  八維堆疊：${p.stack.join(' ➔ ')}
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-amber-200/90 italic">${p.quote}</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="text-xs font-bold text-sky-300 mb-1.5">【${selBase} 認知底色】${p.title}</div>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.talent}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="text-xs font-bold text-amber-300 mb-1.5">【-${selSub} 亞型氣質】${sub.name}（${sub.badge}）</div>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${sub.desc}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // 獨立全圖鑑頁面視圖 (從頂部導覽列直接進入時使用)
+      renderStandaloneExplorerView() {
+        return `
+          <div class="fade-in max-w-4xl mx-auto w-full space-y-5">
+            <div class="glass-panel rounded-3xl p-6 sm:p-9">
+              ${this.renderExplorerContent()}
+              <div class="mt-7 pt-5 border-t border-white/10 flex justify-between items-center">
+                <button onclick="app.goHome()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm text-slate-300 hover:text-white transition">
+                  ← 返回首頁
+                </button>
+                <button onclick="app.startNewQuiz()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-purple-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-purple-500/20 transition">
+                  測出我的專屬 64 型 ➔
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      app.init();
+    });
+  </script>
+  <script src="./assets/illustrations.js"></script>
+  <script src="./assets/site-common.js"></script>
+</body>
+</html>
