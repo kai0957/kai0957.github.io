@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnWorks 實用工具書院｜JSON 格式化・Base64/URL/Unicode 編解碼・Unix 時間戳轉換</title>
+  <meta name="description" content="OnWorks 純瀏覽器端免費線上工具集：整合 JSON 格式化與語法驗證、Base64 / URL / Unicode 雙向編解碼與 Unix 時間戳記（UTC+8 台灣時間）轉換，資料零上傳、免註冊，附白話原理導讀與常見問題 FAQ。" />
+  <link rel="canonical" href="https://onworks.cc/" />
+  <meta property="og:title" content="OnWorks 實用工具書院｜純前端隱私優先線上工具集" />
+  <meta property="og:description" content="JSON 格式化驗證、Base64/URL/Unicode 編解碼、Unix 時間戳轉換，所有資料於本機瀏覽器即時運算不上傳。" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google AdSense 自動驗證腳本（根目錄需同步配置 ads.txt：google.com, pub-4817000041913480, DIRECT, f08c47fec0942fa0） -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+
+  <!-- 結構化資料（強化搜尋引擎與 AdSense 內容判讀） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "在 OnWorks 輸入的 JSON 或編碼文字會上傳到伺服器嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不會。所有 JSON 解析、Base64/URL/Unicode 編解碼與時間戳換算皆以純前端 JavaScript 在您的瀏覽器本機完成，關閉分頁即清除，絕不留存於遠端伺服器。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Unix 時間戳記的 10 位數與 13 位數有什麼差別？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "10 位數代表秒級（Seconds），常見於 Linux 系統與後端資料庫；13 位數代表毫秒級（Milliseconds），常見於 JavaScript 與前端日誌。本工具會自動判斷位數並精準換算為台灣時間（UTC+8）與 ISO 8601 格式。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "為什麼中文字直接用原生 btoa 做 Base64 會失敗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "瀏覽器原生 btoa 僅支援 Latin-1 字元，遇到 UTF-8 中文字會拋出編碼錯誤。本工具透過 TextEncoder / TextDecoder 先轉換為 UTF-8 位元組陣列，確保繁體中文、Emoji 與多國語系皆可 100% 無損雙向轉換。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper-bg: #F7F3EA;
+      --card-bg: #FCF9F2;
+      --card-soft: #F3EDE0;
+      --ink: #1C1917;
+      --ink-soft: #4F473F;
+      --ink-muted: #786E63;
+      --cinnabar: #B8332A;
+      --cinnabar-soft: #F6E4E1;
+      --gold: #9E7B2F;
+      --gold-soft: #F3E9D2;
+      --indigo: #1E4E8C;
+      --indigo-soft: #E3ECF6;
+      --bamboo: #246A46;
+      --bamboo-soft: #E1EFE7;
+      --border: #DFD5C3;
+      --border-strong: #C9B99B;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(158, 123, 47, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(184, 51, 42, 0.05) 0%, transparent 38%);
+      color: var(--ink);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Noto Serif TC', serif;
+      margin: 0;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* 頂部書院導覽列 */
+    .site-nav {
+      background: rgba(252, 249, 242, 0.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--cinnabar);
+      color: #FCF9F2;
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 1.5px rgba(252, 249, 242, 0.45);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--gold-soft);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--cinnabar);
+      color: #FCF9F2;
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    /* 麵包屑與隱私承諾條 */
+    .breadcrumb {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .breadcrumb a {
+      color: var(--indigo);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .privacy-ribbon {
+      background: linear-gradient(135deg, #FCF9F2 0%, #F4EFE3 100%);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--bamboo);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-bamboo { background: var(--bamboo-soft); color: var(--bamboo); border: 1px solid rgba(36, 106, 70, 0.28); }
+    .badge-cinnabar { background: var(--cinnabar-soft); color: var(--cinnabar); border: 1px solid rgba(184, 51, 42, 0.28); }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid rgba(30, 78, 140, 0.28); }
+
+    /* 宣紙卡片 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .hero-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .hero-head h1 {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .hero-head p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      max-width: 78ch;
+    }
+
+    /* 工具切換分頁列 */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-bg);
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { background: var(--gold-soft); color: var(--ink); }
+
+    .tab-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FCF9F2;
+    }
+
+    .tool-panel { display: none; }
+    .tool-panel.is-active { display: block; }
+
+    /* 表單與雙欄編輯區（嚴格防水平溢位，完整保留選取與複製） */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    @media (min-width: 820px) {
+      .editor-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    textarea, input[type="text"], input[type="datetime-local"], select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      border-color: var(--cinnabar);
+      box-shadow: 0 0 0 3px rgba(184, 51, 42, 0.12);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.95rem 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover { background: var(--gold-soft); }
+    .btn-primary { background: var(--cinnabar); border-color: var(--cinnabar); color: #FCF9F2; }
+    .btn-primary:hover { background: #98271F; }
+    .btn-bamboo { background: var(--bamboo); border-color: var(--bamboo); color: #FCF9F2; }
+    .btn-bamboo:hover { background: #1C5537; }
+    .btn-indigo { background: var(--indigo); border-color: var(--indigo); color: #FCF9F2; }
+    .btn-indigo:hover { background: #163C6D; }
+
+    .status-banner {
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      word-break: break-word;
+    }
+
+    .status-ok { background: var(--bamboo-soft); border-color: rgba(36, 106, 70, 0.35); color: var(--bamboo); }
+    .status-err { background: var(--cinnabar-soft); border-color: rgba(184, 51, 42, 0.35); color: var(--cinnabar); }
+
+    /* 時間戳結果格 */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .kv-card {
+      background: var(--paper-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      min-width: 0;
+    }
+
+    .kv-key { font-size: 0.74rem; color: var(--ink-muted); font-weight: 700; }
+    .kv-val { font-size: 0.92rem; font-weight: 700; color: var(--ink); margin-top: 0.25rem; word-break: break-all; }
+
+    /* 原創分鏡指南與 FAQ */
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.18rem;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    .sec-title::before {
+      content: '';
+      width: 5px;
+      height: 1.1em;
+      border-radius: 4px;
+      background: var(--cinnabar);
+      display: inline-block;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .guide-card {
+      background: var(--paper-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .guide-card h3 { font-size: 0.98rem; color: var(--ink); margin-bottom: 0.4rem; }
+    .guide-card p { margin: 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .faq-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .faq-item {
+      background: var(--paper-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '＋'; color: var(--cinnabar); font-weight: 800; }
+    .faq-item[open] summary::after { content: '－'; }
+    .faq-item p {
+      margin: 0.65rem 0 0;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    /* 站內互導卡片 */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .related-link {
+      display: block;
+      text-decoration: none;
+      background: var(--paper-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      color: var(--ink);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .related-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--cinnabar);
+      background: #FFFDF8;
+    }
+
+    .related-link strong { display: block; font-family: 'Noto Serif TC', serif; font-size: 0.95rem; }
+    .related-link span { display: block; font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.25rem; }
+
+    /* 最下方防 CLS 贊助商廣告位（絕不遮擋操作按鈕） */
+    .ad-slot-bottom {
+      min-height: 112px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+    }
+
+    /* 法務免責頁尾 */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--card-bg);
+      padding: 1.5rem 1rem 2rem;
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--indigo);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover { color: var(--cinnabar); text-decoration: underline; }
+
+    .disclaimer-box {
+      background: var(--paper-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    #toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 90;
+      background: var(--ink);
+      color: #FCF9F2;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.82rem;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 全站導覽列（可一鍵返回總控台 index.html 與相關工具） -->
+  <nav class="site-nav" aria-label="全站導覽">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="seal">工坊</span>
+        <div>
+          <div class="serif" style="font-weight:800;font-size:1rem;line-height:1.15;">OnWorks 工具書院</div>
+          <div style="font-size:0.72rem;color:var(--ink-muted);">純前端本機運算・隱私優先線上工具集</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html" class="nav-link">返回總控台</a>
+        <a href="#workspace" class="nav-link active">開發編碼工具</a>
+        <a href="#guide" class="nav-link">使用原理與 FAQ</a>
+        <a href="./about.html" class="nav-link">關於我們</a>
+        <a href="./privacy.html" class="nav-link">隱私權政策</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- 麵包屑導覽 -->
+    <div class="breadcrumb" aria-label="麵包屑">
+      <a href="./index.html">首頁總控台</a>
+      <span>/</span>
+      <span>OnWorks 免費開發與資料處理工具集</span>
+    </div>
+
+    <!-- 隱私零上傳聲明與報告匯出列 -->
+    <section class="privacy-ribbon" aria-label="隱私承諾與結果下載">
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <span class="badge badge-bamboo">本機即時運算・資料零上傳</span>
+        <span>您在下方輸入的 JSON、編解碼字串與時間戳<strong>僅於瀏覽器記憶體中處理，不傳送至任何伺服器</strong>，關閉網頁即清空。</span>
+      </div>
+      <button type="button" id="download-result-btn" class="btn btn-bamboo">⬇ 下載目前處理結果 (.txt)</button>
+    </section>
+
+    <!-- 核心功能工作區 -->
+    <section id="workspace" class="card">
+      <div class="hero-head" style="margin-bottom:1.1rem;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+          <span class="badge badge-cinnabar">免安裝・免登入</span>
+          <span class="badge badge-indigo">UTF-8 完整中文支援</span>
+        </div>
+        <h1>JSON 格式化・編解碼・Unix 時間戳記三合一工作台</h1>
+        <p>專為日常資料整理、API 除錯與系統日誌比對設計的輕量純前端工具。支援即時語法定位、中文無損 Base64/URL/Unicode 轉換與台灣時間（UTC+8）精準對照。</p>
+      </div>
+
+      <!-- 工具分頁按鈕 -->
+      <div class="tab-bar" role="tablist" aria-label="工具切換">
+        <button type="button" class="tab-btn is-active" data-tab="json" role="tab" aria-selected="true">① JSON 格式化與驗證</button>
+        <button type="button" class="tab-btn" data-tab="codec" role="tab" aria-selected="false">② Base64 / URL / Unicode 編解碼</button>
+        <button type="button" class="tab-btn" data-tab="time" role="tab" aria-selected="false">③ Unix 時間戳記轉換器</button>
+      </div>
+
+      <!-- 工具 1：JSON 格式化與驗證 -->
+      <div id="panel-json" class="tool-panel is-active">
+        <div class="editor-grid">
+          <div class="field-box">
+            <label for="json-input" class="field-label">
+              <span>原始 JSON 輸入</span>
+              <span style="font-size:0.74rem;color:var(--ink-muted);">支援直接貼上 API 回應</span>
+            </label>
+            <textarea id="json-input" class="mono" placeholder='請貼上 JSON 字串，例如：{"site":"onworks.cc","privacy":true,"tools":["JSON","Base64","Timestamp"]}'></textarea>
+          </div>
+          <div class="field-box">
+            <label for="json-output" class="field-label">
+              <span>格式化／驗證結果</span>
+              <span id="json-stats" style="font-size:0.74rem;color:var(--ink-muted);">等待輸入</span>
+            </label>
+            <textarea id="json-output" class="mono" readonly placeholder="格式化後的結果將顯示於此，可直接選取或點擊下方按鈕一鍵複製。"></textarea>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="btn-json-format">美化縮排（2 空格）</button>
+          <button type="button" class="btn" id="btn-json-minify">單行壓縮</button>
+          <button type="button" class="btn" id="btn-json-sample">載入範例</button>
+          <button type="button" class="btn btn-indigo" id="btn-json-copy">📋 一鍵複製結果</button>
+          <button type="button" class="btn" id="btn-json-clear">清空</button>
+        </div>
+        <div id="json-status" class="status-banner">提示：輸入完成後點擊「美化縮排」即可即時驗證語法並計算鍵值數量。</div>
+      </div>
+
+      <!-- 工具 2：Base64 / URL / Unicode 編解碼 -->
+      <div id="panel-codec" class="tool-panel">
+        <div class="actions-row" style="margin-top:0;">
+          <label for="codec-mode" style="font-size:0.84rem;font-weight:700;">選擇編碼格式：</label>
+          <select id="codec-mode" style="width:auto;min-width:220px;">
+            <option value="base64">Base64（完整 UTF-8 中文無損）</option>
+            <option value="url">URL 網址編解碼（encodeURIComponent）</option>
+            <option value="unicode">Unicode 跳脫字元（\uXXXX 雙向）</option>
+          </select>
+        </div>
+        <div class="editor-grid">
+          <div class="field-box">
+            <label for="codec-input" class="field-label"><span>輸入內容（原文或已編碼字串）</span></label>
+            <textarea id="codec-input" class="mono" placeholder="輸入中文、網址參數或 Base64 / \uXXXX 字串..."></textarea>
+          </div>
+          <div class="field-box">
+            <label for="codec-output" class="field-label"><span>轉換輸出結果</span></label>
+            <textarea id="codec-output" class="mono" readonly placeholder="轉換結果將顯示於此..."></textarea>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="btn-codec-encode">編碼（Encode）→</button>
+          <button type="button" class="btn btn-bamboo" id="btn-codec-decode">← 解碼（Decode）</button>
+          <button type="button" class="btn" id="btn-codec-swap">⇄ 對調輸入與輸出</button>
+          <button type="button" class="btn btn-indigo" id="btn-codec-copy">📋 一鍵複製結果</button>
+          <button type="button" class="btn" id="btn-codec-clear">清空</button>
+        </div>
+        <div id="codec-status" class="status-banner">提示：支援繁體中文、符號與 Emoji 雙向轉換，點擊「對調」可立即反算驗證。</div>
+      </div>
+
+      <!-- 工具 3：Unix 時間戳記轉換器 -->
+      <div id="panel-time" class="tool-panel">
+        <div class="editor-grid">
+          <div class="field-box">
+            <label for="ts-input" class="field-label"><span>輸入 Unix 時間戳記（自動辨識 10 位秒級 / 13 位毫秒級）</span></label>
+            <input type="text" id="ts-input" class="mono" placeholder="例如：1765094400 或 1765094400000" />
+            <div class="actions-row" style="margin:0.4rem 0 0;">
+              <button type="button" class="btn btn-primary" id="btn-ts-to-date">換算為日期時間</button>
+              <button type="button" class="btn" id="btn-ts-now">帶入目前即時時間</button>
+              <button type="button" class="btn btn-indigo" id="btn-ts-copy">📋 複製換算摘要</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <label for="dt-input" class="field-label"><span>或指定本地日期時間反查 Timestamp</span></label>
+            <input type="datetime-local" id="dt-input" step="1" />
+            <div class="actions-row" style="margin:0.4rem 0 0;">
+              <button type="button" class="btn btn-bamboo" id="btn-date-to-ts">反查時間戳記</button>
+            </div>
+          </div>
+        </div>
+        <div id="ts-status" class="status-banner" style="margin-top:0.85rem;">即時時鐘運行中，隨時可點選「帶入目前即時時間」進行換算。</div>
+        <div class="kv-grid" id="ts-result-grid">
+          <div class="kv-card"><div class="kv-key">秒級時間戳（10 位）</div><div class="kv-val mono" id="res-sec">--</div></div>
+          <div class="kv-card"><div class="kv-key">毫秒級時間戳（13 位）</div><div class="kv-val mono" id="res-ms">--</div></div>
+          <div class="kv-card"><div class="kv-key">台灣標準時間（UTC+8）</div><div class="kv-val mono" id="res-tw">--</div></div>
+          <div class="kv-card"><div class="kv-key">標準 ISO 8601（UTC）</div><div class="kv-val mono" id="res-iso">--</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 原創白話指南與實務原理（大幅提升內容完整度，避免低價值純工具頁） -->
+    <section id="guide" class="card">
+      <h2 class="sec-title">核心功能白話說明與實戰原理</h2>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>① JSON 語法除錯重點</h3>
+          <p>常見 JSON 報錯多來自「最後一個屬性多留了逗號」、「使用單引號而非雙引號」或「字串內未跳脫換行符」。美化縮排能立即將壓縮成單行的 API 回應展開為層級結構，方便逐層核對欄位型別。</p>
+        </article>
+        <article class="guide-card">
+          <h3>② 編解碼為何常出現亂碼？</h3>
+          <p>網址列（URL）不允許直接包含空格與中文字，必須進行 Percent-Encoding；而 Base64 在傳輸二進位或 API Token 時，若直接套用舊式 ASCII 函式處理中文極易亂碼。本頁統一透過 UTF-8 位元組層無損編碼。</p>
+        </article>
+        <article class="guide-card">
+          <h3>③ 秒級與毫秒級時間戳辨識</h3>
+          <p>Unix Epoch 自 1970-01-01 00:00:00 UTC 起算。後端資料庫與 JWT Token 的 <code>exp</code> 欄位多為 10 位數（秒）；瀏覽器 <code>Date.now()</code> 則為 13 位數（毫秒）。轉換時務必留意時區偏移（台灣為 UTC+8）。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 可展開常見問題 FAQ -->
+    <section class="card" aria-label="常見問題 FAQ">
+      <h2 class="sec-title">常見問題（FAQ）</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>在這裡貼上 API 金鑰或敏感 JSON 資料安全嗎？</summary>
+          <p>本頁所有邏輯皆為純前端 JavaScript，斷開網路後仍可運作，不會向任何遠端伺服器發送請求。不過出於資安最佳實務，仍建議處理正式環境機密金鑰時先將敏感欄位遮蔽。</p>
+        </details>
+        <details class="faq-item">
+          <summary>為什麼手機版看不到水平捲軸？長字串會不會切掉？</summary>
+          <p>版面針對 360px 以上的手機螢幕採用單欄彈性配置並啟用自動折行（<code>overflow-wrap: anywhere</code>），確保操作按鈕、輸入框與輸出文字都不會造成畫面左右溢位。</p>
+        </details>
+        <details class="faq-item">
+          <summary>發現功能錯誤或想許願新工具要怎麼聯絡？</summary>
+          <p>歡迎寄信至站長聯絡信箱 <a href="mailto:houck45@gmail.com" style="color:var(--cinnabar);font-weight:700;">houck45@gmail.com</a> 回報問題或建議新功能，我們會持續擴充純前端實用工具。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 站內互導卡片（提升瀏覽深度與連貫性） -->
+    <section class="card" aria-label="站內相關工具推薦">
+      <h2 class="sec-title">站內工具與頁面快速導覽</h2>
+      <div class="related-grid">
+        <a href="./index.html" class="related-link">
+          <strong>🏛 返回主控台首頁</strong>
+          <span>瀏覽全站工具分類、即時搜尋與個人化捷徑管理。</span>
+        </a>
+        <a href="./mystic_workbench.html" class="related-link">
+          <strong>🧭 玄學命理工作台</strong>
+          <span>紫微斗數、八字四柱與奇門遁甲確定性排盤工具。</span>
+        </a>
+        <a href="./constitution_meridian.html" class="related-link">
+          <strong>🌿 九種體質 × 子午流注</strong>
+          <span>36 題中醫體質自測與即時十二時辰經絡養生時鐘。</span>
+        </a>
+        <a href="./ear_acupoints.html" class="related-link">
+          <strong>👂 互動式耳穴圖解</strong>
+          <span>工筆標準左耳 79 穴位地圖與 14 組日常情境配伍。</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 最下方防 CLS 贊助商廣告位（絕不遮擋任何操作按鈕） -->
+    <section class="ad-slot-bottom" aria-label="贊助內容預留區" data-ad-client="ca-pub-4817000041913480" data-ad-slot="">
+      <div style="font-size:0.7rem;letter-spacing:0.12em;margin-bottom:0.25rem;">SPONSORED・贊助商版位預留（防 CLS 固定高度）</div>
+      <div>已配置 Google AdSense 發布商 <code>ca-pub-4817000041913480</code>，待核發手動 Slot ID 後即可於此顯示，不遮擋操作區。</div>
+    </section>
+
+  </main>
+
+  <!-- 統一合規信任頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+        <strong class="serif" style="font-size:0.95rem;color:var(--ink);">OnWorks 實用工具書院</strong>
+        <div class="footer-links">
+          <a href="./index.html">總控台首頁</a>
+          <a href="./about.html">關於我們</a>
+          <a href="./privacy.html">隱私權與 Cookie 政策</a>
+          <a href="./disclaimer.html">免責聲明</a>
+          <a href="mailto:houck45@gmail.com">聯絡信箱</a>
+        </div>
+      </div>
+      <div class="disclaimer-box">
+        <strong>免責與隱私聲明：</strong>本站所有線上工具均依「現狀」免費提供且於瀏覽器本機執行，不保證對特定商業或生產環境用途絕對無誤，使用風險由使用者自行評估。本站使用 Google AdSense（<code>ca-pub-4817000041913480</code>）提供廣告服務，第三方供應商可能使用 Cookie 顯示合適廣告，您隨時可透過 Google 廣告設定管理偏好。
+      </div>
+      <div style="font-size:0.74rem;color:var(--ink-muted);">© 2026 OnWorks Tools Studio. 純前端靜態工具站・根目錄已配置 <code>ads.txt</code>。</div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let activeTab = 'json';
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el.__t);
+        el.__t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      async function copyText(text, successMsg) {
+        if (!text) {
+          showToast('目前沒有可複製的結果內容。');
+          return;
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(successMsg || '✅ 已複製到剪貼簿！');
+        } catch (err) {
+          showToast('複製受瀏覽器限制，請直接於輸出框全選複製。');
+        }
+      }
+
+      // 分頁切換
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tool-panel').forEach(p => {
+            p.classList.toggle('is-active', p.id === 'panel-' + activeTab);
+          });
+        });
+      });
+
+      /* ==================== 1. JSON 格式化與驗證 ==================== */
+      const jsonIn = document.getElementById('json-input');
+      const jsonOut = document.getElementById('json-output');
+      const jsonStatus = document.getElementById('json-status');
+      const jsonStats = document.getElementById('json-stats');
+
+      function setBanner(el, msg, type) {
+        el.textContent = msg;
+        el.className = 'status-banner' + (type === 'ok' ? ' status-ok' : (type === 'err' ? ' status-err' : ''));
+      }
+
+      function processJson(indent) {
+        const raw = jsonIn.value.trim();
+        if (!raw) {
+          setBanner(jsonStatus, '請先於左側輸入框貼上 JSON 內容。', 'err');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          const formatted = indent ? JSON.stringify(parsed, null, indent) : JSON.stringify(parsed);
+          jsonOut.value = formatted;
+          const keysCount = typeof parsed === 'object' && parsed !== null
+            ? (Array.isArray(parsed) ? `陣列 ${parsed.length} 筆` : `物件 ${Object.keys(parsed).length} 個頂層欄位`)
+            : `純值（${typeof parsed}）`;
+          jsonStats.textContent = `${keysCount}・${formatted.length} 字元`;
+          setBanner(jsonStatus, `✅ JSON 語法驗證通過（${keysCount}）。`, 'ok');
+        } catch (e) {
+          jsonOut.value = '';
+          jsonStats.textContent = '語法錯誤';
+          setBanner(jsonStatus, `❌ JSON 語法錯誤：${e.message}`, 'err');
+        }
+      }
+
+      document.getElementById('btn-json-format').addEventListener('click', () => processJson(2));
+      document.getElementById('btn-json-minify').addEventListener('click', () => processJson(0));
+      document.getElementById('btn-json-sample').addEventListener('click', () => {
+        jsonIn.value = JSON.stringify({
+          site: 'onworks.cc',
+          privacy: 'Browser-side only',
+          adsense: 'ca-pub-4817000041913480',
+          tools: ['JSON Formatter', 'Base64/URL/Unicode Codec', 'Unix Timestamp'],
+          updatedAt: '2026-12-07T16:30:00+08:00'
+        });
+        processJson(2);
+      });
+      document.getElementById('btn-json-copy').addEventListener('click', () => copyText(jsonOut.value, '✅ 已複製 JSON 結果！'));
+      document.getElementById('btn-json-clear').addEventListener('click', () => {
+        jsonIn.value = '';
+        jsonOut.value = '';
+        jsonStats.textContent = '已清空';
+        setBanner(jsonStatus, '已清空輸入與輸出欄位。', '');
+      });
+
+      /* ==================== 2. Base64 / URL / Unicode 編解碼 ==================== */
+      const codecMode = document.getElementById('codec-mode');
+      const codecIn = document.getElementById('codec-input');
+      const codecOut = document.getElementById('codec-output');
+      const codecStatus = document.getElementById('codec-status');
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin);
+      }
+
+      function base64ToUtf8(b64) {
+        const bin = atob(b64.replace(/\s+/g, ''));
+        const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+      }
+
+      function toUnicodeEscape(str) {
+        let out = '';
+        for (let i = 0; i < str.length; i++) {
+          const code = str.charCodeAt(i);
+          out += code > 127 ? '\\u' + code.toString(16).padStart(4, '0') : str[i];
+        }
+        return out;
+      }
+
+      function fromUnicodeEscape(str) {
+        return str.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+      }
+
+      document.getElementById('btn-codec-encode').addEventListener('click', () => {
+        const val = codecIn.value;
+        if (!val) return setBanner(codecStatus, '請先輸入要編碼的文字。', 'err');
+        try {
+          const m = codecMode.value;
+          if (m === 'base64') codecOut.value = utf8ToBase64(val);
+          else if (m === 'url') codecOut.value = encodeURIComponent(val);
+          else codecOut.value = toUnicodeEscape(val);
+          setBanner(codecStatus, `✅ 已完成 ${m.toUpperCase()} 編碼（輸出 ${codecOut.value.length} 字元）。`, 'ok');
+        } catch (e) {
+          setBanner(codecStatus, `❌ 編碼失敗：${e.message}`, 'err');
+        }
+      });
+
+      document.getElementById('btn-codec-decode').addEventListener('click', () => {
+        const val = codecIn.value;
+        if (!val) return setBanner(codecStatus, '請先輸入要解碼的字串。', 'err');
+        try {
+          const m = codecMode.value;
+          if (m === 'base64') codecOut.value = base64ToUtf8(val);
+          else if (m === 'url') codecOut.value = decodeURIComponent(val);
+          else codecOut.value = fromUnicodeEscape(val);
+          setBanner(codecStatus, `✅ 已完成 ${m.toUpperCase()} 解碼。`, 'ok');
+        } catch (e) {
+          setBanner(codecStatus, `❌ 解碼格式無效：${e.message}`, 'err');
+        }
+      });
+
+      document.getElementById('btn-codec-swap').addEventListener('click', () => {
+        const tmp = codecIn.value;
+        codecIn.value = codecOut.value;
+        codecOut.value = tmp;
+        showToast('⇄ 已對調輸入與輸出內容');
+      });
+
+      document.getElementById('btn-codec-copy').addEventListener('click', () => copyText(codecOut.value, '✅ 已複製編解碼結果！'));
+      document.getElementById('btn-codec-clear').addEventListener('click', () => {
+        codecIn.value = '';
+        codecOut.value = '';
+        setBanner(codecStatus, '已清空編解碼欄位。', '');
+      });
+
+      /* ==================== 3. Unix 時間戳記轉換器 ==================== */
+      const tsInput = document.getElementById('ts-input');
+      const dtInput = document.getElementById('dt-input');
+      const tsStatus = document.getElementById('ts-status');
+
+      function formatTaiwanTime(date) {
+        const utcMs = date.getTime() + date.getTimezoneOffset() * 60000;
+        const tw = new Date(utcMs + 8 * 3600000);
+        const p = n => String(n).padStart(2, '0');
+        return `${tw.getFullYear()}-${p(tw.getMonth() + 1)}-${p(tw.getDate())} ${p(tw.getHours())}:${p(tw.getMinutes())}:${p(tw.getSeconds())} (UTC+8)`;
+      }
+
+      function renderTimestampDate(date, sourceLabel) {
+        if (isNaN(date.getTime())) {
+          setBanner(tsStatus, '❌ 無效的日期或時間戳格式，請輸入純數字（10 位秒或 13 位毫秒）。', 'err');
+          return;
+        }
+        const sec = Math.floor(date.getTime() / 1000);
+        const ms = date.getTime();
+        document.getElementById('res-sec').textContent = String(sec);
+        document.getElementById('res-ms').textContent = String(ms);
+        document.getElementById('res-tw').textContent = formatTaiwanTime(date);
+        document.getElementById('res-iso').textContent = date.toISOString();
+        setBanner(tsStatus, `✅ 已依據「${sourceLabel}」完成換算。`, 'ok');
+      }
+
+      function fillCurrentTime() {
+        const now = new Date();
+        tsInput.value = String(Math.floor(now.getTime() / 1000));
+        const p = n => String(n).padStart(2, '0');
+        dtInput.value = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}T${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
+        renderTimestampDate(now, '目前即時系統時間');
+      }
+
+      document.getElementById('btn-ts-to-date').addEventListener('click', () => {
+        const raw = tsInput.value.trim();
+        if (!/^-?\d+$/.test(raw)) {
+          return setBanner(tsStatus, '❌ 請輸入純整數時間戳（例如 10 位秒級或 13 位毫秒級）。', 'err');
+        }
+        const num = Number(raw);
+        const ms = Math.abs(num) < 1e11 ? num * 1000 : num;
+        renderTimestampDate(new Date(ms), Math.abs(num) < 1e11 ? '10 位秒級 Timestamp' : '13 位毫秒級 Timestamp');
+      });
+
+      document.getElementById('btn-date-to-ts').addEventListener('click', () => {
+        if (!dtInput.value) return setBanner(tsStatus, '請先選擇日期時間。', 'err');
+        const d = new Date(dtInput.value);
+        tsInput.value = String(Math.floor(d.getTime() / 1000));
+        renderTimestampDate(d, '指定本地日期時間');
+      });
+
+      document.getElementById('btn-ts-now').addEventListener('click', fillCurrentTime);
+      document.getElementById('btn-ts-copy').addEventListener('click', () => {
+        const summary = [
+          `秒級 (10位)：${document.getElementById('res-sec').textContent}`,
+          `毫秒級 (13位)：${document.getElementById('res-ms').textContent}`,
+          `台灣時間 (UTC+8)：${document.getElementById('res-tw').textContent}`,
+          `ISO 8601 (UTC)：${document.getElementById('res-iso').textContent}`
+        ].join('\n');
+        copyText(summary, '✅ 已複製時間戳記換算結果！');
+      });
+
+      /* ==================== 4. 下載目前處理結果 (.txt) ==================== */
+      document.getElementById('download-result-btn').addEventListener('click', () => {
+        let content = '';
+        if (activeTab === 'json') content = jsonOut.value || jsonIn.value;
+        else if (activeTab === 'codec') content = codecOut.value || codecIn.value;
+        else {
+          content = [
+            `秒級時間戳：${document.getElementById('res-sec').textContent}`,
+            `毫秒級時間戳：${document.getElementById('res-ms').textContent}`,
+            `台灣時間：${document.getElementById('res-tw').textContent}`,
+            `ISO 8601：${document.getElementById('res-iso').textContent}`
+          ].join('\n');
+        }
+        if (!content || !content.trim()) {
+          showToast('請先產生運算結果後再下載。');
+          return;
+        }
+        const blob = new Blob(['\uFEFF' + content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `onworks-${activeTab}-result-${new Date().toISOString().slice(0, 10)}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('✅ 已下載本次處理結果 (.txt)');
+      });
+
+      // 初始化帶入目前時間戳
+      fillCurrentTime();
+    })();
+  </script>
+</body>
+</html>

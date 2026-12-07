@@ -29,6 +29,8 @@
 
 html.xuan-paper-theme,
 html.xuan-paper-theme body {
+  max-width: 100%;
+  overflow-x: clip;
   background-color: var(--xp-bg) !important;
   background-image:
     radial-gradient(circle at 12% 8%, rgba(158, 123, 47, 0.07) 0%, transparent 42%),
@@ -931,6 +933,9 @@ body.xp-legacy-dark-adapt .seal-stamp {
   background: var(--xp-cinnabar-soft) !important;
   color: var(--xp-cinnabar) !important;
   box-shadow: none !important;
+  line-height: 1.15 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 body.xp-legacy-dark-adapt ::-webkit-scrollbar-track {
@@ -953,4 +958,114 @@ body.xp-legacy-dark-adapt .yao-moving-yang,
 body.xp-legacy-dark-adapt .yao-moving-yin {
   background: linear-gradient(90deg, #B8332A, #D15245) !important;
   box-shadow: 0 0 8px rgba(184, 51, 42, 0.35) !important;
+}
+
+/* ==========================================================================
+   手機版閱讀與觸控舒適度優化（< 768px 零水平溢位、精簡頂欄、好點不擁擠）
+   ========================================================================== */
+@media (max-width: 767px) {
+  .xp-nav-inner {
+    padding: 0.5rem 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .xp-brand-sub {
+    display: none;
+  }
+
+  .xp-brand-title {
+    font-size: 0.92rem;
+  }
+
+  .xp-seal-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.84rem;
+  }
+
+  .xp-views-stamp {
+    font-size: 0.68rem;
+    padding: 0.22rem 0.5rem;
+    gap: 0.3rem;
+  }
+
+  /* 導覽連結改為單列水平滑動膠囊，避免手機頂部折成三行佔滿畫面 */
+  .xp-nav-links {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.15rem 0 0.25rem;
+    gap: 0.35rem;
+  }
+
+  .xp-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .xp-nav-link {
+    flex-shrink: 0;
+    padding: 0.38rem 0.78rem;
+    font-size: 0.8rem;
+    background: var(--xp-bg);
+    border-color: var(--xp-border);
+  }
+
+  .xp-privacy-export-bar {
+    margin: 0.55rem auto 0.2rem;
+    padding: 0 0.75rem;
+  }
+
+  .xp-privacy-export-inner {
+    padding: 0.65rem 0.8rem;
+    gap: 0.55rem;
+  }
+
+  .xp-privacy-note {
+    font-size: 0.76rem;
+    min-width: 0;
+  }
+
+  .xp-download-chart-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.52rem 0.85rem;
+  }
+
+  .xp-story-section,
+  #xp-page-enhancer,
+  .xp-ad-wrap {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .xp-story-shell,
+  .xp-enhancer-card {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .xp-story-title {
+    font-size: 1.08rem;
+  }
+
+  /* 防止 4x4 紫微與大六壬命盤在 360px 窄螢幕擠壓破版 */
+  body.xp-legacy-dark-adapt .ziwei-grid,
+  body.xp-legacy-dark-adapt .liuren-compass {
+    gap: 4px !important;
+  }
+
+  body.xp-legacy-dark-adapt .palace-cell,
+  body.xp-legacy-dark-adapt .compass-cell {
+    padding: 5px !important;
+    min-height: 124px;
+  }
+
+  /* 避免手機端長字串或程式碼區塊撐爆版面 */
+  main, section, article, .card {
+    max-width: 100%;
+    min-width: 0;
+  }
 }
