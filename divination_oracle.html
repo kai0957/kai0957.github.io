@@ -139,43 +139,51 @@
 </head>
 <body data-page-id="divination" class="xp-legacy-dark-adapt min-h-screen flex flex-col">
 
-  <!-- ==================== 頂部工程標題與狀態列 ==================== -->
-  <header class="border-b border-slate-800/90 bg-[#080e1a] px-4 sm:px-6 py-3.5 sticky top-0 z-30">
-    <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-cyan-400">
-            易數問事工作台 <span class="text-slate-500 font-normal">|</span> <span class="text-slate-100">大六壬・梅花易數・小六壬・六十四卦六爻</span>
+  <!-- ==================== 頂部工程標題與狀態列（下滑自動精簡，並支援一鍵收合頂欄） ==================== -->
+  <header id="oracle-sticky-header" class="border-b border-slate-800/90 bg-[#080e1a] px-3 sm:px-6 py-2 sticky top-0 z-30 transition-all duration-200">
+    <div id="oracle-header-top" class="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-cyan-400">
+            易數問事工作台 <span class="text-slate-500 font-normal">|</span> <span class="text-slate-100">大六壬・梅花・小六壬・六爻</span>
           </h1>
-          <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">Oracle-Engine v3.2</span>
+          <span class="hidden sm:inline-block text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">Oracle-Engine v3.2</span>
         </div>
-        <p class="text-xs text-slate-400 mt-0.5">
+        <p id="oracle-header-subtitle" class="text-xs text-slate-400 mt-0.5">
           確定性 JS 術數排盤引擎 × 完整白話斷語解析（本機即時演算・不儲存個人隱私・支持下載命盤與一鍵複製問 AI）
         </p>
       </div>
 
-      <!-- 右側存盤紀錄按鈕 -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <button id="open-saved-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-xs font-bold text-cyan-300 transition flex items-center gap-1.5">
+      <!-- 右側存盤紀錄與收合頂欄按鈕 -->
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="open-saved-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-xs font-bold text-cyan-300 transition flex items-center gap-1.5">
           <span>📂 我的問事存盤紀錄</span>
           <span id="saved-count-badge" class="font-mono-code px-1.5 py-0.2 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-700/60">0</span>
+        </button>
+        <button id="toggle-oracle-header-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#F3E9D2] hover:bg-[#E7D8B6] border border-[#C9B99B] text-xs font-bold text-[#1C1917] transition whitespace-nowrap" title="收合上方標題列">
+          收合頂欄 ▴
         </button>
       </div>
     </div>
 
-    <!-- 四大術數問事模式切換 Tabs -->
-    <nav class="max-w-[1440px] mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar pt-3.5 pb-0.5">
-      <button id="tab-liuren" data-mode="liuren" type="button" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-cyan-600 text-white shadow-lg shadow-cyan-600/25 transition flex items-center gap-2">
-        <span>🧭 大六壬 (Da Liu Ren)</span>
-      </button>
-      <button id="tab-meihua" data-mode="meihua" type="button" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-2">
-        <span>🌸 梅花易數 (Plum Blossom)</span>
-      </button>
-      <button id="tab-xiaoliuren" data-mode="xiaoliuren" type="button" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-2">
-        <span>🖐️ 小六壬 (Xiao Liu Ren)</span>
-      </button>
-      <button id="tab-liuyao" data-mode="liuyao" type="button" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-2">
-        <span>☯️ 六十四卦 / 六爻納甲 (64 Hexagrams & Liu Yao)</span>
+    <!-- 四大術數問事模式切換 Tabs（單行精簡） -->
+    <nav class="max-w-[1440px] mx-auto flex items-center justify-between gap-2 pt-2 pb-0.5">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1">
+        <button id="tab-liuren" data-mode="liuren" type="button" class="mode-tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-cyan-600 text-white shadow-sm transition flex items-center gap-1.5">
+          <span>🧭 大六壬</span>
+        </button>
+        <button id="tab-meihua" data-mode="meihua" type="button" class="mode-tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-1.5">
+          <span>🌸 梅花易數</span>
+        </button>
+        <button id="tab-xiaoliuren" data-mode="xiaoliuren" type="button" class="mode-tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-1.5">
+          <span>🖐️ 小六壬</span>
+        </button>
+        <button id="tab-liuyao" data-mode="liuyao" type="button" class="mode-tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition flex items-center gap-1.5">
+          <span>☯️ 六十四卦 / 六爻</span>
+        </button>
+      </div>
+      <button id="expand-oracle-header-mini" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-[#F6E4E1] border border-[#B8332A]/40 text-xs font-bold text-[#B8332A] whitespace-nowrap shrink-0">
+        展開頂欄 ▾
       </button>
     </nav>
   </header>
@@ -1497,7 +1505,7 @@
 
           <!-- 底部醒目「複製占卜內容」大按鈕 -->
           <div class="pt-1">
-            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-600/25 border border-cyan-400/40 transition flex items-center justify-center gap-2">
+            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn xp-ai-copy-btn">
               <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
             </button>
           </div>
@@ -1649,7 +1657,7 @@
 
           <!-- 底部醒目「複製占卜內容」大按鈕 -->
           <div class="pt-1">
-            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-600/25 border border-cyan-400/40 transition flex items-center justify-center gap-2">
+            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn xp-ai-copy-btn">
               <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
             </button>
           </div>
@@ -1782,7 +1790,7 @@
 
           <!-- 底部醒目「複製占卜內容」大按鈕 -->
           <div class="pt-1">
-            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-600/25 border border-cyan-400/40 transition flex items-center justify-center gap-2">
+            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn xp-ai-copy-btn">
               <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
             </button>
           </div>
@@ -1931,7 +1939,7 @@
 
           <!-- 底部醒目「複製占卜內容」大按鈕 -->
           <div class="pt-1">
-            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-600/25 border border-cyan-400/40 transition flex items-center justify-center gap-2">
+            <button data-allow-copy="true" type="button" class="bottom-copy-oracle-btn xp-ai-copy-btn">
               <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
             </button>
           </div>
@@ -2870,6 +2878,44 @@
   </script>
   <script src="./assets/illustrations.js"></script>
   <script src="./assets/site-common.js"></script>
+  <script>
+    (function () {
+      const header = document.getElementById('oracle-sticky-header');
+      const topRow = document.getElementById('oracle-header-top');
+      const sub = document.getElementById('oracle-header-subtitle');
+      const toggleBtn = document.getElementById('toggle-oracle-header-btn');
+      const miniExpand = document.getElementById('expand-oracle-header-mini');
+      if (!header || !topRow || !toggleBtn || !miniExpand) return;
+
+      let manualCollapsed = false;
+      function applyHeaderState() {
+        const scrolled = window.scrollY > 120;
+        const hideTop = manualCollapsed || scrolled;
+        topRow.classList.toggle('hidden', hideTop);
+        miniExpand.classList.toggle('hidden', !hideTop);
+        if (sub) sub.classList.toggle('hidden', hideTop);
+        header.classList.toggle('py-1', hideTop);
+        header.classList.toggle('py-2', !hideTop);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        manualCollapsed = true;
+        applyHeaderState();
+      });
+      miniExpand.addEventListener('click', () => {
+        manualCollapsed = false;
+        topRow.classList.remove('hidden');
+        miniExpand.classList.add('hidden');
+        if (sub) sub.classList.remove('hidden');
+        header.classList.remove('py-1');
+        header.classList.add('py-2');
+      });
+      window.addEventListener('scroll', () => {
+        if (!manualCollapsed) applyHeaderState();
+      }, { passive: true });
+      applyHeaderState();
+    })();
+  </script>
   <noscript>
     <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
       <strong>玄樞雅集｜現代新中式命理與身心養生工作台</strong><br />

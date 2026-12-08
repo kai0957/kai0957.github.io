@@ -137,7 +137,7 @@
       id: 'constitution',
       file: 'constitution_meridian.html',
       title: '九種體質 × 子午流注',
-      shortTitle: '測與時辰',
+      shortTitle: '檢測與時辰',
       category: '中醫養生',
       badgeKey: 'constitution',
       summary: '36 題四大面向中醫九種體質雷達自測，即時聯動十二時辰子午流注經絡時鐘與耳穴跳轉處方。',
@@ -695,7 +695,7 @@
         <a href="./${t.file}" class="xp-related-card">
           <div class="xp-related-badge">${badges[t.badgeKey] || ''}</div>
           <div>
-            <div style="font-size:0.68rem;font-weight:700;color:#9E7B2F;">${t.category}</div>
+            <div style="font-size:0.68rem;font-weight:700;color:#B8332A;">${t.category}</div>
             <div class="xp-related-title">${t.title}</div>
             <div class="xp-related-desc">${t.summary}</div>
           </div>

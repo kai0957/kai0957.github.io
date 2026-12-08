@@ -177,20 +177,20 @@
           <button type="button" id="apply-current-shichen-btn" class="text-[11px] font-bold text-[#246A46] hover:text-[#1C1917] px-2.5 py-0.5 rounded-md bg-[#E1EFE7] border border-[#246A46]/30 transition">
             ⏱ 亮起此刻子午流注穴位
           </button>
-          <button type="button" id="toggle-combos-expand" class="text-[11px] font-bold text-[#9E7B2F] hover:text-[#1C1917] flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F3E9D2] border border-[#9E7B2F]/30 transition">
-            <span id="toggle-combos-text">收合懶人包</span>
-            <svg id="toggle-combos-icon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+          <button type="button" id="toggle-combos-expand" class="text-[11px] font-bold text-[#B8332A] hover:text-[#1C1917] flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F3E9D2] border border-[#9E7B2F]/30 transition">
+            <span id="toggle-combos-text">展開全部 14 組</span>
+            <svg id="toggle-combos-icon" style="transform: rotate(180deg);" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
           </button>
         </div>
       </div>
 
-      <div id="combos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-1.5 transition-all">
+      <div id="combos-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-1.5 transition-all">
         <button type="button" data-combo="sleep" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">🌙 安神助眠・自律神經</button>
-        <button type="button" data-combo="diet" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#7D5E1D] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🥗 餐前控食・健康減重</button>
+        <button type="button" data-combo="diet" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🥗 餐前控食・健康減重</button>
         <button type="button" data-combo="digest" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">🌿 腸胃脹氣・順暢排便</button>
         <button type="button" data-combo="headache" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">💆 緩解頭痛・偏頭痛</button>
         <button type="button" data-combo="period" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🌸 舒緩生理痛・婦科</button>
-        <button type="button" data-combo="spine" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#7D5E1D] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🦴 上班族肩頸腰背痠痛</button>
+        <button type="button" data-combo="spine" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🦴 上班族肩頸腰背痠痛</button>
         <button type="button" data-combo="eye_ear" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">👁️ 3C護眼・耳鳴頭暈</button>
         <button type="button" data-combo="allergy" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">🍃 過敏鼻炎・鼻塞喉痛</button>
         <button type="button" data-combo="fire" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🔥 熬夜上火・口腔潰瘍</button>
@@ -198,7 +198,7 @@
         <button type="button" data-combo="edema" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">💧 下半身水腫・代謝</button>
         <button type="button" data-combo="bp_heart" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🫀 穩壓護心・情緒焦慮</button>
         <button type="button" data-combo="quit_smoke" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EFECE4] text-[#4F473F] border border-[#C9B99B] hover:brightness-95 transition truncate">🚬 戒菸戒斷・克制口慾</button>
-        <button type="button" data-combo="motion" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#7D5E1D] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🤢 暈車暈船・噁心急救</button>
+        <button type="button" data-combo="motion" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🤢 暈車暈船・噁心急救</button>
       </div>
     </div>
   </header>
@@ -333,8 +333,8 @@
             <line x1="312" y1="100" x2="450" y2="100" stroke="#246A46" stroke-width="1.6" stroke-dasharray="6,4" opacity="0.7"/>
 
             <!-- 方向指示角標 -->
-            <text id="svg-side-left-hint" x="32" y="142" text-anchor="start" font-size="12" font-weight="700" fill="#9E7B2F">◀ 臉頰・耳屏側</text>
-            <text id="svg-side-right-hint" x="568" y="142" text-anchor="end" font-size="12" font-weight="700" fill="#9E7B2F">耳廓外輪側 ▶</text>
+            <text id="svg-side-left-hint" x="32" y="142" text-anchor="start" font-size="12" font-weight="700" fill="#7A2820">◀ 臉頰・耳屏側</text>
+            <text id="svg-side-right-hint" x="568" y="142" text-anchor="end" font-size="12" font-weight="700" fill="#7A2820">耳廓外輪側 ▶</text>
 
             <!-- 獨立框內縮放與平移視口容器（裁切於標題線下方框內，絕不放大整個瀏覽器視窗） -->
             <g clip-path="url(#stage-inner-clip)">
@@ -531,7 +531,7 @@
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
               <span id="detail-zone-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F6D6E2] text-[#1C1917] border border-[#C9B99B]">對耳輪 / 三角窩</span>
               <span id="detail-code-badge" class="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3]">TF4</span>
-              <span id="detail-alias-badge" class="hidden px-2 py-0.5 rounded-md text-xs font-bold bg-[#F3E9D2] text-[#7D5E1D] border border-[#9E7B2F]/35"></span>
+              <span id="detail-alias-badge" class="hidden px-2 py-0.5 rounded-md text-xs font-bold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/35"></span>
             </div>
             <h2 id="detail-name" class="xp-serif text-2xl sm:text-3xl font-black text-[#1C1917] tracking-tight">神門 (耳神門)</h2>
             <p id="detail-subzone" class="text-xs text-[#786E63] mt-0.5">三角窩後上方</p>
@@ -550,7 +550,7 @@
           </div>
 
           <div class="p-3.5 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]">
-            <h3 class="text-xs font-extrabold text-[#9E7B2F] mb-2">✦ 主治功效與調理作用</h3>
+            <h3 class="text-xs font-extrabold text-[#B8332A] mb-2">✦ 主治功效與調理作用</h3>
             <ul id="detail-effects" class="space-y-1.5 text-sm text-[#3F3A34]"></ul>
             <div class="mt-3 pt-2.5 border-t border-[#DFD5C3]">
               <span class="text-[11px] text-[#786E63] block mb-1.5">點擊症狀標籤反查同類調理穴位：</span>
@@ -561,6 +561,12 @@
           <div class="p-3.5 rounded-2xl bg-[#E1EFE7]/75 border border-[#246A46]/30">
             <h3 class="text-xs font-extrabold text-[#246A46] mb-1.5">❖ 日常按壓與王不留行籽貼壓護理手法</h3>
             <p id="detail-method" class="text-sm text-[#2D4A3A] leading-relaxed"></p>
+          </div>
+
+          <div class="pt-1">
+            <button id="ear-copy-ai-btn" data-allow-copy="true" type="button" onclick="copyEarPointToAI()" class="xp-ai-copy-btn">
+              <span>📋 一鍵複製目前耳穴與配穴說明到 AI 詢問</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1681,7 +1687,7 @@
       showDots: true,
       quickListMode: 'all',
       comboCategory: 'all',
-      combosExpanded: true
+      combosExpanded: false
     };
 
     function svgEl(tag, attrs) {
@@ -2111,6 +2117,44 @@
       renderSvgHotspots();
     }
 
+    function copyEarPointToAI() {
+      const pt = ACUPOINTS_DB.find(p => p.id === state.selectedId) || ACUPOINTS_DB[0];
+      const zoneName = ZONE_META[pt.zone] ? ZONE_META[pt.zone].name : '';
+      const lines = [
+        `【耳穴互動圖解・AI 保健諮詢資料】`,
+        `■ 檢視穴位：${pt.name}${pt.alias ? '（別名：' + pt.alias + '）' : ''}｜代碼：${pt.code}｜分區：${zoneName}`,
+        `■ 解剖位置：${pt.subzone} — ${pt.location}`,
+        `■ 主治功效：\n- ${pt.effects.join('\n- ')}`,
+        `■ 按壓護理手法：${pt.method}`,
+        `■ 相關症狀標籤：${pt.tags.join('、')}`
+      ];
+      if (state.activeCombo && COMBOS_DB[state.activeCombo]) {
+        const c = COMBOS_DB[state.activeCombo];
+        const names = c.points.map(pid => (ACUPOINTS_DB.find(i => i.id === pid) || {}).name).filter(Boolean);
+        lines.push(`■ 目前情境配伍：${c.title}（${names.join('、')}）\n  說明：${c.desc}`);
+      }
+      lines.push('\n請以淺顯易懂的繁體中文，結合以上耳穴定位與配伍，為我補充日常保養順序、生活作息搭配與注意事項（僅供健康衛教參考）。');
+      const text = lines.join('\n');
+      const done = () => {
+        if (window.SiteCommon && window.SiteCommon.showNoticeToast) {
+          window.SiteCommon.showNoticeToast('✅ 已複製目前耳穴與護理說明，可直接貼給 AI 詢問！');
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        done();
+      }
+    }
+
     function selectPoint(id) {
       state.selectedId = id;
       const pt = ACUPOINTS_DB.find(p => p.id === id);
@@ -2378,6 +2422,12 @@
           b.classList.toggle('bg-[#F7F3EA]', !active);
           b.classList.toggle('text-[#4F473F]', !active);
         });
+        if (!state.combosExpanded) {
+          state.combosExpanded = true;
+          document.getElementById('combos-grid').classList.remove('hidden');
+          document.getElementById('toggle-combos-text').textContent = '收合懶人包';
+          document.getElementById('toggle-combos-icon').style.transform = 'rotate(0deg)';
+        }
         document.querySelectorAll('#combos-grid .combo-btn').forEach(card => {
           card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-cat') !== cat);
         });

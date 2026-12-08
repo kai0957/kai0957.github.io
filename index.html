@@ -116,7 +116,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="mineral-chip bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/30">❖ 現代新中式・金石宣紙工作台</span>
             <span class="mineral-chip bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30">純靜態離線運算・隱私零上傳</span>
-            <span id="hero-solar-badge" class="mineral-chip bg-[#F3E9D2] text-[#9E7B2F] border border-[#9E7B2F]/35">當令節氣讀取中</span>
+            <span id="hero-solar-badge" class="mineral-chip bg-[#F3E9D2] text-[#B8332A] border border-[#9E7B2F]/35">當令節氣讀取中</span>
           </div>
           <h1 class="xp-serif text-3xl sm:text-4xl font-black tracking-tight text-[#1C1917] leading-tight">
             玄樞雅集：<span class="text-[#B8332A]">術數排盤</span> × <span class="text-[#1E4E8C]">人格光譜</span> × <span class="text-[#246A46]">中醫養生</span>
@@ -131,7 +131,7 @@
             <a href="./constitution_meridian.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E1EFE7] hover:bg-[#D1E7DB] text-[#246A46] border border-[#246A46]/30 text-sm font-bold transition">
               開啟體質 × 時辰養生
             </a>
-            <a href="./ear_acupoints.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F3E9D2] hover:bg-[#EBDDBB] text-[#7D5E1D] border border-[#9E7B2F]/30 text-sm font-bold transition">
+            <a href="./ear_acupoints.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F3E9D2] hover:bg-[#EBDDBB] text-[#8F241C] border border-[#9E7B2F]/30 text-sm font-bold transition">
               檢視 90 穴（耳面＋耳背）互動耳圖
             </a>
           </div>
@@ -162,7 +162,7 @@
         <!-- 1. 當令經絡 -->
         <div class="rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3] p-4 flex flex-col justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-[#9E7B2F]">當令經絡與臟腑</div>
+            <div class="text-xs font-bold text-[#B8332A]">當令經絡與臟腑</div>
             <div id="live-meridian-name" class="xp-serif text-lg font-extrabold text-[#1C1917] mt-1">--</div>
             <p id="live-meridian-tip" class="text-xs text-[#4F473F] leading-relaxed mt-1.5">--</p>
           </div>
@@ -217,7 +217,7 @@
               class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#C9B99B] text-sm text-[#1C1917] placeholder-[#8E8376] focus:outline-none focus:border-[#B8332A]"
             />
           </div>
-          <button type="button" id="open-add-card-btn" class="px-3.5 py-2.5 rounded-xl bg-[#F3E9D2] hover:bg-[#EADBB9] border border-[#9E7B2F]/40 text-xs font-bold text-[#6E5116] transition whitespace-nowrap">
+          <button type="button" id="open-add-card-btn" class="px-3.5 py-2.5 rounded-xl bg-[#F3E9D2] hover:bg-[#EADBB9] border border-[#9E7B2F]/40 text-xs font-bold text-[#8F241C] transition whitespace-nowrap">
             ＋ 新增自訂卡片
           </button>
         </div>
@@ -284,7 +284,7 @@
     <section class="paper-panel rounded-3xl p-5 sm:p-6" aria-label="五行與天干意象圖典">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#DFD5C3]">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#9E7B2F]">MINERAL INK GALLERY・原創向量圖典</span>
+          <span class="text-xs font-bold tracking-widest text-[#B8332A]">MINERAL INK GALLERY・原創向量圖典</span>
           <h2 class="xp-serif text-xl font-extrabold text-[#1C1917] mt-1">五行水墨圖騰 × 十天干自然意象</h2>
         </div>
         <span class="text-xs text-[#786E63]">全站採固定內嵌 SVG 線描礦物彩，零破圖風險</span>
@@ -497,7 +497,7 @@
                 <div class="w-16 h-16 shrink-0">${item.badgeHtml}</div>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="mineral-chip bg-[#F3E9D2] text-[#7D5E1D] border border-[#9E7B2F]/30">${item.category}</span>
+                    <span class="mineral-chip bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30">${item.category}</span>
                     <div class="flex items-center gap-1">
                       <button type="button" data-pin-id="${item.id}" class="pin-tool-btn px-2 py-0.5 rounded-lg text-xs border ${isPinned ? 'bg-[#F6E4E1] text-[#B8332A] border-[#B8332A]/40 font-bold' : 'bg-[#F7F3EA] text-[#786E63] border-[#DFD5C3]'}" title="${isPinned ? '取消釘選' : '釘選置頂'}">
                         ${isPinned ? '★ 已釘選' : '☆ 釘選'}

@@ -274,6 +274,58 @@ svg {
   transform: translateY(-1px);
 }
 
+/* ==================== 全站統一「複製到 AI 詢問」醒目硃砂紅主按鈕 ==================== */
+.xp-ai-copy-btn,
+button.xp-ai-copy-btn,
+body.xp-legacy-dark-adapt button.xp-ai-copy-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  width: 100%;
+  min-height: 50px !important;
+  padding: 0.85rem 1.35rem !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #CF3127 0%, #9E1F17 100%) !important;
+  background-color: #B8332A !important;
+  border: 1.5px solid #8A1912 !important;
+  color: #FCF9F2 !important;
+  font-family: 'Noto Serif TC', 'Noto Sans TC', serif !important;
+  font-size: 0.96rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.35 !important;
+  box-shadow: 0 8px 22px rgba(184, 51, 42, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  cursor: pointer !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
+  text-align: center !important;
+}
+
+.xp-ai-copy-btn *,
+body.xp-legacy-dark-adapt button.xp-ai-copy-btn * {
+  color: #FCF9F2 !important;
+  stroke: #FCF9F2;
+}
+
+.xp-ai-copy-btn:hover,
+body.xp-legacy-dark-adapt button.xp-ai-copy-btn:hover {
+  filter: brightness(1.06) !important;
+  transform: translateY(-1.5px) !important;
+  box-shadow: 0 12px 26px rgba(184, 51, 42, 0.38) !important;
+}
+
+.xp-ai-copy-btn:active,
+body.xp-legacy-dark-adapt button.xp-ai-copy-btn:active {
+  transform: translateY(0) !important;
+}
+
+.xp-ai-copy-btn.xp-ai-copy-compact {
+  width: auto !important;
+  min-height: 42px !important;
+  padding: 0.55rem 1.05rem !important;
+  font-size: 0.85rem !important;
+}
+
 /* ==================== AdSense 預留版位（防 CLS 版面跳動） ==================== */
 .xp-ad-wrap {
   max-width: 1200px;
@@ -401,7 +453,7 @@ svg {
 .xp-story-step {
   font-size: 0.68rem;
   font-weight: 700;
-  color: var(--xp-gold);
+  color: var(--xp-cinnabar);
   letter-spacing: 0.08em;
 }
 
@@ -885,14 +937,31 @@ body.xp-legacy-dark-adapt [class*="text-red-3"] {
   color: var(--xp-cinnabar) !important;
 }
 
-body.xp-legacy-dark-adapt [class*="text-amber-3"],
-body.xp-legacy-dark-adapt [class*="text-amber-2"],
-body.xp-legacy-dark-adapt [class*="text-amber-4"],
-body.xp-legacy-dark-adapt [class*="text-yellow-3"],
-body.xp-legacy-dark-adapt [class*="text-yellow-4"],
-body.xp-legacy-dark-adapt .text-gold,
-body.xp-legacy-dark-adapt .text-gold-light {
-  color: var(--xp-gold) !important;
+/* 全面移除所有黃色／淡金色文字，避免與暖宣紙底圖太近色而看不清楚 */
+html.xuan-paper-theme [class*="text-amber-"],
+html.xuan-paper-theme [class*="text-yellow-"],
+html.xuan-paper-theme .text-gold,
+html.xuan-paper-theme .text-gold-light,
+html.xuan-paper-theme .text-gold-dark,
+html.xuan-paper-theme [class*="text-[#fbbf24]"],
+html.xuan-paper-theme [class*="text-[#fde68a]"],
+html.xuan-paper-theme [class*="text-[#f59e0b]"],
+html.xuan-paper-theme [class*="text-[#fcd34d]"],
+html.xuan-paper-theme [class*="text-[#fef08a]"],
+html.xuan-paper-theme [class*="text-[#E5C158]"],
+html.xuan-paper-theme [class*="text-[#F7E7B4]"],
+html.xuan-paper-theme [class*="text-[#e5b34c]"],
+html.xuan-paper-theme [class*="text-[#9E7B2F]"],
+html.xuan-paper-theme [class*="text-[#7D5E1D]"],
+html.xuan-paper-theme [class*="text-[#6E5116]"],
+html.xuan-paper-theme [class*="text-[#B89228]"] {
+  color: #A61E16 !important;
+}
+
+/* 命理工作台紫微主星高對比深硃砂紅加強 */
+.xp-ziwei-major-star {
+  color: #9E1B14 !important;
+  font-weight: 800 !important;
 }
 
 body.xp-legacy-dark-adapt [class*="text-emerald-3"],
@@ -904,7 +973,7 @@ body.xp-legacy-dark-adapt .text-jade {
 }
 
 body.xp-legacy-dark-adapt .text-gold-gradient {
-  background: linear-gradient(135deg, #8A651D 0%, #B8332A 55%, #9E7B2F 100%) !important;
+  background: linear-gradient(135deg, #8F1D16 0%, #B8332A 55%, #1E4E8C 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }

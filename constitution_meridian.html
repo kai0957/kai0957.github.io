@@ -260,11 +260,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <button data-allow-copy="true"
-            type="button"
-            onclick="copyLoopReportToAI()"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-400/15 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25 sm:text-sm"
-          >
+          <button data-allow-copy="true" type="button" onclick="copyLoopReportToAI()" class="xp-ai-copy-btn xp-ai-copy-compact">
             <span>📋 一鍵複製體質＋時辰摘要給 AI</span>
           </button>
           <button
@@ -363,6 +359,11 @@
         <!-- 體質自測結果分析卡片 -->
         <div id="quiz-result-card" class="neo-glass hidden rounded-2xl p-5 sm:p-7">
           <div id="quiz-result-body"></div>
+          <div class="mt-5 pt-4 border-t border-[#DFD5C3]">
+            <button id="xp-const-result-ai-btn" data-allow-copy="true" type="button" onclick="copyLoopReportToAI()" class="xp-ai-copy-btn">
+              <span>📋 一鍵複製九種體質與子午流注分析到 AI 深度詢問</span>
+            </button>
+          </div>
         </div>
 
         <!-- 九種體質白話簡單說明總覽（可隨時查閱對照） -->
@@ -499,6 +500,9 @@
           </div>
 
           <div id="loop-guidance-content" class="space-y-3 text-sm leading-relaxed text-stone-200"></div>
+          <button id="xp-const-loop-ai-btn" data-allow-copy="true" type="button" onclick="copyLoopReportToAI()" class="xp-ai-copy-btn">
+            <span>📋 一鍵複製體質 × 時辰調理摘要到 AI 詢問</span>
+          </button>
 
           <!-- 互動耳穴圖解直達按鈕（網址進階設定已預設收合隱藏，減少介面干擾） -->
           <div class="rounded-xl border border-amber-400/25 bg-[#0c111e]/90 p-3.5 space-y-2.5">

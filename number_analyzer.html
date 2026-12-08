@@ -73,8 +73,8 @@
                         obsidian: '#090D16',
                         cardbg: '#111827',
                         gold: {
-                            DEFAULT: '#E5C158',
-                            light: '#F7E7B4',
+                            DEFAULT: '#B8332A',
+                            light: '#B8332A',
                             dark: '#B89228'
                         },
                         jade: {
@@ -137,7 +137,7 @@
         }
 
         .text-gold-gradient {
-            background: linear-gradient(135deg, #F7E7B4 0%, #E5C158 52%, #C59B27 100%);
+            background: linear-gradient(135deg, #B8332A 0%, #B8332A 52%, #C59B27 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -677,8 +677,7 @@
                         </div>
                     </div>
 
-                    <button data-allow-copy="true" type="button" onclick="copyAIPrompt()"
-                        class="min-h-[46px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-purple-500/25 hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                    <button data-allow-copy="true" type="button" onclick="copyAIPrompt()" class="xp-ai-copy-btn">
                         <i data-lucide="copy" class="w-4 h-4"></i>
                         一鍵複製完整分析至 AI 詢問
                     </button>
@@ -705,7 +704,7 @@
             <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-sky-400"></i>
             <span>多組體檢</span>
         </a>
-        <button data-allow-copy="true" type="button" onclick="copyAIPromptOrScroll()" class="min-h-[42px] flex-1 rounded-xl bg-gradient-to-r from-gold to-amber-400 text-obsidian text-[11px] font-black flex flex-col items-center justify-center gap-0.5 shadow">
+        <button data-allow-copy="true" type="button" onclick="copyAIPromptOrScroll()" class="xp-ai-copy-btn xp-ai-copy-compact flex-1">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>複製問AI</span>
         </button>
