@@ -2885,6 +2885,12 @@ ${cardsLines}
       document.getElementById('queryTime').value =
         `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
       runAllCalculations();
+      try {
+        const reqTab = new URLSearchParams(window.location.search).get('tab');
+        if (reqTab && document.getElementById(`panel-${reqTab}`)) {
+          switchTab(reqTab);
+        }
+      } catch (e) {}
     });
   </script>
   <script src="./assets/illustrations.js"></script>

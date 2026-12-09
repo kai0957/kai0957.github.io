@@ -2871,9 +2871,16 @@
         showToast('已清空所有問事存盤紀錄');
       });
 
-      // 初始化存盤計數並啟動預設大六壬引擎
+      // 初始化存盤計數並啟動預設大六壬引擎（支援由首頁宮位盤 ?mode= 參數直達指定術數）
       document.getElementById('saved-count-badge').textContent = getSavedRecords().length;
-      switchMode('liuren');
+      let initialMode = 'liuren';
+      try {
+        const reqMode = new URLSearchParams(window.location.search).get('mode');
+        if (reqMode && ['liuren', 'meihua', 'xiaoliuren', 'liuyao'].includes(reqMode)) {
+          initialMode = reqMode;
+        }
+      } catch (e) {}
+      switchMode(initialMode);
     });
   </script>
   <script src="./assets/illustrations.js"></script>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>玄樞雅集｜現代新中式命理排盤、易數占卜、人格光譜與中醫養生總控台</title>
+  <title>玄樞雅集｜四象金石誌・命理問事、中醫按摩、隨緣測算總控台</title>
   <!-- SEO-BUNDLE-START -->
   <link rel="canonical" href="https://kai0957.github.io/" />
-  <meta property="og:title" content="玄樞雅集｜現代新中式命理排盤、易數占卜、人格光譜與中醫養生總控台" />
-  <meta property="og:description" content="玄樞雅集整合紫微斗數與八字奇門命理工作台、大六壬梅花六爻問事、玄樞選號、MBTI 64型人格光譜、九種體質×子午流注時鐘與互動式耳穴圖解，純前端本機運算零上傳。" />
+  <meta property="og:title" content="玄樞雅集｜四象金石誌・命理問事、中醫按摩、隨緣測算總控台" />
+  <meta property="og:description" content="玄樞雅集採青龍、朱雀、白虎、玄武四象卡片互動導覽，整合八字紫微奇門命理排盤、大六壬梅花六爻問事、生命靈數、九種體質×子午流注、互動耳穴與足底圖、八字靈數選號與 MBTI 64型人格，純前端本機運算零上傳。" />
   <meta property="og:url" content="https://kai0957.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
@@ -17,9 +17,9 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "name": "玄樞雅集｜現代新中式命理排盤、易數占卜、人格光譜與中醫養生總控台",
+      "name": "玄樞雅集｜四象金石誌・現代新中式命理與中醫養生總控台",
       "url": "https://kai0957.github.io/",
-      "description": "玄樞雅集整合紫微斗數與八字奇門命理工作台、大六壬梅花六爻問事、玄樞選號、MBTI 64型人格光譜、九種體質×子午流注時鐘與互動式耳穴圖解，純前端本機運算零上傳。",
+      "description": "玄樞雅集以四象獨立卡片結合平滑滑出子功能抽屜，整合命理問事、中醫按摩、隨緣測算與實用工具，純前端本機運算零上傳。",
       "inLanguage": "zh-Hant",
       "isAccessibleForFree": true
     },
@@ -31,7 +31,7 @@
           "name": "玄樞雅集的所有工具都需要付費或註冊帳號嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "完全免費且免註冊。所有排盤、測算、體質自測與耳穴地圖皆以純前端技術在瀏覽器本機運作，保護個人隱私。"
+            "text": "完全免費且免註冊。所有排盤、易數占卜、生命靈數、體質自測與耳穴足底互動圖解皆以純前端技術在瀏覽器本機運作，保護個人隱私。"
           }
         },
         {
@@ -39,7 +39,7 @@
           "name": "我的命盤或個人體質填答資料會上傳到伺服器嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不會。所有個人測算內容均不儲存於遠端伺服器，亦不蒐集個人資料；您可隨時下載本次專屬文字報告留存。"
+            "text": "不會。所有個人測算內容均不儲存於遠端伺服器，亦不蒐集個人資料；您可隨時下載本次專屬文字報告或以 JSON 備份留存。"
           }
         }
       ]
@@ -48,276 +48,537 @@
 }
   </script>
   <!-- SEO-BUNDLE-END -->
-<meta name="description" content="玄樞雅集整合紫微斗數與八字奇門命理工作台、大六壬梅花六爻問事、玄樞選號、MBTI 64型人格光譜、九種體質×子午流注時鐘與互動式耳穴圖解，純靜態本機運作、保護隱私。" />
+  <meta name="description" content="玄樞雅集採青龍、朱雀、白虎、玄武四象卡片與滑出式子功能抽屜，整合八字紫微奇門、大六壬梅花六爻、生命靈數、九種體質×子午流注、耳穴足底圖、選號與 64 型人格測驗，純靜態本機運作保護隱私。" />
+  <meta name="google-adsense-account" content="ca-pub-4817000041913480" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/site-common.css" />
   <style>
+    :root {
+      --paper-bg: #F7F3EA;
+      --paper-card: #FCF9F2;
+      --paper-soft: #F3EDE0;
+      --ink: #1C1917;
+      --ink-soft: #4F473F;
+      --ink-muted: #786E63;
+      --line: #E3D9C7;
+      --line-strong: #CBBBA0;
+      --cinnabar: #B8332A;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     .paper-panel {
-      background: #FCF9F2;
-      border: 1px solid #DFD5C3;
-      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 22px rgba(28, 25, 23, 0.045);
     }
-    .tool-card {
-      background: #FCF9F2;
-      border: 1px solid #DFD5C3;
+
+    /* ==================== 四象主題礦物色票 ==================== */
+    .beast-qinglong {
+      --b-accent: #246A46;
+      --b-deep: #184C31;
+      --b-soft: #E5F1EA;
+      --b-ring: rgba(36, 106, 70, 0.22);
+    }
+
+    .beast-zhuque {
+      --b-accent: #B8332A;
+      --b-deep: #8F241C;
+      --b-soft: #F7E6E3;
+      --b-ring: rgba(184, 51, 42, 0.22);
+    }
+
+    .beast-baihu {
+      --b-accent: #786E63;
+      --b-deep: #4F473F;
+      --b-soft: #EFEAE0;
+      --b-ring: rgba(120, 110, 99, 0.24);
+    }
+
+    .beast-xuanwu {
+      --b-accent: #1E4E8C;
+      --b-deep: #153968;
+      --b-soft: #E5EEF8;
+      --b-ring: rgba(30, 78, 140, 0.22);
+    }
+
+    /* ==================== 四象獨立卡片按鈕（手機 2×2，桌機 4 欄） ==================== */
+    .beast-card {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(12px, 2.4vw, 18px) clamp(10px, 1.8vw, 14px) clamp(13px, 2.2vw, 18px);
       border-radius: 20px;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .tool-card:hover {
-      transform: translateY(-3px);
-      border-color: #B8332A;
-      box-shadow: 0 14px 28px rgba(28, 25, 23, 0.09);
-    }
-    .cat-pill {
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      border: 1px solid #DFD5C3;
-      background: #FCF9F2;
-      color: #4F473F;
+      background: var(--paper-card);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
       cursor: pointer;
-      transition: all 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 4px 14px rgba(28, 25, 23, 0.05),
+        0 2px 0 rgba(203, 187, 160, 0.45);
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+      overflow: hidden;
     }
-    .cat-pill:hover {
-      border-color: #9E7B2F;
-      background: #F3E9D2;
-      color: #1C1917;
+
+    .beast-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 24%;
+      right: 24%;
+      height: 3px;
+      border-radius: 999px 999px 0 0;
+      background: var(--b-accent);
+      opacity: 0;
+      transform: scaleX(0.5);
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
-    .cat-pill.is-active {
-      background: #B8332A;
-      border-color: #B8332A;
-      color: #FCF9F2;
-      box-shadow: 0 4px 12px rgba(184, 51, 42, 0.22);
+
+    .beast-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--b-accent);
+      box-shadow:
+        0 10px 24px rgba(28, 25, 23, 0.08),
+        0 0 0 1px var(--b-ring);
     }
-    .mineral-chip {
+
+    .beast-card:active {
+      transform: translateY(2px) scale(0.985);
+      box-shadow:
+        inset 0 2px 7px rgba(28, 25, 23, 0.12),
+        0 0 0 1px var(--b-ring);
+    }
+
+    .beast-card.is-selected {
+      background: linear-gradient(180deg, #FCF9F2 0%, var(--b-soft) 100%);
+      border-color: var(--b-accent);
+      box-shadow:
+        0 10px 24px rgba(28, 25, 23, 0.08),
+        0 0 0 2px var(--b-ring);
+    }
+
+    .beast-card.is-selected::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .beast-card:focus-visible {
+      outline: 2px solid var(--b-accent);
+      outline-offset: 2px;
+    }
+
+    .beast-art-frame {
+      width: clamp(92px, 24vw, 134px);
+      height: clamp(92px, 24vw, 134px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px auto 6px;
+    }
+
+    .beast-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .beast-card:hover .beast-art-img,
+    .beast-card.is-selected .beast-art-img {
+      transform: scale(1.05);
+    }
+
+    .beast-meta-tag {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      padding: 0.18rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
+      gap: 4px;
+      font-size: 0.68rem;
       font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--b-accent);
+      opacity: 0.88;
+    }
+
+    .beast-title {
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+      font-size: clamp(1rem, 3.6vw, 1.18rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      line-height: 1.25;
+      transition: color 0.18s ease;
+    }
+
+    .beast-card.is-selected .beast-title {
+      color: var(--b-deep);
+    }
+
+    .beast-sub-pill {
+      margin-top: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    /* ==================== 下方平滑滑出子功能抽屜 ==================== */
+    .drawer-shell {
+      --d-accent: #246A46;
+      --d-deep: #184C31;
+      --d-soft: #E5F1EA;
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 12px 32px rgba(28, 25, 23, 0.06);
+      overflow: hidden;
+      transition: border-color 0.22s ease;
+    }
+
+    .drawer-handle-bar {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: #DCD0BC;
+      margin: 0 auto;
+    }
+
+    .drawer-body {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-body.is-sliding {
+      animation: drawerSlideReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes drawerSlideReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .drawer-shell.is-collapsed .drawer-collapsible {
+      display: none;
+    }
+
+    /* 抽屜內膠囊式子功能按鈕（呼應工筆紙感膠囊視覺） */
+    .subtool-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.66rem 0.95rem;
+      border-radius: 999px;
+      background: var(--paper-card);
+      border: 1px solid #DCD0BC;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.03);
+      transition:
+        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .subtool-pill:hover {
+      transform: translateY(-1.5px);
+      border-color: var(--d-accent);
+      background: var(--d-soft);
+      box-shadow: 0 6px 14px rgba(28, 25, 23, 0.06);
+    }
+
+    .subtool-pill:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .subtool-pill.is-pending {
+      border-style: dashed;
+      background: #F9F5EC;
+      color: var(--ink-muted);
+    }
+
+    .subtool-pill.is-pending:hover {
+      border-color: var(--line-strong);
+      background: #F3EDE0;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .subtool-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--d-accent);
+    }
+
+    .subtool-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: inherit;
+    }
+
+    .subtool-hint {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .subtool-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .subtool-badge-live {
+      background: var(--d-soft);
+      color: var(--d-deep);
+      border: 1px solid rgba(28, 25, 23, 0.08);
+    }
+
+    .subtool-badge-new {
+      background: #B8332A;
+      color: #FCF9F2;
+    }
+
+    .subtool-badge-soon {
+      background: #ECE4D4;
+      color: #786E63;
+      border: 1px solid #D8CCB5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .beast-card,
+      .beast-art-img,
+      .drawer-body,
+      .subtool-pill {
+        transition: none !important;
+        animation: none !important;
+      }
     }
   </style>
 </head>
 <body data-page-id="index" class="min-h-screen flex flex-col">
 
-  <main class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+  <main class="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
 
-    <!-- ==================== Hero：金石宣紙主控台橫幅 + 二十四節氣羅盤 ==================== -->
-    <section class="paper-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-8 space-y-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="mineral-chip bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/30">❖ 現代新中式・金石宣紙工作台</span>
-            <span class="mineral-chip bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30">純靜態離線運算・隱私零上傳</span>
-            <span id="hero-solar-badge" class="mineral-chip bg-[#F3E9D2] text-[#B8332A] border border-[#9E7B2F]/35">當令節氣讀取中</span>
-          </div>
-          <h1 class="xp-serif text-3xl sm:text-4xl font-black tracking-tight text-[#1C1917] leading-tight">
-            玄樞雅集：<span class="text-[#B8332A]">術數排盤</span> × <span class="text-[#1E4E8C]">人格光譜</span> × <span class="text-[#246A46]">中醫養生</span>
-          </h1>
-          <p class="text-sm sm:text-base text-[#4F473F] leading-relaxed max-w-2xl">
-            將東方古典曆法術數、榮格八維人格探索與中醫體質耳穴衛教，收斂於溫潤清爽的金石宣紙介面。所有測算與個人存盤皆保留在您的瀏覽器本機，並支援一鍵複製結構化報告與 JSON 全站備份還原。
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#tools-hub" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#B8332A] hover:bg-[#99271F] text-[#FCF9F2] text-sm font-bold shadow-sm transition">
-              探索六大核心工具 ↓
-            </a>
-            <a href="./constitution_meridian.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E1EFE7] hover:bg-[#D1E7DB] text-[#246A46] border border-[#246A46]/30 text-sm font-bold transition">
-              開啟體質 × 時辰養生
-            </a>
-            <a href="./ear_acupoints.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F3E9D2] hover:bg-[#EBDDBB] text-[#8F241C] border border-[#9E7B2F]/30 text-sm font-bold transition">
-              檢視 90 穴（耳面＋耳背）互動耳圖
-            </a>
-          </div>
-        </div>
-
-        <!-- 右側動態二十四節氣羅盤 -->
-        <div class="lg:col-span-4 flex flex-col items-center justify-center">
-          <div id="solar-compass-mount" class="w-52 h-52 sm:w-60 sm:h-60"></div>
-          <p id="solar-term-note" class="text-xs text-[#786E63] mt-2 text-center">依今日公曆日期自動校準二十四節氣方位</p>
-        </div>
+    <!-- ==================== 1. 頂部雅緻標題列（四象金石誌 ＋ 瀏覽數與當令時辰） ==================== -->
+    <header class="flex flex-wrap items-center justify-between gap-3 px-0.5">
+      <div>
+        <h1 class="xp-serif text-2xl sm:text-3xl font-black tracking-wider text-[#1C1917] leading-tight">
+          四象金石誌
+        </h1>
+        <p class="text-xs sm:text-sm text-[#786E63] mt-0.5">
+          玄樞雅集・擇一四象開啟專屬工具抽屜，純前端本機運算零上傳
+        </p>
       </div>
+
+      <div class="flex items-center gap-2">
+        <span id="top-shichen-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E3D9C7] text-xs font-bold text-[#B8332A] shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#B8332A]"></span>
+          <span id="top-shichen-text">時辰載入中</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E3D9C7] text-xs font-semibold text-[#574F46] shadow-sm" title="全站本機累計瀏覽">
+          <svg class="w-3.5 h-3.5 text-[#786E63]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+            <circle cx="12" cy="12" r="2.8" />
+          </svg>
+          <span class="font-mono font-bold" data-xp-total-views>1</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- ==================== 2. 四張獨立四象卡片按鈕（青龍、朱雀、白虎、玄武） ==================== -->
+    <section aria-label="四象功能分類選單" class="space-y-4">
+      <div id="four-beasts-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5" role="tablist" aria-label="四象導覽卡片">
+
+        <!-- 1. 青龍象：命理問事 -->
+        <button type="button" role="tab" id="tab-qinglong" aria-selected="true" aria-controls="subtool-drawer" data-beast="qinglong" class="beast-card beast-qinglong is-selected">
+          <span class="beast-meta-tag">東・青龍</span>
+          <div class="beast-art-frame">
+            <img src="./assets/beast-dragon.jpg" alt="青龍工筆插畫" class="beast-art-img" draggable="false" loading="eager" data-fallback-beast="azureDragon" />
+          </div>
+          <div class="text-center">
+            <div class="beast-title">命理問事</div>
+            <div class="beast-sub-pill">八字・紫微・易數・靈數</div>
+          </div>
+        </button>
+
+        <!-- 2. 朱雀象：中醫按摩 -->
+        <button type="button" role="tab" id="tab-zhuque" aria-selected="false" aria-controls="subtool-drawer" data-beast="zhuque" class="beast-card beast-zhuque">
+          <span class="beast-meta-tag">南・朱雀</span>
+          <div class="beast-art-frame">
+            <img src="./assets/beast-phoenix.jpg" alt="朱雀工筆插畫" class="beast-art-img" draggable="false" loading="eager" data-fallback-beast="vermilionBird" />
+          </div>
+          <div class="text-center">
+            <div class="beast-title">中醫按摩</div>
+            <div class="beast-sub-pill">體質・耳穴・足底・手掌</div>
+          </div>
+        </button>
+
+        <!-- 3. 白虎象：其他工具 -->
+        <button type="button" role="tab" id="tab-baihu" aria-selected="false" aria-controls="subtool-drawer" data-beast="baihu" class="beast-card beast-baihu">
+          <span class="beast-meta-tag">西・白虎</span>
+          <div class="beast-art-frame">
+            <img src="./assets/beast-tiger.jpg" alt="白虎工筆插畫" class="beast-art-img" draggable="false" loading="eager" data-fallback-beast="whiteTiger" />
+          </div>
+          <div class="text-center">
+            <div class="beast-title">其他工具</div>
+            <div class="beast-sub-pill">設定中・待建立</div>
+          </div>
+        </button>
+
+        <!-- 4. 玄武象：隨緣測算 -->
+        <button type="button" role="tab" id="tab-xuanwu" aria-selected="false" aria-controls="subtool-drawer" data-beast="xuanwu" class="beast-card beast-xuanwu">
+          <span class="beast-meta-tag">北・玄武</span>
+          <div class="beast-art-frame">
+            <img src="./assets/beast-tortoise.jpg" alt="玄武工筆插畫" class="beast-art-img" draggable="false" loading="eager" data-fallback-beast="blackTortoise" />
+          </div>
+          <div class="text-center">
+            <div class="beast-title">隨緣測算</div>
+            <div class="beast-sub-pill">選號・64型人格・隨緣籤</div>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- ==================== 3. 下方平滑滑出子功能抽屜 ==================== -->
+      <section id="subtool-drawer" class="drawer-shell px-4 sm:px-6 pt-3 pb-5 sm:pb-6" role="tabpanel" aria-labelledby="tab-qinglong" aria-live="polite">
+        <button type="button" id="drawer-toggle-handle" class="w-full py-1.5 flex flex-col items-center justify-center gap-1 cursor-pointer bg-transparent border-0" aria-expanded="true" title="點擊可收合或展開抽屜">
+          <span class="drawer-handle-bar"></span>
+        </button>
+
+        <div id="drawer-body" class="drawer-body drawer-collapsible mt-2 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EAE0CE]">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="drawer-beast-chip" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold text-[#FCF9F2] bg-[#246A46]">青龍象</span>
+                <h2 id="drawer-title" class="xp-serif text-lg sm:text-xl font-black text-[#1C1917]">命理問事</h2>
+                <span id="drawer-status-tag" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECE4D4] text-[#6B6258] border border-[#D8CCB5]"></span>
+              </div>
+              <p id="drawer-desc" class="text-xs sm:text-sm text-[#4F473F] mt-1 leading-relaxed"></p>
+            </div>
+            <span id="drawer-count-hint" class="text-xs font-semibold text-[#786E63] shrink-0"></span>
+          </div>
+
+          <!-- 膠囊式子功能按鈕分組渲染區 -->
+          <div id="drawer-groups-mount" class="space-y-4"></div>
+        </div>
+      </section>
     </section>
 
-    <!-- ==================== 中醫體質 × 子午流注即時狀態卡 ==================== -->
-    <section class="paper-panel rounded-3xl p-5 sm:p-6" aria-label="中醫體質與子午流注即時狀態">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#DFD5C3]">
+    <!-- ==================== 4. 順時子午流注 × 本機體質狀態條 ==================== -->
+    <section class="paper-panel rounded-3xl p-4 sm:p-5" aria-label="子午流注當令提醒">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E3D9C7]">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#246A46]">MERIDIAN LIVE STATUS・即時身心節律</span>
-          <h2 class="xp-serif text-xl sm:text-2xl font-extrabold text-[#1C1917] mt-1">中醫體質 × 子午流注即時狀態卡</h2>
+          <span class="text-[11px] font-bold tracking-widest text-[#B8332A]">MERIDIAN LIVE・當令節律</span>
+          <h2 class="xp-serif text-base sm:text-lg font-extrabold text-[#1C1917] mt-0.5">子午流注即時提醒 × 體質記憶</h2>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="live-clock-display" class="px-3 py-1.5 rounded-xl bg-[#F7F3EA] border border-[#DFD5C3] text-sm font-bold text-[#1C1917] font-mono">--:--:--</span>
-          <span id="live-shichen-pill" class="px-3 py-1.5 rounded-xl bg-[#F6E4E1] border border-[#B8332A]/40 text-sm font-extrabold text-[#B8332A]">載入時辰中</span>
+        <div class="flex items-center gap-2 text-xs">
+          <span id="live-clock-display" class="px-2.5 py-1 rounded-lg bg-[#F7F3EA] border border-[#E3D9C7] font-mono font-bold text-[#1C1917]">--:--:--</span>
+          <span id="live-shichen-pill" class="px-2.5 py-1 rounded-lg bg-[#F7E6E3] border border-[#B8332A]/25 font-extrabold text-[#B8332A]">載入中</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-        <!-- 1. 當令經絡 -->
-        <div class="rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3] p-4 flex flex-col justify-between gap-2">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-3.5">
+        <div class="rounded-2xl bg-[#F7F3EA] border border-[#E3D9C7] p-3.5 flex flex-col justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-[#B8332A]">當令經絡與臟腑</div>
-            <div id="live-meridian-name" class="xp-serif text-lg font-extrabold text-[#1C1917] mt-1">--</div>
-            <p id="live-meridian-tip" class="text-xs text-[#4F473F] leading-relaxed mt-1.5">--</p>
+            <div class="text-[11px] font-bold text-[#B8332A]">當令經絡</div>
+            <div id="live-meridian-name" class="xp-serif text-sm sm:text-base font-extrabold text-[#1C1917] mt-0.5">--</div>
+            <p id="live-meridian-tip" class="text-xs text-[#4F473F] leading-relaxed mt-1">--</p>
           </div>
-          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[#DFD5C3]/80" id="live-ear-points"></div>
+          <div id="live-ear-points" class="flex flex-wrap gap-1 pt-2 border-t border-[#E3D9C7]/80"></div>
         </div>
 
-        <!-- 2. 本機體質記憶 -->
-        <div class="rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3] p-4 flex flex-col justify-between gap-2">
+        <div class="rounded-2xl bg-[#F7F3EA] border border-[#E3D9C7] p-3.5 flex flex-col justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-[#246A46]">我的九種體質記憶</div>
-            <div id="saved-constitution-title" class="xp-serif text-lg font-extrabold text-[#1C1917] mt-1">尚未完成體質自測</div>
-            <p id="saved-constitution-desc" class="text-xs text-[#4F473F] leading-relaxed mt-1.5">
-              完成 36 題體質雷達後，此卡片會自動記憶您的測評進度，並即時結合當前時辰推薦耳穴保養重點。
+            <div class="text-[11px] font-bold text-[#246A46]">我的九種體質記憶</div>
+            <div id="saved-constitution-title" class="xp-serif text-sm sm:text-base font-extrabold text-[#1C1917] mt-0.5">尚未完成體質自測</div>
+            <p id="saved-constitution-desc" class="text-xs text-[#4F473F] leading-relaxed mt-1">
+              完成 36 題體質自測後自動存於本機，即時銜接當令耳穴與足底保養建議。
             </p>
           </div>
-          <a href="./constitution_meridian.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#246A46] hover:bg-[#1C5537] text-[#FCF9F2] text-xs font-bold transition">
-            前往體質自測與經絡時鐘 →
+          <a href="./constitution_meridian.html" class="inline-flex items-center justify-center px-3 py-1.5 rounded-xl bg-[#246A46] hover:bg-[#184C31] text-[#FCF9F2] text-xs font-bold transition">
+            前往體質自測 →
           </a>
         </div>
 
-        <!-- 3. 順時耳穴直達 -->
-        <div class="rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3] p-4 flex flex-col justify-between gap-2">
+        <div class="rounded-2xl bg-[#F7F3EA] border border-[#E3D9C7] p-3.5 flex flex-col justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-[#B8332A]">當令耳穴跳轉高亮</div>
-            <div class="xp-serif text-lg font-extrabold text-[#1C1917] mt-1">一鍵點亮此刻對應耳穴</div>
-            <p class="text-xs text-[#4F473F] leading-relaxed mt-1.5">
-              自動帶入當令時辰與經絡對應耳穴參數，開啟互動耳廓圖後即刻以氣血波紋標示按壓點位。
+            <div class="text-[11px] font-bold text-[#B8332A]">當令穴道一鍵開啟</div>
+            <div class="xp-serif text-sm sm:text-base font-extrabold text-[#1C1917] mt-0.5">互動耳穴 × 互動足底圖</div>
+            <p class="text-xs text-[#4F473F] leading-relaxed mt-1">
+              帶入當下時辰高亮耳廓對應穴位，或開啟 81 穴區雙足全息地圖檢視反射區。
             </p>
           </div>
-          <a id="live-ear-jump-btn" href="./ear_acupoints.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#B8332A] hover:bg-[#99271F] text-[#FCF9F2] text-xs font-bold transition">
-            開啟耳穴圖並高亮當令穴位 →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 全站工具卡片、分類篩選與搜尋 ==================== -->
-    <section id="tools-hub" class="space-y-4">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold tracking-widest text-[#B8332A]">WORKBENCH DIRECTORY・工具總覽</span>
-          <h2 class="xp-serif text-2xl font-black text-[#1C1917] mt-1">全站專業工作台與自訂快捷卡</h2>
-        </div>
-
-        <!-- 搜尋框 -->
-        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-          <div class="relative flex-1 md:w-72">
-            <input
-              type="text"
-              id="tool-search-input"
-              placeholder="搜尋工具、術數或症狀（如：紫微、六爻、耳穴、MBTI）"
-              class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#C9B99B] text-sm text-[#1C1917] placeholder-[#8E8376] focus:outline-none focus:border-[#B8332A]"
-            />
+          <div class="grid grid-cols-2 gap-2">
+            <a id="live-ear-jump-btn" href="./ear_acupoints.html" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-[#B8332A] hover:bg-[#8F241C] text-[#FCF9F2] text-xs font-bold transition">
+              當令耳穴 →
+            </a>
+            <a href="./foot_acupoints.html" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-[#FCF9F2] hover:bg-[#F7E6E3] text-[#B8332A] border border-[#B8332A]/35 text-xs font-bold transition">
+              足底圖解 →
+            </a>
           </div>
-          <button type="button" id="open-add-card-btn" class="px-3.5 py-2.5 rounded-xl bg-[#F3E9D2] hover:bg-[#EADBB9] border border-[#9E7B2F]/40 text-xs font-bold text-[#8F241C] transition whitespace-nowrap">
-            ＋ 新增自訂卡片
-          </button>
         </div>
       </div>
-
-      <!-- 分類篩選列 -->
-      <div class="flex flex-wrap items-center gap-2" id="category-filter-bar">
-        <button type="button" data-cat="all" class="cat-pill is-active">全部工具</button>
-        <button type="button" data-cat="命理排盤" class="cat-pill">命理排盤</button>
-        <button type="button" data-cat="易經占卜" class="cat-pill">易經占卜</button>
-        <button type="button" data-cat="數字命理" class="cat-pill">數字命理</button>
-        <button type="button" data-cat="心理探索" class="cat-pill">心理探索</button>
-        <button type="button" data-cat="中醫養生" class="cat-pill">中醫養生</button>
-        <button type="button" data-cat="自訂捷徑" class="cat-pill">我的自訂卡</button>
-      </div>
-
-      <!-- 新增自訂卡片折疊表單 -->
-      <div id="add-card-panel" class="hidden paper-panel rounded-2xl p-4 sm:p-5">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="xp-serif font-bold text-base text-[#1C1917]">新增本機自訂工具捷徑卡（儲存於 LocalStorage）</h3>
-          <button type="button" id="close-add-card-btn" class="text-xs text-[#786E63] hover:text-[#B8332A] font-bold">收合 ✕</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input type="text" id="custom-card-title" placeholder="卡片名稱（例：每日紫微流日筆記）" class="px-3 py-2 rounded-xl bg-white border border-[#C9B99B] text-sm" />
-          <input type="text" id="custom-card-url" placeholder="連結路徑（例：./mystic_workbench.html 或 https://...）" class="px-3 py-2 rounded-xl bg-white border border-[#C9B99B] text-sm" />
-          <input type="text" id="custom-card-desc" placeholder="簡短備註說明" class="px-3 py-2 rounded-xl bg-white border border-[#C9B99B] text-sm" />
-        </div>
-        <div class="mt-3 flex items-center justify-end gap-2">
-          <button type="button" id="save-custom-card-btn" class="px-4 py-2 rounded-xl bg-[#B8332A] hover:bg-[#99271F] text-[#FCF9F2] text-xs font-bold transition">儲存至主控台</button>
-        </div>
-      </div>
-
-      <!-- 工具卡片網格 -->
-      <div id="tools-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- ==================== LocalStorage 卡片與紀錄管理 / JSON 匯出匯入 ==================== -->
-    <section class="paper-panel rounded-3xl p-5 sm:p-6" aria-label="本機資料管理與 JSON 備份">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DFD5C3]">
+    <!-- ==================== 5. 本機資料管理與 JSON 備份（保留輸入框與按鈕放行） ==================== -->
+    <section id="local-vault" class="paper-panel rounded-3xl p-4 sm:p-5" aria-label="本機資料備份與還原">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-bold tracking-widest text-[#1E4E8C]">LOCAL DATA VAULT・跨裝置資料遷移</span>
-          <h2 class="xp-serif text-xl font-extrabold text-[#1C1917] mt-1">本機紀錄中心與 JSON 匯出／匯入</h2>
-          <p class="text-xs text-[#4F473F] mt-1">所有占卜存盤、體質自測、MBTI 歷史、自訂卡片與瀏覽統計皆僅存於您的瀏覽器。可隨時匯出單一 JSON 備份檔，或於新裝置一鍵還原。</p>
+          <span class="text-[11px] font-bold tracking-widest text-[#9E7B2F]">LOCAL VAULT・隱私零上傳</span>
+          <h2 class="xp-serif text-base sm:text-lg font-extrabold text-[#1C1917] mt-0.5">本機紀錄中心與 JSON 備份／還原</h2>
+          <p class="text-xs text-[#4F473F] mt-0.5">所有占卜存盤、體質進度與人格紀錄僅存於瀏覽器本機，可隨時單檔遷移至新裝置。</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="export-json-btn" class="px-4 py-2 rounded-xl bg-[#1E4E8C] hover:bg-[#173E70] text-[#FCF9F2] text-xs font-bold transition">
-            ⬇ 匯出全站 JSON 備份
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="export-json-btn" class="px-3.5 py-2 rounded-xl bg-[#1E4E8C] hover:bg-[#153968] text-[#FCF9F2] text-xs font-bold transition">
+            ⬇ 匯出 JSON
           </button>
-          <label class="cursor-pointer px-4 py-2 rounded-xl bg-[#E1EFE7] hover:bg-[#D1E7DB] text-[#246A46] border border-[#246A46]/35 text-xs font-bold transition">
+          <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#E5F1EA] hover:bg-[#D5E9DD] text-[#246A46] border border-[#246A46]/30 text-xs font-bold transition">
             <input type="file" id="import-json-input" accept="application/json,.json" class="hidden" />
-            ⬆ 匯入 JSON 還原
+            ⬆ 匯入還原
           </label>
-          <button type="button" id="reset-custom-cards-btn" class="px-3.5 py-2 rounded-xl bg-[#F6E4E1] hover:bg-[#EED3CE] text-[#B8332A] border border-[#B8332A]/30 text-xs font-bold transition">
-            重設自訂卡片
-          </button>
         </div>
       </div>
 
-      <div id="storage-summary-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-4"></div>
-      <div id="storage-feedback" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-[#E1EFE7] border border-[#246A46]/30 text-xs font-semibold text-[#246A46]"></div>
+      <div id="storage-summary-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mt-3.5"></div>
+      <div id="storage-feedback" class="hidden mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border"></div>
     </section>
 
-    <!-- ==================== 東方五行與十天干圖騰鑑賞帶（內嵌固定 SVG） ==================== -->
-    <section class="paper-panel rounded-3xl p-5 sm:p-6" aria-label="五行與天干意象圖典">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#DFD5C3]">
-        <div>
-          <span class="text-xs font-bold tracking-widest text-[#B8332A]">MINERAL INK GALLERY・原創向量圖典</span>
-          <h2 class="xp-serif text-xl font-extrabold text-[#1C1917] mt-1">五行水墨圖騰 × 十天干自然意象</h2>
-        </div>
-        <span class="text-xs text-[#786E63]">全站採固定內嵌 SVG 線描礦物彩，零破圖風險</span>
-      </div>
-      <div id="five-elements-row" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4"></div>
-      <div id="heavenly-stems-row" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 mt-4 pt-4 border-t border-[#DFD5C3]/80"></div>
-    </section>
-
-    <!-- ==================== 原創網站介紹與全站 FAQ ==================== -->
-    <section class="paper-panel rounded-3xl p-6 sm:p-7 space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-8 space-y-3">
-          <span class="text-xs font-bold tracking-widest text-[#B8332A]">ABOUT XUANSHU STUDIO・原創理念</span>
-          <h2 class="xp-serif text-2xl font-black text-[#1C1917]">為什麼打造「玄樞雅集」？</h2>
-          <p class="text-sm text-[#4F473F] leading-relaxed">
-            市面上的線上排盤與身心測評網站，往往充斥過度的彈窗、刺眼的霓虹暗黑配色，甚至要求註冊會員並上傳個人生辰資料。<strong>玄樞雅集</strong>希望回到東方書齋的從容與克制：以宣紙、墨黑、硃砂與礦物淡彩構築舒適閱讀視野，並將所有核心演算法（節氣萬年曆、紫微安星、六爻大六壬、榮格八維光譜、中醫九種體質與 79 穴矢量耳圖）完全前端化。
-          </p>
-          <p class="text-sm text-[#4F473F] leading-relaxed">
-            不論您是想快速排出一張清晰的紫微四柱命盤、在關鍵抉擇前透過易數梳理盲點，或是依循子午流注與耳穴地圖調整每日作息，都能在這裡獲得無干擾、可驗證、且完全尊重個人隱私的數位工具體驗。
-          </p>
-        </div>
-        <div class="lg:col-span-4 flex justify-center">
-          <div id="bagua-compass-mount" class="w-48 h-48"></div>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t border-[#DFD5C3]">
-        <h3 class="xp-sec-heading">全站常見問題（FAQ）</h3>
-        <div id="index-faq-list" class="xp-faq-list"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 防 CLS 贊助商版位預留（置於頁面最下方） ==================== -->
+    <!-- ==================== 6. 防 CLS 贊助版位預留（置於頁面最下方） ==================== -->
     <div id="index-mid-ad"></div>
 
   </main>
@@ -328,9 +589,26 @@
     (function () {
       'use strict';
 
-      const CUSTOM_CARDS_KEY = 'xuanshu_custom_cards_v1';
-      const PINNED_TOOLS_KEY = 'xuanshu_pinned_tools_v1';
+      /* ==================== 精細線描小圖示（抽屜膠囊按鈕用） ==================== */
+      const PILL_ICONS = {
+        taiji: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/></svg>`,
+        compass: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.8 13.8 8.5 15.5 10.2 10.2 15.5 8.5"/></svg>`,
+        grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg>`,
+        cards: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="2.5"/><path d="M12 8.5l2 3.5-2 3.5-2-3.5 2-3.5Z"/></svg>`,
+        bagua: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h5M14 12h5M5 17h14"/></svg>`,
+        spark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.2L20.5 12l-6.3 2.8L12 21l-2.2-6.2L3.5 12l6.3-2.8L12 3Z"/></svg>`,
+        number: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 5 0c0 2-2.5 2.5-2.5 4.5"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>`,
+        ear: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5a5.5 5.5 0 1 1 10.5 2.2c-.8 2-2.6 2.8-3.4 4.8-.6 1.5-1.7 2.5-3.1 2.5a2.8 2.8 0 0 1-2.8-2.8"/><path d="M10.8 10.5a2.3 2.3 0 1 1 3.7 1.8c-.8.7-1.5 1.4-1.7 2.5"/></svg>`,
+        lotus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="2.2"/><path d="M5 18c1.5-3 4.2-4.8 7-4.8s5.5 1.8 7 4.8"/><path d="M8.5 18c.8-1.5 2.1-2.3 3.5-2.3s2.7.8 3.5 2.3"/></svg>`,
+        foot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.5c2.2 0 4 1.8 4 4.5 0 2.6-1 4.6-1 7 0 2.1-1.3 3.5-3 3.5s-3-1.4-3-3.5c0-2.5.4-4.7.2-6.8C8 6.5 9.2 4.5 11 4.5Z"/><circle cx="16.5" cy="6.2" r="1" fill="currentColor"/></svg>`,
+        hand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6.5a1.2 1.2 0 0 1 2.4 0V11m0-5.8a1.2 1.2 0 0 1 2.4 0V11m0-4.8a1.2 1.2 0 0 1 2.4 0V11m0-3.2a1.2 1.2 0 0 1 2.4 0V14a5.5 5.5 0 0 1-5.5 5.5h-.8A5.3 5.3 0 0 1 6 14.2V12a1.3 1.3 0 0 1 2-1.1"/></svg>`,
+        wrench: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9l-4.5 4.5a1.7 1.7 0 0 0 2.4 2.4l4.5-4.5a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2.4-2.4 2.6-2.6Z"/></svg>`,
+        code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8 4 12l4.5 4M15.5 8 20 12l-4.5 4M13.5 6l-3 12"/></svg>`,
+        mind: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3.5 19 7.8 19 16.2 12 20.5 5 16.2 5 7.8 12 3.5"/><circle cx="12" cy="12" r="2.4"/></svg>`,
+        heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-6.5-4.2-8-8.2A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8 4.1c-1.5 4-8 8.2-8 8.2Z"/></svg>`
+      };
 
+      /* ==================== 十二時辰子午流注資料 ==================== */
       const SHICHEN_LIVE = [
         { branch: '子時', span: '23:00–00:59', meridian: '足少陽膽經', tip: '膽經主生發與決斷，務必於 23:00 前安歇入睡，養護肝膽修復。', points: ['神門', '胰膽', '心', '皮質下'] },
         { branch: '丑時', span: '01:00–02:59', meridian: '足厥陰肝經', tip: '肝藏血、主疏泄，深層睡眠讓血液回流肝臟解毒代謝。', points: ['肝', '神門', '眼', '交感'] },
@@ -346,8 +624,105 @@
         { branch: '亥時', span: '21:00–22:59', meridian: '手少陽三焦經', tip: '三焦通百脈，減少 3C 藍光刺激並按壓耳神門，為入睡鋪路。', points: ['三焦', '神門', '垂前', '皮質下'] }
       ];
 
-      let currentCat = 'all';
-      let currentQuery = '';
+      /* ==================== 四象抽屜分項配置 ==================== */
+      const BEAST_DATA = {
+        qinglong: {
+          beastLabel: '青龍象',
+          title: '命理問事',
+          status: '',
+          accent: '#246A46',
+          deep: '#184C31',
+          soft: '#E5F1EA',
+          desc: '收錄完整命理排盤（八字、流年、紫微、奇門、姻緣、風水、塔羅、佛學）、易數問事（大六壬、梅花、小六壬、六爻）與生命靈數入口。',
+          groups: [
+            {
+              heading: '命理排盤（玄學命理工作台・八合一）',
+              items: [
+                { icon: 'taiji', label: '八字與流年', hint: '四柱十神・藏干歲運', href: './mystic_workbench.html?tab=bazi', badge: '排盤' },
+                { icon: 'compass', label: '紫微斗數', hint: '4×4 方盤・三方四正', href: './mystic_workbench.html?tab=ziwei', badge: '排盤' },
+                { icon: 'grid', label: '奇門遁甲', hint: '陰陽遁九宮・八門九星', href: './mystic_workbench.html?tab=qimen', badge: '排盤' },
+                { icon: 'heart', label: '姻緣・八宅風水', hint: '月老桃花籤・陽宅命卦', href: './mystic_workbench.html?tab=yuelao', badge: '整合' },
+                { icon: 'cards', label: '塔羅・佛學問道', hint: '偉特牌陣・大正藏相應', href: './mystic_workbench.html?tab=tarot', badge: '占心' },
+                { icon: 'spark', label: '生命靈數手算台', hint: '內外反差・九宮格流年', href: './life_numerology.html', badge: 'NEW', badgeType: 'new' }
+              ]
+            },
+            {
+              heading: '易數問事（起卦推演與擴充）',
+              items: [
+                { icon: 'grid', label: '大六壬天地盤', hint: '四課三傳・十二天將', href: './divination_oracle.html?mode=liuren', badge: '問事' },
+                { icon: 'bagua', label: '梅花易數', hint: '本互變卦・體用生剋', href: './divination_oracle.html?mode=meihua', badge: '問事' },
+                { icon: 'compass', label: '小六壬・六十四卦六爻', hint: '掌訣速斷・納甲六親', href: './divination_oracle.html?mode=liuyao', badge: '問事' },
+                { icon: 'cards', label: '雷諾曼占卜', hint: '36 牌陣系統規劃中', href: '', pending: true, badge: '待擴充', badgeType: 'soon' }
+              ]
+            }
+          ]
+        },
+
+        zhuque: {
+          beastLabel: '朱雀象',
+          title: '中醫按摩',
+          status: '',
+          accent: '#B8332A',
+          deep: '#8F241C',
+          soft: '#F7E6E3',
+          desc: '結合九種體質自測、十二時辰子午流注鐘與單一 SVG 工筆穴道地圖，日常溫和調理身心循環。',
+          groups: [
+            {
+              heading: '體質節律與互動全息穴圖',
+              items: [
+                { icon: 'lotus', label: '九種體質自測 × 子午流注', hint: '36 題雷達・即時經絡鐘', href: './constitution_meridian.html', badge: '自測' },
+                { icon: 'ear', label: '互動式耳穴圖解', hint: '90 穴工筆耳圖・14 組情境', href: './ear_acupoints.html', liveEar: true, badge: '90 穴' },
+                { icon: 'foot', label: '腳掌按摩（互動足底圖）', hint: '81 穴區雙足全息反射地圖', href: './foot_acupoints.html', badge: '已上線', badgeType: 'new' },
+                { icon: 'hand', label: '手掌按摩（待加）', hint: '掌面反射區與合谷勞宮大穴', href: '', pending: true, badge: '待加', badgeType: 'soon' }
+              ]
+            }
+          ]
+        },
+
+        baihu: {
+          beastLabel: '白虎象',
+          title: '其他工具',
+          status: '設定中・待建立',
+          accent: '#786E63',
+          deep: '#4F473F',
+          soft: '#EFEAE0',
+          desc: '本區定位為術數延伸實驗室與 GitHub 純前端實用小程式擴充位，持續整備中。',
+          groups: [
+            {
+              heading: '大六壬／小六壬延伸與站內工具',
+              items: [
+                { icon: 'grid', label: '大六壬延伸排盤', hint: '直達 4×4 天地盤與課體分析', href: './divination_oracle.html?mode=liuren', badge: '延伸' },
+                { icon: 'compass', label: '小六壬延伸掌訣', hint: '直達三傳速斷與本機存盤', href: './divination_oracle.html?mode=xiaoliuren', badge: '延伸' },
+                { icon: 'code', label: 'OnWorks 實用工具書院', hint: 'JSON・Base64・時間戳轉換', href: './onworks_tools.html', badge: '可用' },
+                { icon: 'wrench', label: 'GitHub 實用小程式擴充位', hint: '未來新工具模組預留掛載點', href: '', pending: true, badge: '待建立', badgeType: 'soon' }
+              ]
+            }
+          ]
+        },
+
+        xuanwu: {
+          beastLabel: '玄武象',
+          title: '隨緣測算',
+          status: '',
+          accent: '#1E4E8C',
+          deep: '#153968',
+          soft: '#E5EEF8',
+          desc: '輕鬆上手的日常自我探索與靈感測算：數字能量體檢、榮格 64 型人格光譜與即時隨緣抽籤。',
+          groups: [
+            {
+              heading: '輕量互動測算與日常靈感',
+              items: [
+                { icon: 'number', label: '八字靈數易經選號', hint: '喜用五行 × 八星磁場門號體檢', href: './number_analyzer.html', badge: '選號' },
+                { icon: 'mind', label: '64 型人格測驗', hint: '榮格八維 × A/T H/C 光譜', href: './mbti_64.html', badge: '人格' },
+                { icon: 'heart', label: '隨緣測算・月老靈籤', hint: '桃花流年與姻緣籤詩指引', href: './mystic_workbench.html?tab=yuelao', badge: '隨緣' },
+                { icon: 'spark', label: '隨緣測算・掌訣速占', hint: '心中默念一事即時起小六壬', href: './divination_oracle.html?mode=xiaoliuren', badge: '隨緣' }
+              ]
+            }
+          ]
+        }
+      };
+
+      let activeBeastKey = 'qinglong';
 
       function getCurrentShichen() {
         const now = new Date();
@@ -356,26 +731,147 @@
         return { now, sc: SHICHEN_LIVE[idx] };
       }
 
+      function buildLiveEarUrl(sc) {
+        const params = new URLSearchParams();
+        params.set('shichen', sc.branch);
+        params.set('meridian', sc.meridian);
+        params.set('points', sc.points.join(','));
+        return `./ear_acupoints.html?${params.toString()}`;
+      }
+
+      /* ==================== 切換四象卡片並平滑滑出子功能抽屜 ==================== */
+      function renderBeastDrawer(beastKey, animate) {
+        const data = BEAST_DATA[beastKey] || BEAST_DATA.qinglong;
+        activeBeastKey = beastKey;
+
+        // 同步四張獨立卡片的選中態
+        document.querySelectorAll('.beast-card').forEach(card => {
+          const isSel = card.getAttribute('data-beast') === beastKey;
+          card.classList.toggle('is-selected', isSel);
+          card.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        });
+
+        const drawer = document.getElementById('subtool-drawer');
+        const body = document.getElementById('drawer-body');
+        const handleBtn = document.getElementById('drawer-toggle-handle');
+        drawer.classList.remove('is-collapsed');
+        handleBtn.setAttribute('aria-expanded', 'true');
+        drawer.setAttribute('aria-labelledby', `tab-${beastKey}`);
+
+        drawer.style.setProperty('--d-accent', data.accent);
+        drawer.style.setProperty('--d-deep', data.deep);
+        drawer.style.setProperty('--d-soft', data.soft);
+        drawer.style.borderColor = `${data.accent}55`;
+
+        const beastChip = document.getElementById('drawer-beast-chip');
+        beastChip.textContent = data.beastLabel;
+        beastChip.style.backgroundColor = data.accent;
+
+        document.getElementById('drawer-title').textContent = data.title;
+        document.getElementById('drawer-desc').textContent = data.desc;
+
+        const statusTag = document.getElementById('drawer-status-tag');
+        if (data.status) {
+          statusTag.textContent = data.status;
+          statusTag.classList.remove('hidden');
+        } else {
+          statusTag.classList.add('hidden');
+        }
+
+        const totalItems = data.groups.reduce((sum, g) => sum + g.items.length, 0);
+        document.getElementById('drawer-count-hint').textContent = `共 ${totalItems} 項入口`;
+
+        const { sc } = getCurrentShichen();
+        const groupsMount = document.getElementById('drawer-groups-mount');
+        groupsMount.innerHTML = data.groups.map(group => {
+          const pillsHtml = group.items.map(item => {
+            const iconSvg = PILL_ICONS[item.icon] || PILL_ICONS.spark;
+            const badgeCls = item.badgeType === 'new'
+              ? 'subtool-badge subtool-badge-new'
+              : item.badgeType === 'soon'
+                ? 'subtool-badge subtool-badge-soon'
+                : 'subtool-badge subtool-badge-live';
+
+            if (item.pending || !item.href) {
+              return `
+                <button type="button" class="subtool-pill is-pending" data-pending-title="${item.label}">
+                  <span class="flex items-center gap-2.5 min-w-0 text-left">
+                    <span class="subtool-icon opacity-65">${iconSvg}</span>
+                    <span class="min-w-0">
+                      <span class="block subtool-label truncate">${item.label}</span>
+                      <span class="block subtool-hint truncate">${item.hint}</span>
+                    </span>
+                  </span>
+                  <span class="${badgeCls}">${item.badge || '待加'}</span>
+                </button>
+              `;
+            }
+
+            const finalHref = item.liveEar ? buildLiveEarUrl(sc) : item.href;
+            return `
+              <a href="${finalHref}" class="subtool-pill">
+                <span class="flex items-center gap-2.5 min-w-0 text-left">
+                  <span class="subtool-icon">${iconSvg}</span>
+                  <span class="min-w-0">
+                    <span class="block subtool-label truncate">${item.label}</span>
+                    <span class="block subtool-hint truncate">${item.hint}</span>
+                  </span>
+                </span>
+                <span class="${badgeCls}">${item.badge || '開啟'}</span>
+              </a>
+            `;
+          }).join('');
+
+          return `
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full" style="background:${data.accent};"></span>
+                <h3 class="text-xs font-bold tracking-wide text-[#574F46]">${group.heading}</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${pillsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // 待建立膠囊點擊友善提示
+        groupsMount.querySelectorAll('[data-pending-title]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-pending-title');
+            if (window.SiteCommon && window.SiteCommon.showNoticeToast) {
+              window.SiteCommon.showNoticeToast(`「${name}」正在規劃整備中，後續上線將直接開放使用。`);
+            }
+          });
+        });
+
+        // 觸發平滑 transform / opacity 滑出動畫
+        if (animate) {
+          body.classList.remove('is-sliding');
+          void body.offsetWidth;
+          body.classList.add('is-sliding');
+        }
+      }
+
+      /* ==================== 即時時辰與中醫體質狀態同步 ==================== */
       function updateLiveMeridianCard() {
         const { now, sc } = getCurrentShichen();
         const pad = n => String(n).padStart(2, '0');
+        const hhmmss = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+        const topText = document.getElementById('top-shichen-text');
+        if (topText) topText.textContent = `${sc.branch}・${sc.meridian.slice(-3)}`;
+
         const clockEl = document.getElementById('live-clock-display');
-        if (clockEl) clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        if (clockEl) clockEl.textContent = hhmmss;
 
         document.getElementById('live-shichen-pill').textContent = `${sc.branch}（${sc.span}）`;
         document.getElementById('live-meridian-name').textContent = `${sc.meridian}當令`;
         document.getElementById('live-meridian-tip').textContent = sc.tip;
 
         document.getElementById('live-ear-points').innerHTML = sc.points.map(p =>
-          `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FCF9F2] text-[#B8332A] border border-[#B8332A]/30">● ${p}穴</span>`
+          `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FCF9F2] text-[#B8332A] border border-[#B8332A]/25">● ${p}穴</span>`
         ).join('');
-
-        // 讀取體質測驗進度
-        let constitutionNote = '';
-        const params = new URLSearchParams();
-        params.set('shichen', sc.branch);
-        params.set('meridian', sc.meridian);
-        params.set('points', sc.points.join(','));
 
         try {
           const raw = localStorage.getItem('constitution_meridian_workbench_v2');
@@ -386,158 +882,29 @@
               document.getElementById('saved-constitution-title').textContent = `已記憶本機測評（${answered} / 36 題）`;
               document.getElementById('saved-constitution-desc').textContent =
                 answered >= 36
-                  ? '您已完成 36 題九種體質深度自測！可隨時回到體質頁面檢視雷達圖與專屬耳穴閉環處方。'
-                  : `目前已完成 ${answered} 題並自動存檔，點擊下方按鈕即可無縫接續作答。`;
-              constitutionNote = 'done';
+                  ? '已完成 36 題九種體質深度自測！可隨時回到體質頁面檢視雷達圖與配穴處方。'
+                  : `目前已完成 ${answered} 題並自動存檔，點擊下方按鈕即可接續作答。`;
             }
           }
         } catch (e) {}
 
-        const jumpBtn = document.getElementById('live-ear-jump-btn');
-        if (jumpBtn) {
-          jumpBtn.href = `./ear_acupoints.html?${params.toString()}`;
-        }
-        return constitutionNote;
+        const earBtn = document.getElementById('live-ear-jump-btn');
+        if (earBtn) earBtn.href = buildLiveEarUrl(sc);
       }
 
-      function readCustomCards() {
-        try {
-          const raw = localStorage.getItem(CUSTOM_CARDS_KEY);
-          const list = raw ? JSON.parse(raw) : [];
-          return Array.isArray(list) ? list : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveCustomCards(list) {
-        try {
-          localStorage.setItem(CUSTOM_CARDS_KEY, JSON.stringify(list));
-        } catch (e) {}
-      }
-
-      function readPinnedIds() {
-        try {
-          const raw = localStorage.getItem(PINNED_TOOLS_KEY);
-          const list = raw ? JSON.parse(raw) : [];
-          return Array.isArray(list) ? list : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function togglePinTool(id) {
-        const pinned = readPinnedIds();
-        const idx = pinned.indexOf(id);
-        if (idx >= 0) pinned.splice(idx, 1);
-        else pinned.push(id);
-        try { localStorage.setItem(PINNED_TOOLS_KEY, JSON.stringify(pinned)); } catch (e) {}
-        renderToolsGrid();
-      }
-
-      function deleteCustomCard(id) {
-        const list = readCustomCards().filter(c => c.id !== id);
-        saveCustomCards(list);
-        renderToolsGrid();
-        renderStorageSummary();
-      }
-
-      function renderToolsGrid() {
-        const grid = document.getElementById('tools-cards-grid');
-        const badges = (window.SiteIllustrations && window.SiteIllustrations.toolBadges) || {};
-        const pinned = readPinnedIds();
-
-        const baseTools = (window.SiteCommon ? window.SiteCommon.catalog : []).map(t => ({
-          id: t.id,
-          title: t.title,
-          category: t.category,
-          summary: t.summary,
-          href: `./${t.file}`,
-          badgeHtml: badges[t.badgeKey] || '',
-          isCustom: false
-        }));
-
-        const customTools = readCustomCards().map(c => ({
-          id: c.id,
-          title: c.title,
-          category: '自訂捷徑',
-          summary: c.desc || '使用者自訂快捷工具卡片',
-          href: c.url,
-          badgeHtml: badges.mystic || '',
-          isCustom: true
-        }));
-
-        let combined = [...baseTools, ...customTools];
-        // 釘選的卡片排在最前
-        combined.sort((a, b) => (pinned.includes(b.id) ? 1 : 0) - (pinned.includes(a.id) ? 1 : 0));
-
-        const q = currentQuery.trim().toLowerCase();
-        const filtered = combined.filter(item => {
-          if (currentCat !== 'all' && item.category !== currentCat) return false;
-          if (!q) return true;
-          return (
-            item.title.toLowerCase().includes(q) ||
-            item.category.toLowerCase().includes(q) ||
-            item.summary.toLowerCase().includes(q)
-          );
-        });
-
-        if (!filtered.length) {
-          grid.innerHTML = `<div class="col-span-full paper-panel rounded-2xl p-8 text-center text-sm text-[#786E63]">找不到符合「${currentQuery}」的工具卡片，請切換分類或清除搜尋關鍵字。</div>`;
-          return;
-        }
-
-        grid.innerHTML = filtered.map(item => {
-          const isPinned = pinned.includes(item.id);
-          const safeHref = item.href || '#';
-          const extAttr = safeHref.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
-          return `
-            <article class="tool-card p-5 flex flex-col justify-between gap-4">
-              <div class="flex items-start gap-4">
-                <div class="w-16 h-16 shrink-0">${item.badgeHtml}</div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="mineral-chip bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30">${item.category}</span>
-                    <div class="flex items-center gap-1">
-                      <button type="button" data-pin-id="${item.id}" class="pin-tool-btn px-2 py-0.5 rounded-lg text-xs border ${isPinned ? 'bg-[#F6E4E1] text-[#B8332A] border-[#B8332A]/40 font-bold' : 'bg-[#F7F3EA] text-[#786E63] border-[#DFD5C3]'}" title="${isPinned ? '取消釘選' : '釘選置頂'}">
-                        ${isPinned ? '★ 已釘選' : '☆ 釘選'}
-                      </button>
-                      ${item.isCustom ? `<button type="button" data-del-id="${item.id}" class="del-custom-btn px-2 py-0.5 rounded-lg text-xs bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/30" title="刪除此自訂卡片">刪</button>` : ''}
-                    </div>
-                  </div>
-                  <h3 class="xp-serif text-lg font-extrabold text-[#1C1917] mt-1.5">${item.title}</h3>
-                  <p class="text-xs text-[#4F473F] leading-relaxed mt-1">${item.summary}</p>
-                </div>
-              </div>
-              <div class="pt-3 border-t border-[#DFD5C3]/80 flex items-center justify-between">
-                <span class="text-[11px] text-[#786E63]">${item.isCustom ? '本機自訂捷徑' : '純前端離線可用'}</span>
-                <a href="${safeHref}"${extAttr} class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#1C1917] hover:bg-[#B8332A] text-[#FCF9F2] text-xs font-bold transition">
-                  立即開啟 →
-                </a>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        grid.querySelectorAll('.pin-tool-btn').forEach(btn => {
-          btn.addEventListener('click', () => togglePinTool(btn.getAttribute('data-pin-id')));
-        });
-        grid.querySelectorAll('.del-custom-btn').forEach(btn => {
-          btn.addEventListener('click', () => deleteCustomCard(btn.getAttribute('data-del-id')));
-        });
-      }
-
+      /* ==================== 本機紀錄摘要與 JSON 備份還原 ==================== */
       function renderStorageSummary() {
         const keysInfo = [
-          { label: '自訂工具卡', key: CUSTOM_CARDS_KEY, kind: 'array' },
-          { label: '體質自測檔', key: 'constitution_meridian_workbench_v2', kind: 'constitution' },
+          { label: '體質自測', key: 'constitution_meridian_workbench_v2', kind: 'constitution' },
           { label: 'MBTI 歷史', key: 'aether64_mbti_history_v1', kind: 'array' },
           { label: '問事存盤', key: 'divination_oracle_saved_records_v1', kind: 'array' },
           { label: '選號統計', key: 'xuanshu_v5_stats', kind: 'exists' },
-          { label: '全站計數', key: 'xuanshu_site_views_v1', kind: 'views' }
+          { label: '靈數紀錄', key: 'xuanshu_life_numerology_v1', kind: 'exists' },
+          { label: '全站瀏覽', key: 'xuanshu_site_views_v1', kind: 'views' }
         ];
 
         const container = document.getElementById('storage-summary-grid');
+        if (!container) return;
         container.innerHTML = keysInfo.map(info => {
           let val = '未建立';
           try {
@@ -551,9 +918,9 @@
             }
           } catch (e) {}
           return `
-            <div class="rounded-xl bg-[#F7F3EA] border border-[#DFD5C3] p-3 text-center">
+            <div class="rounded-xl bg-[#F7F3EA] border border-[#E3D9C7] px-2 py-2.5 text-center">
               <div class="text-[11px] font-semibold text-[#786E63]">${info.label}</div>
-              <div class="xp-serif text-base font-extrabold text-[#1C1917] mt-1">${val}</div>
+              <div class="xp-serif text-sm font-extrabold text-[#1C1917] mt-0.5">${val}</div>
             </div>
           `;
         }).join('');
@@ -561,124 +928,66 @@
 
       function showStorageFeedback(msg, isError) {
         const box = document.getElementById('storage-feedback');
+        if (!box) return;
         box.textContent = msg;
         box.classList.remove('hidden');
-        box.style.backgroundColor = isError ? '#F6E4E1' : '#E1EFE7';
+        box.style.backgroundColor = isError ? '#F7E6E3' : '#E5F1EA';
         box.style.color = isError ? '#B8332A' : '#246A46';
-        box.style.borderColor = isError ? 'rgba(184,51,42,0.35)' : 'rgba(36,106,70,0.35)';
+        box.style.borderColor = isError ? 'rgba(184,51,42,0.3)' : 'rgba(36,106,70,0.3)';
       }
 
-      function initGalleryAndVisuals() {
-        const ill = window.SiteIllustrations;
-        if (!ill) return;
-
-        // 二十四節氣羅盤
-        ill.mount('#solar-compass-mount', ill.renderSolarTermCompass());
-        const curTerm = ill.getCurrentSolarTerm().term;
-        document.getElementById('hero-solar-badge').textContent = `當令節氣：${curTerm.name}`;
-        document.getElementById('solar-term-note').textContent = `今日節氣方位「${curTerm.name}」・順時起居最養身心`;
-
-        // 八卦羅盤
-        ill.mount('#bagua-compass-mount', ill.renderBaguaCompass());
-
-        // 五行水墨圖騰
-        const elemMeta = [
-          { key: 'wood', name: '木・生發舒展', sub: '青色・肝膽・東方' },
-          { key: 'fire', name: '火・溫煦光明', sub: '硃砂・心脈・南方' },
-          { key: 'earth', name: '土・承載化育', sub: '鎏金・脾胃・中央' },
-          { key: 'metal', name: '金・收斂肅降', sub: '素白・肺氣・西方' },
-          { key: 'water', name: '水・潤下潛藏', sub: '黛藍・腎精・北方' }
-        ];
-        document.getElementById('five-elements-row').innerHTML = elemMeta.map(e => `
-          <div class="rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3] p-3 flex items-center gap-3">
-            <div class="w-12 h-12 shrink-0">${ill.fiveElements[e.key]}</div>
-            <div>
-              <div class="xp-serif text-sm font-extrabold text-[#1C1917]">${e.name}</div>
-              <div class="text-[11px] text-[#786E63]">${e.sub}</div>
-            </div>
-          </div>
-        `).join('');
-
-        // 十天干自然意象
-        const stemKeys = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
-        document.getElementById('heavenly-stems-row').innerHTML = stemKeys.map(k => {
-          const item = ill.heavenlyStems[k];
-          return `
-            <div class="rounded-xl bg-[#F7F3EA] border border-[#DFD5C3] p-2 text-center flex flex-col items-center">
-              <div class="w-11 h-11">${item.svg}</div>
-              <div class="text-xs font-bold text-[#1C1917] mt-1">${item.name.split('・')[0]}</div>
-              <div class="text-[10px] text-[#786E63]">${item.name.split('・')[1]}</div>
-            </div>
-          `;
-        }).join('');
-
-        // 中段預留廣告容器
-        if (window.SiteCommon) {
-          document.getElementById('index-mid-ad').innerHTML = window.SiteCommon.buildAdSlotHtml('inArticle', '', '贊助版位預留');
-          const faqs = (window.SiteCommon.extraMeta.index && window.SiteCommon.extraMeta.index.faqs) || [];
-          document.getElementById('index-faq-list').innerHTML = faqs.map((f, i) => `
-            <details class="xp-faq-item"${i === 0 ? ' open' : ''}>
-              <summary>${f.q}</summary>
-              <p>${f.a}</p>
-            </details>
-          `).join('');
-        }
+      function attachImageFallbacks() {
+        document.querySelectorAll('img[data-fallback-beast]').forEach(img => {
+          img.addEventListener('error', () => {
+            const key = img.getAttribute('data-fallback-beast');
+            const svg = window.SiteIllustrations && window.SiteIllustrations.fourBeasts && window.SiteIllustrations.fourBeasts[key];
+            if (svg && img.parentElement) {
+              img.parentElement.innerHTML = `<div class="w-24 h-24">${svg}</div>`;
+            }
+          }, { once: true });
+        });
       }
 
       document.addEventListener('DOMContentLoaded', function () {
-        initGalleryAndVisuals();
+        attachImageFallbacks();
+        renderBeastDrawer('qinglong', false);
         updateLiveMeridianCard();
         setInterval(updateLiveMeridianCard, 1000);
-        renderToolsGrid();
         renderStorageSummary();
 
-        // 分類按鈕
-        document.querySelectorAll('#category-filter-bar .cat-pill').forEach(btn => {
-          btn.addEventListener('click', () => {
-            currentCat = btn.getAttribute('data-cat');
-            document.querySelectorAll('#category-filter-bar .cat-pill').forEach(b => b.classList.toggle('is-active', b === btn));
-            renderToolsGrid();
+        // 綁定四張獨立四象卡片點擊
+        document.querySelectorAll('.beast-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const key = card.getAttribute('data-beast');
+            const drawer = document.getElementById('subtool-drawer');
+            if (key === activeBeastKey && !drawer.classList.contains('is-collapsed')) {
+              // 再次點擊當前已選卡片時，輕微重播抽屜提示並捲動至可見位置
+              renderBeastDrawer(key, true);
+              return;
+            }
+            renderBeastDrawer(key, true);
           });
         });
 
-        // 即時搜尋
-        document.getElementById('tool-search-input').addEventListener('input', e => {
-          currentQuery = e.target.value;
-          renderToolsGrid();
-        });
-
-        // 新增自訂卡片
-        const addPanel = document.getElementById('add-card-panel');
-        document.getElementById('open-add-card-btn').addEventListener('click', () => addPanel.classList.toggle('hidden'));
-        document.getElementById('close-add-card-btn').addEventListener('click', () => addPanel.classList.add('hidden'));
-        document.getElementById('save-custom-card-btn').addEventListener('click', () => {
-          const title = document.getElementById('custom-card-title').value.trim();
-          const url = document.getElementById('custom-card-url').value.trim();
-          const desc = document.getElementById('custom-card-desc').value.trim();
-          if (!title || !url) {
-            showStorageFeedback('請填寫自訂卡片名稱與連結路徑。', true);
-            return;
+        // 抽屜頂部拉桿可收合／展開
+        document.getElementById('drawer-toggle-handle').addEventListener('click', () => {
+          const drawer = document.getElementById('subtool-drawer');
+          const handleBtn = document.getElementById('drawer-toggle-handle');
+          const willCollapse = !drawer.classList.contains('is-collapsed');
+          drawer.classList.toggle('is-collapsed', willCollapse);
+          handleBtn.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
+          if (!willCollapse) {
+            renderBeastDrawer(activeBeastKey, true);
           }
-          const list = readCustomCards();
-          list.unshift({ id: 'custom_' + Date.now(), title, url, desc });
-          saveCustomCards(list);
-          document.getElementById('custom-card-title').value = '';
-          document.getElementById('custom-card-url').value = '';
-          document.getElementById('custom-card-desc').value = '';
-          addPanel.classList.add('hidden');
-          renderToolsGrid();
-          renderStorageSummary();
-          showStorageFeedback(`已新增自訂卡片「${title}」並儲存至本機。`, false);
         });
 
-        // 重設自訂卡片
-        document.getElementById('reset-custom-cards-btn').addEventListener('click', () => {
-          localStorage.removeItem(CUSTOM_CARDS_KEY);
-          localStorage.removeItem(PINNED_TOOLS_KEY);
-          renderToolsGrid();
-          renderStorageSummary();
-          showStorageFeedback('已重設自訂快捷卡片與釘選排序（其他測驗與占卜紀錄不受影響）。', false);
-        });
+        // 掛載防 CLS 廣告版位預留
+        if (window.SiteCommon && typeof window.SiteCommon.buildAdSlotHtml === 'function') {
+          const adMount = document.getElementById('index-mid-ad');
+          if (adMount) {
+            adMount.innerHTML = window.SiteCommon.buildAdSlotHtml('inArticle', '', '贊助版位預留');
+          }
+        }
 
         // 匯出 JSON 備份
         document.getElementById('export-json-btn').addEventListener('click', () => {
@@ -721,7 +1030,6 @@
                   count++;
                 }
               });
-              renderToolsGrid();
               renderStorageSummary();
               updateLiveMeridianCard();
               showStorageFeedback(`已成功還原 ${count} 項本機設定與紀錄！`, false);
@@ -737,15 +1045,18 @@
   </script>
   <noscript>
     <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
-      <strong>玄樞雅集｜現代新中式命理與身心養生工作台</strong><br />
-      本頁核心互動排盤與地圖功能需要啟用瀏覽器 JavaScript。站內頁面：
+      <strong>玄樞雅集｜四象金石誌總控台</strong><br />
+      本頁四象互動抽屜需要啟用瀏覽器 JavaScript。站內頁面：
       <a href="./index.html">總控台首頁</a> ｜
       <a href="./mystic_workbench.html">玄學命理工作台</a> ｜
       <a href="./divination_oracle.html">易數問事工作台</a> ｜
-      <a href="./number_analyzer.html">玄樞選號</a> ｜
-      <a href="./mbti_64.html">MBTI 64型</a> ｜
+      <a href="./life_numerology.html">生命靈數手算台</a> ｜
       <a href="./constitution_meridian.html">九種體質×子午流注</a> ｜
       <a href="./ear_acupoints.html">互動式耳穴圖解</a> ｜
+      <a href="./foot_acupoints.html">互動式足底穴道圖解</a> ｜
+      <a href="./number_analyzer.html">八字靈數易經選號</a> ｜
+      <a href="./mbti_64.html">64型人格測驗</a> ｜
+      <a href="./onworks_tools.html">實用工具書院</a> ｜
       <a href="./about.html">關於我們</a> ｜
       <a href="./privacy.html">隱私權政策</a> ｜
       <a href="./disclaimer.html">免責聲明</a>。

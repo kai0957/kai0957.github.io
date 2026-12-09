@@ -1,0 +1,3398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="xuan-paper-theme">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生命靈數手算台｜內外在靈數・九宮格空缺補強・生日派流年交接防呆｜玄樞雅集</title>
+  <!-- SEO-BUNDLE-START -->
+  <meta name="description" content="免費純前端生命靈數手算工作台，支援西曆出生日化約內在數與主命外在數陰陽反差判讀、選填英文姓名畢達哥拉斯母子音拆解、九宮格缺數補強與過旺提醒、以及生日派／元旦派流年切換與生日前後30天交接防呆。" />
+  <link rel="canonical" href="https://kai0957.github.io/life_numerology.html" />
+  <meta property="og:title" content="生命靈數手算台｜內外在靈數・九宮格空缺補強・生日派流年交接防呆｜玄樞雅集" />
+  <meta property="og:description" content="免費純前端生命靈數手算工作台，支援西曆出生日化約內在數與主命外在數陰陽反差判讀、選填英文姓名畢達哥拉斯母子音拆解、九宮格缺數補強與過旺提醒、以及生日派／元旦派流年切換與生日前後30天交接防呆。" />
+  <meta property="og:url" content="https://kai0957.github.io/life_numerology.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "生命靈數手算台｜玄樞雅集",
+      "url": "https://kai0957.github.io/life_numerology.html",
+      "description": "免費純前端生命靈數手算工作台，整合先天內外在靈數陰陽反差、英文姓名畢達哥拉斯拆解、九宮格缺數補強與過旺提醒、以及生日派／元旦派流年交接期防呆。",
+      "inLanguage": "zh-Hant",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "生命靈數的內在數與外在數是如何計算的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本頁預設以西曆出生日化約作為內在數（私下真實需求），主命數作為外在數（外顯作風），並依奇數為陽、偶數為陰自動判斷同數或一陰一陽反差；另可選填英文姓名依畢達哥拉斯字母表拆解母音（靈魂數）與子音（人格數）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼生日前後 30 天會出現流年交接期提醒？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "生命靈數流年能量並非像開關一樣瞬間切換，生日前後 30 天屬於舊年度收尾與新年度啟動的交接過渡帶，建議同時參考新舊兩個流年節奏以防倉促決策。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- SEO-BUNDLE-END -->
+  <meta name="google-adsense-account" content="ca-pub-4817000041913480" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site-common.css" />
+  <style>
+    :root {
+      --bg: var(--xp-bg, #F7F3EA);
+      --surface: var(--xp-card, #FCF9F2);
+      --surface-2: var(--xp-card-alt, #F3EDE0);
+      --ink: var(--xp-ink, #1C1917);
+      --ink-soft: var(--xp-ink-soft, #4F473F);
+      --muted: var(--xp-ink-muted, #786E63);
+      --line: var(--xp-border, #DFD5C3);
+      --line-strong: var(--xp-border-strong, #C9B99B);
+      --accent: var(--xp-cinnabar, #B8332A);
+      --accent-soft: var(--xp-cinnabar-soft, #F6E4E1);
+      --ok: var(--xp-bamboo, #246A46);
+      --ok-soft: var(--xp-bamboo-soft, #E1EFE7);
+      --gold: var(--xp-gold, #9E7B2F);
+      --gold-soft: var(--xp-gold-soft, #F3E9D2);
+      --indigo: var(--xp-indigo, #1E4E8C);
+      --indigo-soft: var(--xp-indigo-soft, #E3ECF6);
+      --shadow-sm: var(--xp-shadow-sm, 0 4px 14px rgba(28, 25, 23, 0.05));
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans Mono CJK TC", monospace;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Noto Serif TC", "Noto Sans TC", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+    }
+
+    /* 頁首區：與玄樞雅集金石宣紙主控台一致 */
+    .page-hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .chip-cinnabar {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(184, 51, 42, 0.28);
+    }
+
+    .chip-bamboo {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: rgba(36, 106, 70, 0.28);
+    }
+
+    .chip-gold {
+      background: var(--gold-soft);
+      color: #7D5D1B;
+      border-color: rgba(158, 123, 47, 0.35);
+    }
+
+    .chip-indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: rgba(30, 78, 140, 0.28);
+    }
+
+    .chip-muted {
+      background: var(--surface-2);
+      color: var(--ink-soft);
+      border-color: var(--line);
+    }
+
+    h1.hero-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      margin: 6px 0 0;
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      max-width: 720px;
+    }
+
+    .err {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.88rem;
+      word-break: break-word;
+    }
+
+    /* 控制列 */
+    .ctrl-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .ctrl-field {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .col-bday { grid-column: span 3; }
+    .col-target { grid-column: span 3; }
+    .col-name { grid-column: span 3; }
+    .col-grid { grid-column: span 3; }
+    .col-school { grid-column: span 8; }
+    .col-submit { grid-column: span 4; }
+
+    label.field-lbl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .lbl-opt {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      padding: 0 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 51, 42, 0.14);
+    }
+
+    /* 派別開關（三段切換按鈕：生日派／元旦派／立春派） */
+    .school-switch {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 4px;
+      min-height: 44px;
+    }
+
+    .switch-opt {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.16s ease;
+      text-align: center;
+      line-height: 1.25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .switch-opt .sw-sub {
+      font-size: 0.69rem;
+      font-weight: 500;
+      opacity: 0.82;
+    }
+
+    .switch-opt.is-active .sw-sub {
+      color: rgba(252, 249, 242, 0.9);
+      opacity: 1;
+    }
+
+    .switch-opt:hover {
+      color: var(--ink);
+      background: rgba(252, 249, 242, 0.75);
+    }
+
+    .switch-opt.is-active {
+      background: var(--accent);
+      color: #FCF9F2;
+      border-color: #8F241C;
+      box-shadow: 0 3px 10px rgba(184, 51, 42, 0.22);
+    }
+
+    .btn {
+      height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FCF9F2;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: #8F241C;
+      color: #FCF9F2;
+      box-shadow: 0 4px 12px rgba(184, 51, 42, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #99271F;
+      border-color: #7D1E17;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+      font-size: 0.83rem;
+      padding: 0 11px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    /* 30天交接過渡期防呆提醒橫幅 */
+    .transition-banner {
+      background: linear-gradient(135deg, #FDF8EC 0%, #F9ECE8 100%);
+      border: 1.5px solid rgba(184, 51, 42, 0.42);
+      border-left: 5px solid var(--accent);
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .transition-banner[hidden] {
+      display: none;
+    }
+
+    .transition-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FCF9F2;
+      font-family: var(--serif);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .transition-body {
+      min-width: 0;
+      flex: 1;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .transition-title {
+      font-family: var(--serif);
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent);
+      margin-bottom: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 主視覺兩欄：核心KPI + 九宮格 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .grid-2 > .panel {
+      margin-bottom: 0;
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 1.06rem;
+      font-weight: 800;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: var(--ink);
+    }
+
+    .sub {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* 6 個核心 KPI：桌面 3x2，手機 2x3 */
+    .kpi-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .kpi.kpi-io {
+      border-left-color: var(--ok);
+    }
+
+    .kpi.kpi-indigo {
+      border-left-color: var(--indigo);
+    }
+
+    .kpi.kpi-gold {
+      border-left-color: var(--gold);
+    }
+
+    .kpi .k-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .kpi .k-val {
+      font-family: var(--mono);
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 3px 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .kpi .k-note {
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      word-break: break-word;
+    }
+
+    /* 速判橫條 */
+    .quick-verdict {
+      background: linear-gradient(135deg, #FBF8F0 0%, #F4EFE3 100%);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-verdict-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 英文姓名選填即時預覽小條（僅有填英文名才顯示） */
+    .name-kpi-strip {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(30, 78, 140, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .name-kpi-strip[hidden] {
+      display: none;
+    }
+
+    /* 九宮格 */
+    .luoshu-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto 14px;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      position: relative;
+      padding: 4px;
+    }
+
+    .cell.has-num {
+      border-color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .cell.missing {
+      border-style: dashed;
+      background: var(--accent-soft);
+      border-color: rgba(184, 51, 42, 0.48);
+    }
+
+    .cell.excessive {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      box-shadow: inset 0 0 0 1.5px rgba(158, 123, 47, 0.45);
+    }
+
+    .cell.in-line {
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .cell.excessive.in-line {
+      box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 2px rgba(158, 123, 47, 0.35);
+    }
+
+    .cell .cell-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+      line-height: 1.1;
+    }
+
+    .cell .cell-badge.badge-hot {
+      background: var(--gold);
+      color: #FCF9F2;
+    }
+
+    .cell .num {
+      font-family: var(--mono);
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .cell .dots {
+      margin-top: 5px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+      line-height: 1.2;
+      word-break: break-all;
+    }
+
+    .cell .miss-tag {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .meta-line {
+      font-size: 0.86rem;
+      margin: 7px 0;
+      word-break: break-word;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tag-miss {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(184, 51, 42, 0.25);
+    }
+
+    .tag-excess {
+      background: var(--gold-soft);
+      color: #7A5612;
+      border: 1px solid rgba(158, 123, 47, 0.38);
+    }
+
+    .tag-line {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid rgba(36, 106, 70, 0.25);
+    }
+
+    .tag-yang {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(184, 51, 42, 0.28);
+    }
+
+    .tag-yin {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid rgba(30, 78, 140, 0.28);
+    }
+
+    /* 折疊模組控制列 */
+    .accordion-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 4px 0 12px;
+      padding: 0 2px;
+    }
+
+    .accordion-toolbar-title {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .accordion-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* 預設收合的模組抽屜 */
+    details.module-drawer {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.18s ease;
+    }
+
+    details.module-drawer[open] {
+      border-color: var(--line-strong);
+    }
+
+    details.module-drawer > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+      touch-action: manipulation;
+      background: var(--surface);
+      transition: background-color 0.15s ease;
+    }
+
+    details.module-drawer > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.module-drawer > summary:hover {
+      background: #FBF6EC;
+    }
+
+    .drawer-head-left {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-title {
+      font-family: var(--serif);
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .drawer-preview {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .drawer-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .module-intro {
+      background: linear-gradient(135deg, #FBF8F0 0%, #F4EFE3 100%);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--indigo);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .module-intro strong {
+      color: var(--ink);
+    }
+
+    /* 1～9 實戰對照表（整合原手算台 .cycle-table.responsive-stack 風格） */
+    .cycle-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      line-height: 1.58;
+      font-variant-numeric: tabular-nums;
+      background: #fff;
+    }
+
+    .cycle-table th,
+    .cycle-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .cycle-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .cycle-table th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cycle-table tr.active-cycle td {
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .cycle-table tr.companion-cycle td {
+      background: var(--gold-soft);
+    }
+
+    .badge-companion {
+      display: inline-block;
+      background: var(--gold);
+      color: #FCF9F2;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .drawer-chevron {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .drawer-chevron::after {
+      content: "展開 ▾";
+    }
+
+    details.module-drawer[open] > summary .drawer-chevron {
+      background: var(--accent-soft);
+      border-color: rgba(184, 51, 42, 0.3);
+      color: var(--accent);
+    }
+
+    details.module-drawer[open] > summary .drawer-chevron::after {
+      content: "收合 ▴";
+    }
+
+    .drawer-body {
+      padding: 16px 18px 18px;
+      border-top: 1px dashed var(--line);
+      background: var(--surface);
+    }
+
+    /* 模組一：內外在分析卡片 */
+    .io-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 15px;
+      min-width: 0;
+    }
+
+    .io-card.io-inner {
+      border-top: 3px solid var(--ok);
+    }
+
+    .io-card.io-outer {
+      border-top: 3px solid var(--accent);
+    }
+
+    .io-card.io-soul {
+      border-top: 3px solid var(--indigo);
+    }
+
+    .io-card.io-person {
+      border-top: 3px solid var(--gold);
+    }
+
+    .io-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .io-big-num {
+      font-family: var(--mono);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .io-verdict-box {
+      background: linear-gradient(135deg, #FBF8F0 0%, #EEF6F1 100%);
+      border: 1px solid rgba(36, 106, 70, 0.32);
+      border-left: 4px solid var(--ok);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+      color: var(--ink);
+    }
+
+    .io-verdict-box.is-contrast {
+      background: linear-gradient(135deg, #FDF8EE 0%, #F8EAE6 100%);
+      border-color: rgba(184, 51, 42, 0.35);
+      border-left-color: var(--accent);
+    }
+
+    /* 畢達哥拉斯字母拆解塊 */
+    .letter-stream {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .letter-tile {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      border: 1px solid var(--line);
+      background: #fff;
+      line-height: 1.15;
+    }
+
+    .letter-tile.is-vowel {
+      background: var(--ok-soft);
+      border-color: rgba(36, 106, 70, 0.42);
+      color: var(--ok);
+    }
+
+    .letter-tile.is-consonant {
+      background: var(--accent-soft);
+      border-color: rgba(184, 51, 42, 0.35);
+      color: var(--accent);
+    }
+
+    .letter-tile .lt-ch {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .letter-tile .lt-val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .letter-gap {
+      width: 10px;
+      display: inline-block;
+    }
+
+    .sub-details {
+      margin-top: 12px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .sub-details > summary {
+      cursor: pointer;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      user-select: none;
+    }
+
+    .sub-details-inner {
+      padding: 0 12px 12px;
+    }
+
+    /* 目前盤面綜合白話解讀框 */
+    .synthesis-box {
+      background: linear-gradient(135deg, #FBF8F0 0%, #F4EDE0 100%);
+      border: 1px solid var(--line-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.72;
+    }
+
+    .other-nums-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .other-num-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+    }
+
+    .other-num-card strong {
+      color: var(--ink);
+    }
+
+    .school-explain-list {
+      margin: 0 0 16px;
+      padding: 12px 14px 12px 30px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .school-explain-list li {
+      margin-bottom: 6px;
+    }
+
+    .school-explain-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .school-explain-list li.is-selected {
+      color: var(--ink);
+    }
+
+    /* 模組二：空缺數與過旺提醒卡片 */
+    .energy-section-title {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .energy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .energy-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      min-width: 0;
+    }
+
+    .energy-card.is-missing {
+      border-left: 4px solid var(--accent);
+    }
+
+    .energy-card.is-excess {
+      border-left: 4px solid var(--gold);
+      background: #FBF6E9;
+    }
+
+    .energy-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .energy-title {
+      font-family: var(--serif);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .energy-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .energy-list li {
+      margin-bottom: 4px;
+    }
+
+    /* 模組三：流年僅顯示排出之數字卡片 */
+    .year-focus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .year-focus-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 15px;
+    }
+
+    .year-focus-card.is-primary {
+      background: linear-gradient(135deg, #FCF9F2 0%, #F9ECE8 100%);
+      border-color: rgba(184, 51, 42, 0.42);
+    }
+
+    .year-focus-card.is-companion {
+      background: linear-gradient(135deg, #FCF9F2 0%, #F5EEDB 100%);
+      border-color: rgba(158, 123, 47, 0.45);
+    }
+
+    /* 演算步驟列表 */
+    .calc-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .calc-steps li {
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.89rem;
+      word-break: break-word;
+    }
+
+    .calc-steps li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .formula {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    /* 響應式表格外層 */
+    .table-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .data-table th {
+      font-size: 0.77rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .data-table tr.current-row td {
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .badge-now {
+      display: inline-block;
+      background: var(--accent);
+      color: #FCF9F2;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    /* 前後 7 天流日卡片 */
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .day-card {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      padding: 9px 6px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+    }
+
+    .day-card.today {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 3px 10px rgba(184, 51, 42, 0.14);
+    }
+
+    .day-card .d-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .day-card .d-wk {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .day-card .d-num {
+      font-family: var(--mono);
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin: 2px 0;
+      color: var(--ink);
+    }
+
+    .day-card .d-calc {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* AI 提問區 */
+    .ai-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ai-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ai-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ai-drawer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .ai-drawer[hidden] {
+      display: none;
+    }
+
+    textarea.ai-box {
+      width: 100%;
+      min-height: 220px;
+      padding: 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      line-height: 1.58;
+      resize: vertical;
+      margin: 0;
+    }
+
+    .copy-msg {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ok);
+    }
+
+    .empty-hint {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--line-strong);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .pyth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .pyth-table th,
+    .pyth-table td {
+      border: 1px solid var(--line);
+      padding: 5px 4px;
+      background: #fff;
+    }
+
+    .pyth-table th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* 平板響應式 */
+    @media (max-width: 920px) {
+      .col-bday, .col-target, .col-name, .col-grid {
+        grid-column: span 6;
+      }
+      .col-school { grid-column: span 8; }
+      .col-submit { grid-column: span 4; }
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .energy-grid,
+      .grid-equal,
+      .other-nums-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .day-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* 手機響應式 */
+    @media (max-width: 639px) {
+      .wrap {
+        padding: 12px 10px 28px;
+      }
+      .page-hero {
+        padding: 15px 14px;
+        border-radius: 16px;
+      }
+      h1.hero-title {
+        font-size: 1.35rem;
+      }
+      .ctrl-bar {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 13px 12px;
+        gap: 10px;
+        border-radius: 16px;
+      }
+      .col-bday, .col-target, .col-name, .col-grid, .col-school, .col-submit {
+        grid-column: span 1;
+      }
+      .panel {
+        padding: 14px 12px;
+        border-radius: 16px;
+      }
+      .kpi-grid-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .kpi .k-val {
+        font-size: 1.3rem;
+      }
+      .switch-opt {
+        padding: 6px 4px;
+        font-size: 0.78rem;
+      }
+      .switch-opt .sw-sub {
+        font-size: 0.65rem;
+      }
+      details.module-drawer > summary {
+        padding: 13px 12px;
+      }
+      .drawer-body {
+        padding: 13px 12px 15px;
+      }
+      .day-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .day-card.today {
+        grid-column: span 2;
+      }
+      /* 手機版 1～9 實戰對照表轉為無橫移卡片式 */
+      .responsive-stack thead {
+        display: none;
+      }
+      .responsive-stack,
+      .responsive-stack tbody,
+      .responsive-stack tr,
+      .responsive-stack td {
+        display: block;
+        width: 100%;
+      }
+      .responsive-stack tr {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 9px 11px;
+        margin-bottom: 8px;
+        background: #fff;
+      }
+      .responsive-stack tr:last-child {
+        margin-bottom: 0;
+      }
+      .responsive-stack tr.active-cycle {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+      .responsive-stack tr.companion-cycle {
+        background: var(--gold-soft);
+        border-color: var(--gold);
+      }
+      .responsive-stack td {
+        border: 0;
+        padding: 3px 0;
+        font-size: 0.85rem;
+      }
+      .responsive-stack td::before {
+        content: attr(data-label);
+        display: inline-block;
+        font-weight: 700;
+        color: var(--muted);
+        margin-right: 6px;
+        font-size: 0.77rem;
+      }
+      .ai-actions {
+        width: 100%;
+      }
+      .ai-actions .btn,
+      .ai-actions .xp-ai-copy-btn {
+        flex: 1 1 auto;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-page-id="numerology">
+  <main class="wrap">
+    <!-- 頁首橫幅：與玄樞雅集金石宣紙主控台視覺一致 -->
+    <header class="page-hero">
+      <div>
+        <div class="hero-chips">
+          <span class="chip chip-cinnabar">❖ 數字命理・金石宣紙手算台</span>
+          <span class="chip chip-bamboo">生日派／元旦派／立春派・30 天交接防呆</span>
+          <span class="chip chip-gold">聚焦本盤排出數字・未排出靈數預設收合</span>
+        </div>
+        <h1 class="hero-title">生命靈數手算台</h1>
+        <p class="hero-desc">
+          輸入西元出生日期與基準日，即時排出主命數、天賦數、九宮格連線、目前盤面綜合白話解讀與內外在靈數個別分析（支援選填英文姓名畢達哥拉斯拆解）、空缺數補強與過旺提醒、以及生日派／元旦派／立春派流年節奏。
+        </p>
+      </div>
+      <span id="statusText" class="err" role="status" aria-live="polite"></span>
+    </header>
+
+    <!-- 頂部控制列 -->
+    <form class="ctrl-bar" id="calcForm" novalidate>
+      <div class="ctrl-field col-bday">
+        <label class="field-lbl" for="bdayInput">出生年月日（西曆）</label>
+        <input id="bdayInput" type="text" inputmode="numeric" value="19920518" autocomplete="off" placeholder="19920518 或 1992/05/18" />
+      </div>
+
+      <div class="ctrl-field col-target">
+        <label class="field-lbl" for="targetDateInput">推算基準日</label>
+        <div class="input-row">
+          <input id="targetDateInput" type="text" inputmode="numeric" value="20261209" autocomplete="off" placeholder="20261209 或 2026/12/09" />
+          <button type="button" class="btn btn-ghost" id="todayBtn">今天</button>
+        </div>
+      </div>
+
+      <div class="ctrl-field col-name">
+        <label class="field-lbl" for="engNameInput">
+          <span>英文姓名拼音</span>
+          <span class="lbl-opt">選填</span>
+        </label>
+        <div class="input-row">
+          <input id="engNameInput" type="text" value="" autocomplete="off" placeholder="如：WANG XIAO MING" />
+          <button type="button" class="btn btn-ghost" id="clearNameBtn" title="清空英文姓名">清空</button>
+        </div>
+      </div>
+
+      <div class="ctrl-field col-grid">
+        <label class="field-lbl" for="gridMode">九宮格納入數字</label>
+        <select id="gridMode">
+          <option value="both" selected>生日原數 ＋ 主命／天賦數</option>
+          <option value="raw">僅生日原數（1～9）</option>
+        </select>
+      </div>
+
+      <div class="ctrl-field col-school">
+        <label class="field-lbl" id="schoolSwitchLbl">流年換年派別開關</label>
+        <div class="school-switch" role="radiogroup" aria-labelledby="schoolSwitchLbl">
+          <button type="button" class="switch-opt is-active" id="schoolBirthdayBtn" data-school="birthday" role="radio" aria-checked="true">
+            <span>生日派</span>
+            <span class="sw-sub">過生日換年・預設</span>
+          </button>
+          <button type="button" class="switch-opt" id="schoolNewYearBtn" data-school="newyear" role="radio" aria-checked="false">
+            <span>元旦派</span>
+            <span class="sw-sub">每年 1/1 換年</span>
+          </button>
+          <button type="button" class="switch-opt" id="schoolLichunBtn" data-school="lichun" role="radio" aria-checked="false">
+            <span>立春派</span>
+            <span class="sw-sub">約 2/4 立春換年</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ctrl-field col-submit">
+        <button type="submit" class="btn btn-primary" style="width:100%;">立即重算盤面</button>
+      </div>
+    </form>
+
+    <!-- 流年交接期防呆提示（僅在生日前後 30 天內自動浮現） -->
+    <div id="transitionAlert" class="transition-banner" role="alert" hidden>
+      <div class="transition-icon">交</div>
+      <div class="transition-body">
+        <div class="transition-title" id="transitionAlertTitle"></div>
+        <div id="transitionAlertDesc"></div>
+      </div>
+    </div>
+
+    <!-- 排定核心總覽：一、核心數值 KPI ＋ 二、九宮格（始終呈現） -->
+    <div class="grid-2">
+      <section class="panel" aria-label="核心數值總覽">
+        <h2 class="panel-title">
+          <span>一、核心數值總覽</span>
+          <span id="cleanDateBadge" class="sub" style="font-family:var(--mono);"></span>
+        </h2>
+
+        <div class="kpi-grid-6">
+          <div class="kpi">
+            <div class="k-label"><span>天賦數</span></div>
+            <div class="k-val" id="kpiTalent">-</div>
+            <div class="k-note" id="kpiTalentNote">-</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label"><span>主命數（外在）</span><span id="kpiOuterYY"></span></div>
+            <div class="k-val" id="kpiLife">-</div>
+            <div class="k-note" id="kpiLifeNote">-</div>
+          </div>
+          <div class="kpi kpi-io">
+            <div class="k-label"><span>內在數（出生日）</span><span id="kpiInnerYY"></span></div>
+            <div class="k-val" id="kpiInner">-</div>
+            <div class="k-note" id="kpiInnerNote">-</div>
+          </div>
+          <div class="kpi kpi-gold">
+            <div class="k-label"><span>內外反差判定</span></div>
+            <div class="k-val" id="kpiContrast" style="font-size:1.12rem;">-</div>
+            <div class="k-note" id="kpiContrastNote">-</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label"><span>目前流年</span><span id="kpiSchoolTag"></span></div>
+            <div class="k-val" id="kpiYear">-</div>
+            <div class="k-note" id="kpiYearNote">-</div>
+          </div>
+          <div class="kpi kpi-indigo">
+            <div class="k-label"><span>當月流月／當日流日</span></div>
+            <div class="k-val" id="kpiMonthDay">-</div>
+            <div class="k-note" id="kpiMonthDayNote">-</div>
+          </div>
+        </div>
+
+        <!-- 選填英文姓名後才會顯現的即時摘要條 -->
+        <div id="nameKpiStrip" class="name-kpi-strip" hidden></div>
+
+        <!-- 盤面核心速覽（僅呈現本次排出關鍵重點） -->
+        <div class="quick-verdict" id="quickVerdictBox"></div>
+      </section>
+
+      <section class="panel" aria-label="九宮格、缺數、過旺與連線">
+        <h2 class="panel-title">
+          <span>二、九宮格、缺數與過旺偵測</span>
+          <span id="gridModeLabel" class="sub"></span>
+        </h2>
+
+        <div class="luoshu-wrap" id="luoshuGrid"></div>
+
+        <div class="meta-line" id="missingBox"></div>
+        <div class="meta-line" id="excessBox"></div>
+        <div class="meta-line" id="linesBox"></div>
+      </section>
+    </div>
+
+    <!-- 三、目前盤面綜合白話解讀 ＋ 內外在靈數個別分析（直接呈現；其他未排出靈數預設收合） -->
+    <section class="panel" aria-label="目前盤面綜合白話解讀與內外在靈數個別分析">
+      <h2 class="panel-title">
+        <span>三、目前盤面綜合白話解讀與內外在靈數個別分析</span>
+        <span id="synthesisSchoolBadge" class="sub"></span>
+      </h2>
+
+      <!-- 綜合白話總結 -->
+      <div class="synthesis-box" id="chartSynthesisBox"></div>
+
+      <!-- 三派流年換年說明（保留舊版流年說明並標示目前選用派別） -->
+      <ul class="school-explain-list" id="schoolExplainList">
+        <li data-school-item="birthday"><strong>生日派（當年生日當天切換・預設）：</strong>台灣與華人圈最常用，未過當年生日前仍算在前一年流年裡，過生日當天才正式啟動新年度循環。<span class="badge-now" data-school-badge="birthday">目前選用</span></li>
+        <li data-school-item="newyear"><strong>元旦派（西曆 1 月 1 日切換）：</strong>西方正統主流，每年 1 月 1 日大環境數字切換即進入新流年，1 月到生日前可視為新舊週期的適應期。<span class="badge-now" data-school-badge="newyear" hidden>目前選用</span></li>
+        <li data-school-item="lichun"><strong>立春派（約 2 月 4 日切換）：</strong>中西合璧派，借用八字節氣以每年約 2 月 4 日立春作為流年分界，方便與八字、紫微流年對照。<span class="badge-now" data-school-badge="lichun" hidden>目前選用</span></li>
+      </ul>
+
+      <!-- 內在靈數 vs 外在靈數個別分析（預設：出生日化約 × 主命數） -->
+      <div id="birthdayIoSection"></div>
+
+      <!-- 選填英文姓名畢達哥拉斯母子音個別分析 -->
+      <div id="englishNameIoSection" style="margin-top:16px;"></div>
+
+      <!-- 其他未排出的 1～9 內外在靈數對照（預設收合，保留原手算台表格格式） -->
+      <details class="sub-details" id="otherIoDetails">
+        <summary id="otherIoSummary">查看其他未排出的 1～9 內在數 vs. 外在數對照表（預設收合）</summary>
+        <div class="sub-details-inner">
+          <div class="table-scroll" style="margin-top:6px;">
+            <table class="cycle-table responsive-stack">
+              <thead>
+                <tr>
+                  <th style="width:82px;">數字</th>
+                  <th>內在數（私底下真正想要的）</th>
+                  <th>外在數（別人眼中的你／對外作風）</th>
+                </tr>
+              </thead>
+              <tbody id="otherIoList"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 畢達哥拉斯字母對照表（預設收合） -->
+      <details class="sub-details" id="pythRefDetails">
+        <summary>查看畢達哥拉斯字母數值對照表（1～9，預設收合）</summary>
+        <div class="sub-details-inner">
+          <div class="table-scroll">
+            <table class="pyth-table">
+              <thead>
+                <tr>
+                  <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td>
+                </tr>
+                <tr>
+                  <td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td>
+                </tr>
+                <tr>
+                  <td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sub" style="margin:8px 0 0;">規則：母音（A、E、I、O、U）加總化約為「內在靈魂數」，其餘子音加總化約為「外在人格數」。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 進階詳解抽屜控制列（以下模組預設收合，展開先看本盤排出數字，未排出數字另收合於內層） -->
+    <div class="accordion-toolbar">
+      <div class="accordion-toolbar-title">
+        <span>進階詳解模組</span>
+        <span class="sub">各區預設收合；展開優先呈現本次排出數字，其他未排出靈數亦收合不干擾閱讀</span>
+      </div>
+      <div class="accordion-toolbar-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="expandAllBtn">全部展開</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="collapseAllBtn">全部收合</button>
+      </div>
+    </div>
+
+    <!-- 模組 01：空缺數補強與能量過旺提醒（預設收合） -->
+    <details class="module-drawer" id="drawerMissingExcess">
+      <summary>
+        <div class="drawer-head-left">
+          <div class="drawer-title">
+            <span class="drawer-num">01</span>
+            <span>空缺數補強建議與能量過旺（≥ 3 次）提醒</span>
+          </div>
+          <div class="drawer-sub">白話看懂九宮格「缺數（0次）」要補什麼習慣、「過旺（≥3次）」該怎麼踩煞車</div>
+          <div class="drawer-preview" id="previewMissingExcess"></div>
+        </div>
+        <span class="drawer-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="drawer-body">
+        <div class="module-intro" id="energyModuleIntro"></div>
+        <div id="missingDetailSection"></div>
+        <div id="excessDetailSection" style="margin-top:18px;"></div>
+
+        <!-- 其他未觸發的 1～9 數字（出現 1～2 次，預設收合） -->
+        <details class="sub-details" id="otherEnergyDetails">
+          <summary id="otherEnergySummary">查看其他未觸發空缺／過旺的靈數參考（預設收合）</summary>
+          <div class="sub-details-inner">
+            <div class="other-nums-grid" id="otherEnergyList"></div>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <!-- 模組 02：1～9 流年週期階段與實戰行動建議 ＋ 流月／流日明細（預設收合） -->
+    <details class="module-drawer" id="drawerCycles">
+      <summary>
+        <div class="drawer-head-left">
+          <div class="drawer-title">
+            <span class="drawer-num">02</span>
+            <span>1～9 流年週期階段與實戰行動建議・流月／流日節奏</span>
+          </div>
+          <div class="drawer-sub">依目前選擇的換年派別，白話看懂流年行動重點、1～9 週期完整對照、九年循環與流月／流日節奏</div>
+          <div class="drawer-preview" id="previewCycles"></div>
+        </div>
+        <span class="drawer-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="drawer-body">
+        <div class="module-intro" id="cycleModuleIntro"></div>
+        <div id="cycleTransitionInline" style="margin-bottom:14px;" hidden></div>
+
+        <!-- 優先呈現本次排出之流年實戰重點（交接期同步對照前後兩年） -->
+        <div class="energy-section-title">
+          <span>目前流年週期階段與實戰行動建議</span>
+          <span id="cycleFocusSub" class="sub"></span>
+        </div>
+        <div class="year-focus-grid" id="yearFocusCards"></div>
+
+        <!-- 1～9 流年週期階段與實戰行動建議完整對照表（整合原手算台表格，預設收合） -->
+        <details class="sub-details" id="otherCyclesDetails" style="margin-bottom:16px;">
+          <summary id="otherCyclesSummary">展開 1～9 流年週期階段與實戰行動建議完整對照表（預設收合）</summary>
+          <div class="sub-details-inner">
+            <p class="sub" style="margin:4px 0 8px;">完整收錄 1～9 號流年循環節奏，並以紅底標出你目前所在的流年；若在交接期亦以金底標出參照年。</p>
+            <div class="table-scroll">
+              <table class="cycle-table responsive-stack">
+                <thead>
+                  <tr>
+                    <th style="width:94px;">流年數</th>
+                    <th style="width:116px;">週期階段</th>
+                    <th style="width:185px;">核心關鍵字</th>
+                    <th>實戰運勢重點與行動建議</th>
+                  </tr>
+                </thead>
+                <tbody id="cycleGuideBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- 前後 7 天流日節奏 -->
+        <div style="margin-top:16px;">
+          <div class="energy-section-title">
+            <span>基準日前後 7 天流日節奏</span>
+            <span id="dayRangeBadge" class="sub" style="font-family:var(--mono);"></span>
+          </div>
+          <div class="sub" style="margin-bottom:6px;">白話讀法：流日看當天做事手感（1、3、5、8 偏推進曝光與行動；2、4、6、7、9 偏溝通打底與整理收斂）。</div>
+          <div class="day-strip" id="dayStrip"></div>
+        </div>
+
+        <!-- 九年流年循環 ＋ 1～12月流月表 -->
+        <div class="grid-equal" style="margin-top:18px;">
+          <div>
+            <div class="energy-section-title">
+              <span>九年流年循環表</span>
+              <span id="yearSchoolBadge" class="sub"></span>
+            </div>
+            <div class="sub" style="margin-bottom:6px;">白話讀法：一次看前後四年走向，方便對照過去的伏筆與未來兩年的佈局時機。</div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>歸屬年份</th>
+                    <th>算式拆解</th>
+                    <th>流年數</th>
+                  </tr>
+                </thead>
+                <tbody id="yearTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="energy-section-title">
+              <span>基準流年 1～12 月流月表</span>
+              <span id="monthBasisBadge" class="sub" style="font-family:var(--mono);"></span>
+            </div>
+            <div class="sub" style="margin-bottom:6px;">白話讀法：流月是流年的細分節拍，用來抓每個月該衝刺、談合作還是休整盤點。</div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>月份</th>
+                    <th>流年＋月</th>
+                    <th>流月數</th>
+                  </tr>
+                </thead>
+                <tbody id="monthTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 模組 03：手算演算過程（預設收合） -->
+    <details class="module-drawer" id="drawerSteps">
+      <summary>
+        <div class="drawer-head-left">
+          <div class="drawer-title">
+            <span class="drawer-num">03</span>
+            <span>完整手算演算步驟與目前選項規則說明</span>
+          </div>
+          <div class="drawer-sub">只針對你目前選擇的換年派別與九宮格設定，白話講解每個數字怎麼手算出來</div>
+          <div class="drawer-preview" id="previewSteps"></div>
+        </div>
+        <span class="drawer-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="drawer-body">
+        <div class="module-intro" id="stepsModuleIntro"></div>
+        <ul class="calc-steps" id="stepsList"></ul>
+      </div>
+    </details>
+
+    <!-- 模組 5：複製至 AI 詢問（預設收合，使用全站統一醒目硃砂紅主按鈕） -->
+    <section class="ai-panel" aria-label="複製至 AI 詢問">
+      <div class="ai-bar">
+        <div>
+          <strong style="font-family:var(--serif);font-size:1.03rem;">複製完整盤面至 AI 深入詢問</strong>
+          <div class="sub">自動整合內外在靈數、缺數補強、過旺提醒與流年交接狀態</div>
+        </div>
+        <div class="ai-actions">
+          <span id="copyMsg" class="copy-msg" role="status" aria-live="polite"></span>
+          <button type="button" class="btn btn-ghost" id="togglePromptBtn" aria-expanded="false" aria-controls="aiDrawer">展開／收合提問內容</button>
+          <button type="button" class="xp-ai-copy-btn xp-ai-copy-compact" id="copyAiBtn" data-allow-copy="true">複製至 AI 詢問</button>
+        </div>
+      </div>
+
+      <div class="ai-drawer" id="aiDrawer" hidden>
+        <textarea id="aiPromptBox" class="ai-box allow-copy" data-allow-copy="true" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- Google AdSense 防 CLS 廣告版位（中段文章內版位；頁尾版位由 site-common.js 自動掛載，共兩處） -->
+    <div id="numerology-mid-ad" style="margin-top:16px;"></div>
+  </main>
+
+  <script src="./assets/illustrations.js"></script>
+  <script src="./assets/site-common.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var LINES = [
+        { name: '1-2-3（想法／主導線）', nums: [1, 2, 3] },
+        { name: '4-5-6（實踐／情緒線）', nums: [4, 5, 6] },
+        { name: '7-8-9（行動／智慧線）', nums: [7, 8, 9] },
+        { name: '1-4-7（物質／身體線）', nums: [1, 4, 7] },
+        { name: '2-5-8（靈感／心靈線）', nums: [2, 5, 8] },
+        { name: '3-6-9（洞察／表達線）', nums: [3, 6, 9] },
+        { name: '1-5-9（貫穿／全能線）', nums: [1, 5, 9] },
+        { name: '3-5-7（敏銳／直覺線）', nums: [3, 5, 7] }
+      ];
+
+      var NUM_THEMES = {
+        1: '開創定錨、獨立推進',
+        2: '協調溝通、耐心配合',
+        3: '創意表達、社交曝光',
+        4: '建構秩序、務實打底',
+        5: '彈性應變、突破變動',
+        6: '承擔責任、關係經營',
+        7: '復盤沉澱、深耕本質',
+        8: '資源整合、成果兌現',
+        9: '收尾斷捨、整合轉化'
+      };
+
+      var NINE_YEAR_GUIDE = {
+        1: {
+          stage: '播種開創期',
+          keywords: '啟動、獨立、新計畫、決斷、自我定位',
+          advice: '九年新循環的起點。適合換工作、創業、展開新專案或建立新習慣，重點在「主動出擊」而非依賴他人。'
+        },
+        2: {
+          stage: '扎根合作期',
+          keywords: '協調、耐心、人際關係、細節、等待發酵',
+          advice: '速度會比流年 1 慢下來，容易遇到需要配合他人的狀況。適合談合作、經營感情、打磨細節，忌急躁硬幹。'
+        },
+        3: {
+          stage: '萌芽表現期',
+          keywords: '創意、社交、表達、玩樂、魅力曝光',
+          advice: '能量向外擴張的一年，靈感多、飯局社交變多。適合做自媒體、提案簡報、學習新才藝，但要防範三分鐘熱度與花費過多。'
+        },
+        4: {
+          stage: '築基整頓期',
+          keywords: '穩定、紀律、財務規劃、健康管理、結構化',
+          advice: '能量收斂轉向務實，前三年沒打好的基礎會在今年現形。適合存錢、買房、考證照、建立 SOP 與調整作息。'
+        },
+        5: {
+          stage: '轉折變動期',
+          keywords: '自由、突破、旅行、跨界、突發狀況',
+          advice: '九年裡變化最劇烈的一年，容易有搬家、轉職、出差或突發機會。保持彈性、擁抱改變，過度抗拒反而會覺得混亂。'
+        },
+        6: {
+          stage: '責任收穫期',
+          keywords: '家庭、情感承諾、奉獻、療癒、美感品味',
+          advice: '重心回到家人、伴侶與核心圈層。容易面臨結婚、生子、照顧長輩或解決關係課題，也是付出能看到實質回報的一年。'
+        },
+        7: {
+          stage: '內省沉澱期',
+          keywords: '思考、專業深造、孤獨感、真相揭露、重質不重量',
+          advice: '外在社交減少，內在思緒變多。適合進修、研究技術、做減法整理思緒；今年常會看清某段關係或工作的真相。'
+        },
+        8: {
+          stage: '顯化掌權期',
+          keywords: '財務豐收、事業野心、權力、因果結算、執行力',
+          advice: '物質與成就感最強的一年，過去七年的努力會在今年兌現成金錢或職位；反之若過去偷懶，今年也會看到現實壓力。'
+        },
+        9: {
+          stage: '總結斷捨離',
+          keywords: '結束、放下、清理、智慧整合、為新循環騰空間',
+          advice: '舊循環的終點站。適合結束不適合的關係、辭掉耗能的工作、清理舊物，不要在流年 9 強行開啟全新的大型事業，先清空才能迎接明年的流年 1。'
+        }
+      };
+
+      var INNER_OUTER_GUIDE = {
+        1: {
+          inner: '想自己做主、不想被管、渴望被認可「我能行」',
+          outer: '看起來獨立、果斷、帶頭衝，甚至有點硬頸'
+        },
+        2: {
+          inner: '渴望被理解、有安全感、和諧不撕破臉',
+          outer: '給人好親近、會察言觀色、願意配合與協調的印象'
+        },
+        3: {
+          inner: '內心愛自由、怕無聊、想把想法說出來或玩出花樣',
+          outer: '看起來健談、有創意、好相處，常是氣氛擔當'
+        },
+        4: {
+          inner: '需要秩序、確定感與穩穩的退路，討厭失控',
+          outer: '給人踏實、靠譜、講規矩、慢熱但耐操的感覺'
+        },
+        5: {
+          inner: '骨子裡不想被綁死、愛新鮮感、想多看看外面的世界',
+          outer: '顯得靈活、反應快、敢變通，有時讓人覺得定不下來'
+        },
+        6: {
+          inner: '在乎家人、關係與責任，想被需要也想照顧人',
+          outer: '看起來溫和、有擔當、重視生活品質與人情味'
+        },
+        7: {
+          inner: '需要獨處充電、看清本質，討厭表面敷衍與過度社交',
+          outer: '給人冷靜、疏離、聰明有深度，甚至有點難靠近'
+        },
+        8: {
+          inner: '內心有掌控欲與成就渴望，在意價值、資源與勝負',
+          outer: '看起來有氣場、務實、能扛事、很有企圖心'
+        },
+        9: {
+          inner: '容易心軟、想得遠、想把事情圓滿收尾或幫人一把',
+          outer: '給人包容、成熟、懂大局，有時顯得佛系或客套'
+        }
+      };
+
+      var MISSING_GUIDE = {
+        1: {
+          energy: '獨立決斷力與自我主導權',
+          trap: '遇事容易猶豫、過度在意他人意見或等待別人先開口。',
+          actions: [
+            '每天挑一件生活小事（如選餐廳、訂計畫順序）在 30 秒內自行拍板，不問第二人。',
+            '開會或討論時練習第一個提出具體方案，即使只有 70 分也先定錨。'
+          ]
+        },
+        2: {
+          energy: '傾聽耐心、柔性協調與雙向溝通',
+          trap: '容易單刀直入或各做各的，忽略對方情緒細節與合作磨合。',
+          actions: [
+            '對話時練習「先複述對方重點 10 秒」，再表達自己的立場與解法。',
+            '每週主動與一位同事或家人做 10 分鐘無目的閒聊，單純聽而不急著給建議。'
+          ]
+        },
+        3: {
+          energy: '情感表達、創意發想與輕鬆幽默感',
+          trap: '想法藏在心裡不說，外人誤以為你嚴肅難親近，或壓力大時不懂得紓壓。',
+          actions: [
+            '每週留 1 小時給純玩樂或手作／寫作／拍照，不設 KPI 也不追求實用性。',
+            '練習把心裡的感謝或讚美直接說出口，每天至少傳一則具體的肯定訊息。'
+          ]
+        },
+        4: {
+          energy: '落地紀律、財務秩序與安全感建構',
+          trap: '想法很多卻常虎頭蛇尾，容易忽略記帳、排程與身體作息基礎。',
+          actions: [
+            '建立 3 條不可妥協的日常底線（固定起床時間、每週記帳一次、桌面歸位）。',
+            '把大目標拆成「今天可完成的 15 分鐘清單」，用勾選紀錄取代空想。'
+          ]
+        },
+        5: {
+          energy: '變化彈性、冒險探索與界線突破',
+          trap: '習慣待在熟悉舒適圈，遇到突發變動容易焦慮或過度抗拒改變。',
+          actions: [
+            '每兩週刻意做一件「微冒險」：換一條通勤路、試一道陌生料理或認識新領域朋友。',
+            '面對突發計畫變動時，先寫下「最壞情況與備案 B」，把恐懼轉為選擇權。'
+          ]
+        },
+        6: {
+          energy: '關係承擔、同理關懷與生活美感',
+          trap: '偏重效率或自我節奏，容易忽略親密關係維繫與居家生活品質。',
+          actions: [
+            '每週固定撥出一段「不滑手機的陪伴時段」給家人、伴侶或摯友。',
+            '整理書桌或房間一角，添置一盞暖光燈或小植栽，刻意練習照顧環境與自己。'
+          ]
+        },
+        7: {
+          energy: '獨立思考、深度復盤與靜心直覺',
+          trap: '容易跟著外界節奏忙碌奔波，少了停下來問「為什麼」的沉澱時間。',
+          actions: [
+            '每天睡前留 10 分鐘獨處復盤，寫下今天最值得保留的一件事與一個盲點。',
+            '做重大決定前強制冷靜 24 小時，蒐集一手資料而非只聽朋友口耳相傳。'
+          ]
+        },
+        8: {
+          energy: '商業現實感、資源整合與價值談判',
+          trap: '常不好意思談錢或低估自身付出，辛苦做事卻不容易把成果變現。',
+          actions: [
+            '每月檢視一次收支與時間投報率，刪減「高耗能、低回報」的人情雜務。',
+            '練習清楚報價與爭取權益，在合作前把交付標準、時程與報酬白紙黑字談妥。'
+          ]
+        },
+        9: {
+          energy: '宏觀格局、放下執念與階段收尾力',
+          trap: '容易鑽牛角尖在眼前的輸贏細節，或對早該結束的消耗關係戀棧不放。',
+          actions: [
+            '每季執行一次「人脈與物品斷捨離」，清掉 10 件不用物品與無效訂閱。',
+            '遇到卡關時拉遠三年視角問自己：「三年後這件事還重要嗎？」幫自己鬆綁。'
+          ]
+        }
+      };
+
+      var EXCESS_GUIDE = {
+        1: {
+          trait: '自我主見極強、控制欲與獨立意識過高',
+          caution: '容易覺得「別人做都不如我自己來」，過度親力親為導致孤立與過勞，或在溝通上顯得強勢硬碰硬。',
+          balance: [
+            '練習把非核心任務授權出去，容許他人用 80 分的不同方式完成。',
+            '在反駁別人前先停三秒，把「我覺得應該」改成「你怎麼看這件事」。'
+          ]
+        },
+        2: {
+          trait: '過度敏感、討好傾向與情緒吸收過載',
+          caution: '極容易因他人一句話或臉色內耗半天，為了維持表面和氣而委屈自己，事後反而積累悶氣。',
+          balance: [
+            '設定明確的拒絕話術，明白「拒絕請求」不等於「否定關係」。',
+            '區分「這是對方的情緒」還是「我的責任」，別把別人的課題全往肩上扛。'
+          ]
+        },
+        3: {
+          trait: '思緒發散、情緒起伏快與三分鐘熱度',
+          caution: '點子太多反而分散戰力，容易衝動承諾、社交過度或花錢買當下快樂，收尾階段容易分心。',
+          balance: [
+            '同時進行的重點專案嚴格限制在 2 件以內，未完成前不開新坑。',
+            '大額消費或新點子強制加入「48 小時冷卻清單」，過兩天仍想做再啟動。'
+          ]
+        },
+        4: {
+          trait: '過度求穩、完美主義與思維僵化',
+          caution: '對失控風險過度警戒，容易把行程塞滿規則卻讓自己喘不過氣，甚至錯失需要快速試錯的機會。',
+          balance: [
+            '每週刻意在行事曆留一格「空白彈性時段」，練習不按表操課也不焦慮。',
+            '把標準從「零失誤」調整為「先完成最小可行版本，再邊做邊修」。'
+          ]
+        },
+        5: {
+          trait: '躁動不安、抗拒約束與過度追求刺激',
+          caution: '容易對重複性的打底工作感到厭煩，在成果快要成熟前就想換跑道，或因衝動承諾而透支精力。',
+          balance: [
+            '透過規律運動（重訓、慢跑、游泳）釋放過剩動能，避免在重大職涯上盲目折騰。',
+            '為重要計畫設一個「至少堅持 90 天」的檢核門檻，熬過枯燥期再決定去留。'
+          ]
+        },
+        6: {
+          trait: '過度操心、控制式照顧與完美關係焦慮',
+          caution: '容易管太多家務或旁人事務，付出過頭卻期待同等回報，一旦沒被感謝就容易委屈失衡。',
+          balance: [
+            '每天先安排一件「只為自己開心」的事，照顧好自己才有力氣照顧他人。',
+            '把「幫對方做好」轉成「讓對方承擔選擇後果」，把界線還給彼此。'
+          ]
+        },
+        7: {
+          trait: '過度懷疑、鑽牛角尖與情感抽離',
+          caution: '太愛追問本質與檢視漏洞，容易想太多而延遲行動，或在人際關係中築起高牆讓人難以靠近。',
+          balance: [
+            '給思考設下鬧鐘：分析滿 30 分鐘就必須產出一個「小步實驗行動」。',
+            '刻意保留 2～3 位可信任的對話夥伴，別把所有疑問都悶在腦內循環。'
+          ]
+        },
+        8: {
+          trait: '權力掌控感強、得失心重與過度緊繃',
+          caution: '習慣用結果、金錢與輸贏衡量一切，給自己與身邊人極大壓力，忽略健康與情感溫度。',
+          balance: [
+            '把「休息與睡眠」當成高階資產管理的一環，避免長期高壓透支身體。',
+            '練習欣賞沒有立即回報的過程，放鬆對細節與他人的掌控力。'
+          ]
+        },
+        9: {
+          trait: '過度理想化、界線模糊與聖母式耗能',
+          caution: '容易共情過度、什麼都想圓滿或幫別人收拾爛攤子，最後自己精疲力竭卻說不出口。',
+          balance: [
+            '幫人前先問自己「這會不會耗光我今天的底氣」，學會溫柔而堅定地設界線。',
+            '從宏大理想拉回眼前的第一步，用務實小成果落地而非停留在空想。'
+          ]
+        }
+      };
+
+      var PYTHAGOREAN_MAP = {
+        A: 1, J: 1, S: 1,
+        B: 2, K: 2, T: 2,
+        C: 3, L: 3, U: 3,
+        D: 4, M: 4, V: 4,
+        E: 5, N: 5, W: 5,
+        F: 6, O: 6, X: 6,
+        G: 7, P: 7, Y: 7,
+        H: 8, Q: 8, Z: 8,
+        I: 9, R: 9
+      };
+
+      var VOWELS = { A: true, E: true, I: true, O: true, U: true };
+      var WK_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
+
+      // 預設流年派別：生日派
+      var currentSchool = 'birthday';
+
+      function escHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function isLeapYear(y) {
+        return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      }
+
+      function sumDigits(num) {
+        return String(Math.abs(num))
+          .split('')
+          .reduce(function (acc, ch) { return acc + Number(ch); }, 0);
+      }
+
+      function reduceToSingle(num) {
+        var cur = Math.abs(num);
+        var chain = [cur];
+        while (cur >= 10) {
+          cur = sumDigits(cur);
+          chain.push(cur);
+        }
+        return { value: cur, chain: chain };
+      }
+
+      function getYinYang(num) {
+        var isYang = (num % 2) === 1;
+        return {
+          isYang: isYang,
+          short: isYang ? '陽' : '陰',
+          label: isYang ? '陽數（奇）' : '陰數（偶）',
+          tagClass: isYang ? 'tag-yang' : 'tag-yin'
+        };
+      }
+
+      function analyzeContrast(innerNum, outerNum, innerLabel, outerLabel) {
+        var inYY = getYinYang(innerNum);
+        var outYY = getYinYang(outerNum);
+        if (innerNum === outerNum) {
+          return {
+            kind: 'same',
+            badge: '同數・表裡一致',
+            shortBadge: '同數一致',
+            chipClass: 'chip-bamboo',
+            isContrast: false,
+            summary: innerLabel + '與' + outerLabel + '皆為 ' + innerNum + ' 號（同屬' + inYY.label + '），表裡高度一致、內在動機與外在行為同頻，行動不容易自我拉扯，但遇到壓力時慣性較集中，需留意單一視角盲點。'
+          };
+        }
+        if (inYY.isYang !== outYY.isYang) {
+          var polarityDir = inYY.isYang ? '內陽外陰' : '內陰外陽';
+          var dirNote = inYY.isYang
+            ? '骨子裡（內在陽數）渴望主動推進、變化或自主拍板，但對外（外在陰數）常展現穩重、承接或顧全大局的姿態，久了容易有「外頭配合完、私下想衝刺」的落差感。'
+            : '內心（內在陰數）其實重視安穩、情感歸屬或秩序感，但對外（外在陽數）常表現出果斷、靈活或獨立帶頭的氣場，忙完一輪後特別需要獨處與安全感回血。';
+          return {
+            kind: 'yin_yang',
+            badge: '一陰一陽・顯著反差（' + polarityDir + '）',
+            shortBadge: '一陰一陽反差',
+            chipClass: 'chip-cinnabar',
+            isContrast: true,
+            summary: innerLabel + ' ' + innerNum + '（' + inYY.label + '）× ' + outerLabel + ' ' + outerNum + '（' + outYY.label + '）構成「' + polarityDir + '」顯著反差：' + dirNote
+          };
+        }
+        var samePol = inYY.isYang ? '雙陽異數' : '雙陰異數';
+        var sameNote = inYY.isYang
+          ? '兩者皆屬陽數（主動外推），節奏偏快、行動感強，但因數字不同而有雙重目標，留意別同時開太多戰線導致透支。'
+          : '兩者皆屬陰數（內斂承接），重視細節、關係與穩健度，但因數字不同容易在心裡反覆權衡，記得替決策設下停損與行動期限。';
+        return {
+          kind: 'same_polarity',
+          badge: samePol + '・同性微差',
+          shortBadge: samePol,
+          chipClass: 'chip-gold',
+          isContrast: false,
+          summary: innerLabel + ' ' + innerNum + '（' + inYY.label + '）× ' + outerLabel + ' ' + outerNum + '（' + outYY.label + '）屬「' + samePol + '」：' + sameNote
+        };
+      }
+
+      function parseYmd(rawInput, label) {
+        var cleaned = String(rawInput || '').replace(/\D/g, '');
+        if (cleaned.length !== 8) {
+          return { ok: false, error: label + '請輸入 8 碼西元年月日，例如 19920518 或 2026/12/09。' };
+        }
+        var year = Number(cleaned.slice(0, 4));
+        var month = Number(cleaned.slice(4, 6));
+        var day = Number(cleaned.slice(6, 8));
+
+        var dt = new Date(Date.UTC(year, month - 1, day));
+        var valid =
+          dt.getUTCFullYear() === year &&
+          dt.getUTCMonth() === month - 1 &&
+          dt.getUTCDate() === day;
+
+        if (!valid || year < 1900 || year > 2100) {
+          return { ok: false, error: label + '日期不合法，請檢查月份與日期。' };
+        }
+
+        return {
+          ok: true,
+          digits: cleaned.split('').map(Number),
+          formatted: year + '/' + String(month).padStart(2, '0') + '/' + String(day).padStart(2, '0'),
+          year: year,
+          month: month,
+          day: day,
+          utcDate: dt
+        };
+      }
+
+      function getBirthdayUtcForYear(bday, year) {
+        var effDay = (bday.month === 2 && bday.day === 29 && !isLeapYear(year)) ? 28 : bday.day;
+        return {
+          year: year,
+          month: bday.month,
+          day: effDay,
+          utcMs: Date.UTC(year, bday.month - 1, effDay),
+          formatted: year + '/' + String(bday.month).padStart(2, '0') + '/' + String(effDay).padStart(2, '0'),
+          leapAdjusted: (bday.month === 2 && bday.day === 29 && effDay === 28)
+        };
+      }
+
+      function resolvePersonalYearKey(bday, targetDate, school) {
+        var y = targetDate.year;
+        var mm = String(targetDate.month).padStart(2, '0');
+        var dd = String(targetDate.day).padStart(2, '0');
+
+        if (school === 'birthday') {
+          var thisYearBday = getBirthdayUtcForYear(bday, y);
+          var bMm = String(thisYearBday.month).padStart(2, '0');
+          var bDd = String(thisYearBday.day).padStart(2, '0');
+          var beforeBday = targetDate.utcDate.getTime() < thisYearBday.utcMs;
+          var activeYear = beforeBday ? y - 1 : y;
+          return {
+            activeYear: activeYear,
+            reason: beforeBday
+              ? '基準日 ' + mm + '/' + dd + ' 尚未過當年生日 ' + bMm + '/' + bDd + '，歸屬 ' + activeYear + ' 年週期'
+              : '基準日 ' + mm + '/' + dd + ' 已過當年生日 ' + bMm + '/' + bDd + '，進入 ' + activeYear + ' 年週期'
+          };
+        }
+
+        if (school === 'lichun') {
+          var lichunUtc = Date.UTC(y, 1, 4);
+          var beforeLichun = targetDate.utcDate.getTime() < lichunUtc;
+          var activeYearLc = beforeLichun ? y - 1 : y;
+          return {
+            activeYear: activeYearLc,
+            reason: beforeLichun
+              ? '基準日 ' + mm + '/' + dd + ' 早於 ' + y + '/02/04 立春，歸屬 ' + activeYearLc + ' 年週期'
+              : '基準日 ' + mm + '/' + dd + ' 已過 ' + y + '/02/04 立春，進入 ' + activeYearLc + ' 年週期'
+          };
+        }
+
+        return {
+          activeYear: y,
+          reason: '元旦派以每年西曆 1/1 切換，直接以 ' + y + ' 年週期計算'
+        };
+      }
+
+      function checkBirthdayTransition(bday, targetDate, lifeNum) {
+        var tMs = targetDate.utcDate.getTime();
+        var candidates = [
+          getBirthdayUtcForYear(bday, targetDate.year - 1),
+          getBirthdayUtcForYear(bday, targetDate.year),
+          getBirthdayUtcForYear(bday, targetDate.year + 1)
+        ];
+
+        var nearest = candidates[0];
+        var bestDiff = Math.round((tMs - nearest.utcMs) / 86400000);
+        for (var i = 1; i < candidates.length; i++) {
+          var d = Math.round((tMs - candidates[i].utcMs) / 86400000);
+          if (Math.abs(d) < Math.abs(bestDiff)) {
+            bestDiff = d;
+            nearest = candidates[i];
+          }
+        }
+
+        var absDays = Math.abs(bestDiff);
+        var inWindow = absDays <= 30;
+        var prevYr = nearest.year - 1;
+        var nextYr = nearest.year;
+        var prevYrInfo = calcPersonalYearNum(lifeNum, prevYr);
+        var nextYrInfo = calcPersonalYearNum(lifeNum, nextYr);
+
+        return {
+          inWindow: inWindow,
+          diffDays: bestDiff,
+          absDays: absDays,
+          birthdayFormatted: nearest.formatted,
+          leapAdjusted: nearest.leapAdjusted,
+          prevYr: prevYr,
+          nextYr: nextYr,
+          prevYrNum: prevYrInfo.yearNum,
+          nextYrNum: nextYrInfo.yearNum
+        };
+      }
+
+      function getSchoolName(school) {
+        if (school === 'birthday') return '生日派（過當年生日換年）';
+        if (school === 'lichun') return '立春派（約 2/4 立春換年）';
+        return '元旦派（每年 1/1 換年）';
+      }
+
+      function getSchoolShort(school) {
+        if (school === 'birthday') return '生日派';
+        if (school === 'lichun') return '立春派';
+        return '元旦派';
+      }
+
+      function calcPersonalYearNum(lifeNum, activeYear) {
+        var yrSum = sumDigits(activeYear);
+        var yrSingle = reduceToSingle(yrSum).value;
+        var rawTotal = lifeNum + yrSingle;
+        var yearNum = reduceToSingle(rawTotal).value;
+        return {
+          activeYear: activeYear,
+          yrSum: yrSum,
+          yrSingle: yrSingle,
+          rawTotal: rawTotal,
+          yearNum: yearNum
+        };
+      }
+
+      function calcPersonalMonthNum(yearNum, month) {
+        var mSingle = reduceToSingle(month).value;
+        var rawTotal = yearNum + mSingle;
+        var monthNum = reduceToSingle(rawTotal).value;
+        return {
+          month: month,
+          mSingle: mSingle,
+          rawTotal: rawTotal,
+          monthNum: monthNum
+        };
+      }
+
+      function calcPersonalDayNum(monthNum, day) {
+        var dSingle = reduceToSingle(day).value;
+        var rawTotal = monthNum + dSingle;
+        var dayNum = reduceToSingle(rawTotal).value;
+        return {
+          day: day,
+          dSingle: dSingle,
+          rawTotal: rawTotal,
+          dayNum: dayNum
+        };
+      }
+
+      function calcEnglishNamePythagorean(rawName) {
+        var trimmed = String(rawName || '').trim();
+        if (!trimmed) return { provided: false };
+
+        var upper = trimmed.toUpperCase();
+        var tokens = [];
+        var vLetters = [];
+        var vNums = [];
+        var cLetters = [];
+        var cNums = [];
+
+        for (var i = 0; i < upper.length; i++) {
+          var ch = upper[i];
+          if (ch >= 'A' && ch <= 'Z') {
+            var val = PYTHAGOREAN_MAP[ch];
+            var isV = !!VOWELS[ch];
+            tokens.push({ kind: 'letter', ch: ch, val: val, isVowel: isV });
+            if (isV) {
+              vLetters.push(ch);
+              vNums.push(val);
+            } else {
+              cLetters.push(ch);
+              cNums.push(val);
+            }
+          } else if (ch === ' ' || ch === '-') {
+            if (tokens.length && tokens[tokens.length - 1].kind !== 'gap') {
+              tokens.push({ kind: 'gap' });
+            }
+          }
+        }
+
+        if (!vLetters.length && !cLetters.length) {
+          return { provided: true, valid: false, raw: trimmed };
+        }
+
+        var vSum = vNums.reduce(function (a, b) { return a + b; }, 0);
+        var cSum = cNums.reduce(function (a, b) { return a + b; }, 0);
+        var soulRed = vLetters.length ? reduceToSingle(vSum) : null;
+        var personRed = cLetters.length ? reduceToSingle(cSum) : null;
+
+        var vExpr = vLetters.length
+          ? vLetters.map(function (l, idx) { return l + '(' + vNums[idx] + ')'; }).join('+') + '=' + vSum + (soulRed.chain.length > 1 ? '→' + soulRed.chain.join('→') : '')
+          : '無母音';
+        var cExpr = cLetters.length
+          ? cLetters.map(function (l, idx) { return l + '(' + cNums[idx] + ')'; }).join('+') + '=' + cSum + (personRed.chain.length > 1 ? '→' + personRed.chain.join('→') : '')
+          : '無子音';
+
+        var contrast = (soulRed && personRed)
+          ? analyzeContrast(soulRed.value, personRed.value, '內在靈魂數', '外在人格數')
+          : null;
+
+        return {
+          provided: true,
+          valid: true,
+          raw: trimmed,
+          normalized: upper.replace(/[^A-Z\s-]/g, '').replace(/\s+/g, ' ').trim(),
+          tokens: tokens,
+          vLetters: vLetters,
+          vNums: vNums,
+          vSum: vSum,
+          vExpr: vExpr,
+          soulNum: soulRed ? soulRed.value : null,
+          cLetters: cLetters,
+          cNums: cNums,
+          cSum: cSum,
+          cExpr: cExpr,
+          personNum: personRed ? personRed.value : null,
+          contrast: contrast
+        };
+      }
+
+      function syncSchoolButtons() {
+        var bBtn = document.getElementById('schoolBirthdayBtn');
+        var nBtn = document.getElementById('schoolNewYearBtn');
+        var lBtn = document.getElementById('schoolLichunBtn');
+        var isB = currentSchool === 'birthday';
+        var isN = currentSchool === 'newyear';
+        var isL = currentSchool === 'lichun';
+        bBtn.classList.toggle('is-active', isB);
+        bBtn.setAttribute('aria-checked', isB ? 'true' : 'false');
+        nBtn.classList.toggle('is-active', isN);
+        nBtn.setAttribute('aria-checked', isN ? 'true' : 'false');
+        lBtn.classList.toggle('is-active', isL);
+        lBtn.setAttribute('aria-checked', isL ? 'true' : 'false');
+
+        ['birthday', 'newyear', 'lichun'].forEach(function (key) {
+          var badge = document.querySelector('[data-school-badge="' + key + '"]');
+          var item = document.querySelector('[data-school-item="' + key + '"]');
+          var active = currentSchool === key;
+          if (badge) {
+            if (active) badge.removeAttribute('hidden');
+            else badge.setAttribute('hidden', '');
+          }
+          if (item) item.classList.toggle('is-selected', active);
+        });
+      }
+
+      function renderAll() {
+        var bdayRes = parseYmd(document.getElementById('bdayInput').value, '出生日期');
+        var targetRes = parseYmd(document.getElementById('targetDateInput').value, '推算基準日');
+        var statusEl = document.getElementById('statusText');
+        var gridMode = document.getElementById('gridMode').value;
+        var engNameVal = document.getElementById('engNameInput').value;
+
+        if (!bdayRes.ok) {
+          statusEl.textContent = bdayRes.error;
+          return;
+        }
+        if (!targetRes.ok) {
+          statusEl.textContent = targetRes.error;
+          return;
+        }
+
+        var nameInfo = calcEnglishNamePythagorean(engNameVal);
+        if (nameInfo.provided && !nameInfo.valid) {
+          statusEl.textContent = '英文姓名欄位未偵測到英文字母（A～Z），已略過姓名拆解。';
+        } else {
+          statusEl.textContent = '';
+        }
+
+        var digits = bdayRes.digits;
+        var bdayFmt = bdayRes.formatted;
+        var tMonth = targetRes.month;
+        var tDay = targetRes.day;
+        var targetFmt = targetRes.formatted;
+        var tUtc = targetRes.utcDate;
+        var schoolLabel = getSchoolName(currentSchool);
+
+        document.getElementById('cleanDateBadge').textContent = '生 ' + bdayFmt + ' ｜ 基準 ' + targetFmt;
+
+        // 1. 主命數、天賦數、預設內外在數（內在＝出生日化約、外在＝主命數）
+        var totalSum = digits.reduce(function (a, b) { return a + b; }, 0);
+        var talentDigits = String(totalSum).split('').map(Number);
+        var talentSum = talentDigits.reduce(function (a, b) { return a + b; }, 0);
+        var talentReduced = reduceToSingle(talentSum);
+        var lifeReduced = reduceToSingle(totalSum);
+        var talentNum = talentReduced.value;
+        var lifeNum = lifeReduced.value;
+
+        var dayReduced = reduceToSingle(bdayRes.day);
+        var innerNum = dayReduced.value;
+        var outerNum = lifeNum;
+        var innerYY = getYinYang(innerNum);
+        var outerYY = getYinYang(outerNum);
+        var bdayContrast = analyzeContrast(innerNum, outerNum, '內在數（出生日）', '外在數（主命數）');
+
+        // 2. 流年、流月、流日與生日前後 30 天交接防呆
+        var pyKeyInfo = resolvePersonalYearKey(bdayRes, targetRes, currentSchool);
+        var yrInfo = calcPersonalYearNum(lifeNum, pyKeyInfo.activeYear);
+        var moInfo = calcPersonalMonthNum(yrInfo.yearNum, tMonth);
+        var dyInfo = calcPersonalDayNum(moInfo.monthNum, tDay);
+        var transInfo = checkBirthdayTransition(bdayRes, targetRes, lifeNum);
+
+        // 交接期防呆橫幅
+        var transAlertEl = document.getElementById('transitionAlert');
+        var cycleTransInline = document.getElementById('cycleTransitionInline');
+        var transTextPlain = '未落在生日前後 30 天交接期';
+
+        if (transInfo.inWindow) {
+          var timingText = transInfo.diffDays < 0
+            ? '距離 ' + transInfo.birthdayFormatted + ' 生日還有 ' + transInfo.absDays + ' 天'
+            : (transInfo.diffDays === 0
+              ? '今天正值西曆生日（' + transInfo.birthdayFormatted + '）'
+              : '已過 ' + transInfo.birthdayFormatted + ' 生日第 ' + transInfo.absDays + ' 天');
+
+          var modeHint = currentSchool === 'birthday'
+            ? '（生日派於生日當日正式切換，前後 30 天為新舊能量磨合期）'
+            : '（目前使用' + getSchoolShort(currentSchool) + '顯示 ' + yrInfo.activeYear + ' 週期；以生日節律來看正值新舊個人年交接帶）';
+
+          transTextPlain = '處於新舊流年交接過渡期（' + timingText + '，流年 ' + transInfo.prevYrNum + ' → 流年 ' + transInfo.nextYrNum + '）';
+
+          document.getElementById('transitionAlertTitle').innerHTML =
+            '<span>新舊流年交接過渡期提醒</span>' +
+            '<span class="chip chip-cinnabar">' + timingText + '</span>' +
+            '<span class="chip chip-gold">流年 ' + transInfo.prevYrNum + '（' + transInfo.prevYr + '）→ 流年 ' + transInfo.nextYrNum + '（' + transInfo.nextYr + '）</span>';
+
+          document.getElementById('transitionAlertDesc').innerHTML =
+            '查詢基準日落在西曆生日前後 30 天內' + modeHint + '。此時舊年度 <strong>' + transInfo.prevYrNum + ' 號流年（' + NINE_YEAR_GUIDE[transInfo.prevYrNum].stage + '）</strong> 尚未完全退場，新年度 <strong>' + transInfo.nextYrNum + ' 號流年（' + NINE_YEAR_GUIDE[transInfo.nextYrNum].stage + '）</strong> 訊號已提前浮現，建議放慢重大決策節奏、同時參照新舊兩年重點。' +
+            (transInfo.leapAdjusted ? '（2/29 出生於非閏年以 2/28 為基準）' : '');
+
+          transAlertEl.removeAttribute('hidden');
+          cycleTransInline.innerHTML =
+            '<div class="io-verdict-box is-contrast" style="margin-top:0;">' +
+              '<strong>⚠ 交接期防呆：</strong>' + timingText + '，正值 <strong>' + transInfo.prevYrNum + ' 號流年</strong> 過渡到 <strong>' + transInfo.nextYrNum + ' 號流年</strong>。下方已同步列出交接前後兩個流年供對照。' +
+            '</div>';
+          cycleTransInline.removeAttribute('hidden');
+        } else {
+          transAlertEl.setAttribute('hidden', '');
+          cycleTransInline.setAttribute('hidden', '');
+          cycleTransInline.innerHTML = '';
+        }
+
+        // 核心 KPI 填值
+        document.getElementById('kpiTalent').textContent = talentNum;
+        document.getElementById('kpiTalentNote').textContent = '總和 ' + totalSum + ' → ' + talentDigits.join('+') + '=' + talentSum;
+
+        document.getElementById('kpiLife').textContent = lifeNum;
+        document.getElementById('kpiLifeNote').textContent = NUM_THEMES[lifeNum];
+        document.getElementById('kpiOuterYY').innerHTML = '<span class="tag ' + outerYY.tagClass + '" style="margin:0;padding:1px 6px;font-size:0.68rem;">' + outerYY.short + '</span>';
+
+        document.getElementById('kpiInner').textContent = innerNum;
+        document.getElementById('kpiInnerNote').textContent = bdayRes.day + '日' + (dayReduced.chain.length > 1 ? ' → ' + dayReduced.chain.join('→') : '') + '・' + NUM_THEMES[innerNum];
+        document.getElementById('kpiInnerYY').innerHTML = '<span class="tag ' + innerYY.tagClass + '" style="margin:0;padding:1px 6px;font-size:0.68rem;">' + innerYY.short + '</span>';
+
+        document.getElementById('kpiContrast').textContent = bdayContrast.shortBadge;
+        document.getElementById('kpiContrastNote').textContent = '內 ' + innerNum + '(' + innerYY.short + ') vs 外 ' + outerNum + '(' + outerYY.short + ')';
+
+        document.getElementById('kpiYear').textContent = yrInfo.yearNum + ' 號年';
+        document.getElementById('kpiYearNote').textContent = yrInfo.activeYear + ' 週期・' + NINE_YEAR_GUIDE[yrInfo.yearNum].stage;
+        document.getElementById('kpiSchoolTag').innerHTML = '<span class="chip chip-muted" style="padding:1px 6px;font-size:0.66rem;">' + getSchoolShort(currentSchool) + '</span>';
+
+        document.getElementById('kpiMonthDay').textContent = moInfo.monthNum + ' ／ ' + dyInfo.dayNum;
+        document.getElementById('kpiMonthDayNote').textContent = tMonth + '月(' + moInfo.monthNum + '號) ・ ' + tDay + '日(' + dyInfo.dayNum + '號)';
+
+        // 選填英文姓名即時條（未填則不顯現）
+        var nameStripEl = document.getElementById('nameKpiStrip');
+        if (nameInfo.provided && nameInfo.valid) {
+          var sText = nameInfo.soulNum != null ? '靈魂數 <strong>' + nameInfo.soulNum + '</strong>（' + getYinYang(nameInfo.soulNum).short + '）' : '無母音';
+          var pText = nameInfo.personNum != null ? '人格數 <strong>' + nameInfo.personNum + '</strong>（' + getYinYang(nameInfo.personNum).short + '）' : '無子音';
+          nameStripEl.innerHTML =
+            '<div><strong>英文姓名（' + escHtml(nameInfo.normalized) + '）：</strong>母音 ' + sText + ' ｜ 子音 ' + pText + '</div>' +
+            (nameInfo.contrast ? '<span class="chip ' + nameInfo.contrast.chipClass + '">' + nameInfo.contrast.shortBadge + '</span>' : '');
+          nameStripEl.removeAttribute('hidden');
+        } else {
+          nameStripEl.setAttribute('hidden', '');
+          nameStripEl.innerHTML = '';
+        }
+
+        // 3. 九宮格、缺數（=0）與能量過旺（>=3）
+        var pool = digits.slice();
+        if (gridMode === 'both') {
+          pool.push(lifeNum, talentNum);
+        }
+        document.getElementById('gridModeLabel').textContent =
+          gridMode === 'both' ? '含主命／天賦數' : '僅生日原數';
+
+        var counts = {};
+        for (var n = 1; n <= 9; n++) counts[n] = 0;
+        pool.forEach(function (d) {
+          if (d >= 1 && d <= 9) counts[d] += 1;
+        });
+
+        var missing = [];
+        var excessive = [];
+        for (var k = 1; k <= 9; k++) {
+          if (counts[k] === 0) missing.push(k);
+          if (counts[k] >= 3) excessive.push({ num: k, count: counts[k] });
+        }
+
+        var formedLines = LINES.filter(function (line) {
+          return line.nums.every(function (num) { return counts[num] > 0; });
+        });
+        var activeLineNums = {};
+        formedLines.forEach(function (l) {
+          l.nums.forEach(function (num) { activeLineNums[num] = true; });
+        });
+
+        var gridHtml = '';
+        for (var cellNum = 1; cellNum <= 9; cellNum++) {
+          var c = counts[cellNum];
+          var isMiss = c === 0;
+          var isExcess = c >= 3;
+          var inLine = !!activeLineNums[cellNum];
+          var cls = [
+            'cell',
+            c > 0 ? 'has-num' : 'missing',
+            isExcess ? 'excessive' : '',
+            inLine ? 'in-line' : ''
+          ].join(' ').trim();
+
+          var dotsStr = '';
+          for (var dotI = 0; dotI < c; dotI++) dotsStr += '●';
+
+          gridHtml +=
+            '<div class="' + cls + '">' +
+              (isExcess ? '<span class="cell-badge badge-hot">旺</span>' : '') +
+              '<div class="num">' + cellNum + '</div>' +
+              (isMiss
+                ? '<div class="miss-tag">缺</div>'
+                : '<div class="dots">' + dotsStr + ' <span style="font-size:0.69rem;color:var(--muted);">×' + c + '</span></div>') +
+            '</div>';
+        }
+        document.getElementById('luoshuGrid').innerHTML = gridHtml;
+
+        document.getElementById('missingBox').innerHTML =
+          '<strong>空缺數（0次）：</strong>' +
+          (missing.length
+            ? missing.map(function (m) { return '<span class="tag tag-miss">缺 ' + m + '</span>'; }).join('')
+            : '<span class="tag tag-line">1～9 全齊無缺</span>');
+
+        document.getElementById('excessBox').innerHTML =
+          '<strong>能量過旺（≥3次）：</strong>' +
+          (excessive.length
+            ? excessive.map(function (ex) { return '<span class="tag tag-excess">' + ex.num + ' 號 ×' + ex.count + '</span>'; }).join('')
+            : '<span class="sub">無過旺數字，分布均衡</span>');
+
+        document.getElementById('linesBox').innerHTML =
+          '<strong>九宮連線：</strong>' +
+          (formedLines.length
+            ? formedLines.map(function (l) { return '<span class="tag tag-line">' + l.name + '</span>'; }).join('')
+            : '<span class="sub">目前無完整連線</span>');
+
+        // 速覽摘要（核心KPI下方精簡狀態條）
+        document.getElementById('quickVerdictBox').innerHTML =
+          '<div class="quick-verdict-row">' +
+            '<span class="chip ' + bdayContrast.chipClass + '">' + bdayContrast.badge + '</span>' +
+            '<span class="chip chip-cinnabar">流年 ' + yrInfo.yearNum + '・' + NINE_YEAR_GUIDE[yrInfo.yearNum].stage + '</span>' +
+            (transInfo.inWindow ? '<span class="chip chip-gold">⚠ 30 天交接期</span>' : '') +
+          '</div>' +
+          '<div>以 <strong>' + bdayFmt + '</strong> 排盤，採<strong>' + schoolLabel + '</strong>落在 <strong>' + yrInfo.activeYear + ' 週期・' + yrInfo.yearNum + ' 號流年</strong>；下方已直接展開「綜合白話解讀與內外在靈數個別分析」。</div>';
+
+        // 4. 三、目前盤面綜合白話解讀 ＋ 內外在靈數個別分析（始終呈現；其他未排出靈數收合）
+        var innerGuide = INNER_OUTER_GUIDE[innerNum];
+        var outerGuide = INNER_OUTER_GUIDE[outerNum];
+        var lineTextShort = formedLines.length ? formedLines.map(function (l) { return l.name; }).join('、') : '目前無完整連線';
+        var missTextShort = missing.length ? missing.join('、') : '無（1～9 全齊）';
+        var excessTextShort = excessive.length
+          ? excessive.map(function (e) { return e.num + '號（×' + e.count + '）'; }).join('、')
+          : '無（皆小於 3 次）';
+
+        document.getElementById('synthesisSchoolBadge').textContent = '目前派別：' + schoolLabel;
+
+        document.getElementById('chartSynthesisBox').innerHTML =
+          '<strong>目前盤面綜合白話解讀：</strong>' +
+          '以西曆 <strong>' + bdayFmt + '</strong> 來看，你的主命數為 <strong>' + lifeNum + '</strong>（' + NUM_THEMES[lifeNum] + '），天賦數為 <strong>' + talentNum + '</strong>（' + NUM_THEMES[talentNum] + '）。' +
+          '在九宮格（' + (gridMode === 'both' ? '含主命／天賦數' : '僅生日原數') + '）中，空缺數為 <strong>' + missTextShort + '</strong>，能量過旺（≥ 3 次）為 <strong>' + excessTextShort + '</strong>，連線為 <strong>' + lineTextShort + '</strong>。' +
+          '以 <strong>' + schoolLabel + '</strong> 推算基準日 <strong>' + targetFmt + '</strong>：' + pyKeyInfo.reason + '，目前正走 <strong>' + yrInfo.yearNum + ' 號流年（' + NINE_YEAR_GUIDE[yrInfo.yearNum].stage + '）</strong>、<strong>' + moInfo.monthNum + ' 號流月</strong>、<strong>' + dyInfo.dayNum + ' 號流日</strong>。';
+
+        document.getElementById('birthdayIoSection').innerHTML =
+          '<div class="energy-section-title"><span>先天西曆內外在靈數個別分析（出生日化約 × 主命數）</span><span class="chip ' + bdayContrast.chipClass + '">' + bdayContrast.badge + '</span></div>' +
+          '<div class="grid-equal">' +
+            '<div class="io-card io-inner">' +
+              '<div class="io-card-head">' +
+                '<div><div class="sub">內在靈數個別分析（西曆出生日化約）</div><div class="io-big-num">' + innerNum + ' 號</div></div>' +
+                '<span class="tag ' + innerYY.tagClass + '">' + innerYY.label + '</span>' +
+              '</div>' +
+              '<div class="sub" style="margin-bottom:6px;">算式：<span class="formula">' + bdayRes.day + (dayReduced.chain.length > 1 ? ' → ' + dayReduced.chain.join(' → ') : '') + '</span></div>' +
+              '<div style="font-size:0.88rem;margin-bottom:4px;"><strong>私下真實需求：</strong>' + innerGuide.inner + '</div>' +
+              '<div style="font-size:0.84rem;color:var(--ink-soft);"><strong>核心底色：</strong>' + NUM_THEMES[innerNum] + '（偏' + innerYY.short + '性內在節奏）</div>' +
+            '</div>' +
+            '<div class="io-card io-outer">' +
+              '<div class="io-card-head">' +
+                '<div><div class="sub">外在靈數個別分析（西曆主命數）</div><div class="io-big-num">' + outerNum + ' 號</div></div>' +
+                '<span class="tag ' + outerYY.tagClass + '">' + outerYY.label + '</span>' +
+              '</div>' +
+              '<div class="sub" style="margin-bottom:6px;">算式：<span class="formula">' + lifeReduced.chain.join(' → ') + '</span></div>' +
+              '<div style="font-size:0.88rem;margin-bottom:4px;"><strong>別人眼中的作風：</strong>' + outerGuide.outer + '</div>' +
+              '<div style="font-size:0.84rem;color:var(--ink-soft);"><strong>外顯主軸：</strong>' + NUM_THEMES[outerNum] + '（偏' + outerYY.short + '性對外表現）</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="io-verdict-box ' + (bdayContrast.isContrast ? 'is-contrast' : '') + '">' +
+            '<strong>內外反差總評：</strong>' + bdayContrast.summary +
+          '</div>';
+
+        // 選填英文姓名區（僅填入有效英文時渲染排出數字）
+        var engSec = document.getElementById('englishNameIoSection');
+        if (nameInfo.provided && nameInfo.valid) {
+          var tilesHtml = nameInfo.tokens.map(function (tk) {
+            if (tk.kind === 'gap') return '<span class="letter-gap" aria-hidden="true"></span>';
+            return '<span class="letter-tile ' + (tk.isVowel ? 'is-vowel' : 'is-consonant') + '" title="' + (tk.isVowel ? '母音（靈魂數）' : '子音（人格數）') + '">' +
+              '<span class="lt-ch">' + tk.ch + '</span><span class="lt-val">' + tk.val + '</span></span>';
+          }).join('');
+
+          var soulCardHtml = nameInfo.soulNum != null
+            ? (function () {
+                var yy = getYinYang(nameInfo.soulNum);
+                return '<div class="io-card io-soul">' +
+                  '<div class="io-card-head">' +
+                    '<div><div class="sub">內在靈魂數個別分析（母音 A/E/I/O/U）</div><div class="io-big-num">' + nameInfo.soulNum + ' 號</div></div>' +
+                    '<span class="tag ' + yy.tagClass + '">' + yy.label + '</span>' +
+                  '</div>' +
+                  '<div class="sub" style="margin-bottom:6px;">拆解：<span class="formula">' + escHtml(nameInfo.vExpr) + '</span></div>' +
+                  '<div style="font-size:0.88rem;"><strong>深層渴望與動機：</strong>' + INNER_OUTER_GUIDE[nameInfo.soulNum].inner + '</div>' +
+                '</div>';
+              })()
+            : '<div class="empty-hint">所填英文姓名中不含母音（A/E/I/O/U），故不顯示內在靈魂數。</div>';
+
+          var personCardHtml = nameInfo.personNum != null
+            ? (function () {
+                var yy = getYinYang(nameInfo.personNum);
+                return '<div class="io-card io-person">' +
+                  '<div class="io-card-head">' +
+                    '<div><div class="sub">外在人格數個別分析（其餘子音）</div><div class="io-big-num">' + nameInfo.personNum + ' 號</div></div>' +
+                    '<span class="tag ' + yy.tagClass + '">' + yy.label + '</span>' +
+                  '</div>' +
+                  '<div class="sub" style="margin-bottom:6px;">拆解：<span class="formula">' + escHtml(nameInfo.cExpr) + '</span></div>' +
+                  '<div style="font-size:0.88rem;"><strong>第一印象與對外面具：</strong>' + INNER_OUTER_GUIDE[nameInfo.personNum].outer + '</div>' +
+                '</div>';
+              })()
+            : '<div class="empty-hint">所填英文姓名中不含子音，故不顯示外在人格數。</div>';
+
+          engSec.innerHTML =
+            '<div class="energy-section-title">' +
+              '<span>英文姓名畢達哥拉斯個別分析（' + escHtml(nameInfo.normalized) + '）</span>' +
+              (nameInfo.contrast ? '<span class="chip ' + nameInfo.contrast.chipClass + '">' + nameInfo.contrast.badge + '</span>' : '') +
+            '</div>' +
+            '<div class="sub" style="margin-bottom:4px;">綠底＝母音（靈魂數）｜紅底＝子音（人格數）</div>' +
+            '<div class="letter-stream">' + tilesHtml + '</div>' +
+            '<div class="grid-equal">' + soulCardHtml + personCardHtml + '</div>' +
+            (nameInfo.contrast
+              ? '<div class="io-verdict-box ' + (nameInfo.contrast.isContrast ? 'is-contrast' : '') + '"><strong>姓名內外反差判讀：</strong>' + nameInfo.contrast.summary + '</div>'
+              : '');
+        } else {
+          engSec.innerHTML =
+            '<div class="empty-hint">尚未填寫選填「英文姓名」。若需加看畢達哥拉斯母音（內在靈魂數）與子音（外在人格數）個別分析，請於上方輸入英文姓名拼音後即時重算。</div>';
+        }
+
+        // 其他未排出的 1～9 內外在靈數（收合於 otherIoDetails，採原手算台三欄響應式對照表）
+        var usedIoSet = {};
+        usedIoSet[innerNum] = true;
+        usedIoSet[outerNum] = true;
+        if (nameInfo.provided && nameInfo.valid) {
+          if (nameInfo.soulNum != null) usedIoSet[nameInfo.soulNum] = true;
+          if (nameInfo.personNum != null) usedIoSet[nameInfo.personNum] = true;
+        }
+        var otherIoNums = [];
+        for (var oi = 1; oi <= 9; oi++) {
+          if (!usedIoSet[oi]) otherIoNums.push(oi);
+        }
+        document.getElementById('otherIoSummary').textContent =
+          '查看其他未排出的 1～9 內在數 vs. 外在數對照表（共 ' + otherIoNums.length + ' 個數字，預設收合）';
+        document.getElementById('otherIoList').innerHTML = otherIoNums.map(function (num) {
+          var yy = getYinYang(num);
+          var g = INNER_OUTER_GUIDE[num];
+          return (
+            '<tr>' +
+              '<td data-label="數字"><strong>' + num + ' 號</strong> <span class="tag ' + yy.tagClass + '" style="margin:0;padding:1px 6px;font-size:0.68rem;">' + yy.short + '</span></td>' +
+              '<td data-label="內在數（私下需求）">' + g.inner + '</td>' +
+              '<td data-label="外在數（外在作風）">' + g.outer + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        // 5. 模組 01：空缺數（0次）與能量過旺（>=3次）提醒（依目前九宮格選項白話說明）
+        var gridIntroText = gridMode === 'both'
+          ? '你目前選擇的是「<strong>生日原數 ＋ 主命／天賦數</strong>」，系統會把西元生日 8 碼加上主命數與天賦數一起放進九宮格統計，最能看出你平常外顯的慣性強弱。'
+          : '你目前選擇的是「<strong>僅生日原數（1～9）</strong>」，只統計西元出生日期原本的數字（不含主命與天賦數），適合單純看最原始的先天能量底盤。';
+
+        document.getElementById('energyModuleIntro').innerHTML =
+          '<strong>本區白話說明（依目前九宮格選項）：</strong>' + gridIntroText +
+          '<br>・<strong>空缺數（出現 0 次）</strong>不是缺點或厄運，而是平常比較不會自動想到的能力，透過日常小習慣就能後天補起來。' +
+          '<br>・<strong>能量過旺（出現 ≥ 3 次）</strong>代表這股特質火力很強，順風時是王牌，但太緊繃時容易用力過猛，建議搭配下方的煞車與洩壓提醒。';
+
+        var missPreviewText = missing.length ? '空缺：' + missing.join('、') : '無空缺數';
+        var excPreviewText = excessive.length
+          ? '過旺(≥3)：' + excessive.map(function (e) { return e.num + '(×' + e.count + ')'; }).join('、')
+          : '無過旺數字';
+
+        document.getElementById('previewMissingExcess').innerHTML =
+          '<span class="chip ' + (missing.length ? 'chip-cinnabar' : 'chip-bamboo') + '">' + missPreviewText + '</span>' +
+          '<span class="chip ' + (excessive.length ? 'chip-gold' : 'chip-muted') + '">' + excPreviewText + '</span>';
+
+        var missingSecHtml = '<div class="energy-section-title"><span>空缺數（出現 0 次）需補強能量與日常行動</span><span class="sub">僅列出本次盤面空缺之數字</span></div>';
+        if (missing.length) {
+          missingSecHtml += '<div class="energy-grid">' + missing.map(function (num) {
+            var g = MISSING_GUIDE[num];
+            return (
+              '<article class="energy-card is-missing">' +
+                '<div class="energy-card-head">' +
+                  '<div class="energy-title">空缺 ' + num + ' 號・需補強：' + g.energy + '</div>' +
+                  '<span class="tag tag-miss" style="margin:0;">0 次</span>' +
+                '</div>' +
+                '<div style="font-size:0.84rem;color:var(--ink-soft);"><strong>常見盲點：</strong>' + g.trap + '</div>' +
+                '<ul class="energy-list">' +
+                  g.actions.map(function (a) { return '<li>' + a + '</li>'; }).join('') +
+                '</ul>' +
+              '</article>'
+            );
+          }).join('') + '</div>';
+        } else {
+          missingSecHtml += '<div class="io-verdict-box" style="margin-top:0;"><strong>1～9 能量全齊：</strong>目前九宮格沒有出現次數為 0 的數字，各領域基礎課題皆已涵蓋，重點放在發揮優勢連線與節制過旺能量。</div>';
+        }
+        document.getElementById('missingDetailSection').innerHTML = missingSecHtml;
+
+        var excessSecHtml = '<div class="energy-section-title"><span>能量過旺提醒（出現 ≥ 3 次）</span><span class="sub">僅列出本次盤面 ≥ 3 次之數字</span></div>';
+        if (excessive.length) {
+          excessSecHtml += '<div class="energy-grid">' + excessive.map(function (ex) {
+            var g = EXCESS_GUIDE[ex.num];
+            return (
+              '<article class="energy-card is-excess">' +
+                '<div class="energy-card-head">' +
+                  '<div class="energy-title">' + ex.num + ' 號過旺・' + g.trait + '</div>' +
+                  '<span class="tag tag-excess" style="margin:0;">出現 ×' + ex.count + '</span>' +
+                '</div>' +
+                '<div style="font-size:0.84rem;color:var(--ink-soft);"><strong>注意提醒：</strong>' + g.caution + '</div>' +
+                '<ul class="energy-list">' +
+                  g.balance.map(function (b) { return '<li>' + b + '</li>'; }).join('') +
+                '</ul>' +
+              '</article>'
+            );
+          }).join('') + '</div>';
+        } else {
+          excessSecHtml += '<div class="empty-hint">本次盤面沒有出現次數 ≥ 3 的數字，各宮位能量相對平穩，沒有明顯單一數值過度集中的傾向。</div>';
+        }
+        document.getElementById('excessDetailSection').innerHTML = excessSecHtml;
+
+        // 其他未觸發空缺(0次)或過旺(>=3次)的 1～9 數字（1～2 次者，預設收合）
+        var otherEnergyNums = [];
+        for (var oe = 1; oe <= 9; oe++) {
+          if (counts[oe] === 1 || counts[oe] === 2) otherEnergyNums.push(oe);
+        }
+        var otherEnergyDetails = document.getElementById('otherEnergyDetails');
+        if (otherEnergyNums.length) {
+          otherEnergyDetails.removeAttribute('hidden');
+          document.getElementById('otherEnergySummary').textContent =
+            '查看其他未觸發空缺／過旺的靈數參考（共 ' + otherEnergyNums.length + ' 個常態數字，預設收合）';
+          document.getElementById('otherEnergyList').innerHTML = otherEnergyNums.map(function (num) {
+            return (
+              '<div class="other-num-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+                  '<strong>' + num + ' 號（' + NUM_THEMES[num] + '）</strong>' +
+                  '<span class="chip chip-muted" style="padding:1px 6px;font-size:0.7rem;">出現 ×' + counts[num] + '</span>' +
+                '</div>' +
+                '<div>能量分布適中。日常可持續善用「' + MISSING_GUIDE[num].energy + '」，亦無過旺緊繃問題。</div>' +
+              '</div>'
+            );
+          }).join('');
+        } else {
+          otherEnergyDetails.setAttribute('hidden', '');
+        }
+
+        // 6. 模組 02：1～9 流年週期階段與實戰行動建議 ＋ 流月／流日（依目前流年派別白話說明）
+        var schoolIntroText = currentSchool === 'birthday'
+          ? '你目前選擇的是「<strong>生日派（過當年生日換年）</strong>」：華人圈最常用，未過當年西曆生日前都算前一年週期，過生日當天才正式啟動新流年。'
+          : (currentSchool === 'lichun'
+            ? '你目前選擇的是「<strong>立春派（約 2/4 立春換年）</strong>」：中西合璧算法，以每年約 2 月 4 日立春作為分界，方便跟八字、紫微的年度流年對照。'
+            : '你目前選擇的是「<strong>元旦派（每年 1/1 換年）</strong>」：西方主流算法，每年 1 月 1 日跟著大環境數字切換即進入新流年，1 月到生日前可視為適應期。');
+
+        document.getElementById('cycleModuleIntro').innerHTML =
+          '<strong>本區白話說明（依目前流年派別）：</strong>' + schoolIntroText +
+          '<br>・<strong>怎麼看流年／流月／流日：</strong>「流年」決定今年一整年的大主題（例如衝刺、整頓或收尾），「流月」看這個月的節奏，「流日」看當天的做事手感。' +
+          (transInfo.inWindow ? '<br>・<strong>目前落入交接期：</strong>因基準日在生日前後 30 天內，下方會同步列出新舊兩年讓你對照，方便平穩過渡。' : '');
+
+        document.getElementById('previewCycles').innerHTML =
+          '<span class="chip chip-cinnabar">' + yrInfo.activeYear + ' 週期・' + yrInfo.yearNum + ' 號流年（' + NINE_YEAR_GUIDE[yrInfo.yearNum].stage + '）</span>' +
+          '<span class="chip chip-indigo">' + moInfo.monthNum + ' 號流月 ／ ' + dyInfo.dayNum + ' 號流日</span>' +
+          (transInfo.inWindow ? '<span class="chip chip-gold">⚠ 交接期：流年 ' + transInfo.prevYrNum + ' → ' + transInfo.nextYrNum + '</span>' : '');
+
+        var focusCards = [];
+        var curYrGuide = NINE_YEAR_GUIDE[yrInfo.yearNum];
+        focusCards.push(
+          '<article class="year-focus-card is-primary">' +
+            '<div class="io-card-head">' +
+              '<div class="energy-title">目前流年：' + yrInfo.yearNum + ' 號年（' + curYrGuide.stage + '）</div>' +
+              '<span class="chip chip-cinnabar">' + yrInfo.activeYear + ' 週期・目前</span>' +
+            '</div>' +
+            '<div class="sub" style="margin-bottom:6px;">核心關鍵字：<strong>' + curYrGuide.keywords + '</strong></div>' +
+            '<div style="font-size:0.87rem;color:var(--ink);">' + curYrGuide.advice + '</div>' +
+          '</article>'
+        );
+
+        var shownCycleSet = {};
+        shownCycleSet[yrInfo.yearNum] = true;
+        var companionYearNum = null;
+
+        if (transInfo.inWindow) {
+          var companionNum = (yrInfo.yearNum === transInfo.prevYrNum) ? transInfo.nextYrNum : transInfo.prevYrNum;
+          var companionYr = (yrInfo.yearNum === transInfo.prevYrNum) ? transInfo.nextYr : transInfo.prevYr;
+          var companionRole = (yrInfo.yearNum === transInfo.prevYrNum) ? '即將進入之新流年' : '剛交接完之舊流年';
+          if (companionNum !== yrInfo.yearNum) {
+            shownCycleSet[companionNum] = true;
+            companionYearNum = companionNum;
+            var compGuide = NINE_YEAR_GUIDE[companionNum];
+            focusCards.push(
+              '<article class="year-focus-card is-companion">' +
+                '<div class="io-card-head">' +
+                  '<div class="energy-title">' + companionRole + '：' + companionNum + ' 號年（' + compGuide.stage + '）</div>' +
+                  '<span class="chip chip-gold">' + companionYr + ' 週期・交接參照</span>' +
+                '</div>' +
+                '<div class="sub" style="margin-bottom:6px;">核心關鍵字：<strong>' + compGuide.keywords + '</strong></div>' +
+                '<div style="font-size:0.87rem;color:var(--ink);">' + compGuide.advice + '</div>' +
+              '</article>'
+            );
+          }
+          document.getElementById('cycleFocusSub').textContent = '生日前後 30 天交接期，優先呈現交接前後兩個流年；完整 1～9 週期對照表收合於下方';
+        } else {
+          document.getElementById('cycleFocusSub').textContent = '優先呈現本次排出之 ' + yrInfo.yearNum + ' 號流年；完整 1～9 週期對照表收合於下方';
+        }
+        document.getElementById('yearFocusCards').innerHTML = focusCards.join('');
+
+        // 完整 1～9 流年週期階段與實戰行動建議對照表（整合原手算台格式，預設收合）
+        var otherCycleCount = 0;
+        var cycleTableRows = [];
+        for (var oc = 1; oc <= 9; oc++) {
+          var g = NINE_YEAR_GUIDE[oc];
+          var isCurCycle = oc === yrInfo.yearNum;
+          var isCompCycle = companionYearNum !== null && oc === companionYearNum;
+          if (!shownCycleSet[oc]) otherCycleCount++;
+          var trCls = isCurCycle ? 'active-cycle' : (isCompCycle ? 'companion-cycle' : '');
+          cycleTableRows.push(
+            '<tr class="' + trCls + '">' +
+              '<td data-label="流年數"><strong>流年 ' + oc + '</strong>' +
+                (isCurCycle ? '<span class="badge-now">目前</span>' : '') +
+                (isCompCycle ? '<span class="badge-companion">交接參照</span>' : '') +
+              '</td>' +
+              '<td data-label="週期階段">' + g.stage + '</td>' +
+              '<td data-label="核心關鍵字">' + g.keywords + '</td>' +
+              '<td data-label="實戰重點與建議">' + g.advice + '</td>' +
+            '</tr>'
+          );
+        }
+        document.getElementById('otherCyclesSummary').textContent =
+          '展開 1～9 流年週期階段與實戰行動建議完整對照表（含其餘 ' + otherCycleCount + ' 個未排出流年，預設收合）';
+        document.getElementById('cycleGuideBody').innerHTML = cycleTableRows.join('');
+
+        // 九年流年循環表
+        document.getElementById('yearSchoolBadge').textContent = schoolLabel;
+        var startYr = yrInfo.activeYear - 4;
+        var yearRows = [];
+        var yearSummary = [];
+        for (var i = 0; i < 9; i++) {
+          var y = startYr + i;
+          var info = calcPersonalYearNum(lifeNum, y);
+          var isCur = y === yrInfo.activeYear;
+          yearRows.push(
+            '<tr class="' + (isCur ? 'current-row' : '') + '">' +
+              '<td>' + y + ' 年' + (isCur ? '<span class="badge-now">目前</span>' : '') + '</td>' +
+              '<td><span class="formula">' + lifeNum + '+' + info.yrSingle + '=' + info.rawTotal + '</span></td>' +
+              '<td><strong>' + info.yearNum + ' 號年</strong> <span class="sub">(' + NINE_YEAR_GUIDE[info.yearNum].stage + ')</span></td>' +
+            '</tr>'
+          );
+          yearSummary.push(y + ':' + info.yearNum + '號年');
+        }
+        document.getElementById('yearTableBody').innerHTML = yearRows.join('');
+
+        // 基準流年 1～12 月流月表
+        document.getElementById('monthBasisBadge').textContent = yrInfo.activeYear + ' 週期（流年 ' + yrInfo.yearNum + '）';
+        var monthRows = [];
+        var monthSummary = [];
+        for (var m = 1; m <= 12; m++) {
+          var mInfo = calcPersonalMonthNum(yrInfo.yearNum, m);
+          var isCurM = m === tMonth;
+          monthRows.push(
+            '<tr class="' + (isCurM ? 'current-row' : '') + '">' +
+              '<td>' + m + ' 月' + (isCurM ? '<span class="badge-now">本月</span>' : '') + '</td>' +
+              '<td><span class="formula">' + yrInfo.yearNum + '+' + mInfo.mSingle + '=' + mInfo.rawTotal + '</span></td>' +
+              '<td><strong>' + mInfo.monthNum + ' 號月</strong></td>' +
+            '</tr>'
+          );
+          monthSummary.push(m + '月:' + mInfo.monthNum + '號月');
+        }
+        document.getElementById('monthTableBody').innerHTML = monthRows.join('');
+
+        // 前後 7 天流日節奏
+        var dayCards = [];
+        var daySummary = [];
+        for (var offset = -3; offset <= 3; offset++) {
+          var dt = new Date(tUtc.getTime() + offset * 86400000);
+          var dy = dt.getUTCFullYear();
+          var dm = dt.getUTCMonth() + 1;
+          var dd = dt.getUTCDate();
+          var wk = WK_NAMES[dt.getUTCDay()];
+
+          var dayObj = {
+            year: dy,
+            month: dm,
+            day: dd,
+            utcDate: dt,
+            formatted: dy + '/' + String(dm).padStart(2, '0') + '/' + String(dd).padStart(2, '0')
+          };
+          var dPy = resolvePersonalYearKey(bdayRes, dayObj, currentSchool);
+          var dYr = calcPersonalYearNum(lifeNum, dPy.activeYear);
+          var dMo = calcPersonalMonthNum(dYr.yearNum, dm);
+          var dDy = calcPersonalDayNum(dMo.monthNum, dd);
+
+          var isBase = offset === 0;
+          var shortDate = String(dm).padStart(2, '0') + '/' + String(dd).padStart(2, '0');
+
+          dayCards.push(
+            '<div class="day-card ' + (isBase ? 'today' : '') + '">' +
+              '<div class="d-date">' + shortDate + (isBase ? ' ★基準' : '') + '</div>' +
+              '<div class="d-wk">週' + wk + '</div>' +
+              '<div class="d-num">' + dDy.dayNum + '</div>' +
+              '<div class="d-calc">' + dMo.monthNum + '+' + dDy.dSingle + '=' + dDy.rawTotal + '</div>' +
+            '</div>'
+          );
+          daySummary.push(shortDate + '(週' + wk + '):' + dDy.dayNum + '號日');
+        }
+        document.getElementById('dayStrip').innerHTML = dayCards.join('');
+        document.getElementById('dayRangeBadge').textContent = '中心日 ' + targetFmt + '（前後各 3 天）';
+
+        // 7. 模組 03：完整手算演算步驟（僅說明目前選擇的選項組合）
+        document.getElementById('stepsModuleIntro').innerHTML =
+          '<strong>目前採用設定：</strong>流年派別「<strong>' + schoolLabel + '</strong>」｜九宮格「<strong>' + (gridMode === 'both' ? '生日原數 ＋ 主命／天賦數' : '僅生日原數') + '</strong>」' +
+          (nameInfo.provided && nameInfo.valid ? '｜已加算英文姓名「<strong>' + escHtml(nameInfo.normalized) + '</strong>」' : '｜未填英文姓名（僅算西曆先天盤）') +
+          '。下方依序攤開每一步手算加減，方便你自行驗算。';
+
+        document.getElementById('previewSteps').innerHTML =
+          '<span class="chip chip-muted">拆加 ' + totalSum + ' → 主命 ' + lifeNum + '｜天賦 ' + talentNum + '｜出生日 ' + innerNum + '</span>';
+
+        var stepsArr = [
+          '<li><strong>拆加西元生日：</strong><span class="formula">' + digits.join('+') + '=' + totalSum + '</span></li>',
+          '<li><strong>算天賦數（總和拆加）：</strong><span class="formula">' + totalSum + ' → ' + talentDigits.join(' + ') + ' = ' + talentSum + (talentReduced.chain.length > 1 ? ' → ' + talentReduced.chain.join(' → ') : '') + '</span>，天賦數為 <strong>' + talentNum + '</strong></li>',
+          '<li><strong>算主命數（預設外在數）：</strong><span class="formula">' + lifeReduced.chain.join(' → ') + '</span>，主命數／外在數為 <strong>' + lifeNum + '</strong>（' + outerYY.label + '）</li>',
+          '<li><strong>算出生日化約（預設內在數）：</strong>西曆出生日 <span class="formula">' + bdayRes.day + (dayReduced.chain.length > 1 ? ' → ' + dayReduced.chain.join(' → ') : '') + '</span>，內在數為 <strong>' + innerNum + '</strong>（' + innerYY.label + '），與外在數判定為 <strong>' + bdayContrast.badge + '</strong></li>'
+        ];
+
+        if (nameInfo.provided && nameInfo.valid) {
+          stepsArr.push(
+            '<li><strong>算英文姓名（畢達哥拉斯）：</strong>' + escHtml(nameInfo.normalized) +
+            ' → 母音（內在靈魂數）<span class="formula">' + escHtml(nameInfo.vExpr) + '</span>' +
+            '；子音（外在人格數）<span class="formula">' + escHtml(nameInfo.cExpr) + '</span></li>'
+          );
+        }
+
+        stepsArr.push(
+          '<li><strong>判定流年歸屬年份（' + schoolLabel + '）：</strong>' + pyKeyInfo.reason + '，年份拆加 <span class="formula">' + String(yrInfo.activeYear).split('').join('+') + '=' + yrInfo.yrSum + '→' + yrInfo.yrSingle + '</span>，主命加年 <span class="formula">' + lifeNum + '+' + yrInfo.yrSingle + '=' + yrInfo.rawTotal + '→' + yrInfo.yearNum + '</span>（<strong>' + yrInfo.yearNum + ' 號流年</strong>）</li>',
+          '<li><strong>30 天交接期檢核：</strong>' + transTextPlain + '</li>',
+          '<li><strong>算當月流月與當日流日：</strong>流月 <span class="formula">' + yrInfo.yearNum + '+' + moInfo.mSingle + '=' + moInfo.rawTotal + '→' + moInfo.monthNum + '</span>（<strong>' + moInfo.monthNum + ' 號月</strong>）；流日 <span class="formula">' + moInfo.monthNum + '+' + dyInfo.dSingle + '=' + dyInfo.rawTotal + '→' + dyInfo.dayNum + '</span>（<strong>' + dyInfo.dayNum + ' 號日</strong>）</li>'
+        );
+
+        document.getElementById('stepsList').innerHTML = stepsArr.join('');
+
+        // 8. 模組 05：複製至 AI 詢問提問稿（同時供 site-common.js 下載 .txt 報告讀取）
+        var lineText = formedLines.length ? formedLines.map(function (l) { return l.name; }).join('、') : '目前無完整連線';
+        var missText = missing.length ? missing.join('、') : '無（1～9 全齊）';
+        var excessText = excessive.length
+          ? excessive.map(function (e) { return e.num + '號(×' + e.count + ')'; }).join('、')
+          : '無（皆小於 3 次）';
+
+        var promptLines = [
+          '請用白話、務實、不套心靈雞湯的方式幫我分析這組生命靈數盤：',
+          '- 出生日期：' + bdayFmt + '（拆加：' + digits.join('+') + '=' + totalSum + '）',
+          '- 天賦數：' + talentNum + '（' + talentDigits.join('+') + '=' + talentSum + '）｜主命數（外在數）：' + lifeNum + '（' + outerYY.label + '）',
+          '- 先天內外在靈數：內在數（出生日化約）' + innerNum + '（' + innerYY.label + '）vs 外在數（主命數）' + outerNum + '（' + outerYY.label + '）→ 判定：' + bdayContrast.badge
+        ];
+
+        if (nameInfo.provided && nameInfo.valid) {
+          promptLines.push(
+            '- 英文姓名（' + nameInfo.normalized + '，畢達哥拉斯）：母音內在靈魂數 ' + (nameInfo.soulNum != null ? nameInfo.soulNum : '無') + '（' + nameInfo.vExpr + '）｜子音外在人格數 ' + (nameInfo.personNum != null ? nameInfo.personNum : '無') + '（' + nameInfo.cExpr + '）' +
+            (nameInfo.contrast ? ' → 判定：' + nameInfo.contrast.badge : '')
+          );
+        }
+
+        promptLines.push(
+          '- 九宮格（' + (gridMode === 'both' ? '含主命/天賦數' : '僅生日原數') + '）：空缺數（0次）[' + missText + ']｜能量過旺（≥3次）[' + excessText + ']｜連線 [' + lineText + ']',
+          '- 流年換年派別：' + schoolLabel,
+          '- 推算基準日：' + targetFmt + ' → 歸屬 ' + yrInfo.activeYear + ' 週期，' + yrInfo.yearNum + ' 號流年（' + NINE_YEAR_GUIDE[yrInfo.yearNum].stage + '） / ' + moInfo.monthNum + ' 號流月 / ' + dyInfo.dayNum + ' 號流日',
+          '- 流年交接期防呆狀態：' + transTextPlain,
+          '- 九年流年：' + yearSummary.join(' / '),
+          '- 全年流月：' + monthSummary.join(' / '),
+          '- 前後七天流日：' + daySummary.join(' / '),
+          '',
+          '請幫我重點拆解：',
+          '1) 內在數 ' + innerNum + ' 與外在數 ' + outerNum + '（' + bdayContrast.badge + '）在工作決策與私下回血上的實際拉扯' + (nameInfo.provided && nameInfo.valid ? '，並交叉比對英文姓名靈魂數／人格數的補充訊號' : '') + '；',
+          '2) 空缺數 [' + missText + '] 的日常補強優先順序，以及過旺數 [' + excessText + '] 該如何踩煞車避免內耗；',
+          '3) 目前 ' + yrInfo.yearNum + ' 號流年搭上 ' + moInfo.monthNum + ' 號流月、' + dyInfo.dayNum + ' 號流日' + (transInfo.inWindow ? '（正處於生日前後30天交接過渡期）' : '') + '，現在最該聚焦的行動與取捨。'
+        );
+
+        document.getElementById('aiPromptBox').value = promptLines.join('\n');
+      }
+
+      function setTodayValue() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, '0');
+        var d = String(now.getDate()).padStart(2, '0');
+        document.getElementById('targetDateInput').value = '' + y + m + d;
+      }
+
+      function bindEvents() {
+        document.getElementById('calcForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          renderAll();
+        });
+
+        document.getElementById('gridMode').addEventListener('change', renderAll);
+
+        document.getElementById('engNameInput').addEventListener('input', function () {
+          renderAll();
+        });
+
+        document.getElementById('clearNameBtn').addEventListener('click', function () {
+          document.getElementById('engNameInput').value = '';
+          renderAll();
+        });
+
+        document.getElementById('schoolBirthdayBtn').addEventListener('click', function () {
+          currentSchool = 'birthday';
+          syncSchoolButtons();
+          renderAll();
+        });
+
+        document.getElementById('schoolNewYearBtn').addEventListener('click', function () {
+          currentSchool = 'newyear';
+          syncSchoolButtons();
+          renderAll();
+        });
+
+        document.getElementById('schoolLichunBtn').addEventListener('click', function () {
+          currentSchool = 'lichun';
+          syncSchoolButtons();
+          renderAll();
+        });
+
+        document.getElementById('todayBtn').addEventListener('click', function () {
+          setTodayValue();
+          renderAll();
+        });
+
+        document.getElementById('expandAllBtn').addEventListener('click', function () {
+          document.querySelectorAll('details.module-drawer').forEach(function (el) {
+            el.setAttribute('open', '');
+          });
+        });
+
+        document.getElementById('collapseAllBtn').addEventListener('click', function () {
+          document.querySelectorAll('details.module-drawer').forEach(function (el) {
+            el.removeAttribute('open');
+          });
+        });
+
+        document.getElementById('togglePromptBtn').addEventListener('click', function () {
+          var drawer = document.getElementById('aiDrawer');
+          var btn = document.getElementById('togglePromptBtn');
+          var willOpen = drawer.hasAttribute('hidden');
+          if (willOpen) {
+            drawer.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.getElementById('copyAiBtn').addEventListener('click', function () {
+          var drawer = document.getElementById('aiDrawer');
+          var box = document.getElementById('aiPromptBox');
+          var msg = document.getElementById('copyMsg');
+          var text = box.value;
+
+          function done(ok) {
+            msg.textContent = ok
+              ? '已複製提問稿（' + text.length + ' 字），可直接貼給 AI'
+              : '複製未成功，請點「展開／收合提問內容」手動複製。';
+            setTimeout(function () { msg.textContent = ''; }, 3200);
+          }
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }).catch(function () {
+              fallbackCopy();
+            });
+          } else {
+            fallbackCopy();
+          }
+
+          function fallbackCopy() {
+            var wasHidden = drawer.hasAttribute('hidden');
+            if (wasHidden) drawer.removeAttribute('hidden');
+            box.focus();
+            box.select();
+            var copied = false;
+            try {
+              copied = document.execCommand('copy');
+            } catch (err) {
+              copied = false;
+            }
+            if (wasHidden) drawer.setAttribute('hidden', '');
+            done(copied);
+          }
+        });
+      }
+
+      // 供全站 site-common.js 下載個人測算報告 (.txt) 呼叫
+      window.buildNumerologyReportText = function () {
+        var box = document.getElementById('aiPromptBox');
+        return box ? box.value : '';
+      };
+
+      function boot() {
+        setTodayValue();
+        syncSchoolButtons();
+        bindEvents();
+        renderAll();
+        var midAdEl = document.getElementById('numerology-mid-ad');
+        if (midAdEl && window.SiteCommon && typeof window.SiteCommon.buildAdSlotHtml === 'function') {
+          midAdEl.innerHTML = window.SiteCommon.buildAdSlotHtml('inArticle', '', '贊助版位預留');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+  <noscript>
+    <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
+      <strong>玄樞雅集｜生命靈數手算台</strong><br />
+      本頁核心互動排盤功能需要啟用瀏覽器 JavaScript。站內頁面：
+      <a href="./index.html">總控台首頁</a> ｜
+      <a href="./mystic_workbench.html">玄學命理工作台</a> ｜
+      <a href="./divination_oracle.html">易數問事工作台</a> ｜
+      <a href="./number_analyzer.html">玄樞選號</a> ｜
+      <a href="./life_numerology.html">生命靈數手算台</a> ｜
+      <a href="./mbti_64.html">MBTI 64型</a> ｜
+      <a href="./constitution_meridian.html">九種體質×子午流注</a> ｜
+      <a href="./ear_acupoints.html">互動式耳穴圖解</a> ｜
+      <a href="./foot_acupoints.html">互動式足底穴道圖解</a> ｜
+      <a href="./about.html">關於我們</a> ｜
+      <a href="./privacy.html">隱私權政策</a> ｜
+      <a href="./disclaimer.html">免責聲明</a>。
+      免責提醒：本站內容僅供傳統文化研究、自我探索與日常保健參考，不構成醫療、投資或法律建議。
+    </div>
+  </noscript>
+</body>
+</html>

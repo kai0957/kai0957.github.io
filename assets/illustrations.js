@@ -69,6 +69,18 @@
       <circle cx="84" cy="84" r="4" fill="#1C1917" fill-opacity="0.7"/>
     `),
 
+    numerology: wrapSvg('0 0 120 120', `
+      <rect x="6" y="6" width="108" height="108" rx="22" fill="#FCF9F2" stroke="#D8C9AE" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="43" fill="#F4DFDB" fill-opacity="0.38" stroke="#B8332A" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <rect x="28" y="28" width="64" height="64" rx="10" fill="#FCF9F2" stroke="#1C1917" stroke-width="1.6"/>
+      <path d="M49.3 28V92M70.7 28V92M28 49.3H92M28 70.7H92" stroke="#D8C9AE" stroke-width="1.2"/>
+      <path d="M38 82L82 38" stroke="#B8332A" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7"/>
+      <circle cx="38.5" cy="81.5" r="5" fill="#246A46"/>
+      <circle cx="60" cy="60" r="7" fill="#B8332A"/>
+      <circle cx="81.5" cy="38.5" r="5" fill="#9E7B2F"/>
+      <text x="60" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#FCF9F2" font-family="JetBrains Mono, monospace">9</text>
+    `),
+
     mbti: wrapSvg('0 0 120 120', `
       <rect x="6" y="6" width="108" height="108" rx="22" fill="#FCF9F2" stroke="#D8C9AE" stroke-width="1.5"/>
       <circle cx="60" cy="60" r="40" fill="#DCE6F2" fill-opacity="0.4" stroke="#1E4E8C" stroke-width="1.4" stroke-dasharray="4 3"/>
@@ -99,6 +111,21 @@
       <circle cx="65" cy="41" r="7" stroke="#B8332A" stroke-width="1.1" stroke-opacity="0.5"/>
       <circle cx="60" cy="59" r="2.8" fill="#246A46"/>
       <circle cx="57" cy="84" r="2.8" fill="#1E4E8C"/>
+    `),
+
+    foot: wrapSvg('0 0 120 120', `
+      <rect x="6" y="6" width="108" height="108" rx="22" fill="#FCF9F2" stroke="#D8C9AE" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="42" fill="#DCECE2" fill-opacity="0.45"/>
+      <path d="M56 26C66 26 73 34 73 45C73 56 68 64 67 74C66 84 69 94 58 96C47 98 41 89 41 78C41 68 44 58 43 48C42 36 47 26 56 26Z" fill="#F9EBC8" stroke="#1C1917" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="48" cy="24" r="4.5" fill="#F9EBC8" stroke="#1C1917" stroke-width="1.6"/>
+      <circle cx="58" cy="21" r="5" fill="#F9EBC8" stroke="#1C1917" stroke-width="1.6"/>
+      <circle cx="68" cy="23" r="4.2" fill="#F9EBC8" stroke="#1C1917" stroke-width="1.6"/>
+      <circle cx="75" cy="29" r="3.6" fill="#F9EBC8" stroke="#1C1917" stroke-width="1.6"/>
+      <circle cx="79" cy="36" r="3" fill="#F9EBC8" stroke="#1C1917" stroke-width="1.5"/>
+      <circle cx="57" cy="49" r="3.5" fill="#B8332A"/>
+      <circle cx="57" cy="49" r="7.5" stroke="#B8332A" stroke-width="1.1" stroke-opacity="0.55"/>
+      <circle cx="55" cy="68" r="2.8" fill="#246A46"/>
+      <circle cx="56" cy="86" r="2.8" fill="#1E4E8C"/>
     `)
   };
 

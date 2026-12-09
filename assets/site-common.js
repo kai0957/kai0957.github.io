@@ -108,6 +108,32 @@
       ]
     },
     {
+      id: 'numerology',
+      file: 'life_numerology.html',
+      title: '生命靈數手算台',
+      shortTitle: '生命靈數',
+      category: '數字命理',
+      badgeKey: 'numerology',
+      summary: '西曆出生日×主命內外個別分析、選填英文姓名畢達哥拉斯拆解、九宮格空缺補強與過旺提醒、生日派／元旦派／立春派流年與30天交接防呆。',
+      storyIntro: {
+        kicker: '分鏡導讀・生命靈數三步判盤',
+        title: '優先聚焦本盤排出數字，其他未排出靈數預設收合不干擾',
+        frames: [
+          { icon: 'compass', step: '分鏡 01', title: '檢視綜合解讀與內外個別分析', desc: '直接呈現目前盤面綜合白話解讀，並個別拆解出生日內在數與主命外在數的陰陽反差；選填英文姓名再加看靈魂數與人格數。' },
+          { icon: 'energy', step: '分鏡 02', title: '補強空缺數、煞車過旺數', desc: '九宮格自動標示出現 0 次的空缺數日常補強行動，以及出現 ≥ 3 次的能量過旺注意提醒，其他未觸發數字預設收合。' },
+          { icon: 'clock', step: '分鏡 03', title: '三派流年切換與 30 天交接防呆', desc: '預設採華人常用生日派，可一鍵切換元旦派或立春派；若查詢日落在生日前後 30 天內自動提示新舊流年交接過渡期。' }
+        ],
+        rxTitle: '生命靈數實戰守護處方',
+        rxDesc: '數字沒有絕對好壞：空缺數是後天可刻意練習的肌肉，過旺數則是需要定期洩壓的強項。遇到生日前後 30 天流年交接期時，先收斂舊專案、再緩步啟動新計畫最穩妥。',
+        rxPills: ['一陰一陽反差者記得留出獨處回血時間', '空缺數挑 1 個日常微習慣練起即可', '交接期前後 30 天同時對照新舊流年']
+      },
+      faqs: [
+        { q: '為什麼預設用「出生日化約」當內在數、「主命數」當外在數？', a: '出生日反映私下最直覺的內在需求與相處底色，主命數則是人生主軸與對外展現的處事作風；兩者若呈現一陰一陽（奇數配偶數），常有明顯的內外反差感。' },
+        { q: '沒有英文姓名一定要填嗎？', a: '完全不必。英文姓名為選填項目，留空時頁面不會顯示多餘的空白區塊；填入後才會即時依畢達哥拉斯字母表拆解母音（靈魂數）與子音（人格數）。' },
+        { q: '生日派、元旦派與立春派流年差在哪裡？', a: '生日派是過當年西曆生日當天起算新流年；元旦派跟隨 1 月 1 日切換；立春派則借用八字節氣以約 2 月 4 日立春換年。生日前後 30 天系統會主動提示交接過渡期，方便同步參照。' }
+      ]
+    },
+    {
       id: 'mbti',
       file: 'mbti_64.html',
       title: 'MBTI 64型人格光譜',
@@ -184,6 +210,32 @@
         { q: '平時應該按左耳還是右耳？', a: '中醫耳穴保養建議「雙耳交替」或同側按壓（例如右側肩膀緊繃可先按右耳肩穴，再雙耳平衡）。本頁上方亦提供「左耳標準視角 / 右耳鏡像切換」，方便您照鏡子對位。' },
         { q: '貼王不留行籽耳貼時需要注意什麼？', a: '洗澡時避免用力搓揉耳貼，洗後以乾淨面紙輕壓吸乾水分即可。每次貼壓 3～5 天後應撕下讓耳部皮膚透氣休息 1 天，再換另一側耳朵貼敷。' }
       ]
+    },
+    {
+      id: 'foot',
+      file: 'foot_acupoints.html',
+      title: '互動式足底穴道圖解',
+      shortTitle: '互動足底圖',
+      category: '中醫養生',
+      badgeKey: 'foot',
+      summary: '單一 SVG 座標系工筆雙足底與足背內外側地圖，收錄 81 處反射區與湧泉等五大經典足穴、雙風格切換與 14 組情境懶人包。',
+      storyIntro: {
+        kicker: '分鏡導讀・足底全息養生三步驟',
+        title: '溫水泡腳鬆開末梢，順著反射區與經典大穴安全調理',
+        frames: [
+          { icon: 'compass', step: '分鏡 01', title: '分清左右足底與三側面視角', desc: '心臟與脾臟反射區位於左足底，肝臟與膽囊位於右足底；足內側對應脊椎與子宮，足外側對應肩膝關節，可一鍵切換檢視。' },
+          { icon: 'energy', step: '分鏡 02', title: '先開泌尿代謝・再按情境配穴', desc: '傳統足療講求先按「腎臟 → 輸尿管 → 膀胱」打開排泄通道，再點選 14 組日常情境懶人包加強對應部位。' },
+          { icon: 'remedy', step: '分鏡 03', title: '泡腳微痠即可・按後補溫水', desc: '先以 38～42℃ 溫水泡腳 10～15 分鐘，以指關節或按摩棒按壓至微痠微熱即可，按後飲用 250～300ml 溫開水幫助循環。' }
+        ],
+        rxTitle: '足底按摩安全守護處方',
+        rxDesc: '飯後 1 小時內、過度飢餓、酒醉或足部外傷發炎時請暫停足療；孕婦與經血過多者應避開生殖腺、子宮／卵巢與下身調經等強刺激反射區，切勿死命痛壓硬骨處。',
+        rxPills: ['泡腳 10～15 分鐘後再按最省力', '大腸區須順解剖方向單向推刮', '糖尿病足與血栓患者請遵醫囑']
+      },
+      faqs: [
+        { q: '為什麼心臟、脾臟只在左腳，而肝臟、膽囊只在右腳？', a: '足底全息反射區嚴格對應人體真實解剖位置：心臟與脾臟偏左側，故反射於左足底；肝臟、膽囊、盲腸／闌尾偏右側，故反射於右足底。其餘如腎臟、胃、小腸與湧泉、失眠等大穴為雙足對稱，點選時本圖會同步於雙足亮起波紋。' },
+        { q: '工筆彩繪與分區線圖兩種底圖要怎麼運用？', a: '「工筆彩繪」呈現素雅自然的人體足底與足背內外側肌理，適合日常找準骨縫與軟組織凹陷；「分區線圖」以礦物淡彩色塊清楚劃分器官邊界並自動開啟字標，適合快速學習全息反射分區。' },
+        { q: '足底按起來越痛代表越有效嗎？', a: '不是的！過度用力痛壓反而容易造成足底筋膜發炎或微血管瘀青。最理想的手感是「帶點微痠、微脹、按完溫熱放鬆」，若某處特別刺痛，改以輕柔緩慢揉散即可。' }
+      ]
     }
   ];
 
@@ -254,9 +306,11 @@
     if (path.includes('mystic_workbench')) return 'mystic';
     if (path.includes('divination_oracle')) return 'divination';
     if (path.includes('number_analyzer')) return 'number';
+    if (path.includes('life_numerology')) return 'numerology';
     if (path.includes('mbti_64')) return 'mbti';
     if (path.includes('constitution_meridian')) return 'constitution';
     if (path.includes('ear_acupoints')) return 'ear';
+    if (path.includes('foot_acupoints')) return 'foot';
     if (path.includes('about')) return 'about';
     if (path.includes('privacy')) return 'privacy';
     if (path.includes('disclaimer')) return 'disclaimer';
@@ -411,6 +465,8 @@
         body = global.buildCleanFormattedOracleText();
       } else if (pageId === 'number') {
         body = collectCleanText(['#ai-prompt-box', '#result-section', 'main']);
+      } else if (pageId === 'numerology') {
+        body = (typeof global.buildNumerologyReportText === 'function' && global.buildNumerologyReportText()) || collectCleanText(['#aiPromptBox', 'main']);
       } else if (pageId === 'mystic') {
         const activePanel = document.querySelector('.tab-panel:not(.hidden), section[id^="panel-"]:not(.hidden), main');
         const inputs = [];
