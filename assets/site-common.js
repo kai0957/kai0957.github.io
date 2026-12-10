@@ -134,6 +134,32 @@
       ]
     },
     {
+      id: 'name',
+      file: 'onomancy.html',
+      title: '八字姓名學與商號字劃勘驗台',
+      shortTitle: '八字姓名學',
+      category: '命理排盤',
+      badgeKey: 'name',
+      summary: '整合 1900–2050 節氣八字身強弱喜用神、傳統紅框五格三才命書表、康熙字典 63,000 字開源庫與速查、生肖陰陽邊、字形甲骨、八字智能取名與負責人八字商號合參。',
+      storyIntro: {
+        kicker: '分鏡導讀・八字姓名合參三步驟',
+        title: '一張傳統命書總表，同步看懂八字五行欠行與姓名五格三才',
+        frames: [
+          { icon: 'compass', step: '分鏡 01', title: '輸入生辰與姓名自動排盤', desc: '填入姓名、國曆出生年月日與時辰後，系統即時以 24 節氣排出四柱八字、換算國農曆民國並標出「八字五行欠」。' },
+          { icon: 'scroll', step: '分鏡 02', title: '核對康熙筆劃與紅框命書表', desc: '檢視傳統紅框五格三才括號總表，遇生僻字可點 ＋/－ 即時微調康熙筆劃，並點選五格展開 81 數理古訣。' },
+          { icon: 'lantern', step: '分鏡 03', title: '反推取名、商號湊劃與匯出 PNG', desc: '可切換智能取名反推筆劃公式或商號湊劃推薦，將候選納入底部對比，並一鍵匯出傳統紅框命書表 PNG。' }
+        ],
+        rxTitle: '八字姓名合參守護處方',
+        rxDesc: '好名字重在「補益八字、三才順暢、音韻響亮、易寫好記」。若原名部分格位偏弱，不必過度焦慮，可優先透過藝名、偏名、商號品牌或日常環境五行色彩平衡能量。',
+        rxPills: ['筆劃一律以康熙字典原劃為準', '先看八字欠行再配三才與部首', '商號僅以核心主體字號論 81 數理']
+      },
+      faqs: [
+        { q: '八字五行欠缺某一行時，名字一定要補那個五行嗎？', a: '傳統命書表會標示「八字五行欠」方便直觀檢視原局缺漏；實務上可先點「自動帶入八字欠行」檢核姓名三才與字義是否已補入，若欲更精細考量身強身弱喜用神，亦可手動點選木火土金水任意一行比對。' },
+        { q: '如何下載跟傳統命理老師手寫一樣的紅框八字姓名表？', a: '在模式一結果最上方點擊「下載命書表 PNG」或右上「匯出命書／鑑定圖卡 PNG」，切換「傳統紅框命書表」即可直接下載高解析 PNG 圖檔，所有演算皆於本機完成不留存個資。' },
+        { q: '遇生僻字或想使用超過兩萬字的完整康熙筆劃庫怎麼辦？', a: '每字皆設有 ＋/－ 微調按鈕可即時校正；也可於康熙拆字盤右下角點擊「同步開源康熙 JSON」或「匯入本機 JSON」載入自備康熙字典對照表。' }
+      ]
+    },
+    {
       id: 'mbti',
       file: 'mbti_64.html',
       title: 'MBTI 64型人格光譜',
@@ -307,6 +333,7 @@
     if (path.includes('divination_oracle')) return 'divination';
     if (path.includes('number_analyzer')) return 'number';
     if (path.includes('life_numerology')) return 'numerology';
+    if (path.includes('onomancy') || path.includes('name_analysis')) return 'name';
     if (path.includes('mbti_64')) return 'mbti';
     if (path.includes('constitution_meridian')) return 'constitution';
     if (path.includes('ear_acupoints')) return 'ear';
@@ -467,6 +494,8 @@
         body = collectCleanText(['#ai-prompt-box', '#result-section', 'main']);
       } else if (pageId === 'numerology') {
         body = (typeof global.buildNumerologyReportText === 'function' && global.buildNumerologyReportText()) || collectCleanText(['#aiPromptBox', 'main']);
+      } else if (pageId === 'name') {
+        body = (typeof global.buildNameAnalysisReportText === 'function' && global.buildNameAnalysisReportText()) || collectCleanText(['#aiPromptBox', 'main']);
       } else if (pageId === 'mystic') {
         const activePanel = document.querySelector('.tab-panel:not(.hidden), section[id^="panel-"]:not(.hidden), main');
         const inputs = [];

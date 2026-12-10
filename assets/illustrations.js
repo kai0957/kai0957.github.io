@@ -81,6 +81,17 @@
       <text x="60" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#FCF9F2" font-family="JetBrains Mono, monospace">9</text>
     `),
 
+    name: wrapSvg('0 0 120 120', `
+      <rect x="6" y="6" width="108" height="108" rx="22" fill="#FCF9F2" stroke="#D8C9AE" stroke-width="1.5"/>
+      <rect x="22" y="20" width="76" height="80" rx="8" fill="#FCF9F2" stroke="#B8332A" stroke-width="1.8"/>
+      <path d="M22 44H98M74 20V100M48 44V100" stroke="#B8332A" stroke-width="1.2" stroke-opacity="0.65"/>
+      <rect x="28" y="52" width="16" height="16" rx="3" fill="#F4DFDB" stroke="#B8332A" stroke-width="1.2"/>
+      <text x="36" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#B8332A" font-family="Noto Serif TC, serif">名</text>
+      <text x="61" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#1C1917" font-family="Noto Serif TC, serif">八字</text>
+      <text x="86" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#9E7B2F" font-family="Noto Serif TC, serif">印</text>
+      <path d="M54 58H68M54 72H68M54 86H68" stroke="#1C1917" stroke-width="1.6" stroke-linecap="round"/>
+    `),
+
     mbti: wrapSvg('0 0 120 120', `
       <rect x="6" y="6" width="108" height="108" rx="22" fill="#FCF9F2" stroke="#D8C9AE" stroke-width="1.5"/>
       <circle cx="60" cy="60" r="40" fill="#DCE6F2" fill-opacity="0.4" stroke="#1E4E8C" stroke-width="1.4" stroke-dasharray="4 3"/>
