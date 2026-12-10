@@ -471,6 +471,30 @@
     #four-beasts-grid .beast-card:nth-child(4) .beast-art-frame { animation-delay: 2.4s; }
     #top-shichen-pill > span:first-child { animation: shichenPulse 2.4s ease-in-out infinite; }
 
+
+    /* 每象導讀：左側硃砂線 + 淡底，字放大一級、行距拉開，方便讀完 */
+    #drawer-desc {
+      border-left: 3px solid var(--cinnabar);
+      background: var(--paper-soft);
+      border-radius: 0 10px 10px 0;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+    .drawer-beast-thumb {
+      width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
+      border: 1px solid var(--line); flex-shrink: 0;
+      mix-blend-mode: multiply; background: var(--paper-card);
+    }
+    /* 今日時辰卡 + 耳穴足底小圖 */
+    .shichen-thumb {
+      width: 100%; height: 76px; object-fit: cover; object-position: top;
+      border-radius: 12px; border: 1px solid var(--line); display: block;
+      background: var(--paper-card);
+    }
+    .shichen-thumb-cap { font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); text-align: center; margin-top: 3px; display: block; }
+    .today-card { animation: cardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
     @media (prefers-reduced-motion: reduce) {
       .beast-card,
       .beast-art-img,
@@ -579,6 +603,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EAE0CE]">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
+                <img id="drawer-beast-img" src="./assets/beast-dragon.jpg" alt="" aria-hidden="true" class="drawer-beast-thumb" />
                 <span id="drawer-beast-chip" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold text-[#FCF9F2] bg-[#246A46]">青龍象</span>
                 <h2 id="drawer-title" class="xp-serif text-lg sm:text-xl font-black text-[#1C1917]">命理問事</h2>
                 <span id="drawer-status-tag" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECE4D4] text-[#6B6258] border border-[#D8CCB5]"></span>
@@ -639,6 +664,16 @@
             </p>
           </div>
           <div class="grid grid-cols-2 gap-2">
+            <a href="./ear_acupoints.html" class="block">
+              <img src="./assets/ear-gongbi-base.png" alt="耳穴工筆圖" loading="lazy" class="shichen-thumb" />
+              <span class="shichen-thumb-cap">耳穴工筆圖・90 穴</span>
+            </a>
+            <a href="./foot_acupoints.html" class="block">
+              <img src="./assets/foot-gongbi-side.png" alt="足底全息圖" loading="lazy" class="shichen-thumb" />
+              <span class="shichen-thumb-cap">足底全息圖・81 穴區</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
             <a id="live-ear-jump-btn" href="./ear_acupoints.html" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-[#B8332A] hover:bg-[#8F241C] text-[#FCF9F2] text-xs font-bold transition">
               當令耳穴 →
             </a>
@@ -647,6 +682,16 @@
             </a>
           </div>
         </div>
+      </div>
+
+      <div class="today-card mt-3.5 rounded-2xl bg-[#F7F3EA] border border-[#E3D9C7] p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[11px] font-bold text-[#B8332A]">今日時辰卡</div>
+          <span id="today-date" class="text-[11px] font-bold text-[#786E63]"></span>
+        </div>
+        <p id="today-shichen-line" class="xp-serif text-sm sm:text-base font-extrabold text-[#1C1917] mt-1">載入中…</p>
+        <p id="today-tip-text" class="text-xs text-[#4F473F] leading-relaxed mt-1">載入中…</p>
+        <button type="button" id="today-tip-next" class="mt-2 px-3 py-1.5 rounded-full bg-[#FCF9F2] border border-[#DCD0BC] text-xs font-bold text-[#4F473F] hover:border-[#B8332A] hover:text-[#B8332A] transition">換一句時辰提醒 →</button>
       </div>
     </section>
 
@@ -727,7 +772,7 @@
           accent: '#246A46',
           deep: '#184C31',
           soft: '#E5F1EA',
-          desc: '收錄完整命理排盤（八字、流年、紫微、奇門、姻緣、風水、塔羅、佛學）、易數問事（大六壬、梅花、小六壬、六爻）與生命靈數入口。',
+          desc: '命理問事是玄樞的正殿：想看一生的格局與今年流年，先排八字與紫微；心裡有一件具體的事要問，再用大六壬、梅花、小六壬起卦。第一次來的人，從八字與流年開始就對了。',
           groups: [
             {
               heading: '命理排盤（玄學命理工作台・八合一）',
@@ -760,7 +805,7 @@
           accent: '#B8332A',
           deep: '#8F241C',
           soft: '#F7E6E3',
-          desc: '結合九種體質自測、十二時辰子午流注鐘與單一 SVG 工筆穴道地圖，日常溫和調理身心循環。',
+          desc: '中醫按摩是日常養生區：先做 36 題九種體質自測，知道自己是什麼體質，再對照當令經絡與耳穴、足底圖。睡前按一按、泡腳時看一看，溫和調理就好，不用一次做完。',
           groups: [
             {
               heading: '體質節律與互動全息穴圖',
@@ -781,7 +826,7 @@
           accent: '#786E63',
           deep: '#4F473F',
           soft: '#EFEAE0',
-          desc: '本區定位為術數延伸實驗室與 GitHub 純前端實用小程式擴充位，持續整備中。',
+          desc: '其他工具是術數延伸實驗室：大六壬、小六壬的進階排盤在這裡，另外還有 JSON、Base64、時間戳這些實用小工具。給想深入玩、也想順手處理雜事的人。',
           groups: [
             {
               heading: '大六壬／小六壬延伸與站內工具',
@@ -802,7 +847,7 @@
           accent: '#1E4E8C',
           deep: '#153968',
           soft: '#E5EEF8',
-          desc: '輕鬆上手的日常自我探索與靈感測算：數字能量體檢、榮格 64 型人格光譜與即時隨緣抽籤。',
+          desc: '隨緣測算最輕鬆，不用懂命理也能玩：選號看數字能量、64 型人格看自己、月老籤與小六壬速占。適合每天滑進來抽一下、想一想，當作日常靈感。',
           groups: [
             {
               heading: '輕量互動測算與日常靈感',
@@ -880,6 +925,9 @@
         beastChip.textContent = data.beastLabel;
         beastChip.style.backgroundColor = data.accent;
 
+        const beastImgs = { qinglong: './assets/beast-dragon.jpg', zhuque: './assets/beast-phoenix.jpg', baihu: './assets/beast-tiger.jpg', xuanwu: './assets/beast-tortoise.jpg' };
+        const beastImgEl = document.getElementById('drawer-beast-img');
+        if (beastImgEl) beastImgEl.src = beastImgs[beastKey] || beastImgs.qinglong;
         document.getElementById('drawer-title').textContent = data.title;
         document.getElementById('drawer-desc').textContent = data.desc;
 
@@ -1001,9 +1049,31 @@
           }
         } catch (e) {}
 
+        const todayDateEl = document.getElementById('today-date');
+        if (todayDateEl) todayDateEl.textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+        const todayLine = document.getElementById('today-shichen-line');
+        if (todayLine) todayLine.textContent = `今日 ${sc.branch}（${sc.span}）・${sc.meridian}當令`;
+        const todayTip = document.getElementById('today-tip-text');
+        if (todayTip && !todayTip.dataset.manual) todayTip.textContent = sc.tip;
+
         const earBtn = document.getElementById('live-ear-jump-btn');
         if (earBtn) earBtn.href = buildLiveEarUrl(sc);
       }
+
+      /* 今日時辰卡：換一句時辰提醒，輪播十二時辰養生句 */
+      (function () {
+        let tipIdx = 0;
+        const btn = document.getElementById('today-tip-next');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          tipIdx = (tipIdx + 1) % SHICHEN_LIVE.length;
+          const sc = SHICHEN_LIVE[tipIdx];
+          const tipEl = document.getElementById('today-tip-text');
+          const lineEl = document.getElementById('today-shichen-line');
+          if (tipEl) { tipEl.textContent = sc.tip; tipEl.dataset.manual = '1'; }
+          if (lineEl) lineEl.textContent = `${sc.branch}（${sc.span}）・${sc.meridian}當令`;
+        });
+      })();
 
       /* ==================== 本機紀錄摘要與 JSON 備份還原 ==================== */
       function renderStorageSummary() {
