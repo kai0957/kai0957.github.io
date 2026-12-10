@@ -439,11 +439,47 @@
       letter-spacing: 0.05em;
     }
 
+
+    /* 細節動畫感：入場、輕浮、蓋印、時辰呼吸燈（皆為細微幅度，減動效偏好時全關） */
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes beastFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes sealStamp {
+      0% { opacity: 0; transform: scale(1.5) rotate(-4deg); }
+      60% { opacity: 1; transform: scale(0.96) rotate(0deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes shichenPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(184, 51, 42, 0.35); }
+      50% { opacity: 0.75; box-shadow: 0 0 0 4px rgba(184, 51, 42, 0); }
+    }
+    .hero-block { animation: cardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-vertical { animation: sealStamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; transform-origin: center; }
+    #four-beasts-grid .beast-card { animation: cardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #four-beasts-grid .beast-card:nth-child(1) { animation-delay: 0.05s; }
+    #four-beasts-grid .beast-card:nth-child(2) { animation-delay: 0.12s; }
+    #four-beasts-grid .beast-card:nth-child(3) { animation-delay: 0.19s; }
+    #four-beasts-grid .beast-card:nth-child(4) { animation-delay: 0.26s; }
+    .beast-art-frame { animation: beastFloat 6s ease-in-out infinite; }
+    #four-beasts-grid .beast-card:nth-child(2) .beast-art-frame { animation-delay: 0.8s; }
+    #four-beasts-grid .beast-card:nth-child(3) .beast-art-frame { animation-delay: 1.6s; }
+    #four-beasts-grid .beast-card:nth-child(4) .beast-art-frame { animation-delay: 2.4s; }
+    #top-shichen-pill > span:first-child { animation: shichenPulse 2.4s ease-in-out infinite; }
+
     @media (prefers-reduced-motion: reduce) {
       .beast-card,
       .beast-art-img,
+      .beast-art-frame,
+      .hero-block,
+      .hero-vertical,
       .drawer-body,
-      .subtool-pill {
+      .subtool-pill,
+      #top-shichen-pill > span:first-child {
         transition: none !important;
         animation: none !important;
       }
