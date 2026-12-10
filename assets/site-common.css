@@ -1058,7 +1058,8 @@ body.xp-legacy-dark-adapt .yao-moving-yin {
     gap: 0.3rem;
   }
 
-  /* 導覽連結改為單列水平滑動膠囊，避免手機頂部折成三行佔滿畫面 */
+  /* 導覽連結改為單列水平滑動膠囊，避免手機頂部折成三行佔滿畫面。
+     加上右緣淡出遮罩，提示還可以往右滑，不會誤以為項目被截斷。 */
   .xp-nav-links {
     order: 3;
     width: 100%;
@@ -1068,6 +1069,8 @@ body.xp-legacy-dark-adapt .yao-moving-yin {
     scrollbar-width: none;
     padding: 0.15rem 0 0.25rem;
     gap: 0.35rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
   }
 
   .xp-nav-links::-webkit-scrollbar {

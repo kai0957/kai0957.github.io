@@ -76,7 +76,7 @@
     .paper-panel {
       background: var(--paper-card);
       border: 1px solid var(--line);
-      box-shadow: 0 6px 22px rgba(28, 25, 23, 0.045);
+      box-shadow: 0 3px 12px rgba(28, 25, 23, 0.035);
     }
 
     /* ==================== 四象主題礦物色票 ==================== */
@@ -125,8 +125,7 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       box-shadow:
-        0 4px 14px rgba(28, 25, 23, 0.05),
-        0 2px 0 rgba(203, 187, 160, 0.45);
+        0 2px 8px rgba(28, 25, 23, 0.04);
       transition:
         transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.2s ease,
@@ -246,7 +245,7 @@
       background: var(--paper-card);
       border: 1px solid var(--line);
       border-radius: 26px;
-      box-shadow: 0 12px 32px rgba(28, 25, 23, 0.06);
+      box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05);
       overflow: hidden;
       transition: border-color 0.22s ease;
     }
@@ -379,6 +378,79 @@
       border: 1px solid #D8CCB5;
     }
 
+
+    /* ---- UX-10 修復：紙紋、直式標題、獸圖融合、隱藏瀏覽數 ---- */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.045;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>");
+      background-size: 160px 160px;
+    }
+
+    /* 直式標題裝飾：玄樞雅集直排 */
+    .hero-vertical {
+      writing-mode: vertical-rl;
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.32em;
+      color: var(--cinnabar);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 8px 4px;
+      background: var(--paper-card);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .hero-block {
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* 獸圖方形底圖接縫：透明底 + 徑向柔邊，讓插畫融進卡片 */
+    .beast-art-frame {
+      background: transparent;
+    }
+
+    .beast-art-img {
+      -webkit-mask-image: radial-gradient(ellipse 94% 94% at 50% 50%, #000 60%, transparent 98%);
+      mask-image: radial-gradient(ellipse 94% 94% at 50% 50%, #000 60%, transparent 98%);
+    }
+
+    /* 隱藏公開瀏覽數（頂部印章徽章與頁尾統計行，計數本身仍在本機運作） */
+    .xp-views-stamp {
+      display: none !important;
+    }
+
+    .xp-footer-meta > span:last-child {
+      display: none !important;
+    }
+
+    /* 抽屜收合把手文字標籤 */
+    .drawer-toggle-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* 白虎「即將開啟」小註 */
+    .beast-coming-soon {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .beast-coming-soon b {
+      color: var(--ink-soft);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .beast-card,
       .beast-art-img,
@@ -391,18 +463,22 @@
   </style>
 </head>
 <body data-page-id="index" class="min-h-screen flex flex-col">
+  <div class="paper-grain" aria-hidden="true"></div>
 
-  <main class="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+  <main class="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-11 space-y-8">
 
     <!-- ==================== 1. 頂部雅緻標題列（四象金石誌 ＋ 瀏覽數與當令時辰） ==================== -->
-    <header class="flex flex-wrap items-center justify-between gap-3 px-0.5">
-      <div>
-        <h1 class="xp-serif text-2xl sm:text-3xl font-black tracking-wider text-[#1C1917] leading-tight">
-          四象金石誌
-        </h1>
-        <p class="text-xs sm:text-sm text-[#786E63] mt-0.5">
-          玄樞雅集・擇一四象開啟專屬工具抽屜，純前端本機運算零上傳
-        </p>
+    <header class="hero-block flex flex-wrap items-center justify-between gap-3 px-0.5">
+      <div class="flex items-start gap-3 min-w-0">
+        <span class="hero-vertical" aria-hidden="true">玄樞雅集</span>
+        <div class="min-w-0">
+          <h1 class="xp-serif text-3xl sm:text-4xl font-black tracking-wider text-[#1C1917] leading-tight">
+            四象金石誌
+          </h1>
+          <p class="text-xs sm:text-sm text-[#4F473F] font-semibold mt-1">
+            擇一四象開啟專屬工具抽屜，純前端本機運算零上傳
+          </p>
+        </div>
       </div>
 
       <div class="flex items-center gap-2">
@@ -410,19 +486,12 @@
           <span class="w-1.5 h-1.5 rounded-full bg-[#B8332A]"></span>
           <span id="top-shichen-text">時辰載入中</span>
         </span>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E3D9C7] text-xs font-semibold text-[#574F46] shadow-sm" title="全站本機累計瀏覽">
-          <svg class="w-3.5 h-3.5 text-[#786E63]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
-            <circle cx="12" cy="12" r="2.8" />
-          </svg>
-          <span class="font-mono font-bold" data-xp-total-views>1</span>
-        </span>
       </div>
     </header>
 
     <!-- ==================== 2. 四張獨立四象卡片按鈕（青龍、朱雀、白虎、玄武） ==================== -->
     <section aria-label="四象功能分類選單" class="space-y-4">
-      <div id="four-beasts-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5" role="tablist" aria-label="四象導覽卡片">
+      <div id="four-beasts-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5" role="tablist" aria-label="四象導覽卡片">
 
         <!-- 1. 青龍象：命理問事 -->
         <button type="button" role="tab" id="tab-qinglong" aria-selected="true" aria-controls="subtool-drawer" data-beast="qinglong" class="beast-card beast-qinglong is-selected">
@@ -448,18 +517,6 @@
           </div>
         </button>
 
-        <!-- 3. 白虎象：其他工具 -->
-        <button type="button" role="tab" id="tab-baihu" aria-selected="false" aria-controls="subtool-drawer" data-beast="baihu" class="beast-card beast-baihu">
-          <span class="beast-meta-tag">西・白虎</span>
-          <div class="beast-art-frame">
-            <img src="./assets/beast-tiger.jpg" alt="白虎工筆插畫" class="beast-art-img" draggable="false" loading="eager" data-fallback-beast="whiteTiger" />
-          </div>
-          <div class="text-center">
-            <div class="beast-title">其他工具</div>
-            <div class="beast-sub-pill">設定中・待建立</div>
-          </div>
-        </button>
-
         <!-- 4. 玄武象：隨緣測算 -->
         <button type="button" role="tab" id="tab-xuanwu" aria-selected="false" aria-controls="subtool-drawer" data-beast="xuanwu" class="beast-card beast-xuanwu">
           <span class="beast-meta-tag">北・玄武</span>
@@ -474,10 +531,13 @@
 
       </div>
 
+      <p class="beast-coming-soon">西・白虎象 <b>「其他工具」</b> 整備中，即將開啟 — 敬請期待</p>
+
       <!-- ==================== 3. 下方平滑滑出子功能抽屜 ==================== -->
       <section id="subtool-drawer" class="drawer-shell px-4 sm:px-6 pt-3 pb-5 sm:pb-6" role="tabpanel" aria-labelledby="tab-qinglong" aria-live="polite">
         <button type="button" id="drawer-toggle-handle" class="w-full py-1.5 flex flex-col items-center justify-center gap-1 cursor-pointer bg-transparent border-0" aria-expanded="true" title="點擊可收合或展開抽屜">
           <span class="drawer-handle-bar"></span>
+          <span id="drawer-toggle-label" class="drawer-toggle-label">收起青龍工具 ▾</span>
         </button>
 
         <div id="drawer-body" class="drawer-body drawer-collapsible mt-2 space-y-4">
@@ -503,7 +563,7 @@
     <section class="paper-panel rounded-3xl p-4 sm:p-5" aria-label="子午流注當令提醒">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E3D9C7]">
         <div>
-          <span class="text-[11px] font-bold tracking-widest text-[#B8332A]">MERIDIAN LIVE・當令節律</span>
+          <span class="text-[11px] font-bold tracking-widest text-[#B8332A]">當令節律</span>
           <h2 class="xp-serif text-base sm:text-lg font-extrabold text-[#1C1917] mt-0.5">子午流注即時提醒 × 體質記憶</h2>
         </div>
         <div class="flex items-center gap-2 text-xs">
@@ -559,7 +619,7 @@
     <section id="local-vault" class="paper-panel rounded-3xl p-4 sm:p-5" aria-label="本機資料備份與還原">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold tracking-widest text-[#9E7B2F]">LOCAL VAULT・隱私零上傳</span>
+          <span class="text-[11px] font-bold tracking-widest text-[#9E7B2F]">本機存檔・隱私零上傳</span>
           <h2 class="xp-serif text-base sm:text-lg font-extrabold text-[#1C1917] mt-0.5">本機紀錄中心與 JSON 備份／還原</h2>
           <p class="text-xs text-[#4F473F] mt-0.5">所有占卜存盤、體質進度與人格紀錄僅存於瀏覽器本機，可隨時單檔遷移至新裝置。</p>
         </div>
@@ -574,12 +634,10 @@
         </div>
       </div>
 
-      <div id="storage-summary-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mt-3.5"></div>
+      <div id="storage-summary-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mt-3.5"></div>
+      <p id="storage-empty-note" class="hidden mt-3.5 text-xs text-[#4F473F] leading-relaxed">尚無本機紀錄 — 開始使用任一工具後，紀錄會自動存於本機，可隨時匯出 JSON 備份。</p>
       <div id="storage-feedback" class="hidden mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border"></div>
     </section>
-
-    <!-- ==================== 6. 防 CLS 贊助版位預留（置於頁面最下方） ==================== -->
-    <div id="index-mid-ad"></div>
 
   </main>
 
@@ -645,7 +703,7 @@
                 { icon: 'heart', label: '姻緣・八宅風水', hint: '月老桃花籤・陽宅命卦', href: './mystic_workbench.html?tab=yuelao', badge: '整合' },
                 { icon: 'cards', label: '塔羅・佛學問道', hint: '偉特牌陣・大正藏相應', href: './mystic_workbench.html?tab=tarot', badge: '占心' },
                 { icon: 'spark', label: '生命靈數手算台', hint: '內外反差・九宮格流年', href: './life_numerology.html', badge: '排盤' },
-                { icon: 'scroll', label: '八字姓名學・商號字劃', hint: '紅框命書表・反推取名湊劃', href: './onomancy.html', badge: 'NEW', badgeType: 'new' }
+                { icon: 'scroll', label: '八字姓名學・商號字劃', hint: '紅框命書表・反推取名湊劃', href: './onomancy.html', badge: '新', badgeType: 'new' }
               ]
             },
             {
@@ -726,6 +784,19 @@
 
       let activeBeastKey = 'qinglong';
 
+      /* 抽屜把手文字標籤：收合時也要看得出是哪一象、可以點開 */
+      function updateDrawerHandleLabel() {
+        const handleBtn = document.getElementById('drawer-toggle-handle');
+        const labelEl = document.getElementById('drawer-toggle-label');
+        const drawer = document.getElementById('subtool-drawer');
+        if (!handleBtn || !labelEl || !drawer) return;
+        const collapsed = drawer.classList.contains('is-collapsed');
+        const title = (BEAST_DATA[activeBeastKey] || BEAST_DATA.qinglong).title;
+        labelEl.textContent = collapsed ? `展開${title}工具 ▸` : `收起${title}工具 ▾`;
+        handleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        handleBtn.setAttribute('title', collapsed ? `點擊展開${title}工具抽屜` : `點擊收起${title}工具抽屜`);
+      }
+
       function getCurrentShichen() {
         const now = new Date();
         const mins = now.getHours() * 60 + now.getMinutes();
@@ -742,7 +813,7 @@
       }
 
       /* ==================== 切換四象卡片並平滑滑出子功能抽屜 ==================== */
-      function renderBeastDrawer(beastKey, animate) {
+      function renderBeastDrawer(beastKey, animate, keepCollapsed) {
         const data = BEAST_DATA[beastKey] || BEAST_DATA.qinglong;
         activeBeastKey = beastKey;
 
@@ -756,9 +827,14 @@
         const drawer = document.getElementById('subtool-drawer');
         const body = document.getElementById('drawer-body');
         const handleBtn = document.getElementById('drawer-toggle-handle');
-        drawer.classList.remove('is-collapsed');
-        handleBtn.setAttribute('aria-expanded', 'true');
+        if (keepCollapsed) {
+          drawer.classList.add('is-collapsed');
+        } else {
+          drawer.classList.remove('is-collapsed');
+        }
+        handleBtn.setAttribute('aria-expanded', keepCollapsed ? 'false' : 'true');
         drawer.setAttribute('aria-labelledby', `tab-${beastKey}`);
+        updateDrawerHandleLabel();
 
         drawer.style.setProperty('--d-accent', data.accent);
         drawer.style.setProperty('--d-deep', data.deep);
@@ -901,12 +977,13 @@
           { label: 'MBTI 歷史', key: 'aether64_mbti_history_v1', kind: 'array' },
           { label: '問事存盤', key: 'divination_oracle_saved_records_v1', kind: 'array' },
           { label: '選號統計', key: 'xuanshu_v5_stats', kind: 'exists' },
-          { label: '靈數紀錄', key: 'xuanshu_life_numerology_v1', kind: 'exists' },
-          { label: '全站瀏覽', key: 'xuanshu_site_views_v1', kind: 'views' }
+          { label: '靈數紀錄', key: 'xuanshu_life_numerology_v1', kind: 'exists' }
         ];
 
         const container = document.getElementById('storage-summary-grid');
+        const emptyNote = document.getElementById('storage-empty-note');
         if (!container) return;
+        let anySaved = false;
         container.innerHTML = keysInfo.map(info => {
           let val = '未建立';
           try {
@@ -915,8 +992,8 @@
               const parsed = JSON.parse(raw);
               if (info.kind === 'array' && Array.isArray(parsed)) val = `${parsed.length} 筆`;
               else if (info.kind === 'constitution') val = `${Object.keys(parsed.answers || {}).length} 題`;
-              else if (info.kind === 'views') val = `${parsed.total || 1} 次`;
               else val = '已儲存';
+              if (val !== '未建立') anySaved = true;
             }
           } catch (e) {}
           return `
@@ -926,6 +1003,9 @@
             </div>
           `;
         }).join('');
+        /* 全部為空時收起五格空狀態，只留一行說明 */
+        container.classList.toggle('hidden', !anySaved);
+        if (emptyNote) emptyNote.classList.toggle('hidden', anySaved);
       }
 
       function showStorageFeedback(msg, isError) {
@@ -952,7 +1032,9 @@
 
       document.addEventListener('DOMContentLoaded', function () {
         attachImageFallbacks();
-        renderBeastDrawer('qinglong', false);
+        /* 手機首屏先看四象卡片，抽屜預設收合，點卡片再展開；桌機維持展開 */
+        const isNarrowScreen = window.matchMedia('(max-width: 767px)').matches;
+        renderBeastDrawer('qinglong', false, isNarrowScreen);
         updateLiveMeridianCard();
         setInterval(updateLiveMeridianCard, 1000);
         renderStorageSummary();
@@ -974,22 +1056,14 @@
         // 抽屜頂部拉桿可收合／展開
         document.getElementById('drawer-toggle-handle').addEventListener('click', () => {
           const drawer = document.getElementById('subtool-drawer');
-          const handleBtn = document.getElementById('drawer-toggle-handle');
           const willCollapse = !drawer.classList.contains('is-collapsed');
           drawer.classList.toggle('is-collapsed', willCollapse);
-          handleBtn.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
           if (!willCollapse) {
             renderBeastDrawer(activeBeastKey, true);
+          } else {
+            updateDrawerHandleLabel();
           }
         });
-
-        // 掛載防 CLS 廣告版位預留
-        if (window.SiteCommon && typeof window.SiteCommon.buildAdSlotHtml === 'function') {
-          const adMount = document.getElementById('index-mid-ad');
-          if (adMount) {
-            adMount.innerHTML = window.SiteCommon.buildAdSlotHtml('inArticle', '', '贊助版位預留');
-          }
-        }
 
         // 匯出 JSON 備份
         document.getElementById('export-json-btn').addEventListener('click', () => {
