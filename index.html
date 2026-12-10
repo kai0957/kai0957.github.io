@@ -439,18 +439,6 @@
       letter-spacing: 0.05em;
     }
 
-    /* 白虎「即將開啟」小註 */
-    .beast-coming-soon {
-      text-align: center;
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.04em;
-    }
-
-    .beast-coming-soon b {
-      color: var(--ink-soft);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .beast-card,
       .beast-art-img,
@@ -491,7 +479,7 @@
 
     <!-- ==================== 2. 四張獨立四象卡片按鈕（青龍、朱雀、白虎、玄武） ==================== -->
     <section aria-label="四象功能分類選單" class="space-y-4">
-      <div id="four-beasts-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5" role="tablist" aria-label="四象導覽卡片">
+      <div id="four-beasts-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5" role="tablist" aria-label="四象導覽卡片">
 
         <!-- 1. 青龍象：命理問事 -->
         <button type="button" role="tab" id="tab-qinglong" aria-selected="true" aria-controls="subtool-drawer" data-beast="qinglong" class="beast-card beast-qinglong is-selected">
@@ -517,6 +505,19 @@
           </div>
         </button>
 
+
+        <!-- 3. 白虎象：其他工具 -->
+        <button type="button" role="tab" id="tab-baihu" aria-selected="false" aria-controls="subtool-drawer" data-beast="baihu" class="beast-card beast-baihu">
+          <span class="beast-meta-tag">西・白虎</span>
+          <div class="beast-art-frame">
+            <img src="./assets/beast-tiger.jpg" alt="白虎工筆插畫" class="beast-art-img" draggable="false" loading="eager" data-fallback-beast="whiteTiger" />
+          </div>
+          <div class="text-center">
+            <div class="beast-title">其他工具</div>
+            <div class="beast-sub-pill">六壬延伸・實用工具</div>
+          </div>
+        </button>
+
         <!-- 4. 玄武象：隨緣測算 -->
         <button type="button" role="tab" id="tab-xuanwu" aria-selected="false" aria-controls="subtool-drawer" data-beast="xuanwu" class="beast-card beast-xuanwu">
           <span class="beast-meta-tag">北・玄武</span>
@@ -530,8 +531,6 @@
         </button>
 
       </div>
-
-      <p class="beast-coming-soon">西・白虎象 <b>「其他工具」</b> 整備中，即將開啟 — 敬請期待</p>
 
       <!-- ==================== 3. 下方平滑滑出子功能抽屜 ==================== -->
       <section id="subtool-drawer" class="drawer-shell px-4 sm:px-6 pt-3 pb-5 sm:pb-6" role="tabpanel" aria-labelledby="tab-qinglong" aria-live="polite">
