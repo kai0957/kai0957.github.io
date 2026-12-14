@@ -85,21 +85,41 @@
       box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
     }
   </style>
+  <style>
+    /* ow-c：情境先露 4 組、耳圖手機提前、圖示統一 SVG、最小字級 12px */
+    .combo-btn { display: flex; align-items: center; gap: 6px; }
+    #combos-grid .combo-btn.hidden, #toggle-combos-expand.hidden { display: none; }
+    .combo-btn > svg { width: 16px; height: 16px; flex: none; }
+    .combo-btn > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ow-inline-ico { width: 14px; height: 14px; flex: none; display: inline-block; vertical-align: -2px; }
+    @media (max-width: 1023px) {
+      section.ow-ear-section { display: flex; flex-direction: column; }
+      section.ow-ear-section > .ow-ear-map { order: -1; }
+      section.ow-ear-section > #linkage-banner,
+      section.ow-ear-section > #combo-banner { order: -2; }
+      section.ow-ear-section > .ow-ear-controls { border-bottom: 0; border-top: 1px solid #DFD5C3; margin: 12px 0 0; padding: 12px 0 0; }
+    }
+    @media (max-width: 639px) {
+      header div.ow-combo-cats { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+      header div.ow-combo-cats::-webkit-scrollbar { display: none; }
+      header div.ow-combo-cats > * { flex: none; }
+    }
+  </style>
 </head>
 <body data-page-id="ear" class="min-h-screen flex flex-col antialiased">
 
   <!-- ==================== 頂部工具標題、搜尋與 14 組情境懶人包 ==================== -->
   <header class="bg-[#FCF9F2]/95 border-b border-[#DFD5C3] shadow-2xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-3">
       <div class="flex items-center gap-3">
-        <div id="ear-header-emblem" class="w-11 h-11 shrink-0"></div>
+        <div id="ear-header-emblem" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0"></div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="xp-serif text-lg sm:text-xl font-black text-[#1C1917] tracking-tight">互動式耳穴圖解・工筆標準耳廓</h1>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/30">
+            <h1 class="xp-serif text-base sm:text-xl font-black text-[#1C1917] tracking-tight">互動式耳穴圖解・工筆標準耳廓</h1>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/30">
               收錄 <span id="total-count-badge">90</span> 穴
             </span>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30">
+            <span class="hidden md:inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30">
               單一 SVG 座標系・零跑版
             </span>
           </div>
@@ -131,55 +151,55 @@
     </div>
 
     <!-- 14 組情境懶人包分類與網格 -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3.5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 sm:pb-3.5">
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 pb-2">
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="ow-combo-cats flex flex-wrap items-center gap-1.5">
           <span class="text-xs font-bold text-[#B8332A] flex items-center gap-1 mr-1">
-            ❖ 情境懶人包 (14組)：
+            <svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 9-6 9-6-9z"/></svg> 情境懶人包 (14組)：
           </span>
-          <button type="button" data-combo-cat="all" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#1C1917] text-[#FCF9F2] transition">全部 (14)</button>
-          <button type="button" data-combo-cat="mind" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">助眠舒壓</button>
-          <button type="button" data-combo-cat="digest" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">腸胃代謝</button>
-          <button type="button" data-combo-cat="pain" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">止痛婦科</button>
-          <button type="button" data-combo-cat="daily" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">五官日常</button>
+          <button type="button" data-combo-cat="all" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#1C1917] text-[#FCF9F2] transition">全部 (14)</button>
+          <button type="button" data-combo-cat="mind" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">助眠舒壓</button>
+          <button type="button" data-combo-cat="digest" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">腸胃代謝</button>
+          <button type="button" data-combo-cat="pain" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">止痛婦科</button>
+          <button type="button" data-combo-cat="daily" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">五官日常</button>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="apply-current-shichen-btn" class="text-[11px] font-bold text-[#246A46] hover:text-[#1C1917] px-2.5 py-0.5 rounded-md bg-[#E1EFE7] border border-[#246A46]/30 transition">
-            ⏱ 亮起此刻子午流注穴位
+          <button type="button" id="apply-current-shichen-btn" class="inline-flex items-center gap-1 text-xs font-bold text-[#246A46] hover:text-[#1C1917] px-2.5 py-1 rounded-md bg-[#E1EFE7] border border-[#246A46]/30 transition">
+            <svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 亮起此刻子午流注穴位
           </button>
-          <button type="button" id="toggle-combos-expand" class="text-[11px] font-bold text-[#B8332A] hover:text-[#1C1917] flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F3E9D2] border border-[#9E7B2F]/30 transition">
-            <span id="toggle-combos-text">展開全部 14 組</span>
+          <button type="button" id="toggle-combos-expand" aria-expanded="false" aria-controls="combos-grid" class="text-xs font-bold text-[#B8332A] hover:text-[#1C1917] flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F3E9D2] border border-[#9E7B2F]/30 transition">
+            <span id="toggle-combos-text">展開更多（還有 10 組）</span>
             <svg id="toggle-combos-icon" style="transform: rotate(180deg);" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
           </button>
         </div>
       </div>
 
-      <div id="combos-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-1.5 transition-all">
-        <button type="button" data-combo="sleep" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">🌙 安神助眠・自律神經</button>
-        <button type="button" data-combo="diet" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🥗 餐前控食・健康減重</button>
-        <button type="button" data-combo="digest" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">🌿 腸胃脹氣・順暢排便</button>
-        <button type="button" data-combo="headache" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">💆 緩解頭痛・偏頭痛</button>
-        <button type="button" data-combo="period" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🌸 舒緩生理痛・婦科</button>
-        <button type="button" data-combo="spine" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🦴 上班族肩頸腰背痠痛</button>
-        <button type="button" data-combo="eye_ear" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">👁️ 3C護眼・耳鳴頭暈</button>
-        <button type="button" data-combo="allergy" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">🍃 過敏鼻炎・鼻塞喉痛</button>
-        <button type="button" data-combo="fire" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🔥 熬夜上火・口腔潰瘍</button>
-        <button type="button" data-combo="liver_wine" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">🍷 應酬解酒・護肝消脂</button>
-        <button type="button" data-combo="edema" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">💧 下半身水腫・代謝</button>
-        <button type="button" data-combo="bp_heart" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🫀 穩壓護心・情緒焦慮</button>
-        <button type="button" data-combo="quit_smoke" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EFECE4] text-[#4F473F] border border-[#C9B99B] hover:brightness-95 transition truncate">🚬 戒菸戒斷・克制口慾</button>
-        <button type="button" data-combo="motion" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🤢 暈車暈船・噁心急救</button>
+      <div id="combos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-1.5 transition-all">
+        <button type="button" data-combo="sleep" data-cat="mind" class="combo-btn text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg><span>安神助眠・自律神經</span></button>
+        <button type="button" data-combo="diet" data-cat="digest" class="combo-btn text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5h16a8 8 0 0 1-16 0z"/><path d="M12 12.5V8"/><path d="M12 8c0-2.2 1.6-3.8 4.2-3.8 0 2.7-1.6 4.2-4.2 3.8z"/><path d="M12 9.5c0-2-1.4-3.2-3.6-3.2 0 2.3 1.3 3.4 3.6 3.2z"/></svg><span>餐前控食・健康減重</span></button>
+        <button type="button" data-combo="digest" data-cat="digest" class="combo-btn text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.2 3v4.2H16"/></svg><span>腸胃脹氣・順暢排便</span></button>
+        <button type="button" data-combo="headache" data-cat="pain" class="combo-btn text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.8 13.5H11L9.6 21.5 19.2 10H13z"/></svg><span>緩解頭痛・偏頭痛</span></button>
+        <button type="button" data-combo="period" data-cat="pain" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.6 4 9.9A4.6 4.6 0 0 1 12 7.1a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.6-8 10.6z"/></svg><span>舒緩生理痛・婦科</span></button>
+        <button type="button" data-combo="spine" data-cat="pain" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 6.5h8M8 12h8M8 17.5h8"/></svg><span>上班族肩頸腰背痠痛</span></button>
+        <button type="button" data-combo="eye_ear" data-cat="daily" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>3C護眼・耳鳴頭暈</span></button>
+        <button type="button" data-combo="allergy" data-cat="daily" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10.5 10.8 4.8 20 4.2c.5 9.2-4.6 15-13.8 15z"/><path d="M5 19c2-5 5.6-8.7 10.2-11.2"/></svg><span>過敏鼻炎・鼻塞喉痛</span></button>
+        <button type="button" data-combo="fire" data-cat="daily" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2 1-3.6 2.1-5.1.5 1.3 1.3 2.1 2.3 2.6C10.9 8 11.2 5.4 12 3z"/></svg><span>熬夜上火・口腔潰瘍</span></button>
+        <button type="button" data-combo="liver_wine" data-cat="digest" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10c0 5-2 8-5 8S7 8 7 3z"/><path d="M7 6.5h10M12 11v8M8.5 21h7"/></svg><span>應酬解酒・護肝消脂</span></button>
+        <button type="button" data-combo="edema" data-cat="digest" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z"/></svg><span>下半身水腫・代謝</span></button>
+        <button type="button" data-combo="bp_heart" data-cat="mind" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span>穩壓護心・情緒焦慮</span></button>
+        <button type="button" data-combo="quit_smoke" data-cat="mind" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#EFECE4] text-[#4F473F] border border-[#C9B99B] hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><span>戒菸戒斷・克制口慾</span></button>
+        <button type="button" data-combo="motion" data-cat="daily" class="combo-btn hidden text-left px-2.5 py-2 rounded-xl text-[13px] font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10c2.4 0 2.4-2.4 4.8-2.4S9.7 10 12 10s2.4-2.4 4.8-2.4 2.4 2.4 4.7 2.4"/><path d="M2.5 16c2.4 0 2.4-2.4 4.8-2.4S9.7 16 12 16s2.4-2.4 4.8-2.4 2.4 2.4 4.7 2.4"/></svg><span>暈車暈船・噁心急救</span></button>
       </div>
     </div>
   </header>
 
   <!-- ==================== 主內容雙欄區 ==================== -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
     <!-- 左側：單一 <svg viewBox="0 0 600 800"> 工筆耳廓與 79 互動穴位 (佔 7 欄) -->
-    <section class="lg:col-span-7 paper-card rounded-3xl p-4 sm:p-5">
+    <section class="ow-ear-section lg:col-span-7 paper-card rounded-3xl p-3 sm:p-5">
       <!-- 控制列 -->
-      <div class="flex flex-col gap-3 pb-3 mb-3 border-b border-[#DFD5C3]">
+      <div class="ow-ear-controls flex flex-col gap-3 pb-3 mb-3 border-b border-[#DFD5C3]">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <!-- 顯示點位開關 -->
@@ -240,7 +260,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span id="linkage-title" class="xp-serif text-sm font-extrabold text-[#246A46]">體質 × 子午流注專屬配穴高亮</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#246A46] text-[#FCF9F2]">氣血波紋已啟動</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#246A46] text-[#FCF9F2]">氣血波紋已啟動</span>
             </div>
             <p id="linkage-desc" class="text-xs text-[#2D4A3A] mt-1 leading-relaxed"></p>
             <div id="linkage-pills" class="flex flex-wrap gap-1.5 mt-2"></div>
@@ -255,7 +275,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span id="combo-title" class="xp-serif text-sm font-extrabold text-[#B8332A]"></span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#1E4E8C] text-[#FCF9F2]">已點亮配伍穴位</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#1E4E8C] text-[#FCF9F2]">已點亮配伍穴位</span>
             </div>
             <p id="combo-desc" class="text-xs text-[#4F473F] mt-1 leading-relaxed"></p>
             <div id="combo-pills" class="flex flex-wrap gap-1.5 mt-2"></div>
@@ -265,15 +285,15 @@
       </div>
 
       <!-- 單一 <svg viewBox="0 0 600 800"> 整合底圖、六大解剖分區、引線文字、79 個可點擊穴位、氣血波紋與框內獨立縮放平移 -->
-      <div class="w-full rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3] p-2 sm:p-3 flex flex-col items-center justify-center">
+      <div class="ow-ear-map w-full rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3] p-2 sm:p-3 flex flex-col items-center justify-center">
         <!-- 耳圖框內獨立縮放控制列（只縮放耳圖內部，不放大整頁視窗） -->
         <div class="w-full max-w-[580px] flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
-          <span id="zoom-hint-text" class="text-[11px] text-[#786E63]">框內縮放：滾輪／雙指縮放或點擊按鈕，放大後可拖曳檢視細部穴位</span>
+          <span id="zoom-hint-text" class="text-xs text-[#786E63]">框內縮放：滾輪／雙指縮放或點擊按鈕，放大後可拖曳檢視細部穴位</span>
           <div class="inline-flex items-center gap-1 rounded-xl bg-[#FCF9F2] p-0.5 border border-[#DFD5C3] shadow-2xs">
             <button type="button" id="btn-zoom-out" class="w-7 h-7 rounded-lg text-sm font-black text-[#1C1917] hover:bg-[#F3E9D2] transition" title="縮小耳圖">－</button>
-            <span id="zoom-level-label" class="px-1.5 text-[11px] font-mono font-bold text-[#B8332A] min-w-[44px] text-center">100%</span>
+            <span id="zoom-level-label" class="px-1.5 text-xs font-mono font-bold text-[#B8332A] min-w-[44px] text-center">100%</span>
             <button type="button" id="btn-zoom-in" class="w-7 h-7 rounded-lg text-sm font-black text-[#1C1917] hover:bg-[#F3E9D2] transition" title="放大耳圖">＋</button>
-            <button type="button" id="btn-zoom-reset" class="px-2 h-7 rounded-lg text-[11px] font-bold text-[#4F473F] hover:bg-[#F6E4E1] hover:text-[#B8332A] border-l border-[#DFD5C3] transition" title="還原 100%">復位</button>
+            <button type="button" id="btn-zoom-reset" class="px-2 h-7 rounded-lg text-xs font-bold text-[#4F473F] hover:bg-[#F6E4E1] hover:text-[#B8332A] border-l border-[#DFD5C3] transition" title="還原 100%">復位</button>
           </div>
         </div>
 
@@ -481,7 +501,7 @@
         </div>
 
         <!-- 底部圖例說明 -->
-        <div class="w-full mt-3 pt-2.5 border-t border-[#DFD5C3] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4F473F]">
+        <div class="w-full mt-3 pt-2.5 border-t border-[#DFD5C3] flex flex-wrap items-center justify-between gap-2 text-xs text-[#4F473F]">
           <div class="flex flex-wrap items-center gap-3">
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9E7B2F] ring-2 ring-white inline-block"></span>可點擊穴點</span>
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B8332A] ring-2 ring-[#F3E9D2] inline-block"></span>檢視中（硃砂波紋）</span>
@@ -508,34 +528,34 @@
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="prev-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="上一個穴位">◀</button>
-            <button type="button" id="next-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="下一個穴位">▶</button>
+            <button type="button" id="prev-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="上一個穴位" aria-label="上一個穴位"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+            <button type="button" id="next-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="下一個穴位" aria-label="下一個穴位"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
           </div>
         </div>
 
         <div class="space-y-3.5 mt-4">
           <div class="p-3.5 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]">
-            <h3 class="text-xs font-extrabold text-[#B8332A] mb-1.5">◎ 精準解剖定位</h3>
+            <h3 class="text-xs font-extrabold text-[#B8332A] mb-1.5"><svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 9-6 9-6-9z"/></svg> 精準解剖定位</h3>
             <p id="detail-location" class="text-sm text-[#3F3A34] leading-relaxed"></p>
           </div>
 
           <div class="p-3.5 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]">
-            <h3 class="text-xs font-extrabold text-[#B8332A] mb-2">✦ 主治功效與調理作用</h3>
+            <h3 class="text-xs font-extrabold text-[#B8332A] mb-2"><svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 9-6 9-6-9z"/></svg> 主治功效與調理作用</h3>
             <ul id="detail-effects" class="space-y-1.5 text-sm text-[#3F3A34]"></ul>
             <div class="mt-3 pt-2.5 border-t border-[#DFD5C3]">
-              <span class="text-[11px] text-[#786E63] block mb-1.5">點擊症狀標籤反查同類調理穴位：</span>
+              <span class="text-xs text-[#786E63] block mb-1.5">點擊症狀標籤反查同類調理穴位：</span>
               <div id="detail-tags" class="flex flex-wrap gap-1.5"></div>
             </div>
           </div>
 
           <div class="p-3.5 rounded-2xl bg-[#E1EFE7]/75 border border-[#246A46]/30">
-            <h3 class="text-xs font-extrabold text-[#246A46] mb-1.5">❖ 日常按壓與王不留行籽貼壓護理手法</h3>
+            <h3 class="text-xs font-extrabold text-[#246A46] mb-1.5"><svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 9-6 9-6-9z"/></svg> 日常按壓與王不留行籽貼壓護理手法</h3>
             <p id="detail-method" class="text-sm text-[#2D4A3A] leading-relaxed"></p>
           </div>
 
           <div class="pt-1">
             <button id="ear-copy-ai-btn" data-allow-copy="true" type="button" onclick="copyEarPointToAI()" class="xp-ai-copy-btn">
-              <span>📋 一鍵複製目前耳穴與配穴說明到 AI 詢問</span>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>一鍵複製目前耳穴與配穴說明到 AI 詢問</span>
             </button>
           </div>
         </div>
@@ -562,7 +582,7 @@
   <!-- 中醫護理安全禁忌提示卡 -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-2">
     <div class="p-4 rounded-2xl bg-[#F3E9D2]/85 border border-[#9E7B2F]/40 text-xs text-[#3F3A34] leading-relaxed space-y-1">
-      <p class="xp-serif font-extrabold text-sm text-[#B8332A]">⚠ 耳穴護理安全注意事項與禁忌症提醒</p>
+      <p class="xp-serif font-extrabold text-sm text-[#B8332A]"><svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></svg> 耳穴護理安全注意事項與禁忌症提醒</p>
       <p>
         1. <strong>皮膚破損禁忌：</strong>耳廓局部若有濕疹、潰瘍、凍瘡、傷口或紅腫發炎者嚴禁貼壓揉按。<br />
         2. <strong>孕婦慎用：</strong>孕婦（尤其懷孕前三個月與習慣性流產史者）應避開「內生殖器、盆腔、腹、內分泌、腎」等敏感穴位。<br />
@@ -1541,72 +1561,72 @@
          */
         const COMBOS_DB = {
             sleep: {
-                title: '🌙 安神助眠・自律神經調理',
+                title: '安神助眠・自律神經調理',
                 desc: '鎮靜安神、調節大腦皮層興奮與抑制平衡，改善壓力大、思緒停不下來、入睡困難與淺眠多夢。建議睡前 30 分鐘依序輕柔點按。',
                 points: ['shenmen', 'pizhixia', 'xin', 'jiaogan', 'chuiqian']
             },
             diet: {
-                title: '🥗 餐前控食・健康減重代謝',
+                title: '餐前控食・健康減重代謝',
                 desc: '三餐前 15～20 分鐘按壓，有助抑制過度食慾、增加飽足感、促進消化酶分泌與水液代謝，避免飲食過量。',
                 points: ['jidian', 'wei', 'neifenmi', 'sanjiao', 'shenmen']
             },
             digest: {
-                title: '🌿 腸胃脹氣・順暢排便調理',
+                title: '腸胃脹氣・順暢排便調理',
                 desc: '促進腸道規律蠕動、緩解飯後腹脹消化不良與排便不順，早晨飲用溫水後按壓效果更佳。',
                 points: ['dachang', 'xiaochang', 'wei', 'sanjiao', 'bianmidian', 'jiaogan']
             },
             headache: {
-                title: '💆 緩解頭痛・偏頭痛舒緩',
+                title: '緩解頭痛・偏頭痛舒緩',
                 desc: '調節血管神經平衡與腦部循環，舒緩前額痛、太陽穴偏頭痛與後腦緊繃。',
                 points: ['shenmen', 'pizhixia', 'nie', 'zhen', 'e', 'jiaogan']
             },
             period: {
-                title: '🌸 舒緩生理痛・婦科週期調理',
+                title: '舒緩生理痛・婦科週期調理',
                 desc: '疏肝理氣、促進骨盆腔血液循環，緩解經痛與經前症候群。（註：孕婦嚴禁使用此組合）',
                 points: ['neishengzhiqi', 'penqiang', 'neifenmi', 'jiaogan', 'shenmen', 'gan']
             },
             spine: {
-                title: '🦴 上班族肩頸僵硬與腰背痠痛',
+                title: '上班族肩頸僵硬與腰背痠痛',
                 desc: '針對久坐低頭族與搬重物族群，直接對應脊椎與肩關節反射區，放鬆局部肌肉筋膜與神經痛點。',
                 points: ['jingzhui', 'jian', 'yaodizhui', 'shenmen', 'pizhixia', 'gan']
             },
             eye_ear: {
-                title: '👁️ 3C 護眼乾澀・耳鳴頭暈保養',
+                title: '3C 護眼乾澀・耳鳴頭暈保養',
                 desc: '中醫「肝開竅於目、腎開竅於耳」，舒緩長時間看電腦滑手機引起的眼壓高、乾澀疲勞，以及熬夜勞累引起的耳鳴暈眩。',
                 points: ['yan', 'gan', 'shen_kidney', 'neier', 'zhen', 'shenmen']
             },
             allergy: {
-                title: '🍃 過敏性鼻炎・鼻塞喉嚨痛保養',
+                title: '過敏性鼻炎・鼻塞喉嚨痛保養',
                 desc: '宣肺通竅、抗過敏止癢（風溪為過敏點），改善早晚換季打噴嚏、鼻塞流鼻水與喉嚨乾癢不適。',
                 points: ['waibi', 'fei', 'qiguan', 'shenshangxian', 'fengxi', 'neifenmi']
             },
             fire: {
-                title: '🔥 熬夜上火・口乾舌燥與口腔潰瘍',
+                title: '熬夜上火・口乾舌燥與口腔潰瘍',
                 desc: '清心瀉火、生津止渴，舒緩熬夜工作引起的嘴破、舌尖紅痛、牙齦腫痛與口臭口乾。',
                 points: ['kou', 'she', 'xin', 'wei', 'neifenmi', 'shenmen']
             },
             liver_wine: {
-                title: '🍷 應酬解酒・護肝消脂保養',
+                title: '應酬解酒・護肝消脂保養',
                 desc: '疏肝利膽、和胃降逆，減輕飲酒應酬後的頭暈噁心、胃氣上逆與高油膩飲食造成的肝膽消化負擔。',
                 points: ['gan', 'yidan', 'wei', 'shenmen', 'pizhixia', 'erzhong']
             },
             edema: {
-                title: '💧 下半身水腫・循環代謝促進',
+                title: '下半身水腫・循環代謝促進',
                 desc: '健脾利濕、通調三焦水道，改善久坐久站引起的下肢水腫、早晨臉部浮腫與濕氣重疲倦感。',
                 points: ['shen_kidney', 'pangguang', 'sanjiao', 'pi', 'neifenmi', 'xin']
             },
             bp_heart: {
-                title: '🫀 穩壓護心・情緒焦慮舒緩',
+                title: '穩壓護心・情緒焦慮舒緩',
                 desc: '平肝潛陽、寧心定志（角窩上為降壓點），舒緩壓力焦慮、胸悶心悸與血壓波動不適。',
                 points: ['jiaowoshang', 'erbeigou', 'xin', 'shenmen', 'jiaogan', 'pizhixia']
             },
             quit_smoke: {
-                title: '🚬 戒菸戒斷・克制口慾煩躁',
+                title: '戒菸戒斷・克制口慾煩躁',
                 desc: '宣肺清熱、鎮靜安神，減輕戒菸過程中的焦躁煩悶、口乾口慾與咽喉乾癢不適。',
                 points: ['shenmen', 'fei', 'kou', 'pizhixia', 'neifenmi', 'jiaogan']
             },
             motion: {
-                title: '🤢 暈車暈船・噁心反胃急救',
+                title: '暈車暈船・噁心反胃急救',
                 desc: '和胃降逆、調節內耳前庭平衡，搭車搭船前 30 分鐘按壓，有效緩解頭暈目眩與噁心嘔吐感。',
                 points: ['wei', 'erzhong', 'neier', 'pizhixia', 'shenmen', 'benmen']
             }
@@ -1620,7 +1640,7 @@
             'bianmidian', 'jingzhui', 'yaodizhui', 'yan', 'neishengzhiqi', 'erbeigou', 'ermigen', 'erjian'
         ];
 
-    const INNER_TEXTS = [[155.0, 236.0, 13.0, "結節"], [128.0, 308.0, 13.0, "輪1"], [115.0, 388.0, 13.0, "輪2"], [124.0, 470.0, 13.0, "輪3"], [155.0, 550.0, 13.0, "輪4"], [415.0, 334.0, 13.0, "尿道"], [434.0, 274.0, 11.5, "外生"], [434.0, 288.0, 11.5, "殖器"], [234.0, 214.0, 13.0, "指"], [192.0, 258.0, 13.0, "腕"], [158.0, 324.0, 13.0, "肘"], [148.0, 398.0, 13.0, "肩"], [182.0, 534.0, 12.5, "鎖骨"], [286.0, 216.0, 13.0, "踝"], [315.0, 210.0, 13.0, "跟"], [272.0, 238.0, 13.0, "膝"], [250.0, 274.0, 13.0, "髖"], [216.0, 330.0, 13.0, "腰骶椎"], [242.0, 372.0, 12.5, "腹"], [192.0, 418.0, 13.0, "胸椎"], [218.0, 502.0, 13.0, "頸椎"], [334.0, 274.0, 12.5, "角窩中"], [294.0, 290.0, 12.5, "神門"], [304.0, 312.0, 12.5, "盆腔"], [302.0, 336.0, 13.0, "臀"], [358.0, 322.0, 12.5, "坐骨神經"], [364.0, 350.0, 13.0, "膀胱"], [318.0, 360.0, 13.0, "腎"], [272.0, 382.0, 13.0, "胰膽"], [224.0, 422.0, 13.0, "肝"], [224.0, 472.0, 13.0, "脾"], [322.0, 404.0, 12.0, "小腸"], [275.0, 422.0, 11.5, "十二指腸"], [244.0, 444.0, 12.5, "胃"], [316.0, 434.0, 12.5, "耳中"], [272.0, 468.0, 12.0, "賁門"], [305.0, 464.0, 12.0, "食管"], [346.0, 454.0, 13.0, "口"], [266.0, 496.0, 13.0, "肺"], [302.0, 493.0, 13.0, "心"], [334.0, 492.0, 12.0, "氣管"], [334.0, 566.0, 13.0, "三焦"], [242.0, 610.0, 13.0, "枕"], [283.0, 610.0, 13.0, "顳"], [316.0, 616.0, 13.0, "額"], [234.0, 658.0, 13.0, "頜"], [298.0, 658.0, 13.0, "舌"], [362.0, 658.0, 13.0, "牙"], [234.0, 702.0, 13.0, "內耳"], [298.0, 702.0, 13.0, "眼"], [362.0, 702.0, 13.0, "垂前"], [315.0, 738.0, 13.0, "扁桃體"]];
+    const INNER_TEXTS = [[155.0, 236.0, 13.0, "結節"], [128.0, 308.0, 13.0, "輪1"], [115.0, 388.0, 13.0, "輪2"], [124.0, 470.0, 13.0, "輪3"], [155.0, 550.0, 13.0, "輪4"], [415.0, 334.0, 13.0, "尿道"], [434.0, 274.0, 12, "外生"], [434.0, 288.0, 12, "殖器"], [234.0, 214.0, 13.0, "指"], [192.0, 258.0, 13.0, "腕"], [158.0, 324.0, 13.0, "肘"], [148.0, 398.0, 13.0, "肩"], [182.0, 534.0, 12.5, "鎖骨"], [286.0, 216.0, 13.0, "踝"], [315.0, 210.0, 13.0, "跟"], [272.0, 238.0, 13.0, "膝"], [250.0, 274.0, 13.0, "髖"], [216.0, 330.0, 13.0, "腰骶椎"], [242.0, 372.0, 12.5, "腹"], [192.0, 418.0, 13.0, "胸椎"], [218.0, 502.0, 13.0, "頸椎"], [334.0, 274.0, 12.5, "角窩中"], [294.0, 290.0, 12.5, "神門"], [304.0, 312.0, 12.5, "盆腔"], [302.0, 336.0, 13.0, "臀"], [358.0, 322.0, 12.5, "坐骨神經"], [364.0, 350.0, 13.0, "膀胱"], [318.0, 360.0, 13.0, "腎"], [272.0, 382.0, 13.0, "胰膽"], [224.0, 422.0, 13.0, "肝"], [224.0, 472.0, 13.0, "脾"], [322.0, 404.0, 12.0, "小腸"], [275.0, 422.0, 12, "十二指腸"], [244.0, 444.0, 12.5, "胃"], [316.0, 434.0, 12.5, "耳中"], [272.0, 468.0, 12.0, "賁門"], [305.0, 464.0, 12.0, "食管"], [346.0, 454.0, 13.0, "口"], [266.0, 496.0, 13.0, "肺"], [302.0, 493.0, 13.0, "心"], [334.0, 492.0, 12.0, "氣管"], [334.0, 566.0, 13.0, "三焦"], [242.0, 610.0, 13.0, "枕"], [283.0, 610.0, 13.0, "顳"], [316.0, 616.0, 13.0, "額"], [234.0, 658.0, 13.0, "頜"], [298.0, 658.0, 13.0, "舌"], [362.0, 658.0, 13.0, "牙"], [234.0, 702.0, 13.0, "內耳"], [298.0, 702.0, 13.0, "眼"], [362.0, 702.0, 13.0, "垂前"], [315.0, 738.0, 13.0, "扁桃體"]];
     const EXT_LINES = [["polyline", [[92.0, 226.0], [196.0, 226.0], [207.0, 210.0]]], ["line", [[92.0, 410.0], [183.0, 410.0]]], ["line", [[92.0, 500.0], [191.0, 500.0]]], ["polyline", [[92.0, 554.0], [185.0, 554.0], [213.0, 532.0]]], ["polyline", [[92.0, 588.0], [195.0, 588.0], [239.0, 526.0]]], ["polyline", [[188.0, 714.0], [235.0, 714.0], [261.0, 684.0]]], ["line", [[347.0, 184.0], [474.0, 184.0]]], ["line", [[379.0, 250.0], [474.0, 250.0]]], ["line", [[399.0, 278.0], [474.0, 278.0]]], ["line", [[378.0, 316.0], [474.0, 316.0]]], ["line", [[337.0, 354.0], [474.0, 338.0]]], ["line", [[361.0, 354.0], [474.0, 364.0]]], ["line", [[363.0, 386.0], [474.0, 386.0]]], ["line", [[347.0, 374.0], [474.0, 408.0]]], ["line", [[385.0, 420.0], [474.0, 428.0]]], ["line", [[377.0, 490.0], [474.0, 482.0]]], ["line", [[355.0, 504.0], [474.0, 504.0]]], ["line", [[371.0, 514.0], [474.0, 520.0]]], ["line", [[343.0, 534.0], [474.0, 542.0]]], ["line", [[361.0, 580.0], [474.0, 580.0]]], ["polyline", [[391.0, 596.0], [435.0, 622.0], [474.0, 622.0]]], ["polyline", [[375.0, 604.0], [425.0, 648.0], [474.0, 648.0]]], ["line", [[382, 264], [403, 246]]], ["line", [[274, 554], [293, 524]]]];
     const EXT_LABELS = [[86.0, 231.0, "end", "風溪"], [86.0, 415.0, "end", "胸"], [86.0, 505.0, "end", "頸"], [86.0, 559.0, "end", "腦幹"], [86.0, 593.0, "end", "緣中"], [182.0, 719.0, "end", "面頰"], [480.0, 189.0, "start", "趾"], [480.0, 255.0, "start", "角窩上"], [480.0, 283.0, "start", "交感"], [480.0, 321.0, "start", "艇角"], [480.0, 343.0, "start", "輸尿管"], [480.0, 369.0, "start", "艇中"], [480.0, 391.0, "start", "大腸"], [480.0, 413.0, "start", "闌尾"], [480.0, 433.0, "start", "外耳"], [480.0, 487.0, "start", "外鼻"], [480.0, 509.0, "start", "腎上線"], [480.0, 525.0, "start", "屏尖"], [480.0, 547.0, "start", "對屏尖"], [480.0, 585.0, "start", "內分泌"], [480.0, 627.0, "start", "屏間前"], [480.0, 653.0, "start", "屏間後"]];
     const INTERNAL_LABELS = [[380, 279, 12.2, "內生殖器"], [272, 569, 12.2, "皮質下"]];
@@ -1927,7 +1947,7 @@
           }));
           const numText = svgEl('text', {
             x: (x + 10).toFixed(1), y: (y - 6.5).toFixed(1),
-            'text-anchor': 'middle', 'font-size': '10', 'font-weight': '800',
+            'text-anchor': 'middle', 'font-size': '12', 'font-weight': '800',
             fill: '#FCF9F2', 'font-family': 'Noto Sans TC, sans-serif'
           });
           numText.textContent = String(num);
@@ -2392,23 +2412,36 @@
           b.classList.toggle('bg-[#F7F3EA]', !active);
           b.classList.toggle('text-[#4F473F]', !active);
         });
-        if (!state.combosExpanded) {
-          state.combosExpanded = true;
-          document.getElementById('combos-grid').classList.remove('hidden');
-          document.getElementById('toggle-combos-text').textContent = '收合懶人包';
-          document.getElementById('toggle-combos-icon').style.transform = 'rotate(0deg)';
-        }
-        document.querySelectorAll('#combos-grid .combo-btn').forEach(card => {
-          card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-cat') !== cat);
-        });
+        state.combosExpanded = false;
+        refreshCombosVisibility();
       });
     });
 
+    // 情境懶人包：先露 4 組，「展開更多」才顯示其餘；分類內不足 5 組時隱藏展開鈕
+    function refreshCombosVisibility() {
+      const cat = state.comboCategory || 'all';
+      let total = 0;
+      let shown = 0;
+      document.querySelectorAll('#combos-grid .combo-btn').forEach(card => {
+        const match = cat === 'all' || card.getAttribute('data-cat') === cat;
+        if (match) total += 1;
+        const show = match && (state.combosExpanded || shown < 4);
+        if (show) shown += 1;
+        card.classList.toggle('hidden', !show);
+      });
+      const toggleBtn = document.getElementById('toggle-combos-expand');
+      toggleBtn.classList.toggle('hidden', total <= 4);
+      toggleBtn.setAttribute('aria-expanded', state.combosExpanded ? 'true' : 'false');
+      document.getElementById('toggle-combos-text').textContent = state.combosExpanded
+        ? '收合情境'
+        : `展開更多（還有 ${total - 4} 組）`;
+      document.getElementById('toggle-combos-icon').style.transform = state.combosExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+    refreshCombosVisibility();
+
     document.getElementById('toggle-combos-expand').addEventListener('click', () => {
       state.combosExpanded = !state.combosExpanded;
-      document.getElementById('combos-grid').classList.toggle('hidden', !state.combosExpanded);
-      document.getElementById('toggle-combos-text').textContent = state.combosExpanded ? '收合懶人包' : '展開全部 14 組';
-      document.getElementById('toggle-combos-icon').style.transform = state.combosExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      refreshCombosVisibility();
     });
 
     document.querySelectorAll('.combo-btn').forEach(btn => {
@@ -2621,7 +2654,7 @@
     checkUrlLinkageParams();
   </script>
   
-<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這張互動耳穴圖收錄 90 個耳穴，點任一穴位就能看它的位置與按壓方法，還有 14 組依日常情境整理的按摩組合。不用註冊，手機打開就能查。適合想自己按耳穴放鬆、調整作息的人，內容為日常保健參考、非醫療診斷，有症狀請就醫。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./foot_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">◎</span>腳底穴道圖</a><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">✿</span>九種體質自測</a><a href="./solar_terms.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☀</span>節氣養生</a><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☯</span>八字紫微排盤</a></nav></section>
+<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這張互動耳穴圖收錄 90 個耳穴，點任一穴位就能看它的位置與按壓方法，還有 14 組依日常情境整理的按摩組合。不用註冊，手機打開就能查。適合想自己按耳穴放鬆、調整作息的人，內容為日常保健參考、非醫療診斷，有症狀請就醫。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./foot_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9.5 21c-2.6 0-4.2-2-4.2-5.2C5.3 11.6 7.4 7 10.4 7c2.7 0 4.1 2.5 4.1 6.2 0 2.5.8 4 .8 5.5 0 1.5-1.2 2.3-2.8 2.3H9.5z"/><circle cx="17.6" cy="5.8" r="1.5"/><circle cx="19.8" cy="9.2" r="1.2"/><circle cx="20.4" cy="12.8" r="1"/></svg>腳底穴道圖</a><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-5.5-7-5.5 0 4.5 2.5 6.5 7 5.5z"/><path d="M12 10c0-3.5 2.5-5.5 7-5.5 0 4.5-2.5 6.5-7 5.5z"/></svg>九種體質自測</a><a href="./solar_terms.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>節氣養生</a><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a4.25 4.25 0 0 1 0 8.5 4.25 4.25 0 0 0 0 8.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="16.2" r="1.1" fill="currentColor" stroke="none"/></svg>八字紫微排盤</a></nav></section>
 <noscript>
     <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
       <strong>玄樞雅集｜現代新中式命理與身心養生工作台</strong><br />

@@ -152,13 +152,26 @@
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="./assets/site-common.css" />
+  <style>
+    /* ow-c 首屏收斂：說明/STEP/複製摺疊、最小字級 12px */
+    details.ow-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 16px; font-size: 14px; font-weight: 700; color: #f6f1e6; }
+    details.ow-fold > summary::-webkit-details-marker { display: none; }
+    details.ow-fold > summary .ow-chev { flex: none; transition: transform .2s ease; color: #e5b34c; }
+    details.ow-fold[open] > summary .ow-chev { transform: rotate(180deg); }
+    details.ow-fold-quiz { border: 1px solid rgba(229,179,76,.22); border-radius: 14px; background: rgba(13,18,31,.55); margin-bottom: 16px; }
+    details.ow-fold-quiz > summary { min-height: 44px; padding: 9px 14px; font-size: 13px; color: #e7ddc8; }
+    details.ow-fold-quiz .ow-fold-body { padding: 0 14px 14px; }
+    @media (max-width: 639px) {
+      details.ow-fold > summary { padding: 9px 14px; font-size: 13px; }
+    }
+  </style>
 </head>
 <body data-page-id="constitution" class="xp-legacy-dark-adapt selection:bg-amber-400/30 selection:text-amber-100">
   <!-- 頂部國風新潮導覽列 -->
   <header class="sticky top-0 z-30 border-b border-amber-400/20 bg-[#090b12]/85 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-3.5">
       <div class="flex items-center gap-3">
-        <div class="seal-stamp h-11 w-11 font-serif-tc text-lg font-black tracking-widest">
+        <div class="seal-stamp h-9 w-9 font-serif-tc text-base font-black tracking-widest sm:h-11 sm:w-11 sm:text-lg">
           氣機
         </div>
         <div>
@@ -166,11 +179,11 @@
             <h1 class="font-serif-tc text-base font-bold tracking-wider text-[#f6f1e6] sm:text-xl">
               九種體質深度自測 × 子午流注即時時鐘
             </h1>
-            <span class="hidden rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium tracking-widest text-amber-300 md:inline-block">
+            <span class="hidden rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-xs font-medium tracking-widest text-amber-300 md:inline-block">
               國風新潮工作台 · 36題深度版
             </span>
           </div>
-          <p class="text-xs text-stone-400">
+          <p class="hidden text-xs text-stone-400 sm:block">
             中醫調理閉環 · 36題四維體質辨識 × 當令時辰 × 獨立耳穴網頁接口
           </p>
         </div>
@@ -206,9 +219,11 @@
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
-    <!-- 頂部閉環狀態條 -->
-    <section class="neo-glass mb-6 rounded-2xl p-4 sm:p-5">
+  <main class="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-6 lg:py-8">
+    <!-- 頂部閉環狀態條：說明/STEP/複製給 AI 預設摺疊，首屏留給進度與第一題 -->
+    <details class="ow-fold neo-glass mb-4 rounded-2xl sm:mb-6">
+      <summary><span>使用說明：三步驟流程與複製摘要給 AI</span><svg class="ow-chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="px-4 pb-4 sm:px-5 sm:pb-5">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -231,7 +246,7 @@
 
         <div class="flex flex-wrap items-center gap-2.5">
           <button data-allow-copy="true" type="button" onclick="copyLoopReportToAI()" class="xp-ai-copy-btn xp-ai-copy-compact">
-            <span>📋 一鍵複製體質＋時辰摘要給 AI</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>一鍵複製體質＋時辰摘要給 AI</span>
           </button>
           <button
             type="button"
@@ -247,28 +262,26 @@
       <div id="toast-banner" class="mt-3 hidden rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-xs font-medium text-amber-200 sm:text-sm">
         已將目前「九種體質深度自測 ＋ 子午流注時辰 ＋ 連動耳穴參數」完整摘要複製到剪貼簿，可直接貼給 AI 深度解讀。
       </div>
-    </section>
+      </div>
+    </details>
 
     <!-- 雙欄主工作區 -->
     <div id="workspace-grid" class="grid grid-cols-1 gap-6 xl:grid-cols-12">
       <!-- 左側：九種體質深度自測（7 欄） -->
       <section id="quiz-column" class="xl:col-span-7 space-y-6">
-        <div class="scroll-panel rounded-2xl p-5 sm:p-7">
+        <div class="scroll-panel rounded-2xl p-4 sm:p-7">
           <!-- 標題與進度 -->
-          <div class="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-amber-400/15 pb-4">
+          <div class="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-amber-400/15 pb-3">
             <div>
               <div class="flex items-center gap-2">
-                <span class="font-cinzel text-xs tracking-[0.22em] text-amber-400">CONSTITUTIONAL RADAR · 36Q</span>
-                <span id="saved-badge" class="hidden rounded-full border border-amber-400/40 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
+                <span class="font-cinzel hidden text-xs tracking-[0.22em] text-amber-400 sm:inline">CONSTITUTIONAL RADAR · 36Q</span>
+                <span id="saved-badge" class="hidden rounded-full border border-amber-400/40 bg-amber-400/15 px-2.5 py-0.5 text-xs font-medium text-amber-200">
                   已載入上次記憶
                 </span>
               </div>
-              <h2 class="font-serif-tc mt-1 text-2xl font-bold tracking-wide text-[#f6f1e6]">
+              <h2 class="font-serif-tc mt-1 text-xl font-bold tracking-wide text-[#f6f1e6] sm:text-2xl">
                 九種體質深度自測（36 題）
               </h2>
-              <p class="mt-1 text-xs leading-relaxed text-stone-300 sm:text-sm">
-                涵蓋「寒熱精力、睡眠汗液、脾胃排便、情志津液」四大面向各 9 題，每題皆為獨立情境選項，精準辨識平和、氣虛、陽虛、陰虛、痰濕、濕熱、血瘀、氣鬱、特稟九種體質。
-              </p>
             </div>
 
             <div class="flex items-center gap-2">
@@ -282,17 +295,25 @@
             </div>
           </div>
 
-          <!-- 四大面向篩選列 -->
-          <div class="mb-5">
-            <div class="mb-2 flex items-center justify-between text-xs text-stone-400">
-              <span>面向篩選（可依四大核心面向聚焦作答）</span>
-              <span id="filter-count-label" class="text-amber-300">顯示全部 36 題</span>
+          <!-- 作答說明與四大面向篩選：預設摺疊，首屏只留進度與第一題 -->
+          <details class="ow-fold ow-fold-quiz">
+            <summary><span>作答說明與面向篩選</span><svg class="ow-chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="ow-fold-body">
+              <p class="text-xs leading-relaxed text-stone-300 sm:text-sm">
+                涵蓋「寒熱精力、睡眠汗液、脾胃排便、情志津液」四大面向各 9 題，每題皆為獨立情境選項，精準辨識平和、氣虛、陽虛、陰虛、痰濕、濕熱、血瘀、氣鬱、特稟九種體質。
+              </p>
+              <div class="mt-3">
+                <div class="mb-2 flex items-center justify-between text-xs text-stone-400">
+                  <span>面向篩選（可依四大核心面向聚焦作答）</span>
+                  <span id="filter-count-label" class="text-amber-300">顯示全部 36 題</span>
+                </div>
+                <div id="dimension-filter-bar" class="flex flex-wrap gap-2"></div>
+              </div>
             </div>
-            <div id="dimension-filter-bar" class="flex flex-wrap gap-2"></div>
-          </div>
+          </details>
 
           <!-- 進度條 -->
-          <div class="mb-6">
+          <div class="mb-4">
             <div class="mb-2 flex items-center justify-between text-xs text-stone-300">
               <span id="quiz-step-label">第 1 / 36 題 · 寒熱精力</span>
               <span id="quiz-percent-label" class="font-semibold text-amber-300">已完成 0 / 36 題</span>
@@ -331,7 +352,7 @@
           <div id="quiz-result-body"></div>
           <div class="mt-5 pt-4 border-t border-[#DFD5C3]">
             <button id="xp-const-result-ai-btn" data-allow-copy="true" type="button" onclick="copyLoopReportToAI()" class="xp-ai-copy-btn">
-              <span>📋 一鍵複製九種體質與子午流注分析到 AI 深度詢問</span>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>一鍵複製九種體質與子午流注分析到 AI 深度詢問</span>
             </button>
           </div>
         </div>
@@ -446,7 +467,7 @@
               <h3 class="font-serif-tc text-sm font-bold tracking-wider text-amber-200">
                 十二時辰流注矩陣（點擊切換檢視）
               </h3>
-              <span class="text-[11px] text-stone-400">子 → 亥 循行</span>
+              <span class="text-xs text-stone-400">子 → 亥 循行</span>
             </div>
             <div id="shichen-grid" class="grid grid-cols-3 gap-2 sm:grid-cols-4"></div>
           </div>
@@ -471,7 +492,7 @@
 
           <div id="loop-guidance-content" class="space-y-3 text-sm leading-relaxed text-stone-200"></div>
           <button id="xp-const-loop-ai-btn" data-allow-copy="true" type="button" onclick="copyLoopReportToAI()" class="xp-ai-copy-btn">
-            <span>📋 一鍵複製體質 × 時辰調理摘要到 AI 詢問</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>一鍵複製體質 × 時辰調理摘要到 AI 詢問</span>
           </button>
 
           <!-- 互動耳穴圖解直達按鈕（網址進階設定已預設收合隱藏，減少介面干擾） -->
@@ -495,11 +516,11 @@
               </button>
             </div>
             <details class="pt-1 text-xs">
-              <summary class="cursor-pointer text-[11px] font-medium text-stone-400 hover:text-amber-300 select-none">進階：自訂耳穴網頁路徑設定</summary>
+              <summary class="cursor-pointer text-xs font-medium text-stone-400 hover:text-amber-300 select-none">進階：自訂耳穴網頁路徑設定</summary>
               <div class="mt-2.5 space-y-2">
                 <div class="flex items-center justify-between text-xs">
                   <label for="ear-portal-url-input" class="font-semibold text-amber-200">耳穴網頁路徑</label>
-                  <button type="button" onclick="resetEarPortalUrl()" class="text-[11px] text-stone-400 underline hover:text-amber-300">還原預設路徑</button>
+                  <button type="button" onclick="resetEarPortalUrl()" class="text-xs text-stone-400 underline hover:text-amber-300">還原預設路徑</button>
                 </div>
                 <input
                   id="ear-portal-url-input"
@@ -508,7 +529,7 @@
                   placeholder="例如：./ear_acupoints.html"
                   class="w-full rounded-xl border border-amber-400/30 bg-[#141a2b] px-3 py-2 text-xs text-stone-100 outline-none focus:border-amber-400 sm:text-sm"
                 />
-                <div class="rounded-lg border border-stone-700/80 bg-[#090d17] p-2 text-[11px] break-all text-sky-200/90">
+                <div class="rounded-lg border border-stone-700/80 bg-[#090d17] p-2 text-xs break-all text-sky-200/90">
                   <span class="text-stone-400">自動帶入參數連結：</span>
                   <span id="ear-target-url-preview"></span>
                 </div>
@@ -1416,7 +1437,7 @@
                 : 'border-stone-700/80 bg-[#0e1320]/85 text-stone-300 hover:border-amber-400/50 hover:text-amber-200'
             }"
           >
-            ${dim} <span class="ml-1 text-[11px] opacity-80">(${doneInDim}/${count})</span>
+            ${dim} <span class="ml-1 text-xs opacity-80">(${doneInDim}/${count})</span>
           </button>
         `;
       }).join('');
@@ -1747,7 +1768,7 @@
             <h4 class="font-serif-tc text-base font-bold text-amber-300">
               ✦ 飲食調理建議（${primary.name}）
             </h4>
-            <span class="text-[11px] text-stone-400">順應體質寒熱虛實調整餐桌</span>
+            <span class="text-xs text-stone-400">順應體質寒熱虛實調整餐桌</span>
           </div>
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div class="rounded-xl border border-sky-400/30 bg-sky-950/20 p-3.5">
@@ -1767,7 +1788,7 @@
             <h4 class="font-serif-tc text-sm font-bold text-sky-200">
               ✦ 連動耳穴推薦與按壓重點（${primary.name}）
             </h4>
-            <span class="text-[11px] text-sky-300/80">日常保健參考</span>
+            <span class="text-xs text-sky-300/80">日常保健參考</span>
           </div>
           <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             ${primary.earPoints
@@ -1826,7 +1847,7 @@
           <article class="rounded-2xl border border-stone-700/80 bg-[#0d121f]/90 p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2 border-b border-amber-400/15 pb-2">
               <h4 class="font-serif-tc text-base font-bold text-[#f6f1e6]">${item.name}</h4>
-              <span class="rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${item.accent}">
+              <span class="rounded-lg border px-2 py-0.5 text-xs font-semibold ${item.accent}">
                 ${item.tag}
               </span>
             </div>
@@ -1980,11 +2001,11 @@
               <span class="font-serif-tc text-sm font-bold text-amber-200">${item.branch}</span>
               ${
                 isNow
-                  ? '<span class="rounded bg-rose-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-rose-200">當令</span>'
+                  ? '<span class="rounded bg-rose-500/30 px-1.5 py-0.5 text-xs font-semibold text-rose-200">當令</span>'
                   : ''
               }
             </div>
-            <div class="mt-0.5 text-[11px] text-stone-400">${item.span}</div>
+            <div class="mt-0.5 text-xs text-stone-400">${item.span}</div>
             <div class="mt-1 truncate text-xs font-medium text-stone-200">${item.meridian}</div>
           </button>
         `;
@@ -2266,7 +2287,7 @@
   <script src="./assets/illustrations.js"></script>
   <script src="./assets/site-common.js"></script>
   
-<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">回答 36 題，這個工具會依中醫九種體質分類，算出你的體質傾向並給飲食與作息調養建議；頁面還附子午流注經絡時鐘，顯示現在時辰對應哪條經絡。不用註冊，答案只在你的裝置本機運算。適合想了解自己體質、調整日常養生的人，結果為保健參考、非醫療診斷。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./solar_terms.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☀</span>節氣養生</a><a href="./ear_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">◉</span>耳穴圖解</a><a href="./foot_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">◎</span>腳底穴道圖</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☾</span>夢境解析</a></nav></section>
+<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">回答 36 題，這個工具會依中醫九種體質分類，算出你的體質傾向並給飲食與作息調養建議；頁面還附子午流注經絡時鐘，顯示現在時辰對應哪條經絡。不用註冊，答案只在你的裝置本機運算。適合想了解自己體質、調整日常養生的人，結果為保健參考、非醫療診斷。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./solar_terms.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>節氣養生</a><a href="./ear_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M18.6 10.2a6.6 6.6 0 1 0-6.2 8.8c1.9.4 3.5-.9 3.9-2.7.3-1.5-.3-2.7-1.4-4"/><path d="M15.2 10a3.3 3.3 0 1 0-2.9 4.6"/></svg>耳穴圖解</a><a href="./foot_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9.5 21c-2.6 0-4.2-2-4.2-5.2C5.3 11.6 7.4 7 10.4 7c2.7 0 4.1 2.5 4.1 6.2 0 2.5.8 4 .8 5.5 0 1.5-1.2 2.3-2.8 2.3H9.5z"/><circle cx="17.6" cy="5.8" r="1.5"/><circle cx="19.8" cy="9.2" r="1.2"/><circle cx="20.4" cy="12.8" r="1"/></svg>腳底穴道圖</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>夢境解析</a></nav></section>
 <noscript>
     <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
       <strong>玄樞雅集｜現代新中式命理與身心養生工作台</strong><br />

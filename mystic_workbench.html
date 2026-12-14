@@ -22,30 +22,27 @@
 <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-obsidian: #06080f;
-      --bg-card: #0d1323;
-      --bg-elevated: #131c33;
-      --border-slate: #1e293b;
-      --cyber-cyan: #38bdf8;
-      --cyber-purple: #a855f7;
-      --cyber-magenta: #ec4899;
-      --cyber-amber: #f59e0b;
-      --text-primary: #f1f5f9;
-      --text-muted: #94a3b8;
+      --paper: #f7f1e5;
+      --card: #fffdf7;
+      --card-alt: #f3ede0;
+      --line: #dfd5c3;
+      --vermilion: #b03a2e;
+      --gold-dark: #8a6a24;
+      --vermilion-soft: #b03a2e;
+      --gold: #9e7b2f;
+      --ink: #1c1917;
+      --ink-muted: #6b6257;
     }
 
     body {
-      background-color: var(--bg-obsidian);
+      background-color: var(--paper);
       background-image:
-        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px),
-        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.09) 0%, transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.1) 0%, transparent 45%);
-      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
-      color: var(--text-primary);
+        radial-gradient(circle at 12% 0%, rgba(176, 58, 46, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(158, 123, 47, 0.08) 0%, transparent 45%);
+      color: var(--ink);
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
     }
@@ -55,7 +52,9 @@
     }
 
     .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
     }
 
     /* 嚴格鎖定 4x4 紫微命盤網格，放大單格比例與閱讀清晰度 */
@@ -75,8 +74,8 @@
     }
 
     .palace-cell {
-      background-color: #0b101d;
-      border: 1px solid #1e293b;
+      background-color: #fffdf7;
+      border: 1px solid #dfd5c3;
       border-radius: 10px;
       padding: 8px;
       display: flex;
@@ -96,29 +95,29 @@
     }
 
     .palace-cell:hover {
-      border-color: rgba(56, 189, 248, 0.65);
+      border-color: rgba(176, 58, 46, 0.55);
     }
 
-    /* 本宮選中狀態（琥珀流光金實框） */
+    /* 本宮選中狀態（朱紅實框，與全站適配層一致） */
     .palace-selected {
-      border: 1.5px solid #f59e0b !important;
-      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), #0b101d) !important;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.26);
+      border: 2px solid #b03a2e !important;
+      background: linear-gradient(145deg, #fbf0ec, #fffdf7) !important;
+      box-shadow: 0 0 0 2px rgba(176, 58, 46, 0.16);
     }
 
-    /* 三方四正（對宮、三合宮）高亮狀態（電光藍青虛線） */
+    /* 三方四正（對宮、三合宮）高亮狀態（黛藍虛線） */
     .palace-related {
-      border: 1px dashed rgba(56, 189, 248, 0.85) !important;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.09), #0b101d) !important;
+      border: 1px dashed rgba(30, 78, 140, 0.75) !important;
+      background: linear-gradient(145deg, rgba(30, 78, 140, 0.08), #fffdf7) !important;
     }
 
     /* 中宮 2x2 摘要區塊 */
     .center-hub {
       grid-column: 2 / span 2;
       grid-row: 2 / span 2;
-      background: radial-gradient(circle at center, #141d33 0%, #090d18 100%);
-      border: 1px solid rgba(168, 85, 247, 0.42);
-      box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.08);
+      background: radial-gradient(circle at center, #f6e4e1 0%, #f3ede0 100%);
+      border: 1px solid rgba(176, 58, 46, 0.35);
+      box-shadow: inset 0 0 24px rgba(176, 58, 46, 0.05);
       border-radius: 12px;
       padding: 10px 12px;
       display: flex;
@@ -137,20 +136,20 @@
       scrollbar-width: none;
     }
 
-    /* 生年四化標籤（低綠化：電光青/琥珀金/霓虹紫/洋紅） */
+    /* 生年四化標籤（祿竹青/權鎏金/科黛藍/忌朱紅） */
     .sihua-badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.1;
       padding: 2px 4px;
       border-radius: 4px;
       margin-left: 2px;
       font-weight: 700;
     }
-    .sihua-lu { background: rgba(14, 116, 144, 0.55); color: #67e8f9; border: 1px solid rgba(103, 232, 249, 0.55); }
-    .sihua-quan { background: rgba(180, 83, 9, 0.55); color: #fcd34d; border: 1px solid rgba(252, 211, 77, 0.55); }
-    .sihua-ke { background: rgba(107, 33, 168, 0.55); color: #d8b4fe; border: 1px solid rgba(216, 180, 254, 0.55); }
-    .sihua-ji { background: rgba(159, 18, 57, 0.6); color: #fda4af; border: 1px solid rgba(253, 164, 175, 0.55); }
+    .sihua-lu { background: rgba(36, 106, 70, 0.13); color: #246a46; border: 1px solid rgba(36, 106, 70, 0.45); }
+    .sihua-quan { background: rgba(158, 123, 47, 0.16); color: #7c5c1e; border: 1px solid rgba(158, 123, 47, 0.5); }
+    .sihua-ke { background: rgba(30, 78, 140, 0.12); color: #1e4e8c; border: 1px solid rgba(30, 78, 140, 0.45); }
+    .sihua-ji { background: rgba(176, 58, 46, 0.12); color: #9e1b14; border: 1px solid rgba(176, 58, 46, 0.45); }
 
     /* 九宮格（奇門遁甲與陽宅八宅共用） */
     .nine-palace-grid {
@@ -165,10 +164,89 @@
     }
     .tarot-card-box:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 8px 22px rgba(28, 25, 23, 0.10);
     }
     .tarot-reversed {
       transform: rotate(180deg);
+    }
+
+    /* ===== 紙色朱紅：今日流日卡 / 生辰設定摺疊 / 統一圖示 ===== */
+    .ow-header {
+      background: rgba(247, 241, 229, 0.95);
+      border-bottom: 1px solid #dfd5c3;
+      backdrop-filter: blur(6px);
+    }
+    .ow-seal {
+      width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+      background: #b03a2e; color: #fffdf7;
+      font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 19px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 253, 247, 0.45), 0 3px 8px rgba(176, 58, 46, 0.25);
+    }
+    .ow-ico { width: 1.1em; height: 1.1em; vertical-align: -0.18em; flex-shrink: 0; }
+    .ow-ico-lg { width: 34px; height: 34px; }
+    .ow-ico-wrap { display: inline-flex; align-items: center; }
+    .ow-copy-label { display: inline-flex; align-items: center; gap: 0.45em; }
+    .ow-today {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch;
+      background: linear-gradient(135deg, #fffdf7 0%, #f6e4e1 130%);
+      border: 1px solid #e3c9c2; border-left: 4px solid #b03a2e;
+      border-radius: 14px; padding: 16px;
+      box-shadow: 0 6px 18px rgba(28, 25, 23, 0.06);
+    }
+    .ow-today-seal {
+      flex-shrink: 0; width: 104px; border-radius: 12px;
+      background: #b03a2e; color: #fffdf7;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 12px 6px;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 253, 247, 0.45), 0 4px 12px rgba(176, 58, 46, 0.28);
+    }
+    .ow-today-seal-label { font-size: 12px; letter-spacing: 0.35em; text-indent: 0.35em; opacity: 0.92; }
+    .ow-today-ganzhi { font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 38px; line-height: 1.15; letter-spacing: 0.08em; }
+    .ow-today-body { flex: 1 1 240px; min-width: 0; }
+    .ow-today-date { font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 17px; color: #1c1917; }
+    .ow-today-meta { font-size: 13px; color: #6b6257; margin-top: 2px; }
+    .ow-today-tip { font-size: 14px; color: #4f473f; line-height: 1.65; margin-top: 6px; }
+    .ow-today-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .ow-btn-primary, .ow-btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.45em;
+      min-height: 44px; padding: 0 18px; border-radius: 10px;
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: filter 0.15s ease, background 0.15s ease;
+    }
+    .ow-btn-primary { background: #b03a2e; color: #fffdf7; border: 1px solid #b03a2e; box-shadow: 0 4px 12px rgba(176, 58, 46, 0.25); }
+    .ow-btn-primary:hover { filter: brightness(1.08); }
+    .ow-btn-ghost { background: #fffdf7; color: #b03a2e; border: 1px solid #c9b99b; }
+    .ow-btn-ghost:hover { background: #f3ede0; }
+    .ow-today-note { font-size: 12px; color: #6b6257; margin-top: 10px; line-height: 1.6; }
+    .ow-settings { scroll-margin-top: 84px; }
+    .ow-settings-summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 16px; cursor: pointer; list-style: none; min-height: 44px;
+    }
+    .ow-settings-summary::-webkit-details-marker { display: none; }
+    .ow-settings-title { display: flex; align-items: center; gap: 10px; color: #b03a2e; min-width: 0; }
+    .ow-settings-title .ow-ico { width: 22px; height: 22px; }
+    .ow-settings-title strong { display: block; font-size: 15px; color: #1c1917; }
+    .ow-settings-title small { display: block; font-size: 12px; color: #6b6257; margin-top: 1px; line-height: 1.5; }
+    .ow-settings-toggle {
+      flex-shrink: 0; font-size: 13px; font-weight: 700; color: #b03a2e;
+      border: 1px solid #b03a2e; border-radius: 999px; padding: 6px 14px; background: #f6e4e1;
+    }
+    .ow-settings-toggle::before { content: '展開設定'; }
+    .ow-settings[open] .ow-settings-toggle::before { content: '收起設定'; }
+    .ow-settings[open] .ow-settings-summary { border-bottom: 1px solid #dfd5c3; margin-bottom: 12px; }
+    #tabNav { scroll-margin-top: 84px; }
+    .tab-btn { min-height: 42px; }
+    input, select, textarea { min-height: 42px; }
+    button { min-height: 38px; }
+    :focus-visible { outline: 2px solid #b03a2e; outline-offset: 2px; }
+    /* 全站共用導覽列小字下限（site-common.css 載入後仍以此為準） */
+    .xp-brand-sub, .xp-views-stamp, .xp-views-stamp .xp-stamp-glyph { font-size: 12px !important; }
+    @media (max-width: 480px) {
+      .ow-today { padding: 14px; gap: 12px; }
+      .ow-today-seal { width: 88px; }
+      .ow-today-ganzhi { font-size: 32px; }
+      .ow-today-actions .ow-btn-primary, .ow-today-actions .ow-btn-ghost { flex: 1 1 auto; justify-content: center; }
     }
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
@@ -176,23 +254,14 @@
 </head>
 <body data-page-id="mystic" class="xp-legacy-dark-adapt min-h-screen pb-14">
 
-  <!-- 頂部賽博術數工程化導覽列 -->
-  <header class="border-b border-[#1e293b] bg-[#06080f]/95 sticky top-0 z-30 backdrop-blur">
+  <!-- 頂部導覽列 -->
+  <header class="ow-header sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#38bdf8]/25 via-[#a855f7]/25 to-[#f59e0b]/20 border border-[#38bdf8]/50 flex items-center justify-center text-[#38bdf8] font-serif-tc font-bold text-lg shadow-[0_0_15px_rgba(56,189,248,0.2)]">
-          玄
-        </div>
+        <div class="ow-seal" aria-hidden="true">玄</div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-serif-tc text-base sm:text-lg font-bold tracking-wider text-[#f1f5f9]">
-              玄學命理工作台
-            </h1>
-            <span class="hidden sm:inline-block font-mono-code text-[10px] px-2 py-0.5 rounded bg-[#a855f7]/15 text-[#d8b4fe] border border-[#a855f7]/40">
-              CYBER-ASTRO ENGINE v3.2
-            </span>
-          </div>
-          <p class="text-[11px] text-[#94a3b8]">現代新中式術數排盤矩陣 · 1900–2050 曆法實算 · 八大門類即時演算</p>
+          <h1 class="font-serif-tc text-base sm:text-lg font-bold tracking-wider text-[#1c1917]">命理工作台</h1>
+          <p class="text-xs text-[#6b6257]">八字・紫微・奇門・塔羅・姻緣，一頁排盤</p>
         </div>
       </div>
     </div>
@@ -200,26 +269,43 @@
 
   <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
 
-    <!-- 全域生辰與術數流派口徑控制面板 -->
-    <section class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-3.5 sm:p-4 shadow-xl space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
-        <span class="text-xs font-bold text-[#38bdf8] tracking-wide flex items-center gap-1.5">
-          <span>⚙️</span> 生辰基準與排盤口徑設定
-        </span>
-        <span class="font-mono-code text-[10px] text-[#a855f7]">SOLAR ➔ LUNAR_INFO + 24 SOLAR TERMS</span>
+    <!-- 今日流日：首屏先給今日資訊，再引導輸入生辰 -->
+    <section class="ow-today" aria-label="今日流日">
+      <div class="ow-today-seal" aria-hidden="true">
+        <span class="ow-today-seal-label">今日流日</span>
+        <span id="todayGanZhi" class="ow-today-ganzhi">—</span>
       </div>
+      <div class="ow-today-body">
+        <p id="todayDateText" class="ow-today-date">今日流日計算中…</p>
+        <p id="todayLunarText" class="ow-today-meta"></p>
+        <p id="todayElementTip" class="ow-today-tip"></p>
+        <div class="ow-today-actions">
+          <button type="button" class="ow-btn-primary" onclick="openBirthSettings()"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg> 輸入我的生辰排盤</button>
+          <button type="button" class="ow-btn-ghost" onclick="scrollToExampleChart()">先看範例命盤</button>
+        </div>
+        <p class="ow-today-note">下方先以範例生辰排盤，輸入自己的生辰後即換成你的命盤；資料只在你的裝置本機運算。</p>
+      </div>
+    </section>
+
+    <!-- 生辰設定：預設收起，點開輸入 -->
+    <details id="birthSettings" class="ow-settings bg-[#fffdf7] border border-[#dfd5c3] rounded-xl shadow-xl">
+      <summary class="ow-settings-summary">
+        <span class="ow-settings-title"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span><strong>輸入生辰，排我的命盤</strong><small>八字・紫微・奇門・姻緣共用同一組生辰，含閏月與晚子時口徑</small></span></span>
+        <span class="ow-settings-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="px-3.5 sm:px-4 pb-4 pt-1 space-y-3">
 
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
         <div class="sm:col-span-3">
-          <label for="birthDate" class="block text-xs text-[#94a3b8] mb-1">國曆（陽曆）出生日期</label>
+          <label for="birthDate" class="block text-xs text-[#6b6257] mb-1">國曆（陽曆）出生日期</label>
           <input type="date" id="birthDate" value="1999-11-09" min="1900-01-31" max="2050-12-31"
-            class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none" />
+            class="w-full bg-[#f7f1e5] border border-[#dfd5c3] focus:border-[#b03a2e] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#1c1917] outline-none" />
         </div>
 
         <div class="sm:col-span-4">
-          <label for="birthHour" class="block text-xs text-[#94a3b8] mb-1">出生時辰（區分早子 / 晚子時）</label>
+          <label for="birthHour" class="block text-xs text-[#6b6257] mb-1">出生時辰（區分早子 / 晚子時）</label>
           <select id="birthHour"
-            class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none">
+            class="w-full bg-[#f7f1e5] border border-[#dfd5c3] focus:border-[#b03a2e] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#1c1917] outline-none">
             <option value="0">早子時 (00:00 - 00:59)</option>
             <option value="1">丑時 (01:00 - 02:59)</option>
             <option value="2">寅時 (03:00 - 04:59)</option>
@@ -237,9 +323,9 @@
         </div>
 
         <div class="sm:col-span-2">
-          <label for="gender" class="block text-xs text-[#94a3b8] mb-1">陰陽男女</label>
+          <label for="gender" class="block text-xs text-[#6b6257] mb-1">陰陽男女</label>
           <select id="gender"
-            class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none">
+            class="w-full bg-[#f7f1e5] border border-[#dfd5c3] focus:border-[#b03a2e] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#1c1917] outline-none">
             <option value="M" selected>男命（乾造）</option>
             <option value="F">女命（坤造）</option>
           </select>
@@ -247,8 +333,8 @@
 
         <div class="sm:col-span-3">
           <button onclick="runAllCalculations()"
-            class="w-full bg-gradient-to-r from-[#38bdf8] via-[#818cf8] to-[#a855f7] hover:brightness-110 text-[#06080f] font-bold py-2 px-3 rounded-lg text-xs sm:text-sm shadow-[0_0_16px_rgba(56,189,248,0.28)] transition cursor-pointer">
-            執行全盤確定性推演
+            class="w-full bg-[#b03a2e] hover:bg-[#9e1b14] text-[#fffdf7] font-bold py-2 px-3 rounded-lg text-xs sm:text-sm shadow-[0_0_16px_rgba(176,58,46,0.28)] transition cursor-pointer">
+            排盤看結果
           </button>
         </div>
       </div>
@@ -256,18 +342,18 @@
       <!-- 進階口徑設定列 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
         <div>
-          <label for="leapMonthMode" class="block text-[11px] text-[#94a3b8] mb-1">紫微閏月分界口徑（遇閏月生人適用）</label>
+          <label for="leapMonthMode" class="block text-xs text-[#6b6257] mb-1">紫微閏月分界口徑（遇閏月生人適用）</label>
           <select id="leapMonthMode" onchange="runAllCalculations()"
-            class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#a855f7] rounded-lg px-2.5 py-1.5 text-xs text-[#f1f5f9] outline-none">
+            class="w-full bg-[#f7f1e5] border border-[#dfd5c3] focus:border-[#8a6a24] rounded-lg px-2.5 py-1.5 text-xs text-[#1c1917] outline-none">
             <option value="mid" selected>月中分界（初一至十五歸本月，十六日起算下月）</option>
             <option value="current">全月歸本月（閏月整月皆依本月起算）</option>
           </select>
         </div>
 
         <div>
-          <label for="baziZiDayMode" class="block text-[11px] text-[#94a3b8] mb-1">八字晚子時（23:00–23:59）換日柱口徑</label>
+          <label for="baziZiDayMode" class="block text-xs text-[#6b6257] mb-1">八字晚子時（23:00–23:59）換日柱口徑</label>
           <select id="baziZiDayMode" onchange="runAllCalculations()"
-            class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#a855f7] rounded-lg px-2.5 py-1.5 text-xs text-[#f1f5f9] outline-none">
+            class="w-full bg-[#f7f1e5] border border-[#dfd5c3] focus:border-[#8a6a24] rounded-lg px-2.5 py-1.5 text-xs text-[#1c1917] outline-none">
             <option value="23" selected>23:00 換日柱（晚子時日柱算隔日，傳統子初換日）</option>
             <option value="00">00:00 換日柱（晚子時日柱仍算當日，次日子時推演）</option>
           </select>
@@ -275,54 +361,55 @@
       </div>
 
       <!-- 即時陽曆轉真實農曆校對徽章 -->
-      <div id="lunarVerifyBanner" class="pt-2.5 border-t border-[#1e293b] flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div id="lunarVerifyBanner" class="pt-2.5 border-t border-[#dfd5c3] flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 font-medium">真實農曆校對</span>
-          <span id="lunarDisplayText" class="text-[#f1f5f9] font-medium">計算中...</span>
+          <span class="px-2 py-0.5 rounded bg-[#b03a2e]/15 text-[#b03a2e] border border-[#b03a2e]/35 font-medium">真實農曆校對</span>
+          <span id="lunarDisplayText" class="text-[#1c1917] font-medium">計算中...</span>
         </div>
-        <div id="jieqiDisplayText" class="text-[#a855f7] font-mono-code text-[11px]"></div>
+        <div id="jieqiDisplayText" class="text-[#8a6a24] font-mono-code text-xs"></div>
       </div>
-    </section>
+          </div>
+    </details>
 
     <!-- 八大分頁導覽列（新增「八字流年」在「四柱八字」旁） -->
-    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="tabNav">
-      <button data-tab="ziwei" onclick="switchTab('ziwei')" class="tab-btn active-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#38bdf8] bg-[#38bdf8]/15 text-[#38bdf8] transition cursor-pointer">
+    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-1.5" id="tabNav" aria-label="命理工具分頁">
+      <button data-tab="ziwei" onclick="switchTab('ziwei')" class="tab-btn active-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#b03a2e] bg-[#b03a2e] text-[#fffdf7] transition cursor-pointer">
         紫微斗數
       </button>
-      <button data-tab="qimen" onclick="switchTab('qimen')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#1e293b] bg-[#0d1323] text-[#94a3b8] hover:text-[#f1f5f9] hover:border-slate-600 transition cursor-pointer">
+      <button data-tab="qimen" onclick="switchTab('qimen')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#dfd5c3] bg-[#fffdf7] text-[#6b6257] hover:text-[#1c1917] hover:border-[#c9b99b] transition cursor-pointer">
         奇門遁甲
       </button>
-      <button data-tab="bazi" onclick="switchTab('bazi')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#1e293b] bg-[#0d1323] text-[#94a3b8] hover:text-[#f1f5f9] hover:border-slate-600 transition cursor-pointer">
+      <button data-tab="bazi" onclick="switchTab('bazi')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#dfd5c3] bg-[#fffdf7] text-[#6b6257] hover:text-[#1c1917] hover:border-[#c9b99b] transition cursor-pointer">
         四柱八字
       </button>
-      <button data-tab="baziliu" onclick="switchTab('baziliu')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#1e293b] bg-[#0d1323] text-[#94a3b8] hover:text-[#f1f5f9] hover:border-slate-600 transition cursor-pointer">
+      <button data-tab="baziliu" onclick="switchTab('baziliu')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#dfd5c3] bg-[#fffdf7] text-[#6b6257] hover:text-[#1c1917] hover:border-[#c9b99b] transition cursor-pointer">
         八字流年
       </button>
-      <button data-tab="yuelao" onclick="switchTab('yuelao')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#1e293b] bg-[#0d1323] text-[#94a3b8] hover:text-[#f1f5f9] hover:border-slate-600 transition cursor-pointer">
+      <button data-tab="yuelao" onclick="switchTab('yuelao')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#dfd5c3] bg-[#fffdf7] text-[#6b6257] hover:text-[#1c1917] hover:border-[#c9b99b] transition cursor-pointer">
         月老姻緣
       </button>
-      <button data-tab="fengshui" onclick="switchTab('fengshui')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#1e293b] bg-[#0d1323] text-[#94a3b8] hover:text-[#f1f5f9] hover:border-slate-600 transition cursor-pointer">
+      <button data-tab="fengshui" onclick="switchTab('fengshui')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#dfd5c3] bg-[#fffdf7] text-[#6b6257] hover:text-[#1c1917] hover:border-[#c9b99b] transition cursor-pointer">
         陽宅風水
       </button>
-      <button data-tab="tarot" onclick="switchTab('tarot')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#1e293b] bg-[#0d1323] text-[#94a3b8] hover:text-[#f1f5f9] hover:border-slate-600 transition cursor-pointer">
+      <button data-tab="tarot" onclick="switchTab('tarot')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#dfd5c3] bg-[#fffdf7] text-[#6b6257] hover:text-[#1c1917] hover:border-[#c9b99b] transition cursor-pointer">
         塔羅占卜 (78張)
       </button>
-      <button data-tab="buddhism" onclick="switchTab('buddhism')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#1e293b] bg-[#0d1323] text-[#94a3b8] hover:text-[#f1f5f9] hover:border-slate-600 transition cursor-pointer">
+      <button data-tab="buddhism" onclick="switchTab('buddhism')" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#dfd5c3] bg-[#fffdf7] text-[#6b6257] hover:text-[#1c1917] hover:border-[#c9b99b] transition cursor-pointer">
         佛學問道 (大正藏)
       </button>
     </nav>
 
     <!-- ================= 分頁 1：紫微斗數 ================= -->
     <section id="panel-ziwei" class="tab-panel space-y-4">
-      <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-3 sm:p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#B8332A]">紫微斗數十二宮確定性工程命盤</h2>
-            <p class="text-xs text-[#94a3b8]">含十四主星廟旺平陷亮度、六吉六煞輔星、大限歲數區間；點擊宮位高亮「三方四正」</p>
+            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#b03a2e]">紫微斗數十二宮命盤</h2>
+            <p class="text-xs text-[#6b6257]">含十四主星廟旺平陷亮度、六吉六煞輔星、大限歲數區間；點擊宮位高亮「三方四正」</p>
           </div>
-          <div class="flex items-center gap-3 text-[11px]">
-            <span class="inline-flex items-center gap-1 text-[#B8332A]"><i class="w-2.5 h-2.5 rounded-sm border border-[#f59e0b] bg-[#f59e0b]/25 inline-block"></i>本宮</span>
-            <span class="inline-flex items-center gap-1 text-[#38bdf8]"><i class="w-2.5 h-2.5 rounded-sm border border-dashed border-[#38bdf8] bg-[#38bdf8]/15 inline-block"></i>三方四正</span>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1 text-[#b03a2e]"><i class="w-2.5 h-2.5 rounded-sm border-2 border-[#b03a2e] bg-[#fbf0ec] inline-block"></i>本宮</span>
+            <span class="inline-flex items-center gap-1 text-[#1e4e8c]"><i class="w-2.5 h-2.5 rounded-sm border border-dashed border-[#1e4e8c] bg-[#1e4e8c]/10 inline-block"></i>三方四正</span>
           </div>
         </div>
 
@@ -330,75 +417,74 @@
         <div id="ziweiBoard" class="ziwei-grid"></div>
       </div>
 
-      <!-- 紫微斗數確定性排盤參考數據總表（結構化高密度面板，方便查閱與對照） -->
-      <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#38bdf8] flex items-center gap-2">
-            <span>📊</span> 紫微斗數確定性排盤參考數據總表（三方四正・大限・四化飛星矩陣）
+      <!-- 紫微斗數排盤參考總表（結構化高密度面板，方便查閱與對照） -->
+      <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#dfd5c3] pb-2">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg></span> 紫微斗數排盤參考總表（三方四正・大限・四化飛星）
           </h3>
-          <span class="font-mono-code text-[10px] text-[#a855f7]">DETERMINISTIC MATRIX DATA</span>
         </div>
 
         <div id="ziweiDeterministicMatrix" class="space-y-3"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#38bdf8] flex items-center gap-2">
-            <span>📜</span> 專業結構解析（安星口徑、廟旺亮度與四化架構）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg></span> 專業結構解析（安星口徑、廟旺亮度與四化架構）
           </h3>
-          <div id="ziweiProAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="ziweiProAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#B8332A] flex items-center gap-2">
-            <span>💡</span> 白話白紙導讀（零基礎看懂命盤與大限節奏）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span> 白話導讀（零基礎看懂命盤與大限節奏）
           </h3>
-          <div id="ziweiPlainAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="ziweiPlainAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
       </div>
 
       <div class="pt-1">
         <button data-allow-copy="true" onclick="copyModulePrompt('ziwei')"
           class="xp-ai-copy-btn">
-          <span>📋 複製完整確定性紫微排盤參數（可直接貼給 AI 深度詢問）</span>
+          <span class="ow-copy-label"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製完整紫微排盤資料（可直接貼給 AI 深度詢問）</span>
         </button>
       </div>
     </section>
 
     <!-- ================= 分頁 2：奇門遁甲 ================= -->
     <section id="panel-qimen" class="tab-panel hidden space-y-4">
-      <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-3">
+      <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#B8332A]">時家轉盤奇門遁甲排盤</h2>
-              <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-[#a855f7]/15 text-[#d8b4fe] border border-[#a855f7]/35">
+              <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#b03a2e]">時家轉盤奇門遁甲排盤</h2>
+              <span class="font-mono-code text-xs px-2 py-0.5 rounded bg-[#8a6a24]/15 text-[#7c5c1e] border border-[#8a6a24]/35">
                 拆補法 · 中五寄坤二宮
               </span>
             </div>
-            <p id="qimenMetaInfo" class="text-xs text-[#94a3b8] mt-0.5">依起局時刻自動定陰陽遁、節氣三元與值符值使</p>
+            <p id="qimenMetaInfo" class="text-xs text-[#6b6257] mt-0.5">依起局時刻自動定陰陽遁、節氣三元與值符值使</p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-[#06080f] border border-[#1e293b] rounded-xl p-3 items-end">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-[#f7f1e5] border border-[#dfd5c3] rounded-xl p-3 items-end">
           <div class="sm:col-span-4">
-            <label for="queryTime" class="block text-[11px] text-[#94a3b8] mb-1">起局問事時刻</label>
+            <label for="queryTime" class="block text-xs text-[#6b6257] mb-1">起局問事時刻</label>
             <div class="flex gap-1.5">
               <input type="datetime-local" id="queryTime" onchange="runAllCalculations()"
-                class="w-full bg-[#0d1323] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-2 py-1.5 text-xs text-[#f1f5f9] outline-none" />
-              <button onclick="setNowForQimen()" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#131c33] hover:bg-[#1e293b] border border-[#38bdf8]/45 text-[#38bdf8] text-xs cursor-pointer" title="重設為現在時間">
-                ⏱ 當下
+                class="w-full bg-[#fffdf7] border border-[#dfd5c3] focus:border-[#b03a2e] rounded-lg px-2 py-1.5 text-xs text-[#1c1917] outline-none" />
+              <button onclick="setNowForQimen()" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#f3ede0] hover:bg-[#dfd5c3] border border-[#b03a2e]/45 text-[#b03a2e] text-xs cursor-pointer" title="重設為現在時間">
+                <svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> 當下
               </button>
             </div>
           </div>
 
           <div class="sm:col-span-8">
-            <label for="qimenQuestionInput" class="block text-[11px] text-[#38bdf8] mb-1">
+            <label for="qimenQuestionInput" class="block text-xs text-[#b03a2e] mb-1">
               無問不占 · 單事單占所問事項（建議具體寫明單一事件與時間範圍）
             </label>
             <input type="text" id="qimenQuestionInput" placeholder="例如：本週五與新客戶簽約合作是否順利？ / 近期轉職到某公司發展如何？"
-              class="w-full bg-[#0d1323] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-3 py-1.5 text-xs sm:text-sm text-[#f1f5f9] outline-none" />
+              class="w-full bg-[#fffdf7] border border-[#dfd5c3] focus:border-[#b03a2e] rounded-lg px-3 py-1.5 text-xs sm:text-sm text-[#1c1917] outline-none" />
           </div>
         </div>
 
@@ -406,103 +492,100 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#38bdf8] flex items-center gap-2">
-            <span>📜</span> 專業結構解析（值符值使與三奇八門）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg></span> 專業結構解析（值符值使與三奇八門）
           </h3>
-          <div id="qimenProAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="qimenProAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#B8332A] flex items-center gap-2">
-            <span>💡</span> 白話白紙導讀（決策方位與行動時機）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span> 白話導讀（決策方位與行動時機）
           </h3>
-          <div id="qimenPlainAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="qimenPlainAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
       </div>
 
       <div class="pt-1">
         <button data-allow-copy="true" onclick="copyModulePrompt('qimen')"
           class="xp-ai-copy-btn">
-          <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+          <span class="ow-copy-label"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製占卜內容（可直接貼給 AI 深度詢問）</span>
         </button>
       </div>
     </section>
 
     <!-- ================= 分頁 3：四柱八字 ================= -->
     <section id="panel-bazi" class="tab-panel hidden space-y-4">
-      <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-4">
+      <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#B8332A]">四柱八字命盤（節氣真太陽黃經校準）</h2>
-            <p class="text-xs text-[#94a3b8]">年柱依立春（315°）交接，月柱依十二節令交接，展開地支藏干、十神與八步大運</p>
+            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#b03a2e]">四柱八字命盤（節氣真太陽黃經校準）</h2>
+            <p class="text-xs text-[#6b6257]">年柱依立春（315°）交接，月柱依十二節令交接，展開地支藏干、十神與八步大運</p>
           </div>
-          <span id="baziDayMasterBadge" class="px-2.5 py-1 rounded-lg bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#38bdf8] text-xs font-bold"></span>
+          <span id="baziDayMasterBadge" class="px-2.5 py-1 rounded-lg bg-[#b03a2e]/15 border border-[#b03a2e]/40 text-[#b03a2e] text-xs font-bold"></span>
         </div>
 
         <div id="baziPillarsGrid" class="grid grid-cols-4 gap-2 sm:gap-3"></div>
 
-        <div class="bg-[#06080f] border border-[#1e293b] rounded-xl p-3 space-y-2.5">
+        <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-xl p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-[#38bdf8] font-bold flex items-center gap-1.5">
-              <span>🧭</span> 大運起運與八步大運干支十神序列
+            <span class="text-[#b03a2e] font-bold flex items-center gap-1.5">
+              <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span> 大運起運與八步大運干支十神序列
             </span>
-            <span id="dayunStartSummary" class="text-[#B8332A] font-medium"></span>
+            <span id="dayunStartSummary" class="text-[#b03a2e] font-medium"></span>
           </div>
           <div id="dayunGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 sm:gap-2"></div>
         </div>
 
-        <div class="bg-[#06080f] border border-[#1e293b] rounded-xl p-3 space-y-2">
+        <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-xl p-3 space-y-2">
           <div class="flex justify-between items-center text-xs">
-            <span class="text-[#94a3b8] font-medium">本命五行原局分佈（天干＋地支本氣權重）</span>
-            <span id="wuxingSummaryText" class="text-[#B8332A]"></span>
+            <span class="text-[#6b6257] font-medium">本命五行原局分佈（天干＋地支本氣權重）</span>
+            <span id="wuxingSummaryText" class="text-[#b03a2e]"></span>
           </div>
           <div id="wuxingBars" class="grid grid-cols-5 gap-2 text-center text-xs"></div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#38bdf8] flex items-center gap-2">
-            <span>📜</span> 專業結構解析（格局、月令與大運走勢）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg></span> 專業結構解析（格局、月令與大運走勢）
           </h3>
-          <div id="baziProAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="baziProAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#B8332A] flex items-center gap-2">
-            <span>💡</span> 白話白紙導讀（日主性格與人生大運節奏）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span> 白話導讀（日主性格與人生大運節奏）
           </h3>
-          <div id="baziPlainAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="baziPlainAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
       </div>
 
       <div class="pt-1">
         <button data-allow-copy="true" onclick="copyModulePrompt('bazi')"
           class="xp-ai-copy-btn">
-          <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+          <span class="ow-copy-label"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製占卜內容（可直接貼給 AI 深度詢問）</span>
         </button>
       </div>
     </section>
 
     <!-- ================= 分頁 4：八字流年（新增於四柱八字旁） ================= -->
     <section id="panel-baziliu" class="tab-panel hidden space-y-4">
-      <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-3">
+      <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#dfd5c3] pb-3">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#B8332A]">八字流年運勢精算 · 歲運並臨與四維深析</h2>
-              <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-[#ec4899]/15 text-[#f472b6] border border-[#ec4899]/40">
-                ANNUAL FORTUNE MATRIX
-              </span>
+              <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#b03a2e]">八字流年運勢精算 · 歲運並臨與四維深析</h2>
             </div>
-            <p class="text-xs text-[#94a3b8] mt-0.5">整合本命原局、十年大運與流年太歲干支十神，精算刑沖合害、神煞與十二流月節奏</p>
+            <p class="text-xs text-[#6b6257] mt-0.5">整合本命原局、十年大運與流年太歲干支十神，精算刑沖合害、神煞與十二流月節奏</p>
           </div>
 
           <div class="flex items-center gap-2">
-            <label for="liunianYearSelect" class="text-xs text-[#94a3b8]">推算流年：</label>
+            <label for="liunianYearSelect" class="text-xs text-[#6b6257]">推算流年：</label>
             <select id="liunianYearSelect" onchange="renderBaZiLiuNian()"
-              class="bg-[#06080f] border border-[#38bdf8]/60 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold text-[#38bdf8] outline-none cursor-pointer">
+              class="bg-[#f7f1e5] border border-[#b03a2e]/60 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold text-[#b03a2e] outline-none cursor-pointer">
             </select>
           </div>
         </div>
@@ -512,26 +595,26 @@
 
         <!-- 流年神煞與地支刑沖合害掃描 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-[#06080f] border border-[#1e293b] rounded-xl p-3 space-y-1.5">
-            <div class="text-xs font-bold text-[#a855f7] flex items-center gap-1.5">
-              <span>⚡</span> 流年太歲與吉凶神煞感應
+          <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-xl p-3 space-y-1.5">
+            <div class="text-xs font-bold text-[#8a6a24] flex items-center gap-1.5">
+              <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span> 流年太歲與吉凶神煞感應
             </div>
-            <div id="liunianShenshaBox" class="text-xs text-slate-300 leading-relaxed"></div>
+            <div id="liunianShenshaBox" class="text-xs text-[#4f473f] leading-relaxed"></div>
           </div>
 
-          <div class="bg-[#06080f] border border-[#1e293b] rounded-xl p-3 space-y-1.5">
-            <div class="text-xs font-bold text-[#38bdf8] flex items-center gap-1.5">
-              <span>🔄</span> 歲運與原局地支「刑・沖・合・害」檢測
+          <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-xl p-3 space-y-1.5">
+            <div class="text-xs font-bold text-[#b03a2e] flex items-center gap-1.5">
+              <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></span> 歲運與原局地支「刑・沖・合・害」檢測
             </div>
-            <div id="liunianInteractionsBox" class="text-xs text-slate-300 leading-relaxed"></div>
+            <div id="liunianInteractionsBox" class="text-xs text-[#4f473f] leading-relaxed"></div>
           </div>
         </div>
 
         <!-- 十二流月節氣運勢節奏條 -->
-        <div class="bg-[#06080f] border border-[#1e293b] rounded-xl p-3 space-y-2">
+        <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-xl p-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-bold text-[#B8332A]">📅 流年十二節氣月份干支與十神節奏（立春起正月）</span>
-            <span class="text-[11px] text-[#94a3b8]">可觀察各月天干十神對工作與財運的催化</span>
+            <span class="font-bold text-[#b03a2e]"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 流年十二節氣月份干支與十神節奏（立春起正月）</span>
+            <span class="text-xs text-[#6b6257]">可觀察各月天干十神對工作與財運的催化</span>
           </div>
           <div id="liunianMonthsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
         </div>
@@ -540,10 +623,10 @@
       <!-- 四大維度詳細說明：工作、財運、愛情、大運方向 -->
       <div class="space-y-3">
         <div class="flex items-center justify-between px-1">
-          <h3 class="font-serif-tc text-base sm:text-lg font-bold text-[#f1f5f9] flex items-center gap-2">
-            <span class="text-[#38bdf8]">◈</span> 流年四大核心維度深度剖析（工作・財運・愛情・大運方向）
+          <h3 class="font-serif-tc text-base sm:text-lg font-bold text-[#1c1917] flex items-center gap-2">
+            <span class="ow-ico-wrap text-[#b03a2e]"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 9-7 9-7-9z"/><circle cx="12" cy="12" r="1.6"/></svg></span> 流年四大核心維度深度剖析（工作・財運・愛情・大運方向）
           </h3>
-          <span id="liunianThemeBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-[#a855f7]/20 text-[#d8b4fe] border border-[#a855f7]/40 font-medium"></span>
+          <span id="liunianThemeBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-[#8a6a24]/20 text-[#7c5c1e] border border-[#8a6a24]/40 font-medium"></span>
         </div>
 
         <div id="liunianFourDimensions" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -552,168 +635,168 @@
       <div class="pt-1">
         <button data-allow-copy="true" onclick="copyModulePrompt('baziliu')"
           class="xp-ai-copy-btn">
-          <span>📋 複製完整八字流年＋大運四維分析資料（可直接貼給 AI 深度詢問）</span>
+          <span class="ow-copy-label"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製完整八字流年＋大運四維分析資料（可直接貼給 AI 深度詢問）</span>
         </button>
       </div>
     </section>
 
     <!-- ================= 分頁 5：月老姻緣 ================= -->
     <section id="panel-yuelao" class="tab-panel hidden space-y-4">
-      <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-4">
+      <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#B8332A]">月老姻緣合參與靈籤祈願</h2>
-            <p class="text-xs text-[#94a3b8]">結合本命紅鸞天喜、咸池桃花、紫微夫妻宮，並可誠心求取月老靈籤</p>
+            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#b03a2e]">月老姻緣合參與靈籤祈願</h2>
+            <p class="text-xs text-[#6b6257]">結合本命紅鸞天喜、咸池桃花、紫微夫妻宮，並可誠心求取月老靈籤</p>
           </div>
-          <button onclick="drawYueLaoStick()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-[#ec4899] to-[#a855f7] hover:brightness-110 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-            🎋 誠心求取月老靈籤
+          <button onclick="drawYueLaoStick()" class="px-4 py-2 rounded-lg bg-[#b03a2e] hover:bg-[#9e1b14] text-[#fffdf7] font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+            <svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 6.2-8.5 11.2-8.5 11.2z"/></svg> 誠心求取月老靈籤
           </button>
         </div>
 
         <div id="yuelaoStarsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
 
-        <div id="yuelaoStickBox" class="bg-[#06080f] border border-[#ec4899]/35 rounded-xl p-4 space-y-2">
+        <div id="yuelaoStickBox" class="bg-[#f7f1e5] border border-[#b03a2e]/35 rounded-xl p-4 space-y-2">
           <div class="flex items-center justify-between">
-            <span id="stickNumberBadge" class="px-2.5 py-0.5 rounded bg-[#ec4899]/20 text-[#f472b6] border border-[#ec4899]/45 text-xs font-bold">尚未求籤</span>
-            <span id="stickLevelBadge" class="text-xs text-[#B8332A] font-serif-tc">點擊上方按鈕誠心祈願</span>
+            <span id="stickNumberBadge" class="px-2.5 py-0.5 rounded bg-[#b03a2e]/20 text-[#b03a2e] border border-[#b03a2e]/45 text-xs font-bold">尚未求籤</span>
+            <span id="stickLevelBadge" class="text-xs text-[#b03a2e] font-serif-tc">點擊上方按鈕誠心祈願</span>
           </div>
           <p id="stickPoemText" class="font-serif-tc text-sm sm:text-base text-[#9E1B14] font-bold tracking-wider pt-1">
             默念姓名、生辰與所求感情之事，點擊「誠心求取月老靈籤」感應籤詩。
           </p>
-          <p id="stickMeaningText" class="text-xs text-[#94a3b8] leading-relaxed"></p>
+          <p id="stickMeaningText" class="text-xs text-[#6b6257] leading-relaxed"></p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#38bdf8] flex items-center gap-2">
-            <span>📜</span> 專業結構解析（夫妻宮與桃花神煞）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg></span> 專業結構解析（夫妻宮與桃花神煞）
           </h3>
-          <div id="yuelaoProAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="yuelaoProAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#B8332A] flex items-center gap-2">
-            <span>💡</span> 白話白紙導讀（伴侶特質與感情建議）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span> 白話導讀（伴侶特質與感情建議）
           </h3>
-          <div id="yuelaoPlainAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="yuelaoPlainAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
       </div>
 
       <div class="pt-1">
         <button data-allow-copy="true" onclick="copyModulePrompt('yuelao')"
           class="xp-ai-copy-btn">
-          <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+          <span class="ow-copy-label"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製占卜內容（可直接貼給 AI 深度詢問）</span>
         </button>
       </div>
     </section>
 
     <!-- ================= 分頁 6：陽宅風水 ================= -->
     <section id="panel-fengshui" class="tab-panel hidden space-y-4">
-      <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-3">
+      <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#B8332A]">八宅明鏡陽宅風水（本命卦方位盤）</h2>
-            <p class="text-xs text-[#94a3b8]">嚴格區分 2000 年前後男女命卦公式（五黃男寄坤二、女寄艮八），推演八大吉凶方位</p>
+            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#b03a2e]">八宅明鏡陽宅風水（本命卦方位盤）</h2>
+            <p class="text-xs text-[#6b6257]">嚴格區分 2000 年前後男女命卦公式（五黃男寄坤二、女寄艮八），推演八大吉凶方位</p>
           </div>
-          <span id="fengshuiGroupBadge" class="px-3 py-1 rounded-lg bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#38bdf8] text-xs font-bold"></span>
+          <span id="fengshuiGroupBadge" class="px-3 py-1 rounded-lg bg-[#b03a2e]/15 border border-[#b03a2e]/40 text-[#b03a2e] text-xs font-bold"></span>
         </div>
 
         <div id="fengshuiBoard" class="nine-palace-grid"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#38bdf8] flex items-center gap-2">
-            <span>📜</span> 專業結構解析（東西四命與八遊年星）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg></span> 專業結構解析（東西四命與八遊年星）
           </h3>
-          <div id="fengshuiProAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="fengshuiProAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#B8332A] flex items-center gap-2">
-            <span>💡</span> 白話白紙導讀（居家床位、書桌與財位佈局）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span> 白話導讀（居家床位、書桌與財位佈局）
           </h3>
-          <div id="fengshuiPlainAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="fengshuiPlainAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
       </div>
 
       <div class="pt-1">
         <button data-allow-copy="true" onclick="copyModulePrompt('fengshui')"
           class="xp-ai-copy-btn">
-          <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+          <span class="ow-copy-label"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製占卜內容（可直接貼給 AI 深度詢問）</span>
         </button>
       </div>
     </section>
 
     <!-- ================= 分頁 7：塔羅占卜 ================= -->
     <section id="panel-tarot" class="tab-panel hidden space-y-4">
-      <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-4">
+      <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#B8332A]">偉特塔羅占卜（完整 78 張正逆位牌庫）</h2>
-            <p class="text-xs text-[#94a3b8]">內建 22 張大阿爾克那＋56 張小阿爾克那（權杖、聖杯、寶劍、錢幣），支援洗牌抽牌</p>
+            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#b03a2e]">偉特塔羅占卜（完整 78 張正逆位牌庫）</h2>
+            <p class="text-xs text-[#6b6257]">內建 22 張大阿爾克那＋56 張小阿爾克那（權杖、聖杯、寶劍、錢幣），支援洗牌抽牌</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="tarotSpreadSelect" class="bg-[#06080f] border border-[#1e293b] rounded-lg px-2.5 py-1.5 text-xs text-[#f1f5f9] outline-none">
+            <select id="tarotSpreadSelect" class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-lg px-2.5 py-1.5 text-xs text-[#1c1917] outline-none">
               <option value="1">單張每日指引牌陣 (1張)</option>
               <option value="3" selected>時間之流：過去·現在·未來 (3張)</option>
               <option value="4">關係與抉擇深層四牌陣 (4張)</option>
             </select>
-            <button onclick="drawTarotCards()" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#38bdf8] to-[#a855f7] text-[#06080f] font-bold text-xs sm:text-sm shadow cursor-pointer">
-              🔮 洗牌並抽牌
+            <button onclick="drawTarotCards()" class="px-4 py-1.5 rounded-lg bg-[#b03a2e] hover:bg-[#9e1b14] text-[#fffdf7] font-bold text-xs sm:text-sm shadow cursor-pointer">
+              <svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15.5l.9 2.6 2.6.9-2.6.9L19 22.5l-.9-2.6-2.6-.9 2.6-.9z" transform="scale(.85) translate(2 -2)"/></svg> 洗牌並抽牌
             </button>
           </div>
         </div>
 
         <div class="w-full">
           <input type="text" id="tarotQuestionInput" placeholder="在此輸入你想占卜的問題（例如：近期事業轉職方向、這段關係的發展...）"
-            class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none" />
+            class="w-full bg-[#f7f1e5] border border-[#dfd5c3] focus:border-[#b03a2e] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#1c1917] outline-none" />
         </div>
 
         <div id="tarotCardsDisplay" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#38bdf8] flex items-center gap-2">
-            <span>📜</span> 專業結構解析（牌陣元素與大/小阿爾克那結構）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg></span> 專業結構解析（牌陣元素與大/小阿爾克那結構）
           </h3>
-          <div id="tarotProAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="tarotProAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#B8332A] flex items-center gap-2">
-            <span>💡</span> 白話白紙導讀（牌面訊息與行動建議）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span> 白話導讀（牌面訊息與行動建議）
           </h3>
-          <div id="tarotPlainAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="tarotPlainAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
       </div>
 
       <div class="pt-1">
         <button data-allow-copy="true" onclick="copyModulePrompt('tarot')"
           class="xp-ai-copy-btn">
-          <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+          <span class="ow-copy-label"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製占卜內容（可直接貼給 AI 深度詢問）</span>
         </button>
       </div>
     </section>
 
     <!-- ================= 分頁 8：佛學問道 ================= -->
     <section id="panel-buddhism" class="tab-panel hidden space-y-4">
-      <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-4">
+      <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#B8332A]">佛學問道 · 《大正新脩大藏經》原典相應</h2>
-            <p class="text-xs text-[#94a3b8]">依當下心境或輸入心中困惑，契入《金剛經》《心經》《法華經》《維摩詰經》《華嚴經》原典法語</p>
+            <h2 class="font-serif-tc text-base sm:text-lg font-bold text-[#b03a2e]">佛學問道 · 《大正新脩大藏經》原典相應</h2>
+            <p class="text-xs text-[#6b6257]">依當下心境或輸入心中困惑，契入《金剛經》《心經》《法華經》《維摩詰經》《華嚴經》原典法語</p>
           </div>
-          <button onclick="drawBuddhistScripture()" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#38bdf8] to-[#a855f7] text-[#06080f] font-bold text-xs sm:text-sm shadow cursor-pointer">
-            🪷 恭請經典法語相應
+          <button onclick="drawBuddhistScripture()" class="px-4 py-1.5 rounded-lg bg-[#b03a2e] hover:bg-[#9e1b14] text-[#fffdf7] font-bold text-xs sm:text-sm shadow cursor-pointer">
+            <svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20c-4.5 0-8-2.8-9-7 3 .3 5.4 1.6 7 3.6C9.6 13 10.4 9.4 12 6c1.6 3.4 2.4 7 2 10.6 1.6-2 4-3.3 7-3.6-1 4.2-4.5 7-9 7z"/></svg> 恭請經典法語相應
           </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <div class="sm:col-span-4">
-            <select id="buddhismTopicSelect" onchange="drawBuddhistScripture()" class="w-full bg-[#06080f] border border-[#1e293b] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none">
+            <select id="buddhismTopicSelect" onchange="drawBuddhistScripture()" class="w-full bg-[#f7f1e5] border border-[#dfd5c3] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#1c1917] outline-none">
               <option value="all">隨緣相應（全藏隨機契機）</option>
               <option value="attachment">破除執著與煩惱（般若空性）</option>
               <option value="karma">因果順逆與無常（緣起法門）</option>
@@ -723,33 +806,33 @@
           </div>
           <div class="sm:col-span-8">
             <input type="text" id="buddhismQuestionInput" placeholder="可選填心中所惑（例如：面對變動感到焦慮，如何安住其心？）"
-              class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none" />
+              class="w-full bg-[#f7f1e5] border border-[#dfd5c3] focus:border-[#b03a2e] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#1c1917] outline-none" />
           </div>
         </div>
 
-        <div id="scriptureDisplayCard" class="bg-[#06080f] border border-[#f59e0b]/45 rounded-xl p-4 sm:p-5 space-y-3"></div>
+        <div id="scriptureDisplayCard" class="bg-[#f7f1e5] border border-[#9e7b2f]/45 rounded-xl p-4 sm:p-5 space-y-3"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#38bdf8] flex items-center gap-2">
-            <span>📜</span> 專業結構解析（大正藏出處與義理宗趣）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg></span> 專業結構解析（大正藏出處與義理宗趣）
           </h3>
-          <div id="buddhismProAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="buddhismProAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-xl p-4 space-y-2.5">
-          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#B8332A] flex items-center gap-2">
-            <span>💡</span> 白話白紙導讀（生活轉念與觀照練習）
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-2">
+            <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span> 白話導讀（生活轉念與觀照練習）
           </h3>
-          <div id="buddhismPlainAnalysis" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2"></div>
+          <div id="buddhismPlainAnalysis" class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-2"></div>
         </div>
       </div>
 
       <div class="pt-1">
         <button data-allow-copy="true" onclick="copyModulePrompt('buddhism')"
           class="xp-ai-copy-btn">
-          <span>📋 複製占卜內容（可直接貼給 AI 深度詢問）</span>
+          <span class="ow-copy-label"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> 複製占卜內容（可直接貼給 AI 深度詢問）</span>
         </button>
       </div>
     </section>
@@ -757,7 +840,7 @@
   </main>
 
   <!-- Toast 提示框 -->
-  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#38bdf8] to-[#a855f7] text-[#06080f] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#1c1917] text-[#f7f1e5] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
     已複製到剪貼簿
   </div>
 
@@ -898,7 +981,7 @@
 
     /**
      * ============================================================================
-     * 3. 紫微斗數確定性工程安星引擎（含十四主星廟旺、六吉六煞、大限歲數、四化落宮）
+     * 3. 紫微斗數安星（含十四主星廟旺、六吉六煞、大限歲數、四化落宮）
      * ============================================================================
      */
     const PALACE_NAMES = [
@@ -936,7 +1019,7 @@
     };
 
     const BRIGHTNESS_CLASS = {
-      '廟': 'text-[#B8332A] font-bold',
+      '廟': 'text-[#b03a2e] font-bold',
       '旺': 'text-[#1E4E8C] font-bold',
       '得': 'text-[#246A46] font-semibold',
       '利': 'text-[#4F473F]',
@@ -1800,7 +1883,7 @@
     }
 
     /**
-     * 渲染紫微斗數十二宮確定性工程命盤（放大字級與網格比例）
+     * 渲染紫微斗數十二宮命盤（放大字級與網格比例）
      */
     function renderZiWeiBoard() {
       const board = document.getElementById('ziweiBoard');
@@ -1818,17 +1901,17 @@
         if (cell === 'CENTER') {
           html += `
             <div class="center-hub">
-              <div class="text-[#B8332A] font-serif-tc font-bold text-base sm:text-xl tracking-wide mb-1.5">
+              <div class="text-[#b03a2e] font-serif-tc font-bold text-base sm:text-xl tracking-wide mb-1.5">
                 ${ziwei.yinYangGender} · ${ziwei.bureauName}
               </div>
-              <div class="text-xs sm:text-sm text-slate-200 space-y-1 leading-relaxed">
+              <div class="text-xs sm:text-sm text-[#4f473f] space-y-1 leading-relaxed">
                 <div>陽曆：${solarStr}</div>
                 <div>農曆：${lunar.yearGanZhi}年 ${lunar.monthStr}${lunar.dayStr}</div>
                 <div>時辰：${hourName.split(' ')[0]} · ${ziwei.isForward ? '大限順行' : '大限逆行'}</div>
-                <div class="pt-1 text-[#38bdf8]">
+                <div class="pt-1 text-[#b03a2e]">
                   命主：<b>${ziwei.mingMaster}</b> ｜ 身主：<b>${ziwei.shenMaster}</b>
                 </div>
-                <div class="text-xs sm:text-[13px] text-[#d8b4fe] pt-0.5 leading-snug">
+                <div class="text-xs sm:text-[13px] text-[#7c5c1e] pt-0.5 leading-snug">
                   生年四化：${ziwei.sihuaLocations.map(s => `${s.star}${s.type}(${s.palaceName})`).join(' ')}
                 </div>
               </div>
@@ -1845,8 +1928,8 @@
         const renderMajor = (starObj) => {
           const sh = sihuaMap[starObj.name];
           const badge = sh ? `<span class="sihua-badge ${sh.cls}">${sh.type}</span>` : '';
-          const bCls = BRIGHTNESS_CLASS[starObj.brightness] || 'text-slate-400';
-          return `<span class="inline-flex items-center text-[15px] sm:text-base leading-snug mr-1.5 xp-ziwei-major-star text-[#9E1B14] font-extrabold">${starObj.name}<span class="text-[11px] sm:text-xs font-semibold ml-0.5 ${bCls}">[${starObj.brightness}]</span>${badge}</span>`;
+          const bCls = BRIGHTNESS_CLASS[starObj.brightness] || 'text-[#6b6257]';
+          return `<span class="inline-flex items-center text-[15px] sm:text-base leading-snug mr-1.5 xp-ziwei-major-star text-[#9E1B14] font-extrabold">${starObj.name}<span class="text-xs sm:text-xs font-semibold ml-0.5 ${bCls}">[${starObj.brightness}]</span>${badge}</span>`;
         };
 
         const renderMinor = (starName) => {
@@ -1859,7 +1942,7 @@
 
         const majorHtml = p.majorStars.length
           ? p.majorStars.map(s => renderMajor(s)).join('')
-          : `<span class="text-xs sm:text-sm text-slate-500 italic">空宮</span>`;
+          : `<span class="text-xs sm:text-sm text-[#6b6257] italic">空宮</span>`;
 
         const minorHtml = p.minorStars.map(s => renderMinor(s)).join('');
 
@@ -1870,19 +1953,19 @@
               <div class="flex flex-wrap items-center gap-y-1 mt-1">${minorHtml}</div>
             </div>
 
-            <div class="border-t border-[#1e293b] pt-1.5 mt-2 space-y-0.5">
+            <div class="border-t border-[#dfd5c3] pt-1.5 mt-2 space-y-0.5">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-1">
-                  <span class="text-[13px] sm:text-[15px] font-extrabold ${p.isMing ? 'text-[#B8332A]' : 'text-[#1C1917]'}">
+                  <span class="text-[13px] sm:text-[15px] font-extrabold ${p.isMing ? 'text-[#b03a2e]' : 'text-[#1C1917]'}">
                     ${p.palaceName}
                   </span>
-                  ${p.isShen ? '<span class="text-[10px] sm:text-[11px] px-1.5 py-0.2 rounded bg-[#a855f7]/25 text-[#d8b4fe] border border-[#a855f7]/50 font-bold">身</span>' : ''}
+                  ${p.isShen ? '<span class="text-xs sm:text-xs px-1.5 py-0.2 rounded bg-[#8a6a24]/25 text-[#7c5c1e] border border-[#8a6a24]/50 font-bold">身</span>' : ''}
                 </div>
-                <span class="text-[11px] sm:text-xs font-mono-code text-[#1E4E8C] font-bold">${p.daxianRange}</span>
+                <span class="text-xs sm:text-xs font-mono-code text-[#1E4E8C] font-bold">${p.daxianRange}</span>
               </div>
-              <div class="flex items-center justify-between text-[11px] sm:text-xs text-[#94a3b8] font-mono-code">
+              <div class="flex items-center justify-between text-xs sm:text-xs text-[#6b6257] font-mono-code">
                 <span>大限歲數</span>
-                <span class="text-xs sm:text-[13px] text-slate-300 font-semibold">${p.stemName}${p.zhiName}</span>
+                <span class="text-xs sm:text-[13px] text-[#4f473f] font-semibold">${p.stemName}${p.zhiName}</span>
               </div>
             </div>
           </div>
@@ -1899,7 +1982,7 @@
     }
 
     /**
-     * 渲染紫微斗數確定性排盤參考數據總表
+     * 渲染紫微斗數排盤參考總表
      */
     function renderZiWeiDeterministicMatrix() {
       const { ziwei, selectedPalaceZhi } = globalState;
@@ -1911,53 +1994,53 @@
       const fmtStars = (p) => {
         const m = p.majorStars.map(s => `${s.name}[${s.brightness}]`).join('、') || '空宮';
         const min = p.minorStars.join('、') || '無';
-        return `<span class="text-[#9E1B14] font-bold font-semibold">${m}</span> <span class="text-slate-400">｜ 輔煞：${min}</span>`;
+        return `<span class="text-[#9E1B14] font-bold font-semibold">${m}</span> <span class="text-[#6b6257]">｜ 輔煞：${min}</span>`;
       };
 
       const orderedPalaces = PALACE_NAMES.map(name => ziwei.palaces.find(p => p.palaceName === name));
 
       document.getElementById('ziweiDeterministicMatrix').innerHTML = `
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-          <div class="bg-[#06080f] border border-[#1e293b] rounded-lg p-2.5">
-            <div class="text-[#94a3b8] text-[11px]">命宮 / 身宮落點</div>
-            <div class="font-bold text-[#B8332A] mt-0.5">${ziwei.palaces[ziwei.mingZhi].stemName}${ziwei.palaces[ziwei.mingZhi].zhiName}命 · ${ziwei.palaces[ziwei.shenZhi].palaceName}(${ziwei.palaces[ziwei.shenZhi].zhiName})身</div>
+          <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-lg p-2.5">
+            <div class="text-[#6b6257] text-xs">命宮 / 身宮落點</div>
+            <div class="font-bold text-[#b03a2e] mt-0.5">${ziwei.palaces[ziwei.mingZhi].stemName}${ziwei.palaces[ziwei.mingZhi].zhiName}命 · ${ziwei.palaces[ziwei.shenZhi].palaceName}(${ziwei.palaces[ziwei.shenZhi].zhiName})身</div>
           </div>
-          <div class="bg-[#06080f] border border-[#1e293b] rounded-lg p-2.5">
-            <div class="text-[#94a3b8] text-[11px]">五行局與大限方向</div>
-            <div class="font-bold text-[#38bdf8] mt-0.5">${ziwei.yinYangGender} · ${ziwei.bureauName}（${ziwei.isForward ? '順行' : '逆行'}）</div>
+          <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-lg p-2.5">
+            <div class="text-[#6b6257] text-xs">五行局與大限方向</div>
+            <div class="font-bold text-[#b03a2e] mt-0.5">${ziwei.yinYangGender} · ${ziwei.bureauName}（${ziwei.isForward ? '順行' : '逆行'}）</div>
           </div>
-          <div class="bg-[#06080f] border border-[#1e293b] rounded-lg p-2.5">
-            <div class="text-[#94a3b8] text-[11px]">命主 / 身主星曜</div>
-            <div class="font-bold text-[#d8b4fe] mt-0.5">命主【${ziwei.mingMaster}】 / 身主【${ziwei.shenMaster}】</div>
+          <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-lg p-2.5">
+            <div class="text-[#6b6257] text-xs">命主 / 身主星曜</div>
+            <div class="font-bold text-[#7c5c1e] mt-0.5">命主【${ziwei.mingMaster}】 / 身主【${ziwei.shenMaster}】</div>
           </div>
-          <div class="bg-[#06080f] border border-[#1e293b] rounded-lg p-2.5">
-            <div class="text-[#94a3b8] text-[11px]">生年四化飛星落宮</div>
-            <div class="font-bold text-slate-200 mt-0.5 text-[11px]">${ziwei.sihuaLocations.map(s => `${s.star}${s.type}→${s.palaceName}`).join(' · ')}</div>
+          <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-lg p-2.5">
+            <div class="text-[#6b6257] text-xs">生年四化飛星落宮</div>
+            <div class="font-bold text-[#4f473f] mt-0.5 text-xs">${ziwei.sihuaLocations.map(s => `${s.star}${s.type}→${s.palaceName}`).join(' · ')}</div>
           </div>
         </div>
 
-        <div class="bg-[#06080f] border border-[#38bdf8]/35 rounded-lg p-3 space-y-1.5 text-xs">
-          <div class="font-bold text-[#38bdf8] flex items-center justify-between">
-            <span>🎯 當前選中焦點：【${selP.palaceName}（${selP.stemName}${selP.zhiName} · 大限 ${selP.daxianRange}歲）】三方四正聯動數據</span>
+        <div class="bg-[#f7f1e5] border border-[#b03a2e]/35 rounded-lg p-3 space-y-1.5 text-xs">
+          <div class="font-bold text-[#b03a2e] flex items-center justify-between">
+            <span class="ow-copy-label"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg> 當前選中焦點：【${selP.palaceName}（${selP.stemName}${selP.zhiName} · 大限 ${selP.daxianRange}歲）】三方四正聯動數據</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-[11px] sm:text-xs">
-            <div><span class="text-[#B8332A] font-bold">● 本宮（${selP.palaceName}·${selP.zhiName}）：</span>${fmtStars(selP)}</div>
-            <div><span class="text-[#38bdf8] font-bold">● 對宮（${oppP.palaceName}·${oppP.zhiName}）：</span>${fmtStars(oppP)}</div>
-            <div><span class="text-[#a855f7] font-bold">● 三合（${tri1P.palaceName}·${tri1P.zhiName}）：</span>${fmtStars(tri1P)}</div>
-            <div><span class="text-[#a855f7] font-bold">● 三合（${tri2P.palaceName}·${tri2P.zhiName}）：</span>${fmtStars(tri2P)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-xs sm:text-xs">
+            <div><span class="text-[#b03a2e] font-bold">● 本宮（${selP.palaceName}·${selP.zhiName}）：</span>${fmtStars(selP)}</div>
+            <div><span class="text-[#1e4e8c] font-bold">● 對宮（${oppP.palaceName}·${oppP.zhiName}）：</span>${fmtStars(oppP)}</div>
+            <div><span class="text-[#8a6a24] font-bold">● 三合（${tri1P.palaceName}·${tri1P.zhiName}）：</span>${fmtStars(tri1P)}</div>
+            <div><span class="text-[#8a6a24] font-bold">● 三合（${tri2P.palaceName}·${tri2P.zhiName}）：</span>${fmtStars(tri2P)}</div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
           ${orderedPalaces.map(p => `
-            <div onclick="selectZiWeiPalace(${p.zhiIdx})" class="bg-[#06080f] hover:bg-[#131c33] border ${p.zhiIdx === selectedPalaceZhi ? 'border-[#f59e0b]' : 'border-[#1e293b]'} rounded-lg p-2 cursor-pointer transition">
-              <div class="flex items-center justify-between border-b border-[#1e293b] pb-1 mb-1">
-                <span class="font-bold ${p.isMing ? 'text-[#B8332A]' : 'text-[#f1f5f9]'}">${p.palaceName}${p.isShen ? '[身]' : ''} (${p.stemName}${p.zhiName})</span>
-                <span class="font-mono-code text-[11px] text-[#c084fc]">大限 ${p.daxianRange}</span>
+            <div onclick="selectZiWeiPalace(${p.zhiIdx})" class="bg-[#f7f1e5] hover:bg-[#f3ede0] border ${p.zhiIdx === selectedPalaceZhi ? 'border-[#9e7b2f]' : 'border-[#dfd5c3]'} rounded-lg p-2 cursor-pointer transition">
+              <div class="flex items-center justify-between border-b border-[#dfd5c3] pb-1 mb-1">
+                <span class="font-bold ${p.isMing ? 'text-[#b03a2e]' : 'text-[#1c1917]'}">${p.palaceName}${p.isShen ? '[身]' : ''} (${p.stemName}${p.zhiName})</span>
+                <span class="font-mono-code text-xs text-[#7c5c1e]">大限 ${p.daxianRange}</span>
               </div>
-              <div class="text-[11px] leading-snug">
+              <div class="text-xs leading-snug">
                 <div>主星：<span class="text-[#9E1B14] font-bold">${p.majorStars.map(s => `${s.name}[${s.brightness}]`).join('、') || '空宮'}</span></div>
-                <div class="text-[#94a3b8] mt-0.5">輔煞：${p.minorStars.join('、') || '無'}</div>
+                <div class="text-[#6b6257] mt-0.5">輔煞：${p.minorStars.join('、') || '無'}</div>
               </div>
             </div>
           `).join('')}
@@ -1977,20 +2060,20 @@
       const [lu, quan, ke, ji] = ziwei.sihuaLocations;
 
       document.getElementById('ziweiProAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">1. 排盤口徑與命身局數：</strong>${ziwei.leapAppliedNote}。命宮坐落<span class="text-[#B8332A]">【${mingP.stemName}${mingP.zhiName}】</span>，五行納音定為<span class="text-[#38bdf8]">【${ziwei.bureauName}】</span>；身宮落於<span class="text-[#d8b4fe]">【${ziwei.palaces[ziwei.shenZhi].palaceName}（${ziwei.palaces[ziwei.shenZhi].zhiName}）】</span>。</p>
-        <p><strong class="text-[#f1f5f9]">2. 三方四正主星與亮度：</strong>本命宮主星為<span class="text-[#9E1B14] font-bold">【${mingStarsStr}】</span>；財帛宮（${wealthP.zhiName}）見【${fmtList(wealthP.majorStars) || '空宮'}】，官祿宮（${careerP.zhiName}）見【${fmtList(careerP.majorStars) || '空宮'}】，遷移宮（${oppP.zhiName}）見【${fmtList(oppP.majorStars) || '空宮'}】。</p>
-        <p><strong class="text-[#f1f5f9]">3. 生年四化能量流向（${TIAN_GAN[lunar.yearGanIdx]}干）：</strong>化祿在<span class="text-[#67e8f9]">${lu.star}（${lu.palaceName}）</span>、化權在<span class="text-[#fcd34d]">${quan.star}（${quan.palaceName}）</span>、化科在<span class="text-[#d8b4fe]">${ke.star}（${ke.palaceName}）</span>、化忌在<span class="text-[#fda4af]">${ji.star}（${ji.palaceName}）</span>。</p>
+        <p><strong class="text-[#1c1917]">1. 排盤口徑與命身局數：</strong>${ziwei.leapAppliedNote}。命宮坐落<span class="text-[#b03a2e]">【${mingP.stemName}${mingP.zhiName}】</span>，五行納音定為<span class="text-[#b03a2e]">【${ziwei.bureauName}】</span>；身宮落於<span class="text-[#7c5c1e]">【${ziwei.palaces[ziwei.shenZhi].palaceName}（${ziwei.palaces[ziwei.shenZhi].zhiName}）】</span>。</p>
+        <p><strong class="text-[#1c1917]">2. 三方四正主星與亮度：</strong>本命宮主星為<span class="text-[#9E1B14] font-bold">【${mingStarsStr}】</span>；財帛宮（${wealthP.zhiName}）見【${fmtList(wealthP.majorStars) || '空宮'}】，官祿宮（${careerP.zhiName}）見【${fmtList(careerP.majorStars) || '空宮'}】，遷移宮（${oppP.zhiName}）見【${fmtList(oppP.majorStars) || '空宮'}】。</p>
+        <p><strong class="text-[#1c1917]">3. 生年四化能量流向（${TIAN_GAN[lunar.yearGanIdx]}干）：</strong>化祿在<span class="text-[#246a46]">${lu.star}（${lu.palaceName}）</span>、化權在<span class="text-[#8a6a24]">${quan.star}（${quan.palaceName}）</span>、化科在<span class="text-[#1e4e8c]">${ke.star}（${ke.palaceName}）</span>、化忌在<span class="text-[#9e1b14]">${ji.star}（${ji.palaceName}）</span>。</p>
       `;
 
       document.getElementById('ziweiPlainAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">● 你的核心性格與星曜能量強度：</strong>命宮主星代表你面對世界的第一反應，星曜後面的<span class="text-[#B8332A]">[廟][旺]</span>代表星曜能量飽滿、優點容易發揮；<span class="text-[#fb7185]">[陷]</span>則代表需要多花心力磨練調整。</p>
-        <p><strong class="text-[#f1f5f9]">● 順風資源與人生執著課題：</strong><span class="text-[#67e8f9]">【${lu.star}化祿在${lu.palaceName}】</span>是你天生最有福氣與順遂的領域；而<span class="text-[#fda4af]">【${ji.star}化忌在${ji.palaceName}】</span>則是你這輩子最在意、容易反覆投入心力的核心功課。</p>
-        <p><strong class="text-[#f1f5f9]">● 十年大限切換節奏：</strong>每格右下角標註的歲數區間（如 ${mingP.daxianRange}）就是你每十年的大限舞台，點擊任一宮位即可同步在下方總表查看該十年的完整星曜配置。</p>
+        <p><strong class="text-[#1c1917]">● 你的核心性格與星曜能量強度：</strong>命宮主星代表你面對世界的第一反應，星曜後面的<span class="text-[#b03a2e]">[廟][旺]</span>代表星曜能量飽滿、優點容易發揮；<span class="text-[#b03a2e]">[陷]</span>則代表需要多花心力磨練調整。</p>
+        <p><strong class="text-[#1c1917]">● 順風資源與人生執著課題：</strong><span class="text-[#246a46]">【${lu.star}化祿在${lu.palaceName}】</span>是你天生最有福氣與順遂的領域；而<span class="text-[#9e1b14]">【${ji.star}化忌在${ji.palaceName}】</span>則是你這輩子最在意、容易反覆投入心力的核心功課。</p>
+        <p><strong class="text-[#1c1917]">● 十年大限切換節奏：</strong>每格右下角標註的歲數區間（如 ${mingP.daxianRange}）就是你每十年的大限舞台，點擊任一宮位即可同步在下方總表查看該十年的完整星曜配置。</p>
       `;
     }
 
     /**
-     * 渲染四柱八字盤面與解析（低綠化賽博配色）
+     * 渲染四柱八字盤面與解析
      */
     function renderBaZiBoard() {
       const { bazi } = globalState;
@@ -1998,17 +2081,17 @@
         `日主元神：${bazi.dayMaster}（屬${bazi.dayMasterEl}）· ${bazi.ziDayModeNote}`;
 
       const elColors = {
-        '木': 'text-[#38bdf8]',
-        '火': 'text-[#fb7185]',
-        '土': 'text-[#B8332A]',
-        '金': 'text-[#9E1B14] font-bold',
-        '水': 'text-[#c084fc]'
+        '木': 'text-[#246a46]',
+        '火': 'text-[#b03a2e]',
+        '土': 'text-[#8a6a24]',
+        '金': 'text-[#6b6257] font-bold',
+        '水': 'text-[#1e4e8c]'
       };
 
       const pillarsHtml = bazi.pillars.map(p => `
-        <div class="bg-[#06080f] border ${p.isDayMaster ? 'border-[#f59e0b]' : 'border-[#1e293b]'} rounded-xl p-2.5 sm:p-3 flex flex-col items-center text-center">
-          <span class="text-[11px] text-[#94a3b8] mb-1">${p.title}</span>
-          <span class="text-[11px] px-1.5 py-0.5 rounded bg-[#131c33] text-[#38bdf8] font-medium mb-2">
+        <div class="bg-[#f7f1e5] border ${p.isDayMaster ? 'border-[#9e7b2f]' : 'border-[#dfd5c3]'} rounded-xl p-2.5 sm:p-3 flex flex-col items-center text-center">
+          <span class="text-xs text-[#6b6257] mb-1">${p.title}</span>
+          <span class="text-xs px-1.5 py-0.5 rounded bg-[#f3ede0] text-[#b03a2e] font-medium mb-2">
             ${p.tenGod}
           </span>
           <div class="font-serif-tc text-2xl sm:text-3xl font-bold ${elColors[p.ganEl]}">
@@ -2017,12 +2100,12 @@
           <div class="font-serif-tc text-2xl sm:text-3xl font-bold ${elColors[p.zhiEl]} mt-1">
             ${p.zhi}
           </div>
-          <div class="w-full border-t border-[#1e293b] mt-2.5 pt-2 space-y-1">
-            <div class="text-[10px] text-slate-500">地支藏干</div>
+          <div class="w-full border-t border-[#dfd5c3] mt-2.5 pt-2 space-y-1">
+            <div class="text-xs text-[#6b6257]">地支藏干</div>
             ${p.hidden.map(h => `
-              <div class="text-[11px] flex items-center justify-between px-1">
-                <span class="text-slate-300 font-medium">${h.gan}<span class="text-[9px] text-slate-500">(${h.role[0]})</span></span>
-                <span class="text-[#94a3b8] text-[10px]">${h.tenGod}</span>
+              <div class="text-xs flex items-center justify-between px-1">
+                <span class="text-[#4f473f] font-medium">${h.gan}<span class="text-xs text-[#6b6257]">(${h.role[0]})</span></span>
+                <span class="text-[#6b6257] text-xs">${h.tenGod}</span>
               </div>
             `).join('')}
           </div>
@@ -2035,11 +2118,11 @@
         `${bazi.isForward ? '陽男陰女順行' : '陰男陽女逆行'} · 虛歲 ${bazi.startAge} 歲起運（西元 ${bazi.startSolarYear} 年交運）`;
 
       document.getElementById('dayunGrid').innerHTML = bazi.dayunList.map(dy => `
-        <div class="bg-[#0d1323] border border-[#1e293b] rounded-lg p-2 text-center flex flex-col justify-between">
-          <div class="text-[10px] text-[#38bdf8] font-medium">${dy.tenGod}</div>
-          <div class="font-serif-tc text-base sm:text-lg font-bold text-[#f1f5f9] my-0.5">${dy.ganZhi}</div>
-          <div class="text-[10px] text-[#B8332A] font-mono-code">${dy.ageFrom}歲</div>
-          <div class="text-[9px] text-[#94a3b8] font-mono-code">${dy.yearFrom}</div>
+        <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-lg p-2 text-center flex flex-col justify-between">
+          <div class="text-xs text-[#b03a2e] font-medium">${dy.tenGod}</div>
+          <div class="font-serif-tc text-base sm:text-lg font-bold text-[#1c1917] my-0.5">${dy.ganZhi}</div>
+          <div class="text-xs text-[#b03a2e] font-mono-code">${dy.ageFrom}歲</div>
+          <div class="text-xs text-[#6b6257] font-mono-code">${dy.yearFrom}</div>
         </div>
       `).join('');
 
@@ -2052,10 +2135,10 @@
         const count = bazi.wuxingCount[e];
         const pct = Math.min(100, (count / 8) * 100);
         return `
-          <div class="bg-[#0d1323] border border-[#1e293b] rounded-lg p-1.5">
+          <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-lg p-1.5">
             <div class="font-bold ${elColors[e]}">${e} (${count})</div>
-            <div class="w-full h-1.5 bg-[#06080f] rounded-full mt-1 overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-[#38bdf8] to-[#a855f7]" style="width: ${pct}%"></div>
+            <div class="w-full h-1.5 bg-[#f7f1e5] border border-[#dfd5c3] rounded-full mt-1 overflow-hidden">
+              <div class="h-full rounded-full" style="width: ${pct}%;background:${({ '木': '#246a46', '火': '#b03a2e', '土': '#8a6a24', '金': '#6b6257', '水': '#1e4e8c' })[e]}"></div>
             </div>
           </div>
         `;
@@ -2086,14 +2169,14 @@
       };
 
       document.getElementById('baziProAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">1. 四柱乾坤全盤：</strong><span class="text-[#B8332A] font-mono-code">${yP.gan}${yP.zhi}（年） · ${mP.gan}${mP.zhi}（月） · ${dP.gan}${dP.zhi}（日） · ${hP.gan}${hP.zhi}（時）</span>。</p>
-        <p><strong class="text-[#f1f5f9]">2. 月令提綱與格局氣勢：</strong>日主為<span class="text-[#38bdf8]">【${bazi.dayMaster}${bazi.dayMasterEl}】</span>，生於【${mP.zhi}】月（${bazi.currentJieName}節氣後），月令地支本氣為【${mP.hidden[0].gan}】，透出十神為<span class="text-[#B8332A]">【${monthMainGod}】</span>。</p>
-        <p><strong class="text-[#f1f5f9]">3. 當前所行大運（${currentYear}年）：</strong>正行<span class="text-[#d8b4fe]">【${activeDayun.ganZhi}大運（${activeDayun.ageFrom}～${activeDayun.ageFrom + 9}歲）】</span>，大運天干十神為【${activeDayun.tenGod}】、地支本氣為【${activeDayun.zhiTenGod}】。</p>
+        <p><strong class="text-[#1c1917]">1. 四柱乾坤全盤：</strong><span class="text-[#b03a2e] font-mono-code">${yP.gan}${yP.zhi}（年） · ${mP.gan}${mP.zhi}（月） · ${dP.gan}${dP.zhi}（日） · ${hP.gan}${hP.zhi}（時）</span>。</p>
+        <p><strong class="text-[#1c1917]">2. 月令提綱與格局氣勢：</strong>日主為<span class="text-[#b03a2e]">【${bazi.dayMaster}${bazi.dayMasterEl}】</span>，生於【${mP.zhi}】月（${bazi.currentJieName}節氣後），月令地支本氣為【${mP.hidden[0].gan}】，透出十神為<span class="text-[#b03a2e]">【${monthMainGod}】</span>。</p>
+        <p><strong class="text-[#1c1917]">3. 當前所行大運（${currentYear}年）：</strong>正行<span class="text-[#7c5c1e]">【${activeDayun.ganZhi}大運（${activeDayun.ageFrom}～${activeDayun.ageFrom + 9}歲）】</span>，大運天干十神為【${activeDayun.tenGod}】、地支本氣為【${activeDayun.zhiTenGod}】。</p>
       `;
 
       document.getElementById('baziPlainAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">● 你是什麼樣的核心人格：</strong>在八字裡，「日柱天干」就是你自己。你是<span class="text-[#38bdf8]">【${bazi.dayMaster}${bazi.dayMasterEl}】</span>命人，特質就像：${dayMasterTraits[bazi.dayMaster]}</p>
-        <p><strong class="text-[#f1f5f9]">● 你目前的人生十年大運主題：</strong>大運每十年換一個舞台背景，你現階段正走在<span class="text-[#B8332A]">【${activeDayun.ganZhi}大運（${activeDayun.tenGod}運）】</span>，可切換至旁邊的「八字流年」分頁查看工作、財運、愛情與大運交會的詳細指引。</p>
+        <p><strong class="text-[#1c1917]">● 你是什麼樣的核心人格：</strong>在八字裡，「日柱天干」就是你自己。你是<span class="text-[#b03a2e]">【${bazi.dayMaster}${bazi.dayMasterEl}】</span>命人，特質就像：${dayMasterTraits[bazi.dayMaster]}</p>
+        <p><strong class="text-[#1c1917]">● 你目前的人生十年大運主題：</strong>大運每十年換一個舞台背景，你現階段正走在<span class="text-[#b03a2e]">【${activeDayun.ganZhi}大運（${activeDayun.tenGod}運）】</span>，可切換至旁邊的「八字流年」分頁查看工作、財運、愛情與大運交會的詳細指引。</p>
       `;
     }
 
@@ -2163,19 +2246,19 @@
       }
 
       const elColors = {
-        '木': 'text-[#38bdf8]',
-        '火': 'text-[#fb7185]',
-        '土': 'text-[#B8332A]',
-        '金': 'text-[#9E1B14] font-bold',
-        '水': 'text-[#c084fc]'
+        '木': 'text-[#246a46]',
+        '火': 'text-[#b03a2e]',
+        '土': 'text-[#8a6a24]',
+        '金': 'text-[#6b6257] font-bold',
+        '水': 'text-[#1e4e8c]'
       };
 
-      // 1. 渲染三層疊加矩陣（流年 + 大運 + 原局四柱）
+      // 1. 渲染三層疊加盤面（流年 + 大運 + 原局四柱）
       const overlayItems = [
         {
           tag: `${targetYear} 流年（虛歲${nominalAge}）`,
-          badgeCls: 'bg-[#ec4899]/20 text-[#f472b6] border border-[#ec4899]/40',
-          borderCls: 'border-[#ec4899]',
+          badgeCls: 'bg-[#b03a2e]/20 text-[#b03a2e] border border-[#b03a2e]/40',
+          borderCls: 'border-[#b03a2e]',
           tenGod: lnTenGod,
           gan: lnGan,
           zhi: lnZhi,
@@ -2185,8 +2268,8 @@
         },
         {
           tag: `當前大運（${activeDayun.ageFrom}歲起）`,
-          badgeCls: 'bg-[#a855f7]/20 text-[#d8b4fe] border border-[#a855f7]/40',
-          borderCls: 'border-[#a855f7]',
+          badgeCls: 'bg-[#8a6a24]/20 text-[#7c5c1e] border border-[#8a6a24]/40',
+          borderCls: 'border-[#8a6a24]',
           tenGod: activeDayun.tenGod,
           gan: activeDayun.gan,
           zhi: activeDayun.zhi,
@@ -2196,8 +2279,8 @@
         },
         ...bazi.pillars.map(p => ({
           tag: `原局 · ${p.title}`,
-          badgeCls: p.isDayMaster ? 'bg-[#f59e0b]/20 text-[#B8332A] border border-[#f59e0b]/40' : 'bg-[#131c33] text-[#38bdf8]',
-          borderCls: p.isDayMaster ? 'border-[#f59e0b]' : 'border-[#1e293b]',
+          badgeCls: p.isDayMaster ? 'bg-[#9e7b2f]/20 text-[#b03a2e] border border-[#9e7b2f]/40' : 'bg-[#f3ede0] text-[#b03a2e]',
+          borderCls: p.isDayMaster ? 'border-[#9e7b2f]' : 'border-[#dfd5c3]',
           tenGod: p.tenGod,
           gan: p.gan,
           zhi: p.zhi,
@@ -2208,18 +2291,18 @@
       ];
 
       document.getElementById('liunianOverlayGrid').innerHTML = overlayItems.map(item => `
-        <div class="bg-[#06080f] border ${item.borderCls} rounded-xl p-2.5 flex flex-col items-center text-center">
-          <span class="text-[10px] text-[#94a3b8] mb-1">${item.tag}</span>
-          <span class="text-[11px] px-1.5 py-0.5 rounded ${item.badgeCls} font-bold mb-1.5">
+        <div class="bg-[#f7f1e5] border ${item.borderCls} rounded-xl p-2.5 flex flex-col items-center text-center">
+          <span class="text-xs text-[#6b6257] mb-1">${item.tag}</span>
+          <span class="text-xs px-1.5 py-0.5 rounded ${item.badgeCls} font-bold mb-1.5">
             ${item.tenGod}
           </span>
           <div class="font-serif-tc text-2xl font-bold ${elColors[item.ganEl]}">${item.gan}</div>
           <div class="font-serif-tc text-2xl font-bold ${elColors[item.zhiEl]} mt-0.5">${item.zhi}</div>
-          <div class="w-full border-t border-[#1e293b] mt-2 pt-1.5 space-y-0.5">
+          <div class="w-full border-t border-[#dfd5c3] mt-2 pt-1.5 space-y-0.5">
             ${item.hidden.map(h => `
-              <div class="text-[10px] flex items-center justify-between px-0.5">
-                <span class="text-slate-300">${h.gan}</span>
-                <span class="text-[#94a3b8]">${h.tenGod}</span>
+              <div class="text-xs flex items-center justify-between px-0.5">
+                <span class="text-[#4f473f]">${h.gan}</span>
+                <span class="text-[#6b6257]">${h.tenGod}</span>
               </div>
             `).join('')}
           </div>
@@ -2248,7 +2331,7 @@
         '辛': ['寅', '午']
       };
       if ((guirenMap[bazi.dayMaster] || []).includes(lnZhi)) {
-        shenshaNotes.push(`✨【天乙貴人照臨】流年地支「${lnZhi}」正是日主「${bazi.dayMaster}」的天乙貴人，關鍵時刻易獲長輩、主管或專業人士提攜。`);
+        shenshaNotes.push(`【天乙貴人照臨】流年地支「${lnZhi}」正是日主「${bazi.dayMaster}」的天乙貴人，關鍵時刻易獲長輩、主管或專業人士提攜。`);
       }
 
       document.getElementById('liunianShenshaBox').innerHTML = shenshaNotes.map(n => `<p class="mb-1">• ${n}</p>`).join('');
@@ -2260,10 +2343,10 @@
         if (ZHI_HARM_MAP[lnZhi] === p.zhi) interactions.push(`流年【${lnZhi}】害【${p.title}${p.zhi}】（防瑣碎口舌與計畫延宕）`);
       });
       if (ZHI_CLASH_MAP[lnZhi] === activeDayun.zhi) {
-        interactions.push(`⚡【歲運相沖】流年【${lnZhi}】沖大運【${activeDayun.zhi}】，今年是此十年大運中最具轉折張力的關鍵年份！`);
+        interactions.push(`【歲運相沖】流年【${lnZhi}】沖大運【${activeDayun.zhi}】，今年是此十年大運中最具轉折張力的關鍵年份！`);
       }
       if (lnGanZhi === activeDayun.ganZhi) {
-        interactions.push(`🔥【歲運並臨】流年與大運同為【${lnGanZhi}】，能量雙倍放大，吉凶事件顯化極為鮮明。`);
+        interactions.push(`【歲運並臨】流年與大運同為【${lnGanZhi}】，能量雙倍放大，吉凶事件顯化極為鮮明。`);
       }
 
       document.getElementById('liunianInteractionsBox').innerHTML = interactions.length
@@ -2280,10 +2363,10 @@
         const mZhi = DI_ZHI[mZhiIdx];
         const mTenGod = getTenGod(bazi.dayGanIdx, mGan);
         return `
-          <div class="bg-[#0d1323] border border-[#1e293b] rounded-lg p-1.5 text-center">
-            <div class="text-[9px] text-[#94a3b8]">${monthSolarNames[mIdx]}</div>
-            <div class="font-serif-tc text-sm font-bold text-[#f1f5f9] my-0.5">${mGan}${mZhi}</div>
-            <div class="text-[10px] text-[#38bdf8] font-medium">${mTenGod}</div>
+          <div class="bg-[#fffdf7] border border-[#dfd5c3] rounded-lg p-1.5 text-center">
+            <div class="text-xs text-[#6b6257]">${monthSolarNames[mIdx]}</div>
+            <div class="font-serif-tc text-sm font-bold text-[#1c1917] my-0.5">${mGan}${mZhi}</div>
+            <div class="text-xs text-[#b03a2e] font-medium">${mTenGod}</div>
           </div>
         `;
       }).join('');
@@ -2334,61 +2417,61 @@
 
       const isSameElementGroup = (WUXING_MAP[lnGan] === WUXING_MAP[activeDayun.gan]) || (WUXING_MAP[lnZhi] === WUXING_MAP[activeDayun.zhi]);
       const dayunDirectionText = `
-        <p><strong class="text-[#f1f5f9]">1. 歲運雙軌結構：</strong>你目前正處於<span class="text-[#d8b4fe] font-bold">【${activeDayun.ganZhi}大運（${activeDayun.ageFrom}～${activeDayun.ageFrom + 9}歲 · ${activeDayun.tenGod}運）】</span>，今年流年為<span class="text-[#f472b6] font-bold">【${lnGanZhi}（${lnTenGod}年）】</span>。</p>
-        <p><strong class="text-[#f1f5f9]">2. 大運與流年共振方向：</strong>大運決定這十年的「大氣候與主舞台」，流年決定今年的「具體事件與觸發點」。${isSameElementGroup
-          ? `今年流年五行與大運氣場形成<span class="text-[#38bdf8] font-bold">「同頻共振強化」</span>，代表你這步大運的核心主題（${activeDayun.tenGod}）會在今年集中爆發與驗收，宜乘勢而上、大膽推進長期目標。`
-          : `今年流年（${lnTenGod}）與大運（${activeDayun.tenGod}）形成<span class="text-[#B8332A] font-bold">「互補調候與階段轉折」</span>，在維持大運主軸的同時，今年特別需要借重「${lnTenGod}」的策略來打通關卡、調整步伐。`}</p>
-        <p><strong class="text-[#f1f5f9]">3. 年度行動總綱：</strong>上半年（立春至夏至）重在順應天干【${lnTenGod}】積極鋪陳人脈與專案；下半年（立秋至大寒）能量落實於地支【${lnZhiMainGod}】，宜收斂戰線、穩固成果並為下一階段蓄能。</p>
+        <p><strong class="text-[#1c1917]">1. 歲運雙軌結構：</strong>你目前正處於<span class="text-[#7c5c1e] font-bold">【${activeDayun.ganZhi}大運（${activeDayun.ageFrom}～${activeDayun.ageFrom + 9}歲 · ${activeDayun.tenGod}運）】</span>，今年流年為<span class="text-[#b03a2e] font-bold">【${lnGanZhi}（${lnTenGod}年）】</span>。</p>
+        <p><strong class="text-[#1c1917]">2. 大運與流年共振方向：</strong>大運決定這十年的「大氣候與主舞台」，流年決定今年的「具體事件與觸發點」。${isSameElementGroup
+          ? `今年流年五行與大運氣場形成<span class="text-[#b03a2e] font-bold">「同頻共振強化」</span>，代表你這步大運的核心主題（${activeDayun.tenGod}）會在今年集中爆發與驗收，宜乘勢而上、大膽推進長期目標。`
+          : `今年流年（${lnTenGod}）與大運（${activeDayun.tenGod}）形成<span class="text-[#b03a2e] font-bold">「互補調候與階段轉折」</span>，在維持大運主軸的同時，今年特別需要借重「${lnTenGod}」的策略來打通關卡、調整步伐。`}</p>
+        <p><strong class="text-[#1c1917]">3. 年度行動總綱：</strong>上半年（立春至夏至）重在順應天干【${lnTenGod}】積極鋪陳人脈與專案；下半年（立秋至大寒）能量落實於地支【${lnZhiMainGod}】，宜收斂戰線、穩固成果並為下一階段蓄能。</p>
       `;
 
       document.getElementById('liunianFourDimensions').innerHTML = `
-        <div class="bg-[#0d1323] border border-[#38bdf8]/40 rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between border-b border-[#1e293b] pb-2">
-            <h4 class="font-serif-tc text-sm sm:text-base font-bold text-[#38bdf8] flex items-center gap-1.5">
-              <span>💼</span> 工作事業（職場升遷與轉型節奏）
+        <div class="bg-[#fffdf7] border border-[#1e4e8c]/40 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between border-b border-[#dfd5c3] pb-2">
+            <h4 class="font-serif-tc text-sm sm:text-base font-bold text-[#1e4e8c] flex items-center gap-1.5">
+              <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18"/></svg></span> 工作事業（職場升遷與轉型節奏）
             </h4>
-            <span class="text-[11px] font-mono-code text-[#38bdf8]">CAREER · ${lnTenGod}</span>
+            <span class="text-xs font-mono-code text-[#1e4e8c]">流年十神：${lnTenGod}</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${careerGuideMap[lnTenGod]}</p>
-          <p class="text-xs text-[#94a3b8] leading-relaxed pt-1">
-            <strong class="text-slate-200">地支落實關鍵（${lnZhi}藏${lnZhiMainGod}）：</strong>表面機會看天干【${lnTenGod}】，實際執行成果則取決於地支【${lnZhiMainGod}】的穩定度，建議將年度目標拆解為季度里程碑逐步推進。
+          <p class="text-xs sm:text-sm text-[#4f473f] leading-relaxed">${careerGuideMap[lnTenGod]}</p>
+          <p class="text-xs text-[#6b6257] leading-relaxed pt-1">
+            <strong class="text-[#4f473f]">地支落實關鍵（${lnZhi}藏${lnZhiMainGod}）：</strong>表面機會看天干【${lnTenGod}】，實際執行成果則取決於地支【${lnZhiMainGod}】的穩定度，建議將年度目標拆解為季度里程碑逐步推進。
           </p>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#f59e0b]/40 rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between border-b border-[#1e293b] pb-2">
-            <h4 class="font-serif-tc text-sm sm:text-base font-bold text-[#B8332A] flex items-center gap-1.5">
-              <span>💰</span> 財運投資（正偏財流向與守財關鍵）
+        <div class="bg-[#fffdf7] border border-[#9e7b2f]/40 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between border-b border-[#dfd5c3] pb-2">
+            <h4 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-1.5">
+              <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="6"/><path d="M14.5 5.5A6 6 0 1 1 9 15M9 6v6M6.8 7.8h4.4M6.8 10.2h4.4"/></svg></span> 財運投資（正偏財流向與守財關鍵）
             </h4>
-            <span class="text-[11px] font-mono-code text-[#B8332A]">WEALTH · ${lnGanZhi}</span>
+            <span class="text-xs font-mono-code text-[#b03a2e]">流年干支：${lnGanZhi}</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${wealthGuideMap[lnTenGod]}</p>
-          <p class="text-xs text-[#94a3b8] leading-relaxed pt-1">
-            <strong class="text-slate-200">流年財務風控提示：</strong>留意農曆正月（寅月）與七月（申月）的資金調度節點，重大投資與大額合約建議避開與流年地支【${lnZhi}】相沖之月份（${ZHI_CLASH_MAP[lnZhi]}月）。
+          <p class="text-xs sm:text-sm text-[#4f473f] leading-relaxed">${wealthGuideMap[lnTenGod]}</p>
+          <p class="text-xs text-[#6b6257] leading-relaxed pt-1">
+            <strong class="text-[#4f473f]">流年財務風控提示：</strong>留意農曆正月（寅月）與七月（申月）的資金調度節點，重大投資與大額合約建議避開與流年地支【${lnZhi}】相沖之月份（${ZHI_CLASH_MAP[lnZhi]}月）。
           </p>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#ec4899]/40 rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between border-b border-[#1e293b] pb-2">
-            <h4 class="font-serif-tc text-sm sm:text-base font-bold text-[#f472b6] flex items-center gap-1.5">
-              <span>💞</span> 愛情姻緣（桃花紅鸞感應與感情互動）
+        <div class="bg-[#fffdf7] border border-[#b03a2e]/40 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between border-b border-[#dfd5c3] pb-2">
+            <h4 class="font-serif-tc text-sm sm:text-base font-bold text-[#b03a2e] flex items-center gap-1.5">
+              <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 6.2-8.5 11.2-8.5 11.2z"/></svg></span> 愛情姻緣（桃花紅鸞感應與感情互動）
             </h4>
-            <span class="text-[11px] font-mono-code text-[#f472b6]">ROMANCE · ${lnZhi}支</span>
+            <span class="text-xs font-mono-code text-[#b03a2e]">流年地支：${lnZhi}</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${loveGuideMap[lnTenGod]}</p>
-          <p class="text-xs text-[#94a3b8] leading-relaxed pt-1">
-            <strong class="text-slate-200">夫妻宮連動提醒：</strong>原局日支為【${dayZhi}】，今年流年地支【${lnZhi}】與日支呈現「${ZHI_CLASH_MAP[lnZhi] === dayZhi ? '相沖（需加強溝通包容）' : (ZHI_COMBINE_MAP[lnZhi] === dayZhi ? '六合（情感緊密連結）' : '平和互動')}」，保持真誠傾聽即能讓關係更進一步。
+          <p class="text-xs sm:text-sm text-[#4f473f] leading-relaxed">${loveGuideMap[lnTenGod]}</p>
+          <p class="text-xs text-[#6b6257] leading-relaxed pt-1">
+            <strong class="text-[#4f473f]">夫妻宮連動提醒：</strong>原局日支為【${dayZhi}】，今年流年地支【${lnZhi}】與日支呈現「${ZHI_CLASH_MAP[lnZhi] === dayZhi ? '相沖（需加強溝通包容）' : (ZHI_COMBINE_MAP[lnZhi] === dayZhi ? '六合（情感緊密連結）' : '平和互動')}」，保持真誠傾聽即能讓關係更進一步。
           </p>
         </div>
 
-        <div class="bg-[#0d1323] border border-[#a855f7]/45 rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between border-b border-[#1e293b] pb-2">
-            <h4 class="font-serif-tc text-sm sm:text-base font-bold text-[#d8b4fe] flex items-center gap-1.5">
-              <span>🧭</span> 大運交會方向（十年大運與流年共振策略）
+        <div class="bg-[#fffdf7] border border-[#8a6a24]/45 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between border-b border-[#dfd5c3] pb-2">
+            <h4 class="font-serif-tc text-sm sm:text-base font-bold text-[#7c5c1e] flex items-center gap-1.5">
+              <span class="ow-ico-wrap"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span> 大運交會方向（十年大運與流年共振策略）
             </h4>
-            <span class="text-[11px] font-mono-code text-[#d8b4fe]">DAYUN · ${activeDayun.ganZhi}</span>
+            <span class="text-xs font-mono-code text-[#7c5c1e]">當前大運：${activeDayun.ganZhi}</span>
           </div>
-          <div class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-1.5">
+          <div class="text-xs sm:text-sm text-[#4f473f] leading-relaxed space-y-1.5">
             ${dayunDirectionText}
           </div>
         </div>
@@ -2417,7 +2500,7 @@
       const localIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
       document.getElementById('queryTime').value = localIso;
       runAllCalculations();
-      showToast('⏱ 已更新為當下時刻重新起局');
+      showToast('已更新為當下時刻重新起局');
     }
 
     function renderQiMenBoard() {
@@ -2430,30 +2513,30 @@
         const d = qimen.palaceData[p.num];
         const isAus = ausGates.includes(d.gate);
         const borderCls = d.isZhiFu
-          ? 'border-[#f59e0b] bg-[#f59e0b]/10'
-          : (d.isZhiShi ? 'border-[#38bdf8]/75 bg-[#38bdf8]/5' : 'border-[#1e293b] bg-[#06080f]');
+          ? 'border-[#9e7b2f] bg-[#9e7b2f]/10'
+          : (d.isZhiShi ? 'border-[#1e4e8c]/60 bg-[#1e4e8c]/5' : 'border-[#dfd5c3] bg-[#f7f1e5]');
 
         return `
           <div class="border ${borderCls} rounded-xl p-2.5 sm:p-3 flex flex-col justify-between min-h-[112px]">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="text-[#38bdf8] font-medium">${d.deity}</span>
-              <span class="text-[#94a3b8]">${p.trigram} ${p.dir}</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#b03a2e] font-medium">${d.deity}</span>
+              <span class="text-[#6b6257]">${p.trigram} ${p.dir}</span>
             </div>
             <div class="my-1.5 flex items-center justify-between">
               <div>
-                <div class="text-xs sm:text-sm font-bold text-[#f1f5f9]">${d.star}</div>
-                <div class="text-xs sm:text-sm font-bold ${isAus ? 'text-[#c084fc]' : 'text-slate-300'}">${d.gate}</div>
+                <div class="text-xs sm:text-sm font-bold text-[#1c1917]">${d.star}</div>
+                <div class="text-xs sm:text-sm font-bold ${isAus ? 'text-[#246a46]' : 'text-[#4f473f]'}">${d.gate}</div>
               </div>
               <div class="text-right font-serif-tc">
-                <div class="text-sm sm:text-base font-bold text-[#B8332A]">${d.tianStem} <span class="text-[10px] text-slate-500">天</span></div>
-                <div class="text-sm sm:text-base font-bold text-slate-300">${d.diStem} <span class="text-[10px] text-slate-500">地</span></div>
+                <div class="text-sm sm:text-base font-bold text-[#b03a2e]">${d.tianStem} <span class="text-xs text-[#6b6257]">天</span></div>
+                <div class="text-sm sm:text-base font-bold text-[#4f473f]">${d.diStem} <span class="text-xs text-[#6b6257]">地</span></div>
               </div>
             </div>
-            <div class="flex items-center justify-between border-t border-[#1e293b] pt-1 text-[10px] text-[#94a3b8]">
+            <div class="flex items-center justify-between border-t border-[#dfd5c3] pt-1 text-xs text-[#6b6257]">
               <span>${p.name}</span>
               <div>
-                ${d.isZhiFu ? '<span class="px-1 rounded bg-[#f59e0b]/25 text-[#B8332A] font-bold">值符</span>' : ''}
-                ${d.isZhiShi ? '<span class="px-1 rounded bg-[#38bdf8]/25 text-[#38bdf8] font-bold">值使</span>' : ''}
+                ${d.isZhiFu ? '<span class="px-1 rounded bg-[#9e7b2f]/25 text-[#b03a2e] font-bold">值符</span>' : ''}
+                ${d.isZhiShi ? '<span class="px-1 rounded bg-[#1e4e8c]/15 text-[#1e4e8c] font-bold">值使</span>' : ''}
               </div>
             </div>
           </div>
@@ -2466,45 +2549,45 @@
       const shiP = QIMEN_PALACES.find(x => x.num === qimen.zhiShiTargetPalace);
 
       document.getElementById('qimenProAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">1. 排盤口徑與符使落宮：</strong>採「時家轉盤奇門・拆補法・中五寄坤二宮」，得<span class="text-[#38bdf8]">【${qimen.dunText}】</span>。大吉神<span class="text-[#B8332A]">【值符·${qimen.zhiFuStar}】</span>飛臨<span class="text-[#B8332A]">【${fuP.name}（${fuP.dir}）】</span>；執行之門<span class="text-[#d8b4fe]">【值使·${qimen.zhiShiGate}】</span>落於<span class="text-[#d8b4fe]">【${shiP.name}（${shiP.dir}）】</span>。</p>
-        <p><strong class="text-[#f1f5f9]">2. 日時主客用神：</strong>日柱【${qimen.dayGanZhi}】代表求測者本位（主），時柱【${qimen.hourGanZhi}】代表所問單一事件之發展結果（客）。</p>
-        <p><strong class="text-[#f1f5f9]">3. 三吉門方位：</strong>「開門（事業求職）、休門（貴人調養）、生門（求財置產）」為三吉門，可優先取用對應方位。</p>
+        <p><strong class="text-[#1c1917]">1. 排盤口徑與符使落宮：</strong>採「時家轉盤奇門・拆補法・中五寄坤二宮」，得<span class="text-[#b03a2e]">【${qimen.dunText}】</span>。大吉神<span class="text-[#b03a2e]">【值符·${qimen.zhiFuStar}】</span>飛臨<span class="text-[#b03a2e]">【${fuP.name}（${fuP.dir}）】</span>；執行之門<span class="text-[#7c5c1e]">【值使·${qimen.zhiShiGate}】</span>落於<span class="text-[#7c5c1e]">【${shiP.name}（${shiP.dir}）】</span>。</p>
+        <p><strong class="text-[#1c1917]">2. 日時主客用神：</strong>日柱【${qimen.dayGanZhi}】代表求測者本位（主），時柱【${qimen.hourGanZhi}】代表所問單一事件之發展結果（客）。</p>
+        <p><strong class="text-[#1c1917]">3. 三吉門方位：</strong>「開門（事業求職）、休門（貴人調養）、生門（求財置產）」為三吉門，可優先取用對應方位。</p>
       `;
 
       document.getElementById('qimenPlainAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">● 這件事情的大環境趨勢：</strong>「值符」代表這件事背後的貴人與最大靠山，目前落在<span class="text-[#B8332A]">【${fuP.dir}方】</span>，往這個方向尋求資源或合作最容易獲得支持。</p>
-        <p><strong class="text-[#f1f5f9]">● 實際執行會遇到的狀況：</strong>「值使」代表具體辦事的過程與阻力，目前是<span class="text-[#38bdf8]">【${qimen.zhiShiGate}】</span>落在<span class="text-[#38bdf8]">【${shiP.dir}方】</span>。記得在上方輸入框寫下「單一具體問題」，再點擊複製貼給 AI 斷事會最精準！</p>
+        <p><strong class="text-[#1c1917]">● 這件事情的大環境趨勢：</strong>「值符」代表這件事背後的貴人與最大靠山，目前落在<span class="text-[#b03a2e]">【${fuP.dir}方】</span>，往這個方向尋求資源或合作最容易獲得支持。</p>
+        <p><strong class="text-[#1c1917]">● 實際執行會遇到的狀況：</strong>「值使」代表具體辦事的過程與阻力，目前是<span class="text-[#b03a2e]">【${qimen.zhiShiGate}】</span>落在<span class="text-[#b03a2e]">【${shiP.dir}方】</span>。記得在上方輸入框寫下「單一具體問題」，再點擊複製貼給 AI 斷事會最精準！</p>
       `;
     }
 
     function renderYueLaoBoard() {
       const { yuelao } = globalState;
       document.getElementById('yuelaoStarsGrid').innerHTML = `
-        <div class="bg-[#06080f] border border-[#1e293b] rounded-xl p-3">
-          <div class="text-xs text-[#94a3b8]">本命紅鸞 · 天喜星位</div>
-          <div class="font-serif-tc text-lg font-bold text-[#f472b6] mt-1">紅鸞在【${yuelao.hongLuanZhi}】｜天喜在【${yuelao.tianXiZhi}】</div>
-          <div class="text-[11px] text-[#94a3b8] mt-1">逢流年地支走到此二宮時，最易觸發正緣、訂婚或喜慶之事。</div>
+        <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-xl p-3">
+          <div class="text-xs text-[#6b6257]">本命紅鸞 · 天喜星位</div>
+          <div class="font-serif-tc text-lg font-bold text-[#b03a2e] mt-1">紅鸞在【${yuelao.hongLuanZhi}】｜天喜在【${yuelao.tianXiZhi}】</div>
+          <div class="text-xs text-[#6b6257] mt-1">逢流年地支走到此二宮時，最易觸發正緣、訂婚或喜慶之事。</div>
         </div>
-        <div class="bg-[#06080f] border border-[#1e293b] rounded-xl p-3">
-          <div class="text-xs text-[#94a3b8]">八字咸池（人緣桃花星）</div>
-          <div class="font-serif-tc text-lg font-bold text-[#38bdf8] mt-1">桃花位在【${yuelao.xianChiZhi}】</div>
-          <div class="text-[11px] text-[#94a3b8] mt-1">代表異性緣、社交魅力與浪漫吸引力之磁場方位。</div>
+        <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-xl p-3">
+          <div class="text-xs text-[#6b6257]">八字咸池（人緣桃花星）</div>
+          <div class="font-serif-tc text-lg font-bold text-[#b03a2e] mt-1">桃花位在【${yuelao.xianChiZhi}】</div>
+          <div class="text-xs text-[#6b6257] mt-1">代表異性緣、社交魅力與浪漫吸引力之磁場方位。</div>
         </div>
-        <div class="bg-[#06080f] border border-[#1e293b] rounded-xl p-3">
-          <div class="text-xs text-[#94a3b8]">紫微夫妻宮主星配置</div>
+        <div class="bg-[#f7f1e5] border border-[#dfd5c3] rounded-xl p-3">
+          <div class="text-xs text-[#6b6257]">紫微夫妻宮主星配置</div>
           <div class="font-serif-tc text-base font-bold text-[#9E1B14] font-bold mt-1">${yuelao.spousePalaceStemZhi} · ${yuelao.spouseStars}</div>
-          <div class="text-[11px] text-[#94a3b8] mt-1">反映你對理想伴侶的期待與親密關係相處模式。</div>
+          <div class="text-xs text-[#6b6257] mt-1">反映你對理想伴侶的期待與親密關係相處模式。</div>
         </div>
       `;
 
       document.getElementById('yuelaoProAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">1. 雙系統桃花交集：</strong>八字咸池桃花落於<span class="text-[#38bdf8]">【${yuelao.xianChiZhi}】</span>，命帶紅鸞在【${yuelao.hongLuanZhi}】、天喜在【${yuelao.tianXiZhi}】，主一生人際魅力佳，逢桃花歲運易有感情契機。</p>
-        <p><strong class="text-[#f1f5f9]">2. 紫微夫妻宮結構：</strong>夫妻宮坐落於<span class="text-[#B8332A]">【${yuelao.spousePalaceStemZhi}】</span>，宮內主星為<span class="text-[#9E1B14] font-bold">【${yuelao.spouseStars}】</span>，可與對宮官祿宮合參事業與感情之平衡。</p>
+        <p><strong class="text-[#1c1917]">1. 雙系統桃花交集：</strong>八字咸池桃花落於<span class="text-[#b03a2e]">【${yuelao.xianChiZhi}】</span>，命帶紅鸞在【${yuelao.hongLuanZhi}】、天喜在【${yuelao.tianXiZhi}】，主一生人際魅力佳，逢桃花歲運易有感情契機。</p>
+        <p><strong class="text-[#1c1917]">2. 紫微夫妻宮結構：</strong>夫妻宮坐落於<span class="text-[#b03a2e]">【${yuelao.spousePalaceStemZhi}】</span>，宮內主星為<span class="text-[#9E1B14] font-bold">【${yuelao.spouseStars}】</span>，可與對宮官祿宮合參事業與感情之平衡。</p>
       `;
 
       document.getElementById('yuelaoPlainAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">● 你的感情吸引力與緣分節奏：</strong>你天生帶有【${yuelao.xianChiZhi}】桃花磁場，在熟悉的朋友圈或共同興趣場合裡特別容易散發魅力；當年份走到【${yuelao.hongLuanZhi}】或【${yuelao.tianXiZhi}】年時，是感情開花結果的黃金期。</p>
-        <p><strong class="text-[#f1f5f9]">● 給單身與有伴者的建議：</strong>上方點擊「誠心求取月老靈籤」可為你當下最在意的感情問題提供針對性指引。</p>
+        <p><strong class="text-[#1c1917]">● 你的感情吸引力與緣分節奏：</strong>你天生帶有【${yuelao.xianChiZhi}】桃花磁場，在熟悉的朋友圈或共同興趣場合裡特別容易散發魅力；當年份走到【${yuelao.hongLuanZhi}】或【${yuelao.tianXiZhi}】年時，是感情開花結果的黃金期。</p>
+        <p><strong class="text-[#1c1917]">● 給單身與有伴者的建議：</strong>上方點擊「誠心求取月老靈籤」可為你當下最在意的感情問題提供針對性指引。</p>
       `;
     }
 
@@ -2515,7 +2598,7 @@
       document.getElementById('stickLevelBadge').textContent = stick.level;
       document.getElementById('stickPoemText').textContent = `「${stick.poem}」`;
       document.getElementById('stickMeaningText').textContent = `【籤意白話解】：${stick.desc}`;
-      showToast(`🎋 求得月老靈籤 ${stick.no}（${stick.level}）`);
+      showToast(`求得月老靈籤 ${stick.no}（${stick.level}）`);
     }
 
     function renderFengShuiBoard() {
@@ -2538,11 +2621,11 @@
       document.getElementById('fengshuiBoard').innerHTML = layoutOrder.map(cell => {
         if (cell.dir === 'CENTER') {
           return `
-            <div class="border border-[#f59e0b]/50 bg-[#f59e0b]/10 rounded-xl p-2.5 flex flex-col items-center justify-center text-center">
-              <div class="text-xs text-[#94a3b8]">八宅命卦中宮</div>
-              <div class="font-serif-tc text-lg sm:text-xl font-bold text-[#B8332A] my-0.5">${fengshui.name}</div>
-              <div class="text-xs font-bold text-[#38bdf8]">${fengshui.group}</div>
-              <div class="text-[10px] text-[#94a3b8] mt-1">${fengshui.mappedNote || '宜住' + fengshui.group + '之宅'}</div>
+            <div class="border border-[#9e7b2f]/50 bg-[#9e7b2f]/10 rounded-xl p-2.5 flex flex-col items-center justify-center text-center">
+              <div class="text-xs text-[#6b6257]">八宅命卦中宮</div>
+              <div class="font-serif-tc text-lg sm:text-xl font-bold text-[#b03a2e] my-0.5">${fengshui.name}</div>
+              <div class="text-xs font-bold text-[#b03a2e]">${fengshui.group}</div>
+              <div class="text-xs text-[#6b6257] mt-1">${fengshui.mappedNote || '宜住' + fengshui.group + '之宅'}</div>
             </div>
           `;
         }
@@ -2550,15 +2633,15 @@
         const starLabel = fengshui.dirs[cell.dir];
         const isGood = starLabel.includes('吉');
         return `
-          <div class="border ${isGood ? 'border-[#38bdf8]/45 bg-[#38bdf8]/5' : 'border-[#ec4899]/35 bg-[#ec4899]/5'} rounded-xl p-2.5 sm:p-3 flex flex-col justify-between min-h-[95px]">
-            <div class="flex items-center justify-between text-xs text-[#94a3b8]">
-              <span class="font-bold text-[#f1f5f9]">${cell.dir}</span>
+          <div class="border ${isGood ? 'border-[#246a46]/50 bg-[#246a46]/5' : 'border-[#b03a2e]/40 bg-[#b03a2e]/5'} rounded-xl p-2.5 sm:p-3 flex flex-col justify-between min-h-[95px]">
+            <div class="flex items-center justify-between text-xs text-[#6b6257]">
+              <span class="font-bold text-[#1c1917]">${cell.dir}</span>
               <span>${cell.trigram}</span>
             </div>
-            <div class="font-serif-tc text-sm sm:text-base font-bold ${isGood ? 'text-[#38bdf8]' : 'text-[#f472b6]'} my-1">
+            <div class="font-serif-tc text-sm sm:text-base font-bold ${isGood ? 'text-[#246a46]' : 'text-[#b03a2e]'} my-1">
               ${starLabel}
             </div>
-            <div class="text-[10px] text-[#94a3b8]">
+            <div class="text-xs text-[#6b6257]">
               ${isGood ? '宜設主臥、書桌、財位' : '宜作儲藏、衛浴或保持整潔'}
             </div>
           </div>
@@ -2569,9 +2652,9 @@
       const badDirs = Object.entries(fengshui.dirs).filter(([, v]) => v.includes('凶'));
 
       document.getElementById('fengshuiProAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">1. 本命卦公式推演：</strong>依出生年份（立春分界）與性別推算，本命卦為<span class="text-[#B8332A]">【${fengshui.name}（五行屬${fengshui.element}）】</span>${fengshui.mappedNote}，屬於<span class="text-[#38bdf8]">【${fengshui.group}】</span>。</p>
-        <p><strong class="text-[#f1f5f9]">2. 四吉方位（生氣、天醫、延年、伏位）：</strong>${goodDirs.map(([d, s]) => `${d}【${s}】`).join('、')}。</p>
-        <p><strong class="text-[#f1f5f9]">3. 四凶方位（絕命、五鬼、六煞、禍害）：</strong>${badDirs.map(([d, s]) => `${d}【${s}】`).join('、')}。</p>
+        <p><strong class="text-[#1c1917]">1. 本命卦公式推演：</strong>依出生年份（立春分界）與性別推算，本命卦為<span class="text-[#b03a2e]">【${fengshui.name}（五行屬${fengshui.element}）】</span>${fengshui.mappedNote}，屬於<span class="text-[#b03a2e]">【${fengshui.group}】</span>。</p>
+        <p><strong class="text-[#1c1917]">2. 四吉方位（生氣、天醫、延年、伏位）：</strong>${goodDirs.map(([d, s]) => `${d}【${s}】`).join('、')}。</p>
+        <p><strong class="text-[#1c1917]">3. 四凶方位（絕命、五鬼、六煞、禍害）：</strong>${badDirs.map(([d, s]) => `${d}【${s}】`).join('、')}。</p>
       `;
 
       const shengQiDir = goodDirs.find(([, s]) => s.includes('生氣'))[0];
@@ -2579,8 +2662,8 @@
       const yanNianDir = goodDirs.find(([, s]) => s.includes('延年'))[0];
 
       document.getElementById('fengshuiPlainAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">● 你的黃金旺運方位在哪裡：</strong>你是【${fengshui.group}】人，家中最旺事業與財運的「生氣位」在<span class="text-[#38bdf8] font-bold">【${shengQiDir}方】</span>，最適合放書桌、辦公桌或招財擺設；最旺健康與貴人的「天醫位」在<span class="text-[#38bdf8] font-bold">【${tianYiDir}方】</span>，最適合安放睡床床頭。</p>
-        <p><strong class="text-[#f1f5f9]">● 感情與家庭和諧位：</strong>「延年位」在<span class="text-[#B8332A] font-bold">【${yanNianDir}方】</span>，保持此方位明亮通風，有助於伴侶關係穩定與人際和諧。</p>
+        <p><strong class="text-[#1c1917]">● 你的黃金旺運方位在哪裡：</strong>你是【${fengshui.group}】人，家中最旺事業與財運的「生氣位」在<span class="text-[#b03a2e] font-bold">【${shengQiDir}方】</span>，最適合放書桌、辦公桌或招財擺設；最旺健康與貴人的「天醫位」在<span class="text-[#b03a2e] font-bold">【${tianYiDir}方】</span>，最適合安放睡床床頭。</p>
+        <p><strong class="text-[#1c1917]">● 感情與家庭和諧位：</strong>「延年位」在<span class="text-[#b03a2e] font-bold">【${yanNianDir}方】</span>，保持此方位明亮通風，有助於伴侶關係穩定與人際和諧。</p>
       `;
     }
 
@@ -2617,31 +2700,31 @@
       container.className = `grid ${gridCols} gap-3`;
 
       container.innerHTML = drawn.map(c => `
-        <div class="tarot-card-box bg-[#06080f] border ${c.isReversed ? 'border-[#f59e0b]/50' : 'border-[#38bdf8]/50'} rounded-xl p-3.5 flex flex-col justify-between space-y-2">
+        <div class="tarot-card-box bg-[#f7f1e5] border ${c.isReversed ? 'border-[#9e7b2f]/60' : 'border-[#1e4e8c]/45'} rounded-xl p-3.5 flex flex-col justify-between space-y-2">
           <div class="flex items-center justify-between text-xs">
-            <span class="px-2 py-0.5 rounded bg-[#131c33] text-[#B8332A] font-bold">${c.position}</span>
-            <span class="${c.isReversed ? 'text-[#B8332A]' : 'text-[#38bdf8]'} font-medium">${c.orientation}</span>
+            <span class="px-2 py-0.5 rounded bg-[#f3ede0] text-[#b03a2e] font-bold">${c.position}</span>
+            <span class="${c.isReversed ? 'text-[#b03a2e]' : 'text-[#1e4e8c]'} font-medium">${c.orientation}</span>
           </div>
-          <div class="py-2 text-center border-y border-[#1e293b]">
-            <div class="inline-block text-2xl mb-1 ${c.isReversed ? 'tarot-reversed' : ''}">🃏</div>
+          <div class="py-2 text-center border-y border-[#dfd5c3]">
+            <div class="inline-block mb-1 text-[#b03a2e] ${c.isReversed ? 'tarot-reversed' : ''}"><svg class="ow-ico ow-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 7l1.2 2.8L16 11l-2.8 1.2L12 15l-1.2-2.8L8 11l2.8-1.2z"/></svg></div>
             <div class="font-serif-tc text-base font-bold text-[#9E1B14] font-bold">${c.name}</div>
-            <div class="text-[11px] text-[#94a3b8] mt-0.5">${c.category}</div>
+            <div class="text-xs text-[#6b6257] mt-0.5">${c.category}</div>
           </div>
-          <div class="text-xs text-slate-300 leading-relaxed">
-            <span class="text-[#94a3b8]">牌義關鍵詞：</span>${c.meaning}
+          <div class="text-xs text-[#4f473f] leading-relaxed">
+            <span class="text-[#6b6257]">牌義關鍵詞：</span>${c.meaning}
           </div>
         </div>
       `).join('');
 
       const majorCount = drawn.filter(c => c.category.includes('大阿爾克那')).length;
       document.getElementById('tarotProAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">1. 牌陣能量結構：</strong>本次共抽取 ${count} 張牌，其中包含 <span class="text-[#38bdf8]">${majorCount} 張大阿爾克那</span>（代表靈魂層次的重大轉折與課題）與 <span class="text-[#a855f7]">${count - majorCount} 張小阿爾克那</span>（代表日常具體事件與心理細節）。</p>
-        <p><strong class="text-[#f1f5f9]">2. 逐張牌面解析：</strong>${drawn.map(c => `【${c.position}】抽得 ${c.name}（${c.orientation}），指向「${c.meaning}」`).join('；')}。</p>
+        <p><strong class="text-[#1c1917]">1. 牌陣能量結構：</strong>本次共抽取 ${count} 張牌，其中包含 <span class="text-[#b03a2e]">${majorCount} 張大阿爾克那</span>（代表靈魂層次的重大轉折與課題）與 <span class="text-[#8a6a24]">${count - majorCount} 張小阿爾克那</span>（代表日常具體事件與心理細節）。</p>
+        <p><strong class="text-[#1c1917]">2. 逐張牌面解析：</strong>${drawn.map(c => `【${c.position}】抽得 ${c.name}（${c.orientation}），指向「${c.meaning}」`).join('；')}。</p>
       `;
 
       document.getElementById('tarotPlainAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">● 塔羅給你的核心提醒：</strong>牌陣中的第一張牌點出了事情的起點（${drawn[0].name}），而最後一張牌「${drawn[drawn.length - 1].name}（${drawn[drawn.length - 1].orientation}）」則是給你的行動方向：重點在於<span class="text-[#9E1B14] font-bold">「${drawn[drawn.length - 1].meaning}」</span>。</p>
-        <p><strong class="text-[#f1f5f9]">● 如何獲得更精準的解讀：</strong>在上方輸入框寫下具體問題後再按一次「洗牌並抽牌」，接著點擊底部複製按鈕貼給 AI，就能獲得結合你具體問題的深度牌陣解析。</p>
+        <p><strong class="text-[#1c1917]">● 塔羅給你的核心提醒：</strong>牌陣中的第一張牌點出了事情的起點（${drawn[0].name}），而最後一張牌「${drawn[drawn.length - 1].name}（${drawn[drawn.length - 1].orientation}）」則是給你的行動方向：重點在於<span class="text-[#9E1B14] font-bold">「${drawn[drawn.length - 1].meaning}」</span>。</p>
+        <p><strong class="text-[#1c1917]">● 如何獲得更精準的解讀：</strong>在上方輸入框寫下具體問題後再按一次「洗牌並抽牌」，接著點擊底部複製按鈕貼給 AI，就能獲得結合你具體問題的深度牌陣解析。</p>
       `;
     }
 
@@ -2654,26 +2737,26 @@
       globalState.currentScripture = chosen;
 
       document.getElementById('scriptureDisplayCard').innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
-          <span class="font-serif-tc text-base sm:text-lg font-bold text-[#B8332A]">${chosen.sutra}</span>
-          <span class="text-xs text-[#38bdf8] bg-[#0d1323] px-2.5 py-1 rounded border border-[#1e293b]">${chosen.taishoId}</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#dfd5c3] pb-2">
+          <span class="font-serif-tc text-base sm:text-lg font-bold text-[#b03a2e]">${chosen.sutra}</span>
+          <span class="text-xs text-[#b03a2e] bg-[#fffdf7] px-2.5 py-1 rounded border border-[#dfd5c3]">${chosen.taishoId}</span>
         </div>
         <blockquote class="font-serif-tc text-base sm:text-xl text-[#9E1B14] font-bold leading-relaxed py-2 tracking-wide">
           ${chosen.verse}
         </blockquote>
-        <div class="text-xs text-[#94a3b8]">
+        <div class="text-xs text-[#6b6257]">
           南無本師釋迦牟尼佛 · 願以此法語照破無明、安住當下
         </div>
       `;
 
       document.getElementById('buddhismProAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">1. 大正藏典籍出處：</strong>引自<span class="text-[#B8332A]">${chosen.sutra}</span>（${chosen.taishoId}）。</p>
-        <p><strong class="text-[#f1f5f9]">2. 佛法義理宗趣：</strong>${chosen.proNote}</p>
+        <p><strong class="text-[#1c1917]">1. 大正藏典籍出處：</strong>引自<span class="text-[#b03a2e]">${chosen.sutra}</span>（${chosen.taishoId}）。</p>
+        <p><strong class="text-[#1c1917]">2. 佛法義理宗趣：</strong>${chosen.proNote}</p>
       `;
 
       document.getElementById('buddhismPlainAnalysis').innerHTML = `
-        <p><strong class="text-[#f1f5f9]">● 給現代生活的轉念啟發：</strong>${chosen.plainNote}</p>
-        <p><strong class="text-[#f1f5f9]">● 三分鐘日常止觀練習：</strong>深吸一口氣，在心裡默念三次經文核心句，感受肩膀與眉心的放鬆，把注意力帶回到此時此刻的呼吸上。</p>
+        <p><strong class="text-[#1c1917]">● 給現代生活的轉念啟發：</strong>${chosen.plainNote}</p>
+        <p><strong class="text-[#1c1917]">● 三分鐘日常止觀練習：</strong>深吸一口氣，在心裡默念三次經文核心句，感受肩膀與眉心的放鬆，把注意力帶回到此時此刻的呼吸上。</p>
       `;
     }
 
@@ -2685,9 +2768,9 @@
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(btn => {
         if (btn.dataset.tab === tabId) {
-          btn.className = 'tab-btn active-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#38bdf8] bg-[#38bdf8]/15 text-[#38bdf8] transition cursor-pointer';
+          btn.className = 'tab-btn active-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#b03a2e] bg-[#b03a2e] text-[#fffdf7] transition cursor-pointer';
         } else {
-          btn.className = 'tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#1e293b] bg-[#0d1323] text-[#94a3b8] hover:text-[#f1f5f9] hover:border-slate-600 transition cursor-pointer';
+          btn.className = 'tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#dfd5c3] bg-[#fffdf7] text-[#6b6257] hover:text-[#1c1917] hover:border-[#c9b99b] transition cursor-pointer';
         }
       });
 
@@ -2720,7 +2803,7 @@
           return `- ${p.palaceName}${p.isShen ? '[身宮]' : ''}（${p.stemName}${p.zhiName} · 大限${p.daxianRange}歲）：主星【${majors}】｜輔煞【${minors}】`;
         }).join('\n');
 
-        text = `【紫微斗數確定性工程排盤資料 — 請為我深度解盤】
+        text = `【紫微斗數排盤資料 — 請為我深度解盤】
 基本資料：${genderStr}｜陽曆 ${solarStr} ${hourName}
 真實農曆：${lunar.fullStr}（${ziwei.leapAppliedNote}）
 命盤局數：${ziwei.yinYangGender} · ${ziwei.bureauName}（大限${ziwei.isForward ? '順行' : '逆行'}）｜命主：${ziwei.mingMaster}｜身主：${ziwei.shenMaster}
@@ -2841,14 +2924,58 @@ ${cardsLines}
       textarea.select();
       try {
         document.execCommand('copy');
-        showToast('✅ 已複製完整分析資料，可直接貼給 AI 詢問！');
+        showToast('已複製完整分析資料，可直接貼給 AI 詢問！');
       } catch (err) {
-        showToast('⚠️ 複製失敗，請手動選取複製');
+        showToast('複製失敗，請手動選取複製');
       }
       document.body.removeChild(textarea);
     }
 
+
+    /**
+     * 今日流日卡：以國曆今日日期重用既有八字年/月/日柱與農曆換算顯示，
+     * 不改動任何排盤計算邏輯。
+     */
+    function renderTodayFlowDay() {
+      const dateEl = document.getElementById('todayDateText');
+      if (!dateEl) return;
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+      const week = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()];
+      const bazi = calculateBaZi(y, m, d, 6, 'M', '00');
+      const lunar = solarToLunar(y, m, d);
+      const [yearP, monthP, dayP] = bazi.pillars;
+      const tips = {
+        '木': '適合開展、學習與走動，先把想做的事起個頭。',
+        '火': '適合表達與推進，注意說話留一點餘地。',
+        '土': '適合整理、落實與照顧日常，穩穩做完一件事。',
+        '金': '適合決斷、收尾與訂規則，取捨清楚一點。',
+        '水': '適合思考、溝通與調整方向，留一點彈性。'
+      };
+      document.getElementById('todayGanZhi').textContent = dayP.gan + dayP.zhi;
+      dateEl.textContent = `今日流日 ${dayP.gan}${dayP.zhi}日・${y}年${m}月${d}日（星期${week}）`;
+      document.getElementById('todayLunarText').textContent =
+        `農曆 ${lunar.fullStr}｜${yearP.gan}${yearP.zhi}年 ${monthP.gan}${monthP.zhi}月（${bazi.currentJieName}後）`;
+      document.getElementById('todayElementTip').textContent =
+        `今日日干屬${dayP.ganEl}：${tips[dayP.ganEl] || ''}`;
+    }
+
+    function openBirthSettings() {
+      const box = document.getElementById('birthSettings');
+      if (!box) return;
+      box.open = true;
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const input = document.getElementById('birthDate');
+      if (input) setTimeout(() => input.focus({ preventScroll: true }), 350);
+    }
+
+    function scrollToExampleChart() {
+      const nav = document.getElementById('tabNav');
+      if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      renderTodayFlowDay();
       initLiuNianYearSelector();
       const now = new Date();
       const pad = n => String(n).padStart(2, '0');
@@ -2866,7 +2993,7 @@ ${cardsLines}
   <script src="./assets/illustrations.js"></script>
   <script src="./assets/site-common.js"></script>
   
-<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這個工具把八字、紫微斗數、奇門遁甲、塔羅與姻緣查詢放在同一頁。輸入出生年月日時即可排盤看結果，不用註冊，資料只在你的裝置本機運算。適合想快速看自己命盤、流年運勢，或占卜一件事的人；結果僅供傳統文化參考。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☾</span>夢境解析</a><a href="./divination_oracle.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☰</span>梅花易數起卦</a><a href="./onomancy.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">✎</span>姓名學筆劃</a><a href="./solar_terms.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☀</span>節氣養生</a></nav></section>
+<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#b03a2e">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這個工具把八字、紫微斗數、奇門遁甲、塔羅與姻緣查詢放在同一頁。輸入出生年月日時即可排盤看結果，不用註冊，資料只在你的裝置本機運算。適合想快速看自己命盤、流年運勢，或占卜一件事的人；結果僅供傳統文化參考。</p><h2 style="font-size:20px;margin:0 0 10px;color:#b03a2e">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#b03a2e;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="display:inline-flex;color:#b03a2e"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span>夢境解析</a><a href="./divination_oracle.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#b03a2e;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="display:inline-flex;color:#b03a2e"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h7M13 12h7M4 18h16"/></svg></span>梅花易數起卦</a><a href="./onomancy.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#b03a2e;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="display:inline-flex;color:#b03a2e"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></span>姓名學筆劃</a><a href="./solar_terms.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#b03a2e;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="display:inline-flex;color:#b03a2e"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></span>節氣養生</a></nav></section>
 <noscript>
     <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
       <strong>玄樞雅集｜現代新中式命理與身心養生工作台</strong><br />
