@@ -92,7 +92,7 @@
     .combo-btn > svg { width: 16px; height: 16px; flex: none; }
     .combo-btn > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ow-inline-ico { width: 14px; height: 14px; flex: none; display: inline-block; vertical-align: -2px; }
-    /* ow-fix3：與腳穴統一，控制列在圖上方、選擇區在圖下方，不再手機調序 */
+    /* 統一版式：搜尋在最上、圖、控制列、選擇區、詳情；耳穴/腳穴一致，手掌頁照此 */
     @media (max-width: 639px) {
       .ow-select-section div.ow-combo-cats { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: none; }
       .ow-select-section div.ow-combo-cats::-webkit-scrollbar { display: none; }
@@ -168,50 +168,6 @@
 
     <!-- 左側：單一 <svg viewBox="0 0 600 800"> 工筆耳廓與 79 互動穴位 (佔 7 欄) -->
     <section class="ow-map-section paper-card rounded-3xl p-3 sm:p-5">
-      <!-- 控制列 -->
-      <div class="ow-ear-controls flex flex-col gap-3 pb-3 mb-3 border-b border-[#DFD5C3]">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- 顯示點位開關 -->
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#F7F3EA] px-2.5 py-1.5 rounded-xl border border-[#DFD5C3]">
-              <input type="checkbox" id="toggle-dots-checkbox" checked class="sr-only peer" />
-              <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#246A46] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
-              <span class="text-xs font-bold text-[#1C1917]">穴點</span>
-            </label>
-            <!-- 全顯示字標開關：預設關閉，點選穴位只顯示該穴名；勾選才全顯示 -->
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#F7F3EA] px-2.5 py-1.5 rounded-xl border border-[#DFD5C3]">
-              <input type="checkbox" id="toggle-labels-checkbox" class="sr-only peer" />
-              <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#9E7B2F] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
-              <span class="text-xs font-bold text-[#1C1917]">全顯示字標</span>
-            </label>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- 耳面（正面） / 耳背（背面）切換 -->
-            <div class="inline-flex rounded-xl bg-[#F7F3EA] p-0.5 border border-[#DFD5C3]" role="group" aria-label="耳面與耳背切換">
-              <button type="button" id="btn-surface-front" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1E4E8C] text-[#FCF9F2] transition">耳面 (81)</button>
-              <button type="button" id="btn-surface-back" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">耳背 (9)</button>
-            </div>
-
-            <!-- 底圖風格切換：工筆彩繪（AI 高精圖） / 六大分區線圖 -->
-            <div class="inline-flex rounded-xl bg-[#F7F3EA] p-0.5 border border-[#DFD5C3]" role="group" aria-label="底圖風格切換">
-              <button type="button" id="btn-style-gongbi" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#246A46] text-[#FCF9F2] transition">工筆彩繪</button>
-              <button type="button" id="btn-style-zones" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">分區線圖</button>
-            </div>
-
-            <!-- 左耳 / 右耳標準視角切換（預設已修正為標準左耳正面視角） -->
-            <div class="inline-flex rounded-xl bg-[#F7F3EA] p-0.5 border border-[#DFD5C3]" role="group" aria-label="耳廓方向切換">
-              <button type="button" id="btn-ear-left" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#B8332A] text-[#FCF9F2] transition">標準左耳</button>
-              <button type="button" id="btn-ear-right" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">鏡像右耳</button>
-            </div>
-
-            <button type="button" id="reset-all-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold text-[#4F473F] hover:text-[#B8332A] bg-[#F7F3EA] hover:bg-[#F6E4E1] border border-[#DFD5C3] transition">
-              重置
-            </button>
-          </div>
-        </div>
-</div>
-
       <!-- 體質 × 子午流注跳轉高亮橫幅 -->
       <div id="linkage-banner" class="hidden mb-3.5 p-3.5 rounded-2xl bg-[#E1EFE7] border border-[#246A46]/35">
         <div class="flex items-start justify-between gap-2">
@@ -469,6 +425,50 @@
           <span class="text-[#786E63]">點擊耳廓六大礦物色塊亦可直接篩選分區</span>
         </div>
       </div>
+      <!-- 控制列（圖下方、選擇區之前；耳穴/腳穴統一，手掌頁照此版式） -->
+      <div class="ow-acu-controls flex flex-col gap-3 pt-3 mt-3 border-t border-[#DFD5C3]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 顯示點位開關 -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#F7F3EA] px-2.5 py-1.5 rounded-xl border border-[#DFD5C3]">
+              <input type="checkbox" id="toggle-dots-checkbox" checked class="sr-only peer" />
+              <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#246A46] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+              <span class="text-xs font-bold text-[#1C1917]">穴點</span>
+            </label>
+            <!-- 全顯示字標開關：預設關閉，點選穴位只顯示該穴名；勾選才全顯示 -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#F7F3EA] px-2.5 py-1.5 rounded-xl border border-[#DFD5C3]">
+              <input type="checkbox" id="toggle-labels-checkbox" class="sr-only peer" />
+              <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#9E7B2F] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+              <span class="text-xs font-bold text-[#1C1917]">全顯示字標</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 耳面（正面） / 耳背（背面）切換 -->
+            <div class="inline-flex rounded-xl bg-[#F7F3EA] p-0.5 border border-[#DFD5C3]" role="group" aria-label="耳面與耳背切換">
+              <button type="button" id="btn-surface-front" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1E4E8C] text-[#FCF9F2] transition">耳面 (81)</button>
+              <button type="button" id="btn-surface-back" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">耳背 (9)</button>
+            </div>
+
+            <!-- 底圖風格切換：工筆彩繪（AI 高精圖） / 六大分區線圖 -->
+            <div class="inline-flex rounded-xl bg-[#F7F3EA] p-0.5 border border-[#DFD5C3]" role="group" aria-label="底圖風格切換">
+              <button type="button" id="btn-style-gongbi" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#246A46] text-[#FCF9F2] transition">工筆彩繪</button>
+              <button type="button" id="btn-style-zones" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">分區線圖</button>
+            </div>
+
+            <!-- 左耳 / 右耳標準視角切換（預設已修正為標準左耳正面視角） -->
+            <div class="inline-flex rounded-xl bg-[#F7F3EA] p-0.5 border border-[#DFD5C3]" role="group" aria-label="耳廓方向切換">
+              <button type="button" id="btn-ear-left" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#B8332A] text-[#FCF9F2] transition">標準左耳</button>
+              <button type="button" id="btn-ear-right" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">鏡像右耳</button>
+            </div>
+
+            <button type="button" id="reset-all-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold text-[#4F473F] hover:text-[#B8332A] bg-[#F7F3EA] hover:bg-[#F6E4E1] border border-[#DFD5C3] transition">
+              重置
+            </button>
+          </div>
+        </div>
+</div>
+
     </section>
 
     <!-- 選擇區（圖下方）：情境・分區・穴位清單，耳穴/腳穴統一 -->
