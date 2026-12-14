@@ -1,0 +1,18 @@
+# 玄樞雅集 onworks.cc
+
+> 免費的命理與中醫自助工具站。所有工具免註冊、手機直接用，計算都在使用者裝置本機完成，不上傳個人資料。內容僅供傳統文化研究、自我探索與日常保健參考，不構成醫療、投資或法律建議。
+
+## 命理工具
+- [八字紫微排盤](https://onworks.cc/mystic_workbench.html): 輸入生日查八字四柱、流年、紫微斗數命盤、奇門遁甲、塔羅占卜與月老姻緣。
+- [占卜起卦](https://onworks.cc/divination_oracle.html): 梅花易數、小六壬、大六壬、六十四卦六爻，附白話斷語。
+- [夢境解析](https://onworks.cc/dream.html): 常見夢境查詢，傳統周公解夢與心理角度雙解讀。
+- [生命靈數計算](https://onworks.cc/life_numerology.html): 生日靈數、九宮格缺數與流年查詢。
+- [姓名學筆劃查詢](https://onworks.cc/onomancy.html): 康熙筆劃、五格三才、生肖用字、公司商號字劃。
+- [手機門號吉凶查詢](https://onworks.cc/number_analyzer.html): 數字易經八星磁場分析門號、車牌號碼吉凶。
+- [64型人格測驗](https://onworks.cc/mbti_64.html): 結合榮格八維的進階人格測驗。
+
+## 中醫養生工具
+- [二十四節氣養生](https://onworks.cc/solar_terms.html): 自動顯示今天的節氣、養生重點、飲食與穴道建議。
+- [九種體質自測](https://onworks.cc/constitution_meridian.html): 36題查中醫體質傾向，附子午流注經絡時鐘。
+- [耳穴圖解](https://onworks.cc/ear_acupoints.html): 90個耳穴位置圖與按摩方法。
+- [腳底穴道圖解](https://onworks.cc/foot_acupoints.html): 81個足底反射區位置圖與按摩方法。

@@ -3,12 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>免費線上二十四節氣養生查詢｜今天是什麼節氣・飲食穴道建議</title>
-<meta name="description" content="免費線上二十四節氣養生查詢：自動顯示當前與下一個節氣、養生重點、飲食與穴道建議，24 節氣完整瀏覽。">
+<title>免費線上二十四節氣養生查詢｜今天是什麼節氣・飲食穴道建議｜玄樞雅集</title>
+<meta name="description" content="免費線上二十四節氣養生查詢：自動顯示今天是什麼節氣、養生重點、飲食與穴道建議，24節氣完整瀏覽，手機直接查、免註冊。">
 <link rel="canonical" href="https://onworks.cc/solar_terms.html">
-<meta property="og:title" content="免費線上二十四節氣養生查詢｜今天是什麼節氣・飲食穴道建議">
-<meta property="og:description" content="免費線上二十四節氣養生查詢：自動顯示當前與下一個節氣、養生重點、飲食與穴道建議，24 節氣完整瀏覽。">
+<meta property="og:title" content="免費線上二十四節氣養生查詢｜今天是什麼節氣・飲食穴道建議｜玄樞雅集">
+<meta property="og:description" content="免費線上二十四節氣養生查詢：自動顯示今天是什麼節氣、養生重點、飲食與穴道建議，24節氣完整瀏覽，手機直接查、免註冊。">
 <meta property="og:url" content="https://onworks.cc/solar_terms.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://onworks.cc/assets/beast-dragon.jpg">
+<meta property="og:site_name" content="玄樞雅集">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "免費線上二十四節氣養生查詢", "url": "https://onworks.cc/solar_terms.html", "description": "免費線上二十四節氣養生查詢：自動顯示今天是什麼節氣、養生重點、飲食與穴道建議，24節氣完整瀏覽，手機直接查、免註冊。", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "inLanguage": "zh-Hant-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "isPartOf": {"@type": "WebSite", "name": "玄樞雅集", "url": "https://onworks.cc/"}}</script>
+
 <meta name="google-adsense-account" content="ca-pub-4817000041913480">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
 <style>
@@ -49,7 +56,7 @@ let cur=TERMS[TERMS.length-1],next=TERMS[0];
 for(let i=0;i<TERMS.length;i++){const t=TERMS[i],nx=TERMS[(i+1)%TERMS.length];
 if(key(tm,td)>=key(t.m,t.d)&&(i===TERMS.length-1||key(tm,td)<key(nx.m,nx.d))){cur=t;next=nx;break;}}
 if(key(tm,td)<key(TERMS[0].m,TERMS[0].d)){cur=TERMS[TERMS.length-1];next=TERMS[0];}
-document.getElementById('now').innerHTML=`<span class="tag">當前節氣</span><h2 style="margin-top:10px">${cur.n}（約 ${cur.m}/${cur.d}）</h2><p><strong>養生重點：</strong>${cur.k}</p><p><strong>飲食起居：</strong>${cur.f}</p><p><strong>建議穴道：</strong>${cur.p}（輕柔按壓，每穴約 1–3 分鐘）</p><p style="color:var(--muted)">下一個節氣：${next.n}（約 ${next.m}/${next.d}）</p>`;
+document.getElementById('now').innerHTML=`<span class="tag">當前節氣</span><h2 style="margin-top:10px">${cur.n}（約 ${cur.m}/${cur.d}）</h2><p><strong>養生重點：</strong>${cur.k}</p><p><strong>飲食起居：</strong>${cur.f}</p><p><strong>建議穴道：</strong>${cur.p}（輕柔按壓，每穴約 1–3 分鐘）</p><p style="color:var(--muted)">下一個節氣：${next.n}（約 ${next.m}/${next.d}）</p><button class="chip on" style="font-size:16px;padding:10px 22px" onclick="owShareSolar()">分享今日節氣圖卡</button>`;
 const grid=document.getElementById('grid'),detail=document.getElementById('detail');
 grid.innerHTML=TERMS.map(t=>`<button class="item" data-n="${t.n}" ${t.n===cur.n?'style="border-color:var(--red);background:#FDF3F2"':''}>${t.n}<small>約 ${t.m} 月 ${t.d} 日</small></button>`).join('');
 grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>{const t=TERMS.find(x=>x.n===b.dataset.n);
@@ -57,5 +64,42 @@ detail.style.display='block';
 detail.innerHTML=`<h2 style="margin-top:0">${t.n}（約 ${t.m}/${t.d}）</h2><p><strong>養生重點：</strong>${t.k}</p><p><strong>飲食起居：</strong>${t.f}</p><p><strong>建議穴道：</strong>${t.p}</p>`;
 detail.scrollIntoView({behavior:'smooth',block:'nearest'});});
 </script>
+
+<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這個工具會依今天日期自動顯示當前節氣與下一個節氣，並給每個節氣的養生重點、飲食起居與建議穴道，24 個節氣都能點開看。不用註冊，手機打開就知道今天該怎麼調養。適合想順著季節調整飲食作息的人，內容為一般保健參考、非醫療診斷。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">✿</span>九種體質自測</a><a href="./ear_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">◉</span>耳穴圖解</a><a href="./foot_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">◎</span>腳底穴道圖</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☾</span>夢境解析</a></nav></section>
 <footer>玄樞雅集 onworks.cc・純前端本機運算，不上傳、不儲存任何個人資料。</footer>
-</div></body></html>
+</div>
+<script>
+/* ow-share: 產生紙色朱紅分享圖卡，Web Share 優先，fallback 下載 PNG */
+function owWrap(ctx,text,maxW){var lines=[],cur='';for(var i=0;i<text.length;i++){var ch=text[i];if(ctx.measureText(cur+ch).width>maxW&&cur){lines.push(cur);cur=ch;}else cur+=ch;}if(cur)lines.push(cur);return lines;}
+async function owShareCard(o){
+ var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d');
+ x.fillStyle='#FCF9F2';x.fillRect(0,0,1080,1350);
+ x.strokeStyle='#B8332A';x.lineWidth=10;x.strokeRect(36,36,1008,1278);
+ x.strokeStyle='#E4DCC8';x.lineWidth=2;x.strokeRect(58,58,964,1234);
+ x.textAlign='center';x.fillStyle='#246A46';
+ x.font='bold 44px "Noto Serif TC","PingFang TC","Microsoft JhengHei",serif';
+ x.fillText(o.kicker||'玄樞雅集',540,170);
+ x.fillStyle='#B8332A';x.fillRect(440,205,200,6);
+ x.fillStyle='#1C1917';x.font='bold 96px "Noto Serif TC","PingFang TC","Microsoft JhengHei",serif';
+ var y=340;owWrap(x,o.title,880).forEach(function(l){x.fillText(l,540,y);y+=122;});
+ y+=30;x.font='52px "Noto Serif TC","PingFang TC","Microsoft JhengHei",serif';x.fillStyle='#4F473F';
+ (o.lines||[]).forEach(function(t){owWrap(x,t,860).forEach(function(l){if(y<1120){x.fillText(l,540,y);y+=78;}});y+=26;});
+ x.fillStyle='#B8332A';x.font='bold 54px "Noto Serif TC","PingFang TC","Microsoft JhengHei",serif';
+ x.fillText('onworks.cc',540,1225);
+ x.fillStyle='#6B6258';x.font='36px "Noto Serif TC","PingFang TC","Microsoft JhengHei",serif';
+ x.fillText('免費線上工具・免註冊',540,1280);
+ var blob=await new Promise(function(r){c.toBlob(r,'image/png');});
+ var file=new File([blob],o.filename||'onworks-share.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:o.title,text:o.title+'｜onworks.cc'});return;}catch(e){if(e&&e.name==='AbortError')return;}
+ }
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+</script>
+
+<script>
+function owShareSolar(){owShareCard({kicker:'二十四節氣養生',title:'今日節氣・'+cur.n,
+ lines:[cur.k,'飲食起居：'+cur.f,'建議穴道：'+cur.p],filename:'solar-'+cur.n+'.png'});}
+</script>
+</body></html>
