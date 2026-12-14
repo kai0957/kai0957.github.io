@@ -1,0 +1,15 @@
+{
+  "name": "玄樞雅集 onworks.cc",
+  "short_name": "玄樞雅集",
+  "description": "免費線上命理與中醫工具：八字紫微排盤、夢境解析、節氣養生、穴道圖解",
+  "lang": "zh-Hant-TW",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F3EA",
+  "theme_color": "#B8332A",
+  "icons": [
+    { "src": "./assets/beast-dragon.jpg", "sizes": "520x520", "type": "image/jpeg", "purpose": "any" },
+    { "src": "./assets/beast-phoenix.jpg", "sizes": "520x520", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

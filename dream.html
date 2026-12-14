@@ -61,7 +61,7 @@ grid.innerHTML=list.length?list.map(d=>`<button class="item" data-t="${d.t}">夢
 grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(b.dataset.t));}
 function show(t){const d=DREAMS.find(x=>x.t===t);if(!d)return;
 detail.style.display='block';
-window.__owDream=d;detail.innerHTML=`<span class="tag">${d.c}</span><h2 style="margin-top:10px">夢見${d.t}</h2><p><strong>傳統解夢：</strong>${d.a}</p><p><strong>心理角度：</strong>${d.b}</p><p style="color:var(--muted);font-size:14px">夢的意義因人而異，夢中的情緒感受往往比情節本身更重要。</p><button class="chip on" style="font-size:16px;padding:10px 22px" onclick="owShareDream()">分享這個夢境圖卡</button>`;
+window.__owDream=d;detail.innerHTML=`<span class="tag">${d.c}</span><h2 style="margin-top:10px">夢見${d.t}</h2><p><strong>傳統解夢：</strong>${d.a}</p><p><strong>心理角度：</strong>${d.b}</p><p style="color:var(--muted);font-size:14px">夢的意義因人而異，夢中的情緒感受往往比情節本身更重要。</p><button class="chip on" style="font-size:16px;padding:10px 22px" onclick="owShareDream()">分享這個夢境圖卡</button><div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><strong>接著看</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><a href="./mystic_workbench.html?tab=tarot" style="background:#F7E6E3;border:1px solid rgba(184,51,42,.3);color:#B8332A;border-radius:999px;padding:8px 18px;font-weight:700">☯ 塔羅占卜</a><a href="./solar_terms.html" style="background:#E5F1EA;border:1px solid rgba(36,106,70,.3);color:#246A46;border-radius:999px;padding:8px 18px;font-weight:700">☀ 今日節氣養生</a></div></div>`;
 detail.scrollIntoView({behavior:'smooth',block:'nearest'});}
 q.oninput=render;renderChips();render();
 </script>

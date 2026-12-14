@@ -6,6 +6,12 @@
   <title>免費線上命理與中醫工具｜八字紫微排盤、夢境解析、節氣養生查詢｜玄樞雅集</title>
 <meta name="description" content="玄樞雅集 onworks.cc：免費線上八字、紫微斗數、奇門遁甲排盤，夢境解析、二十四節氣養生、九種體質自測、耳穴與腳底穴道圖解，手機直接用、免註冊、資料不上傳。">
 <link rel="canonical" href="https://onworks.cc/">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#B8332A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="玄樞雅集">
+<link rel="apple-touch-icon" href="./assets/beast-dragon.jpg">
 <meta property="og:title" content="免費線上命理與中醫工具｜八字紫微排盤、夢境解析、節氣養生查詢｜玄樞雅集">
 <meta property="og:description" content="玄樞雅集 onworks.cc：免費線上八字、紫微斗數、奇門遁甲排盤，夢境解析、二十四節氣養生、九種體質自測、耳穴與腳底穴道圖解，手機直接用、免註冊、資料不上傳。">
 <meta property="og:url" content="https://onworks.cc/">
@@ -477,6 +483,29 @@
         animation: none !important;
       }
     }
+
+    /* ow-ux: 搜尋/今日籤/最近使用/PWA */
+    .ow-search-wrap{position:relative}
+    .ow-search-input{width:100%;padding:14px 18px 14px 46px;font-size:17px;border:1.5px solid #CBBBA0;border-radius:999px;background:#fff;font-family:inherit;color:#1C1917;box-shadow:0 3px 12px rgba(28,25,23,.05)}
+    .ow-search-input:focus{outline:2px solid #B8332A;outline-offset:1px}
+    .ow-search-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#B8332A;font-size:19px;pointer-events:none}
+    .ow-search-results{margin-top:10px;display:grid;gap:8px}
+    .ow-search-item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E4DCC8;border-radius:14px;padding:12px 16px;text-decoration:none;color:#1C1917}
+    .ow-search-item .ic{width:26px;height:26px;color:#B8332A;flex:none}.ow-search-item .ic svg{width:100%;height:100%}
+    .ow-search-item b{display:block;font-size:16px}.ow-search-item small{display:block;color:#786E63;font-size:13px}
+    .ow-recent{display:none;flex-wrap:wrap;gap:8px;align-items:center}
+    .ow-recent.show{display:flex}
+    .ow-recent a{background:#F7E6E3;border:1px solid rgba(184,51,42,.3);color:#B8332A;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;text-decoration:none}
+    .ow-fortune{perspective:1200px;cursor:pointer}
+    .ow-fortune-inner{position:relative;transition:transform .7s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d;min-height:190px}
+    .ow-fortune.flipped .ow-fortune-inner{transform:rotateY(180deg)}
+    .ow-fortune-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+    .ow-fortune-front{background:linear-gradient(145deg,#B8332A,#8F241C);color:#FCF9F2;border:2px solid #E4DCC8}
+    .ow-fortune-back{background:#FCF9F2;border:2px solid #B8332A;transform:rotateY(180deg);color:#1C1917}
+    .ow-pwa{display:none;align-items:center;gap:10px;background:#246A46;color:#fff;border-radius:14px;padding:12px 16px;font-size:15px}
+    .ow-pwa.show{display:flex}
+    .ow-pwa button{border:0;border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;cursor:pointer}
+    @media (prefers-reduced-motion:reduce){.ow-fortune-inner{transition:none}}
   </style>
 </head>
 <body data-page-id="index" class="min-h-screen flex flex-col">
@@ -510,6 +539,38 @@
         <button type="button" id="top-solar-share" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B8332A] border border-[#B8332A] text-xs font-bold text-white shadow-sm" title="分享今日節氣圖卡" onclick="owShareTodaySolar()">分享節氣</button>
       </div>
     </header>
+
+
+    <!-- ow-ux: 工具搜尋 + 最近使用 + 今日一籤 + PWA 提示 -->
+    <section aria-label="工具搜尋與今日一籤" class="space-y-4">
+      <div class="ow-search-wrap">
+        <span class="ow-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="ow-tool-search" class="ow-search-input" placeholder="想找什麼工具？試試：八字、夢、節氣、耳穴…" aria-label="搜尋站內工具" autocomplete="off">
+        <div id="ow-search-results" class="ow-search-results" aria-live="polite"></div>
+      </div>
+      <div id="ow-recent" class="ow-recent" aria-label="最近用過的工具"></div>
+      <div id="ow-pwa" class="ow-pwa" role="region" aria-label="加到主畫面提示">
+        <span style="flex:1">把玄樞雅集加到主畫面，每天一籤、節氣打開就看。</span>
+        <button type="button" id="ow-pwa-add" style="background:#FCF9F2;color:#246A46">加到主畫面</button>
+        <button type="button" id="ow-pwa-close" style="background:transparent;color:#fff" aria-label="關閉提示">✕</button>
+      </div>
+      <div id="ow-fortune" class="ow-fortune" role="button" tabindex="0" aria-label="今日一籤，點開看籤詩">
+        <div class="ow-fortune-inner">
+          <div class="ow-fortune-face ow-fortune-front">
+            <div style="font-size:13px;letter-spacing:.35em">玄樞雅集</div>
+            <div class="xp-serif" style="font-size:34px;font-weight:900">今日一籤</div>
+            <div id="ow-fortune-date" style="font-size:14px;opacity:.9"></div>
+            <div style="font-size:15px;background:rgba(252,249,242,.18);border:1px solid rgba(252,249,242,.5);border-radius:999px;padding:6px 18px">點我翻籤 ▸</div>
+          </div>
+          <div class="ow-fortune-face ow-fortune-back">
+            <div id="ow-fortune-level" style="color:#246A46;font-weight:800;font-size:14px;letter-spacing:.2em"></div>
+            <div id="ow-fortune-poem" class="xp-serif" style="font-size:21px;font-weight:800;line-height:1.7"></div>
+            <div id="ow-fortune-read" style="font-size:15px;color:#4F473F;line-height:1.7"></div>
+            <button type="button" id="ow-fortune-share" style="background:#B8332A;color:#fff;border:0;border-radius:999px;padding:9px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer">分享今日籤圖卡</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== 2. 四張獨立四象卡片按鈕（青龍、朱雀、白虎、玄武） ==================== -->
     <section aria-label="四象功能分類選單" class="space-y-4">
@@ -838,6 +899,8 @@
         }
       };
 
+      window.__OW_BEAST_DATA = BEAST_DATA;
+      window.__OW_PILL_ICONS = PILL_ICONS;
       let activeBeastKey = 'qinglong';
 
       /* 抽屜把手文字標籤：收合時也要看得出是哪一象、可以點開 */
@@ -1277,6 +1340,149 @@ function owShareTodaySolar(){
  var day=Math.floor((today-start)/86400000)+1;
  owShareCard({kicker:'二十四節氣養生',title:'今日節氣・'+cur[0],lines:[cur[0]+'第 '+day+' 天',cur[3],'點開看飲食與穴道建議'],filename:'solar-'+cur[0]+'.png'});
 }
+</script>
+
+<script>
+/* ow-ux: 搜尋(資料來自 BEAST_DATA)/最近使用/今日一籤/PWA */
+(function(){
+'use strict';
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function tools(){
+  var out=[],seen={},data=window.__OW_BEAST_DATA||{};
+  Object.keys(data).forEach(function(k){var b=data[k];
+    (b.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){
+      if(it.pending||!it.href||seen[it.href])return;seen[it.href]=1;
+      out.push({label:it.label,hint:it.hint||'',href:it.href,icon:it.icon,cat:b.title});
+    });});
+  });
+  return out;
+}
+/* 最近使用 */
+var RKEY='ow_recent_tools_v1';
+function getRecent(){try{var r=JSON.parse(localStorage.getItem(RKEY)||'[]');return Array.isArray(r)?r:[];}catch(e){return[];}}
+function recordRecent(label,href){
+  if(!label||!href)return;
+  var r=getRecent().filter(function(x){return x.href!==href;});
+  r.unshift({label:label,href:href,ts:Date.now()});
+  try{localStorage.setItem(RKEY,JSON.stringify(r.slice(0,6)));}catch(e){}
+}
+function renderRecent(){
+  var box=document.getElementById('ow-recent');if(!box)return;
+  var r=getRecent();
+  if(!r.length){box.className='ow-recent';box.innerHTML='';return;}
+  box.className='ow-recent show';
+  box.innerHTML='<span style="font-size:13px;font-weight:700;color:#786E63">最近用過</span>'+r.map(function(x){
+    return '<a href="'+esc(x.href)+'" data-ow-label="'+esc(x.label)+'">'+esc(x.label)+'</a>';
+  }).join('');
+}
+/* 全站工具點擊記錄（抽屜/搜尋/最近/相關工具） */
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+  var href=a.getAttribute('href')||'';
+  if(!/\.html(\?|$)/.test(href))return;
+  var lab=a.getAttribute('data-ow-label');
+  if(!lab){var el=a.querySelector('.subtool-label');lab=el?el.textContent.trim():a.textContent.trim().split('\n')[0].trim();}
+  if(lab&&lab.length<=30)recordRecent(lab,href);
+});
+/* 搜尋 */
+function initSearch(){
+  var input=document.getElementById('ow-tool-search'),box=document.getElementById('ow-search-results');
+  if(!input||!box)return;
+  var list=tools(),icons=window.__OW_PILL_ICONS||{};
+  input.addEventListener('input',function(){
+    var kw=input.value.trim().toLowerCase();
+    if(!kw){box.innerHTML='';return;}
+    var hits=list.filter(function(t){return (t.label+t.hint+t.cat).toLowerCase().indexOf(kw)>=0;}).slice(0,8);
+    if(!hits.length){
+      box.innerHTML='<div style="background:#FCF9F2;border:1px solid #E4DCC8;border-radius:14px;padding:14px 16px;font-size:15px;color:#4F473F">找不到「'+esc(input.value.trim())+'」。試試熱門工具：'
+        +list.slice(0,4).map(function(t){return ' <a href="'+esc(t.href)+'" data-ow-label="'+esc(t.label)+'" style="color:#B8332A;font-weight:700">'+esc(t.label)+'</a>';}).join('・')+'</div>';
+      return;
+    }
+    box.innerHTML=hits.map(function(t){
+      return '<a class="ow-search-item" href="'+esc(t.href)+'" data-ow-label="'+esc(t.label)+'"><span class="ic">'+(icons[t.icon]||icons.spark||'')+'</span><span><b>'+esc(t.label)+'</b><small>'+esc(t.cat)+'・'+esc(t.hint)+'</small></span></a>';
+    }).join('');
+  });
+}
+/* 今日一籤：日期固定，同日同籤 */
+var STICKS=[
+['上上籤','雲開月朗照前程','心事漸明，今天適合把擱著的事推進一步。'],
+['上籤','春風得意馬蹄疾','順風的日子，宜主動聯絡、開口爭取。'],
+['中上籤','溪水潺潺潤石間','細水長流，今天做小事、積小成。'],
+['上籤','高山仰止景行行','向厲害的人學習，今天有貴人緣。'],
+['中籤','守得雲開見月明','還差一點耐心，別在最後關頭放棄。'],
+['上上籤','金鱗豈是池中物','被低估的一天，拿出真本事給人看。'],
+['中上籤','竹報平安節節高','穩中求進，適合整理與規劃。'],
+['中籤','欲速則不達','今天慢一點，檢查細節再出手。'],
+['上籤','柳暗花明又一村','卡關處有轉機，換個角度就通了。'],
+['中上籤','和氣生財滿堂春','人際是今天的財，說話留三分暖。'],
+['中籤','靜水深流不爭先','低調蓄力，不必事事搶第一。'],
+['上籤','長風破浪會有時','目標沒錯，缺的是再撐一段。'],
+['中上籤','桃李不言下成蹊','默默做好本分，口碑自己會走。'],
+['中下籤','陰雲未散且收帆','今天宜守不宜攻，重要決定延一天。'],
+['上籤','天道酬勤福自來','努力會被看見，照常把事做完。'],
+['中籤','半畝方塘一鑑開','清心一下，答案在安靜處。'],
+['上上籤','紫氣東來福滿門','好兆頭，適合開啟新計畫。'],
+['中上籤','松柏長青耐歲寒','韌性是你的本錢，別怕慢。'],
+['中籤','山重水複疑無路','先別下結論，資訊還沒到齊。'],
+['上籤','鵬程萬里展宏圖','格局放大一點，今天想遠一點。'],
+['中上籤','潤物無聲春夜雨','溫柔待人，今天的善意會回來。'],
+['中籤','磨刀不誤砍柴工','先準備再行動，效率更高。'],
+['上籤','喜鵲登枝報佳音','留意訊息與邀約，有好消息。'],
+['中上籤','燈火闌珊處有人','你要找的人或答案，就在身邊。'],
+['中下籤','風急浪高且停舟','情緒上頭時不做決定，先休息。'],
+['上籤','一分耕耘一分穫','務實的一天，做了就有。'],
+['中籤','月有陰晴圓缺','不完美也沒關係，先求完成。'],
+['上上籤','龍騰虎躍氣象新','能量滿格，適合挑戰難事。'],
+['中上籤','積善之家有餘慶','幫人一把，今天運勢加分。'],
+['中籤','船到橋頭自然直','別預支煩惱，事情會自己找到路。'],
+['上籤','梅花香自苦寒來','辛苦有代價，堅持住。'],
+['中上籤','海納百川容乃大','多聽少辯，今天適合整合意見。'],
+['中籤','知足常樂心自安','少比較，心情就順了。'],
+['上籤','前程似錦步步高','一步一腳印，正在往上走。'],
+['中上籤','清風明月本無價','留點時間給自己，身心平衡。'],
+['中籤','千里之行始足下','別想太多，先踏出第一步。']];
+function todayStick(){
+  var n=new Date(),s=n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate(),h=0;
+  for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}
+  return {stick:STICKS[h%STICKS.length],date:s};
+}
+function initFortune(){
+  var card=document.getElementById('ow-fortune');if(!card)return;
+  var t=todayStick(),st=t.stick;
+  document.getElementById('ow-fortune-date').textContent=t.date.replace(/-/g,' / ')+'・每天一支，隔天換籤';
+  document.getElementById('ow-fortune-level').textContent=st[0];
+  document.getElementById('ow-fortune-poem').textContent='「'+st[1]+'」';
+  document.getElementById('ow-fortune-read').textContent=st[2];
+  function flip(){card.classList.toggle('flipped');}
+  card.addEventListener('click',function(e){if(e.target.id==='ow-fortune-share')return;flip();});
+  card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+  document.getElementById('ow-fortune-share').addEventListener('click',function(e){
+    e.stopPropagation();
+    if(window.owShareCard)owShareCard({kicker:'今日一籤・'+t.date,title:st[0],lines:['「'+st[1]+'」',st[2]],filename:'fortune-'+t.date+'.png'});
+  });
+}
+/* PWA */
+function initPwa(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}
+  var box=document.getElementById('ow-pwa');if(!box)return;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+  var dismissed=false;try{dismissed=localStorage.getItem('ow_pwa_dismissed')==='1';}catch(e){}
+  if(standalone||dismissed)return;
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;box.classList.add('show');});
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIOS){box.classList.add('show');document.getElementById('ow-pwa-add').textContent='怎麼加？';}
+  document.getElementById('ow-pwa-add').addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){box.classList.remove('show');});}
+    else{box.querySelector('span').textContent='iPhone：點下方「分享」→「加入主畫面」即可。';}
+  });
+  document.getElementById('ow-pwa-close').addEventListener('click',function(){
+    box.classList.remove('show');
+    try{localStorage.setItem('ow_pwa_dismissed','1');}catch(e){}
+  });
+}
+document.addEventListener('DOMContentLoaded',function(){initSearch();renderRecent();initFortune();initPwa();});
+})();
 </script>
 </body>
 </html>
