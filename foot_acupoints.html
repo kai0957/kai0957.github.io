@@ -1765,14 +1765,14 @@
           // 穴點在可視範圍外就不畫標籤，避免標籤被夾到邊緣與穴點脫節
           if (x < vis.left - 4 || x > vis.right + 4 || y < vis.top - 4 || y > vis.bottom + 4) return;
           const txt = pt.labelText || pt.name;
-          const fs = (isSel ? 11 : 8.8) * inv;
+          const fs = (isSel ? 15.5 : 12.5) * inv;
           items.push({
             pt, x, y, txt, isSel,
             isHover: pt.id === state.hoveredId,
             isClassic: pt.zone === 'classic',
             fs,
-            w: charW(txt, fs) + (isSel ? 8 : 6) * inv,
-            h: (isSel ? 14.5 : 11.5) * inv,
+            w: charW(txt, fs) + (isSel ? 12 : 9) * inv,
+            h: (isSel ? 20.5 : 16.5) * inv,
             custom: (Array.isArray(pt.labelPos) && (pt.side !== 'both' || state.footFocus !== 'left'))
               ? pt.labelPos : null
           });
@@ -1808,7 +1808,12 @@
           [it.x - it.w * 0.32, it.y + dy + step, 5], [it.x + it.w * 0.32, it.y + dy + step, 5],
           [it.x, it.y - dy - step * 2, 6], [it.x, it.y + dy + step * 2, 6],
           [it.x - dx - it.w * 0.4, it.y - step, 6], [it.x + dx + it.w * 0.4, it.y - step, 6],
-          [it.x - dx - it.w * 0.4, it.y + step, 6], [it.x + dx + it.w * 0.4, it.y + step, 6]
+          [it.x - dx - it.w * 0.4, it.y + step, 6], [it.x + dx + it.w * 0.4, it.y + step, 6],
+          [it.x, it.y - dy - step * 3, 7], [it.x, it.y + dy + step * 3, 7],
+          [it.x - dx - it.w * 0.8, it.y - step * 2, 7], [it.x + dx + it.w * 0.8, it.y - step * 2, 7],
+          [it.x - dx - it.w * 0.8, it.y + step * 2, 7], [it.x + dx + it.w * 0.8, it.y + step * 2, 7],
+          [it.x - it.w * 0.6, it.y - dy - step * 2, 7], [it.x + it.w * 0.6, it.y - dy - step * 2, 7],
+          [it.x - it.w * 0.6, it.y + dy + step * 2, 7], [it.x + it.w * 0.6, it.y + dy + step * 2, 7]
         );
         let best = null;
         cands.forEach(([cx, cy, pref]) => {
@@ -1817,7 +1822,7 @@
           const ly = Math.min(Math.max(cy, vis.top + it.h / 2 + 2 * inv), vis.bottom - it.h / 2 - 2 * inv);
           const box = { x: lx, y: ly, w: it.w + 2 * inv, h: it.h + 2 * inv };
           let score = pref * 14 * inv * inv + Math.hypot(lx - it.x, ly - it.y) * 0.35 * inv;
-          placed.forEach(pb => { score += overlapArea(box, pb) * 6; });
+          placed.forEach(pb => { score += overlapArea(box, pb) * 40; });
           // 不要蓋住其他穴點
           items.forEach(o => {
             if (o === it) return;
@@ -2016,10 +2021,10 @@
       if (x < vis.left || x > vis.right || y < vis.top || y > vis.bottom) return;
 
       const label = pt.name;
-      const fs = 11 * inv;
+      const fs = 15.5 * inv;
       const textW = Array.from(label).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? fs : fs * 0.55), 0);
-      const boxW = textW + 16 * inv;
-      const boxH = 21 * inv;
+      const boxW = textW + 22 * inv;
+      const boxH = 30 * inv;
       // 名牌放在穴點上方並留間隙，不蓋穴點；上方放不下改放下方
       let by = y - 13 - boxH;
       if (by < vis.top + 2 * inv) by = y + 13;
