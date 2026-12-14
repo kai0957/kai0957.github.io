@@ -171,11 +171,11 @@
               <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#246A46] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
               <span class="text-xs font-bold text-[#1C1917]">穴點</span>
             </label>
-            <!-- 顯示圖面字標開關（工筆模式預設隱藏以保持畫面純淨，可隨時展開） -->
+            <!-- 字標開關：統一控制足底與足背穴名，預設開啟；關閉時只顯示穴點與選中穴名 -->
             <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#F7F3EA] px-2.5 py-1.5 rounded-xl border border-[#DFD5C3]">
-              <input type="checkbox" id="toggle-labels-checkbox" class="sr-only peer" />
+              <input type="checkbox" id="toggle-labels-checkbox" checked class="sr-only peer" />
               <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#9E7B2F] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
-              <span class="text-xs font-bold text-[#1C1917]">足底字標（足背常駐穴名）</span>
+              <span class="text-xs font-bold text-[#1C1917]">字標</span>
             </label>
           </div>
 
@@ -1662,7 +1662,7 @@
       footSurface: 'sole',    // 'sole' (雙足底 43) | 'side' (足背・內外側 38)
       mapStyle: 'gongbi',     // 'gongbi' (AI 工筆彩繪底圖) | 'zones' (SVG 分區線圖)
       footFocus: 'both',      // 'both' | 'right' | 'left'
-      showStaticLabels: false,
+      showStaticLabels: true,
       selectedId: 'yongquan',
       hoveredId: null,
       zoneFilter: 'all',
@@ -1740,61 +1740,132 @@
       leadersLayer.innerHTML = '';
       labelsLayer.innerHTML = '';
 
-      // 足背・內外側常駐穴名標籤（不靠字標開關）；足底維持開關控制
-      const forceSideLabels = state.footSurface === 'side';
-      if (!state.showStaticLabels && !forceSideLabels) return;
+      // 字標開關統一控制足底+足背；關閉時只顯示選中穴名（穴點照常）
+      // 標籤反向縮放：SVG 內尺寸除以 zoom，螢幕大小維持約定值，放大不擋圖
+      const vpScale = (vp && vp.scale) ? vp.scale : 1;
+      const inv = 1 / vpScale;
+      // 目前可視範圍（SVG 座標）：clip 框 14..586 / 106..786 反推
+      const vis = {
+        left: (14 - vp.tx) / vpScale, right: (586 - vp.tx) / vpScale,
+        top: (106 - vp.ty) / vpScale, bottom: (786 - vp.ty) / vpScale
+      };
+      const charW = (txt, fs) => Array.from(txt).reduce((w, ch) =>
+        w + (ch.charCodeAt(0) > 255 ? fs : fs * 0.55), 0);
 
-      // 依目前視角渲染清晰防重疊靜態字標
       const ptsInSurface = FOOT_POINTS_DB.filter(p => p.surface === state.footSurface);
+      const items = [];
       ptsInSurface.forEach(pt => {
+        const isSel = pt.id === state.selectedId;
+        if (!state.showStaticLabels && !isSel) return;
         const coords = getRenderCoords(pt);
         if (!coords.length) return;
-        // 靜態字標在雙足全覽時，雙側對稱穴優先標於一側保持清爽，專屬穴標於所屬側
         const target = (pt.surface === 'sole' && pt.side === 'both' && state.footFocus === 'both')
-          ? [coords[0]]
-          : coords;
-
+          ? [coords[0]] : coords;
         target.forEach(({ x, y }) => {
+          // 穴點在可視範圍外就不畫標籤，避免標籤被夾到邊緣與穴點脫節
+          if (x < vis.left - 4 || x > vis.right + 4 || y < vis.top - 4 || y > vis.bottom + 4) return;
           const txt = pt.labelText || pt.name;
-          const isClassic = pt.zone === 'classic';
-          const isSelLabel = pt.id === state.selectedId;
-          const bgW = txt.length * (pt.id === state.selectedId ? 13 : 9.6) + 8;
-          const hasCustom = Array.isArray(pt.labelPos) && (pt.side !== 'both' || state.footFocus !== 'left');
-          const lx = hasCustom ? pt.labelPos[0] : x;
-          const ly = hasCustom ? pt.labelPos[1] : (y - 10);
-
-          if (hasCustom && Math.hypot(lx - x, ly - y) > 16) {
-            leadersLayer.appendChild(svgEl('line', {
-              x1: x.toFixed(1), y1: y.toFixed(1),
-              x2: lx.toFixed(1), y2: (ly - 3).toFixed(1),
-              stroke: '#B8332A', 'stroke-width': '1', opacity: '0.68'
-            }));
-          }
-
-          labelsLayer.appendChild(svgEl('rect', {
-            x: (lx - bgW / 2).toFixed(1),
-            y: (ly - 10.5).toFixed(1),
-            width: bgW.toFixed(1),
-            height: '13.5',
-            rx: '3.5',
-            fill: isSelLabel ? '#F6E4E1' : (isClassic ? '#F6E4E1' : '#FCF9F2'),
-            'fill-opacity': '0.94',
-            stroke: (isSelLabel || isClassic) ? '#B8332A' : '#C9B99B',
-            'stroke-width': isSelLabel ? '1.4' : '0.7'
-          }));
-
-          const t = svgEl('text', {
-            x: lx.toFixed(1),
-            y: (ly - 0.5).toFixed(1),
-            'text-anchor': 'middle',
-            'font-size': isSelLabel ? '12.5' : (isClassic ? '9.8' : '9.2'),
-            'font-weight': (isSelLabel || isClassic) ? '800' : '700',
-            fill: (isSelLabel || isClassic) ? '#B8332A' : '#2C2621',
-            'font-family': 'Noto Sans TC, sans-serif'
+          const fs = (isSel ? 11 : 8.8) * inv;
+          items.push({
+            pt, x, y, txt, isSel,
+            isHover: pt.id === state.hoveredId,
+            isClassic: pt.zone === 'classic',
+            fs,
+            w: charW(txt, fs) + (isSel ? 8 : 6) * inv,
+            h: (isSel ? 14.5 : 11.5) * inv,
+            custom: (Array.isArray(pt.labelPos) && (pt.side !== 'both' || state.footFocus !== 'left'))
+              ? pt.labelPos : null
           });
-          t.textContent = txt;
-          labelsLayer.appendChild(t);
         });
+      });
+
+      // 密度：鄰居多的先放，選中永遠第一
+      items.forEach(it => {
+        it.density = items.filter(o => o !== it && Math.hypot(o.x - it.x, o.y - it.y) < 62).length;
+      });
+      const order = [...items].sort((a, b) =>
+        (b.isSel - a.isSel) || (b.density - a.density) || (b.txt.length - a.txt.length));
+
+      const placed = [];
+      const overlapArea = (a, b) => {
+        const ox = Math.min(a.x + a.w / 2, b.x + b.w / 2) - Math.max(a.x - a.w / 2, b.x - b.w / 2);
+        const oy = Math.min(a.y + a.h / 2, b.y + b.h / 2) - Math.max(a.y - a.h / 2, b.y - b.h / 2);
+        return (ox > 0 && oy > 0) ? ox * oy : 0;
+      };
+
+      order.forEach(it => {
+        const gap = 8; // 穴點半徑+間隙（SVG 座標，隨圖放大）
+        const dy = gap + it.h / 2, dx = gap + it.w / 2;
+        const step = it.h + 3 * inv;
+        const cands = [];
+        if (it.custom) cands.push([it.custom[0], it.custom[1], 0]);
+        cands.push(
+          [it.x, it.y - dy, 1], [it.x, it.y + dy, 2],
+          [it.x - dx, it.y, 3], [it.x + dx, it.y, 3],
+          [it.x - dx * 0.72, it.y - dy, 4], [it.x + dx * 0.72, it.y - dy, 4],
+          [it.x - dx * 0.72, it.y + dy, 4], [it.x + dx * 0.72, it.y + dy, 4],
+          [it.x - it.w * 0.32, it.y - dy - step, 5], [it.x + it.w * 0.32, it.y - dy - step, 5],
+          [it.x - it.w * 0.32, it.y + dy + step, 5], [it.x + it.w * 0.32, it.y + dy + step, 5],
+          [it.x, it.y - dy - step * 2, 6], [it.x, it.y + dy + step * 2, 6],
+          [it.x - dx - it.w * 0.4, it.y - step, 6], [it.x + dx + it.w * 0.4, it.y - step, 6],
+          [it.x - dx - it.w * 0.4, it.y + step, 6], [it.x + dx + it.w * 0.4, it.y + step, 6]
+        );
+        let best = null;
+        cands.forEach(([cx, cy, pref]) => {
+          // 邊緣往內收，標籤不超出可視圖框
+          const lx = Math.min(Math.max(cx, vis.left + it.w / 2 + 2 * inv), vis.right - it.w / 2 - 2 * inv);
+          const ly = Math.min(Math.max(cy, vis.top + it.h / 2 + 2 * inv), vis.bottom - it.h / 2 - 2 * inv);
+          const box = { x: lx, y: ly, w: it.w + 2 * inv, h: it.h + 2 * inv };
+          let score = pref * 14 * inv * inv + Math.hypot(lx - it.x, ly - it.y) * 0.35 * inv;
+          placed.forEach(pb => { score += overlapArea(box, pb) * 6; });
+          // 不要蓋住其他穴點
+          items.forEach(o => {
+            if (o === it) return;
+            if (Math.abs(o.x - lx) < it.w / 2 + 3 && Math.abs(o.y - ly) < it.h / 2 + 3) score += 90 * inv * inv;
+          });
+          // 不要蓋住自己的穴點
+          if (Math.abs(it.x - lx) < it.w / 2 && Math.abs(it.y - ly) < it.h / 2) score += 400 * inv * inv;
+          if (!best || score < best.score) best = { lx, ly, score, box };
+        });
+        it.lx = best.lx; it.ly = best.ly;
+        placed.push(best.box);
+      });
+
+      // 非選中先畫（半透明底）、選中最後畫置頂
+      [...items].sort((a, b) => (a.isSel - b.isSel) || (a.isHover - b.isHover)).forEach(it => {
+        const dist = Math.hypot(it.lx - it.x, it.ly - it.y);
+        if (dist > (it.h / 2 + 13)) {
+          leadersLayer.appendChild(svgEl('line', {
+            x1: it.x.toFixed(1), y1: it.y.toFixed(1),
+            x2: it.lx.toFixed(1), y2: it.ly.toFixed(1),
+            stroke: '#B8332A', 'stroke-width': (0.9 * inv).toFixed(2), opacity: '0.45'
+          }));
+        }
+        const emph = it.isSel || it.isHover;
+        labelsLayer.appendChild(svgEl('rect', {
+          x: (it.lx - it.w / 2).toFixed(1),
+          y: (it.ly - it.h / 2).toFixed(1),
+          width: it.w.toFixed(1),
+          height: it.h.toFixed(1),
+          rx: (3.2 * inv).toFixed(1),
+          fill: emph ? '#F6E4E1' : (it.isClassic ? '#F6E4E1' : '#FCF9F2'),
+          'fill-opacity': it.isSel ? '0.97' : '0.82',
+          stroke: emph ? '#B8332A' : '#C9B99B',
+          'stroke-opacity': emph ? '1' : '0.75',
+          'stroke-width': ((it.isSel ? 1.4 : 0.7) * inv).toFixed(2)
+        }));
+        const t = svgEl('text', {
+          x: it.lx.toFixed(1),
+          y: (it.ly + it.fs * 0.36).toFixed(1),
+          'text-anchor': 'middle',
+          'font-size': it.fs.toFixed(2),
+          'font-weight': emph ? '800' : '700',
+          fill: emph ? '#B8332A' : '#2C2621',
+          opacity: it.isSel ? '1' : '0.94',
+          'font-family': 'Noto Sans TC, sans-serif'
+        });
+        t.textContent = it.txt;
+        labelsLayer.appendChild(t);
       });
     }
 
@@ -1907,10 +1978,12 @@
           });
           g.addEventListener('mouseenter', () => {
             state.hoveredId = pt.id;
+            renderLayersAndLabels();
             renderSvgTooltip();
           });
           g.addEventListener('mouseleave', () => {
             if (state.hoveredId === pt.id) state.hoveredId = null;
+            renderLayersAndLabels();
             renderSvgTooltip();
           });
 
@@ -1924,6 +1997,8 @@
     function renderSvgTooltip() {
       const tipLayer = document.getElementById('foot-tooltip-layer');
       tipLayer.innerHTML = '';
+      // 字標開啟時選中穴名已由標籤顯示，不再疊黑名牌蓋圖
+      if (state.showStaticLabels) return;
       const targetId = state.hoveredId || state.selectedId;
       const pt = FOOT_POINTS_DB.find(p => p.id === targetId);
       if (!pt || pt.surface !== state.footSurface) return;
@@ -1932,19 +2007,34 @@
       if (!coords.length) return;
       const { x, y } = coords[0];
 
+      const vpScale = (vp && vp.scale) ? vp.scale : 1;
+      const inv = 1 / vpScale;
+      const vis = {
+        left: (14 - vp.tx) / vpScale, right: (586 - vp.tx) / vpScale,
+        top: (106 - vp.ty) / vpScale, bottom: (786 - vp.ty) / vpScale
+      };
+      if (x < vis.left || x > vis.right || y < vis.top || y > vis.bottom) return;
+
       const label = pt.name;
-      const boxW = Math.max(70, label.length * 12.6 + 22);
-      const boxH = 26;
-      const bx = Math.min(Math.max(x - boxW / 2, 16), 584 - boxW);
-      const by = y > 145 ? (y - 38) : (y + 16);
+      const fs = 11 * inv;
+      const textW = Array.from(label).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? fs : fs * 0.55), 0);
+      const boxW = textW + 16 * inv;
+      const boxH = 21 * inv;
+      // 名牌放在穴點上方並留間隙，不蓋穴點；上方放不下改放下方
+      let by = y - 13 - boxH;
+      if (by < vis.top + 2 * inv) by = y + 13;
+      by = Math.min(Math.max(by, vis.top + 2 * inv), vis.bottom - boxH - 2 * inv);
+      const bx = Math.min(Math.max(x - boxW / 2, vis.left + 2 * inv), vis.right - boxW - 2 * inv);
 
       tipLayer.appendChild(svgEl('rect', {
-        x: bx.toFixed(1), y: by.toFixed(1), width: boxW, height: boxH, rx: '7',
-        fill: '#1C1917', 'fill-opacity': '0.94', stroke: '#9E7B2F', 'stroke-width': '1.2'
+        x: bx.toFixed(1), y: by.toFixed(1), width: boxW.toFixed(1), height: boxH.toFixed(1),
+        rx: (6 * inv).toFixed(1),
+        fill: '#1C1917', 'fill-opacity': '0.94', stroke: '#9E7B2F',
+        'stroke-width': (1.1 * inv).toFixed(2)
       }));
       const t = svgEl('text', {
-        x: (bx + boxW / 2).toFixed(1), y: (by + 17.5).toFixed(1),
-        'text-anchor': 'middle', 'font-size': '12.2', 'font-weight': '700',
+        x: (bx + boxW / 2).toFixed(1), y: (by + boxH / 2 + fs * 0.36).toFixed(1),
+        'text-anchor': 'middle', 'font-size': fs.toFixed(2), 'font-weight': '700',
         fill: '#FCF9F2', 'font-family': 'Noto Sans TC, sans-serif'
       });
       t.textContent = label;
@@ -2099,10 +2189,7 @@
         ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#246A46] text-[#FCF9F2] transition'
         : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition';
 
-      state.showStaticLabels = !isGongbi;
-      const lblCb = document.getElementById('toggle-labels-checkbox');
-      if (lblCb) lblCb.checked = state.showStaticLabels;
-
+      // 字標由開關統一控制，切換底圖風格不改動開關狀態
       renderLayersAndLabels();
       renderSvgHotspots();
     }
@@ -2288,6 +2375,7 @@
     document.getElementById('toggle-labels-checkbox').addEventListener('change', e => {
       state.showStaticLabels = e.target.checked;
       renderLayersAndLabels();
+      renderSvgTooltip();
     });
     document.getElementById('btn-foot-both').addEventListener('click', () => {
       if (state.footSurface !== 'sole') setFootSurface('sole');
@@ -2544,6 +2632,9 @@
           ? `已放大至 ${Math.round(vp.scale * 100)}%・可於足圖框內拖曳移動或點「復位」還原`
           : '框內縮放：滾輪／雙指縮放或點擊按鈕，放大後可拖曳檢視細部穴區';
       }
+      // 標籤反向縮放與邊緣內收依目前 zoom/平移重算
+      renderLayersAndLabels();
+      renderSvgTooltip();
     }
 
     function zoomAroundSvgPoint(newScale, cx, cy) {
