@@ -497,7 +497,7 @@
     .ow-recent.show{display:flex}
     .ow-recent a{background:#F7E6E3;border:1px solid rgba(184,51,42,.3);color:#B8332A;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;text-decoration:none}
     .ow-fortune{perspective:1200px;cursor:pointer}
-    .ow-fortune-inner{position:relative;transition:transform .7s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d;min-height:190px}
+    .ow-fortune-inner{position:relative;transition:transform .7s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d;min-height:250px}
     .ow-fortune.flipped .ow-fortune-inner{transform:rotateY(180deg)}
     .ow-fortune-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
     .ow-fortune-front{background:linear-gradient(145deg,#B8332A,#8F241C);color:#FCF9F2;border:2px solid #E4DCC8}
@@ -563,10 +563,15 @@
             <div style="font-size:15px;background:rgba(252,249,242,.18);border:1px solid rgba(252,249,242,.5);border-radius:999px;padding:6px 18px">點我翻籤 ▸</div>
           </div>
           <div class="ow-fortune-face ow-fortune-back">
+            <div id="ow-fortune-kind" style="color:#B8332A;font-weight:800;font-size:13px;letter-spacing:.3em">今日一籤</div>
             <div id="ow-fortune-level" style="color:#246A46;font-weight:800;font-size:14px;letter-spacing:.2em"></div>
             <div id="ow-fortune-poem" class="xp-serif" style="font-size:21px;font-weight:800;line-height:1.7"></div>
             <div id="ow-fortune-read" style="font-size:15px;color:#4F473F;line-height:1.7"></div>
-            <button type="button" id="ow-fortune-share" style="background:#B8332A;color:#fff;border:0;border-radius:999px;padding:9px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer">分享今日籤圖卡</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+              <button type="button" id="ow-fortune-again" style="background:#FCF9F2;color:#B8332A;border:2px solid #B8332A;border-radius:999px;padding:11px 24px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;min-height:44px">再抽一支</button>
+              <button type="button" id="ow-fortune-share" style="background:#B8332A;color:#fff;border:0;border-radius:999px;padding:11px 24px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;min-height:44px">分享籤圖卡</button>
+            </div>
+            <button type="button" id="ow-fortune-today" style="display:none;background:none;border:0;color:#8A7D6B;font-size:14px;font-family:inherit;cursor:pointer;text-decoration:underline;padding:6px 12px;min-height:36px">回到今日籤</button>
           </div>
         </div>
       </div>
@@ -1448,17 +1453,33 @@ function todayStick(){
 }
 function initFortune(){
   var card=document.getElementById('ow-fortune');if(!card)return;
-  var t=todayStick(),st=t.stick;
+  var t=todayStick(),todayIdx=STICKS.indexOf(t.stick),curIdx=todayIdx,isRandom=false;
   document.getElementById('ow-fortune-date').textContent=t.date.replace(/-/g,' / ')+'・每天一支，隔天換籤';
-  document.getElementById('ow-fortune-level').textContent=st[0];
-  document.getElementById('ow-fortune-poem').textContent='「'+st[1]+'」';
-  document.getElementById('ow-fortune-read').textContent=st[2];
+  function render(){
+    var st=STICKS[curIdx];
+    document.getElementById('ow-fortune-kind').textContent=isRandom?'隨機一籤':'今日一籤';
+    document.getElementById('ow-fortune-level').textContent=st[0];
+    document.getElementById('ow-fortune-poem').textContent='「'+st[1]+'」';
+    document.getElementById('ow-fortune-read').textContent=st[2];
+    document.getElementById('ow-fortune-today').style.display=isRandom?'':'none';
+  }
+  render();
+  function replayFlip(){card.classList.remove('flipped');void card.offsetWidth;setTimeout(function(){card.classList.add('flipped');},60);}
   function flip(){card.classList.toggle('flipped');}
-  card.addEventListener('click',function(e){if(e.target.id==='ow-fortune-share')return;flip();});
-  card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+  card.addEventListener('click',function(e){if(e.target.closest('button'))return;flip();});
+  card.addEventListener('keydown',function(e){if(e.target.closest('button'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+  document.getElementById('ow-fortune-again').addEventListener('click',function(e){
+    e.stopPropagation();
+    var next;do{next=Math.floor(Math.random()*STICKS.length);}while(next===curIdx);
+    curIdx=next;isRandom=true;render();replayFlip();
+  });
+  document.getElementById('ow-fortune-today').addEventListener('click',function(e){
+    e.stopPropagation();curIdx=todayIdx;isRandom=false;render();replayFlip();
+  });
   document.getElementById('ow-fortune-share').addEventListener('click',function(e){
     e.stopPropagation();
-    if(window.owShareCard)owShareCard({kicker:'今日一籤・'+t.date,title:st[0],lines:['「'+st[1]+'」',st[2]],filename:'fortune-'+t.date+'.png'});
+    var st=STICKS[curIdx];
+    if(window.owShareCard)owShareCard({kicker:(isRandom?'隨機一籤':'今日一籤')+'・'+t.date,title:st[0],lines:['「'+st[1]+'」',st[2]],filename:'fortune-'+t.date+(isRandom?'-random':'')+'.png'});
   });
 }
 /* PWA */
