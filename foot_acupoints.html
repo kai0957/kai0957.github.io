@@ -171,11 +171,11 @@
               <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#246A46] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
               <span class="text-xs font-bold text-[#1C1917]">穴點</span>
             </label>
-            <!-- 字標開關：統一控制足底與足背穴名，預設開啟；關閉時只顯示穴點與選中穴名 -->
+            <!-- 全顯示字標開關：預設關閉，點選穴位只顯示該穴名；勾選才顯示全部字標 -->
             <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#F7F3EA] px-2.5 py-1.5 rounded-xl border border-[#DFD5C3]">
-              <input type="checkbox" id="toggle-labels-checkbox" checked class="sr-only peer" />
+              <input type="checkbox" id="toggle-labels-checkbox" class="sr-only peer" />
               <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#9E7B2F] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
-              <span class="text-xs font-bold text-[#1C1917]">字標</span>
+              <span class="text-xs font-bold text-[#1C1917]">全顯示字標</span>
             </label>
           </div>
 
@@ -1662,7 +1662,7 @@
       footSurface: 'sole',    // 'sole' (雙足底 43) | 'side' (足背・內外側 38)
       mapStyle: 'gongbi',     // 'gongbi' (AI 工筆彩繪底圖) | 'zones' (SVG 分區線圖)
       footFocus: 'both',      // 'both' | 'right' | 'left'
-      showStaticLabels: true,
+      showStaticLabels: false,
       selectedId: 'yongquan',
       hoveredId: null,
       zoneFilter: 'all',
@@ -1740,7 +1740,7 @@
       leadersLayer.innerHTML = '';
       labelsLayer.innerHTML = '';
 
-      // 字標開關統一控制足底+足背；關閉時只顯示選中穴名（穴點照常）
+      // 全顯示字標：勾選才畫全部標籤；關閉時只由黑名牌顯示選中穴名
       // 標籤反向縮放：SVG 內尺寸除以 zoom，螢幕大小維持約定值，放大不擋圖
       const vpScale = (vp && vp.scale) ? vp.scale : 1;
       const inv = 1 / vpScale;
@@ -1754,9 +1754,9 @@
 
       const ptsInSurface = FOOT_POINTS_DB.filter(p => p.surface === state.footSurface);
       const items = [];
+      if (!state.showStaticLabels) return;
       ptsInSurface.forEach(pt => {
         const isSel = pt.id === state.selectedId;
-        if (!state.showStaticLabels && !isSel) return;
         const coords = getRenderCoords(pt);
         if (!coords.length) return;
         const target = (pt.surface === 'sole' && pt.side === 'both' && state.footFocus === 'both')
