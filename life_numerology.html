@@ -101,7 +101,7 @@
       gap: 4px;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       font-weight: 700;
       border: 1px solid transparent;
       white-space: nowrap;
@@ -199,7 +199,7 @@
     }
 
     .lbl-opt {
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--gold);
       background: var(--gold-soft);
@@ -270,7 +270,7 @@
     }
 
     .switch-opt .sw-sub {
-      font-size: 0.69rem;
+      font-size: 0.75rem;
       font-weight: 500;
       opacity: 0.82;
     }
@@ -505,7 +505,7 @@
     }
 
     .kpi .k-note {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--ink-soft);
       word-break: break-word;
     }
@@ -602,7 +602,7 @@
       position: absolute;
       top: 4px;
       right: 4px;
-      font-size: 0.62rem;
+      font-size: 0.75rem;
       font-weight: 800;
       padding: 1px 4px;
       border-radius: 4px;
@@ -624,7 +624,7 @@
     .cell .dots {
       margin-top: 5px;
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--accent);
       text-align: center;
@@ -634,7 +634,7 @@
 
     .cell .miss-tag {
       margin-top: 5px;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--accent);
       font-weight: 700;
     }
@@ -862,7 +862,7 @@
       display: inline-block;
       background: var(--gold);
       color: #FCF9F2;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       padding: 1px 6px;
       border-radius: 5px;
       margin-left: 5px;
@@ -1003,7 +1003,7 @@
     }
 
     .letter-tile .lt-val {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       opacity: 0.85;
     }
@@ -1255,7 +1255,7 @@
       display: inline-block;
       background: var(--accent);
       color: #FCF9F2;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       padding: 1px 6px;
       border-radius: 5px;
       margin-left: 5px;
@@ -1293,7 +1293,7 @@
     }
 
     .day-card .d-wk {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
@@ -1307,7 +1307,7 @@
 
     .day-card .d-calc {
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
@@ -1453,7 +1453,7 @@
         font-size: 0.78rem;
       }
       .switch-opt .sw-sub {
-        font-size: 0.65rem;
+        font-size: 0.75rem;
       }
       details.module-drawer > summary {
         padding: 13px 12px;
@@ -2653,18 +2653,18 @@
 
         document.getElementById('kpiLife').textContent = lifeNum;
         document.getElementById('kpiLifeNote').textContent = NUM_THEMES[lifeNum];
-        document.getElementById('kpiOuterYY').innerHTML = '<span class="tag ' + outerYY.tagClass + '" style="margin:0;padding:1px 6px;font-size:0.68rem;">' + outerYY.short + '</span>';
+        document.getElementById('kpiOuterYY').innerHTML = '<span class="tag ' + outerYY.tagClass + '" style="margin:0;padding:1px 6px;font-size:0.75rem;">' + outerYY.short + '</span>';
 
         document.getElementById('kpiInner').textContent = innerNum;
         document.getElementById('kpiInnerNote').textContent = bdayRes.day + '日' + (dayReduced.chain.length > 1 ? ' → ' + dayReduced.chain.join('→') : '') + '・' + NUM_THEMES[innerNum];
-        document.getElementById('kpiInnerYY').innerHTML = '<span class="tag ' + innerYY.tagClass + '" style="margin:0;padding:1px 6px;font-size:0.68rem;">' + innerYY.short + '</span>';
+        document.getElementById('kpiInnerYY').innerHTML = '<span class="tag ' + innerYY.tagClass + '" style="margin:0;padding:1px 6px;font-size:0.75rem;">' + innerYY.short + '</span>';
 
         document.getElementById('kpiContrast').textContent = bdayContrast.shortBadge;
         document.getElementById('kpiContrastNote').textContent = '內 ' + innerNum + '(' + innerYY.short + ') vs 外 ' + outerNum + '(' + outerYY.short + ')';
 
         document.getElementById('kpiYear').textContent = yrInfo.yearNum + ' 號年';
         document.getElementById('kpiYearNote').textContent = yrInfo.activeYear + ' 週期・' + NINE_YEAR_GUIDE[yrInfo.yearNum].stage;
-        document.getElementById('kpiSchoolTag').innerHTML = '<span class="chip chip-muted" style="padding:1px 6px;font-size:0.66rem;">' + getSchoolShort(currentSchool) + '</span>';
+        document.getElementById('kpiSchoolTag').innerHTML = '<span class="chip chip-muted" style="padding:1px 6px;font-size:0.75rem;">' + getSchoolShort(currentSchool) + '</span>';
 
         document.getElementById('kpiMonthDay').textContent = moInfo.monthNum + ' ／ ' + dyInfo.dayNum;
         document.getElementById('kpiMonthDayNote').textContent = tMonth + '月(' + moInfo.monthNum + '號) ・ ' + tDay + '日(' + dyInfo.dayNum + '號)';
@@ -2734,7 +2734,7 @@
               '<div class="num">' + cellNum + '</div>' +
               (isMiss
                 ? '<div class="miss-tag">缺</div>'
-                : '<div class="dots">' + dotsStr + ' <span style="font-size:0.69rem;color:var(--muted);">×' + c + '</span></div>') +
+                : '<div class="dots">' + dotsStr + ' <span style="font-size:0.75rem;color:var(--muted);">×' + c + '</span></div>') +
             '</div>';
         }
         document.getElementById('luoshuGrid').innerHTML = gridHtml;
@@ -2881,7 +2881,7 @@
           var g = INNER_OUTER_GUIDE[num];
           return (
             '<tr>' +
-              '<td data-label="數字"><strong>' + num + ' 號</strong> <span class="tag ' + yy.tagClass + '" style="margin:0;padding:1px 6px;font-size:0.68rem;">' + yy.short + '</span></td>' +
+              '<td data-label="數字"><strong>' + num + ' 號</strong> <span class="tag ' + yy.tagClass + '" style="margin:0;padding:1px 6px;font-size:0.75rem;">' + yy.short + '</span></td>' +
               '<td data-label="內在數（私下需求）">' + g.inner + '</td>' +
               '<td data-label="外在數（外在作風）">' + g.outer + '</td>' +
             '</tr>'
@@ -2966,7 +2966,7 @@
               '<div class="other-num-card">' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
                   '<strong>' + num + ' 號（' + NUM_THEMES[num] + '）</strong>' +
-                  '<span class="chip chip-muted" style="padding:1px 6px;font-size:0.7rem;">出現 ×' + counts[num] + '</span>' +
+                  '<span class="chip chip-muted" style="padding:1px 6px;font-size:0.75rem;">出現 ×' + counts[num] + '</span>' +
                 '</div>' +
                 '<div>能量分布適中。日常可持續善用「' + MISSING_GUIDE[num].energy + '」，亦無過旺緊繃問題。</div>' +
               '</div>'
@@ -3345,7 +3345,7 @@
     })();
   </script>
   
-<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">輸入出生日期，這個工具會算出你的生命靈數、內外在性格傾向、九宮格缺數與流年走向。不用註冊，生日只在你的裝置本機計算、不上傳。適合想快速了解自己性格特質與今年運勢節奏的人，結果僅供自我探索參考。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☯</span>八字紫微排盤</a><a href="./onomancy.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">✎</span>姓名學筆劃</a><a href="./number_analyzer.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☎</span>門號吉凶查詢</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☾</span>夢境解析</a></nav></section>
+<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">輸入出生日期，這個工具會算出你的生命靈數、內外在性格傾向、九宮格缺數與流年走向。不用註冊，生日只在你的裝置本機計算、不上傳。適合想快速了解自己性格特質與今年運勢節奏的人，結果僅供自我探索參考。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/></svg>八字紫微排盤</a><a href="./onomancy.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">✎</span>姓名學筆劃</a><a href="./number_analyzer.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☎</span>門號吉凶查詢</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg>夢境解析</a></nav></section>
 <noscript>
     <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
       <strong>玄樞雅集｜生命靈數手算台</strong><br />

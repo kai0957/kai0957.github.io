@@ -181,7 +181,7 @@
       </div>
       <div>
         <span class="font-mono font-bold tracking-wider text-sm sm:text-base bg-gradient-to-r from-sky-300 via-purple-300 to-amber-200 bg-clip-text text-transparent">AETHER // 64</span>
-        <span class="hidden sm:inline-block text-[11px] font-mono text-slate-400 ml-2 px-2 py-0.5 rounded bg-white/5 border border-white/10">64題完整光譜終極版</span>
+        <span class="hidden sm:inline-block text-xs font-mono text-slate-400 ml-2 px-2 py-0.5 rounded bg-white/5 border border-white/10">64題完整光譜終極版</span>
       </div>
     </div>
 
@@ -198,7 +198,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <span>歷史圖譜</span>
-        <span id="history-badge" class="hidden ml-0.5 px-1.5 py-0.2 text-[10px] font-mono rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
+        <span id="history-badge" class="hidden ml-0.5 px-1.5 py-0.2 text-xs font-mono rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
       </button>
     </div>
   </header>
@@ -1213,7 +1213,7 @@
         if (!el) return;
         if (this.state.autoSaveStatus === 'saved') {
           el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>已自動暫存 ✓</span>`;
-          el.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[11px] font-mono text-sky-300 transition-all';
+          el.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-xs font-mono text-sky-300 transition-all';
         }
       },
 
@@ -1833,7 +1833,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
             </div>
             <div class="flex-grow flex items-center justify-center">
               <div class="h-[1px] w-full bg-gradient-to-r from-sky-400 via-purple-400 to-amber-400 relative">
-                <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded bg-obsidian text-[10px] font-mono text-amber-300 border border-amber-400/30">RESONANCE</span>
+                <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded bg-obsidian text-xs font-mono text-amber-300 border border-amber-400/30">RESONANCE</span>
               </div>
             </div>
             <div class="text-center">
@@ -1918,14 +1918,14 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
             compareBox.innerHTML = `
               <div class="font-bold text-purple-300 mb-2 flex items-center justify-between flex-wrap gap-1">
                 <span>雙時空六維光譜對比</span>
-                <span class="font-mono text-[11px] text-slate-400">${r1.fullCode} (${r1.date.split(' ')[0]}) vs ${r2.fullCode} (${r2.date.split(' ')[0]})</span>
+                <span class="font-mono text-xs text-slate-400">${r1.fullCode} (${r1.date.split(' ')[0]}) vs ${r2.fullCode} (${r2.date.split(' ')[0]})</span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 ${r1.dimensions.map((d1, i) => {
                   const d2 = r2.dimensions[i];
                   return `
                     <div class="p-2 rounded-xl bg-white/5 border border-white/5">
-                      <div class="text-slate-400 font-mono text-[11px]">${d1.leftCode} / ${d1.rightCode}</div>
+                      <div class="text-slate-400 font-mono text-xs">${d1.leftCode} / ${d1.rightCode}</div>
                       <div class="text-sky-300 font-mono mt-0.5">前：${d1.winner} ${d1.dominantPct}%</div>
                       <div class="text-amber-300 font-mono">後：${d2.winner} ${d2.dominantPct}%</div>
                     </div>
@@ -2008,7 +2008,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
                   <div>
                     <div class="text-sm sm:text-base font-bold text-amber-200 flex items-center gap-2 flex-wrap">
                       <span>偵測到未完成測驗草稿（已完成 ${draft.answeredCount} / ${QUESTIONS.length} 題）</span>
-                      <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300">
+                      <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300">
                         ${Math.round((draft.answeredCount / QUESTIONS.length) * 100)}%
                       </span>
                     </div>
@@ -2050,7 +2050,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
                     <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                     Step 1 // 選擇人生階段與性別視角（用於報告偏差校準）
                   </div>
-                  <span class="text-[11px] font-mono text-slate-400">不影響原始計分，僅用於深度解析對照</span>
+                  <span class="text-xs font-mono text-slate-400">不影響原始計分，僅用於深度解析對照</span>
                 </div>
 
                 <!-- 年齡區間 -->
@@ -2167,7 +2167,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
             <!-- 頂部狀態列：自動暫存指示燈 + 跳題導覽矩陣按鈕 -->
             <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
               <div class="flex items-center gap-2">
-                <span id="autosave-indicator" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[11px] font-mono text-sky-300">
+                <span id="autosave-indicator" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-xs font-mono text-sky-300">
                   <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
                   <span>已自動暫存 ✓</span>
                 </span>
@@ -2342,7 +2342,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
                     <span class="w-2 h-2 rounded-full bg-sky-400"></span>
                     六大維度雙向連續光譜（64 題精算比例）
                   </h4>
-                  <span class="font-mono text-[11px] text-slate-400">6-DIMENSION SPECTRUM</span>
+                  <span class="font-mono text-xs text-slate-400">6-DIMENSION SPECTRUM</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2358,7 +2358,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
                       <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
                         <div class="flex items-center justify-between text-xs mb-2">
                           <span class="${leftTextClass}">${d.leftName} ${d.leftPct}%</span>
-                          <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px] ${d.isBorderline ? 'text-amber-300 border border-amber-400/30' : 'text-slate-300'}">
+                          <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-xs ${d.isBorderline ? 'text-amber-300 border border-amber-400/30' : 'text-slate-300'}">
                             ${d.strength}
                           </span>
                           <span class="${rightTextClass}">${d.rightPct}% ${d.rightName}</span>
@@ -2437,7 +2437,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
                     const isPrimary = idx === 0;
                     return `
                       <div class="p-4 rounded-2xl border ${isPrimary ? 'bg-sky-500/15 border-sky-400/40' : 'bg-white/[0.03] border-white/10'}">
-                        <div class="flex items-center justify-between text-[11px] font-mono mb-1">
+                        <div class="flex items-center justify-between text-xs font-mono mb-1">
                           <span class="${isPrimary ? 'text-sky-300 font-bold' : 'text-slate-400'}">${fn.role.split(' ')[0]}</span>
                           <span class="text-amber-300 font-bold">${fn.score}%</span>
                         </div>
@@ -2445,7 +2445,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
                           <span class="font-mono text-2xl font-black text-white">${fn.code}</span>
                           <span class="text-sm font-bold text-slate-200">${fn.name}</span>
                         </div>
-                        <div class="text-[11px] text-sky-300/90 mb-1.5">${fn.tagline}</div>
+                        <div class="text-xs text-sky-300/90 mb-1.5">${fn.tagline}</div>
                         <p class="text-xs text-slate-400 leading-relaxed">${fn.desc}</p>
                       </div>
                     `;
@@ -2487,7 +2487,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
                       <div onclick="app.openMatchModal('${m.type}', '${m.label}', \`${m.reason}\`)"
                         class="glass-card-hover cursor-pointer p-4 rounded-2xl bg-white/[0.04] border border-white/10">
                         <div class="flex items-center justify-between mb-1.5">
-                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">${m.label}</span>
+                          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">${m.label}</span>
                           <span class="font-mono text-xs text-slate-400">查看解析 ↗</span>
                         </div>
                         <div class="font-mono text-xl font-black text-white">${mp.code} <span class="text-sm font-bold text-sky-300">${mp.title}</span></div>
@@ -2713,7 +2713,7 @@ ${sub.tagline} — ${sub.desc.slice(0, 68)}...`;
   <script src="./assets/illustrations.js"></script>
   <script src="./assets/site-common.js"></script>
   
-<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這是比傳統 MBTI 16 型更細的 64 型人格測驗，結合榮格八維認知功能與亞型光譜。答完題目即可看人格畫像、盲點覺察與關係互補建議，不用註冊、結果只在你的裝置本機產生。適合測過 16 型、想更了解自己的人，結果僅供自我探索參考。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./life_numerology.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">①</span>生命靈數計算</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☾</span>夢境解析</a><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☯</span>八字紫微排盤</a><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">✿</span>九種體質自測</a></nav></section>
+<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這是比傳統 MBTI 16 型更細的 64 型人格測驗，結合榮格八維認知功能與亞型光譜。答完題目即可看人格畫像、盲點覺察與關係互補建議，不用註冊、結果只在你的裝置本機產生。適合測過 16 型、想更了解自己的人，結果僅供自我探索參考。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./life_numerology.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">①</span>生命靈數計算</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg>夢境解析</a><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/></svg>八字紫微排盤</a><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 13c0-4-3-7-8-7 0 5 3 8 8 7z"/></svg>九種體質自測</a></nav></section>
 <noscript>
     <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
       <strong>玄樞雅集｜現代新中式命理與身心養生工作台</strong><br />

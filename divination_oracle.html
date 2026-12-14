@@ -117,7 +117,7 @@
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-cyan-400">
             易數問事工作台 <span class="text-slate-500 font-normal">|</span> <span class="text-slate-100">大六壬・梅花・小六壬・六爻</span>
           </h1>
-          <span class="hidden sm:inline-block text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">Oracle-Engine v3.2</span>
+          <span class="hidden sm:inline-block text-xs font-mono-code px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">Oracle-Engine v3.2</span>
         </div>
         <p id="oracle-header-subtitle" class="text-xs text-slate-400 mt-0.5">
           確定性 JS 術數排盤引擎 × 完整白話斷語解析（本機即時演算・不儲存個人隱私・支持下載命盤與一鍵複製問 AI）
@@ -167,7 +167,7 @@
         <h2 id="left-title" class="text-sm sm:text-base font-bold text-cyan-400">
           1. 大六壬起課參數與口徑鎖定
         </h2>
-        <span id="left-badge" class="text-[11px] font-mono-code text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+        <span id="left-badge" class="text-xs font-mono-code text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
           九宗門確定性引擎
         </span>
       </div>
@@ -190,12 +190,12 @@
         <input id="question-input" type="text" value="近期專案合作與事業晉升契機如何？" placeholder="請輸入具體想問的一件事..."
                class="w-full bg-[#080e1a] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none">
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="工作與事業發展契機如何？" data-cat="career">工作事業</button>
-          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="求財投資與合作收益如何？" data-cat="wealth">求財投資</button>
-          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="感情姻緣與雙方關係發展如何？" data-cat="love">感情婚姻</button>
-          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="身心健康與醫療調養吉凶如何？" data-cat="health">健康疾病</button>
-          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="出行遠遊或尋人下落吉凶如何？" data-cat="travel">出行尋人</button>
-          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition" data-topic="官司訴訟或遺失物尋找方位如何？" data-cat="legal">官司失物</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition" data-topic="工作與事業發展契機如何？" data-cat="career">工作事業</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition" data-topic="求財投資與合作收益如何？" data-cat="wealth">求財投資</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition" data-topic="感情姻緣與雙方關係發展如何？" data-cat="love">感情婚姻</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition" data-topic="身心健康與醫療調養吉凶如何？" data-cat="health">健康疾病</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition" data-topic="出行遠遊或尋人下落吉凶如何？" data-cat="travel">出行尋人</button>
+          <button type="button" class="topic-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition" data-topic="官司訴訟或遺失物尋找方位如何？" data-cat="legal">官司失物</button>
         </div>
       </div>
 
@@ -1288,7 +1288,7 @@
           <div>
             <div class="flex items-center justify-between mb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">A. 三傳發用（事件起因 → 演變過程 → 最終歸宿）</h3>
-              <span class="text-[11px] text-slate-400">宗門：${res.keTi.split('（')[0]}</span>
+              <span class="text-xs text-slate-400">宗門：${res.keTi.split('（')[0]}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               ${res.sanChuan.map(c => {
@@ -1298,7 +1298,7 @@
                   <div class="ide-card rounded-xl p-3.5 border-slate-700/80 flex flex-col justify-between">
                     <div class="flex items-center justify-between text-xs mb-2">
                       <span class="font-bold text-slate-300">${c.stage}</span>
-                      <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${jiangBadge}">${c.jiang.name}（${c.jiang.nature}）</span>
+                      <span class="px-2 py-0.5 rounded border text-xs font-bold ${jiangBadge}">${c.jiang.name}（${c.jiang.nature}）</span>
                     </div>
                     <div class="flex items-baseline justify-between my-1">
                       <div class="flex items-baseline gap-1.5">
@@ -1308,7 +1308,7 @@
                       </div>
                       <span class="text-sm font-extrabold text-cyan-300">${c.sixRelative}</span>
                     </div>
-                    <div class="mt-2 pt-2 border-t border-slate-800 flex items-center gap-1.5 text-[10px]">
+                    <div class="mt-2 pt-2 border-t border-slate-800 flex items-center gap-1.5 text-xs">
                       ${c.isKong ? '<span class="px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700/50 font-bold">旬空（虛而不實）</span>' : ''}
                       ${c.isYiMa ? '<span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700/50 font-bold">驛馬（變動出行）</span>' : ''}
                       ${c.isTaoHua ? '<span class="px-1.5 py-0.5 rounded bg-pink-950 text-pink-300 border border-pink-700/50 font-bold">桃花</span>' : ''}
@@ -1326,17 +1326,17 @@
           <div>
             <div class="flex items-center justify-between mb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">B. 四課結構（傳統由右至左：第四課 ← 第三課 ← 第二課 ← 第一課）</h3>
-              <span class="text-[11px] text-slate-400">一二課論日干（我方），三四課論日支（事體/對方）</span>
+              <span class="text-xs text-slate-400">一二課論日干（我方），三四課論日支（事體/對方）</span>
             </div>
             <div class="grid grid-cols-4 gap-2.5 text-center">
               ${reversedSiKe.map(k => {
                 const actionStyle = k.action === '下賊上' ? 'bg-rose-950 text-rose-300 border-rose-700/60' : (k.action === '上克下' ? 'bg-amber-950 text-amber-300 border-amber-700/60' : 'bg-slate-800/80 text-slate-400 border-slate-700');
                 return `
                   <div class="ide-card rounded-xl p-3 flex flex-col items-center">
-                    <div class="text-[11px] text-slate-400 mb-1">${k.label}</div>
+                    <div class="text-xs text-slate-400 mb-1">${k.label}</div>
                     <div class="text-xs font-bold ${k.jiang.nature === '吉' ? 'text-emerald-300' : 'text-rose-300'} mb-1">${k.jiang.name}</div>
                     <div class="text-xl sm:text-2xl font-black text-amber-300">${k.dunGan}${k.top}</div>
-                    <div class="my-1 px-2 py-0.5 rounded border text-[10px] font-bold ${actionStyle}">${k.action}</div>
+                    <div class="my-1 px-2 py-0.5 rounded border text-xs font-bold ${actionStyle}">${k.action}</div>
                     <div class="text-lg sm:text-xl font-extrabold text-slate-200">${k.bottom}</div>
                   </div>
                 `;
@@ -1351,7 +1351,7 @@
           <div>
             <div class="flex items-center justify-between mb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">C. 十二宮天地盤與十二天將全圖（上為南離 · 下為北坎）</h3>
-              <span class="text-[11px] text-cyan-300/80">青框標示三傳落宮</span>
+              <span class="text-xs text-cyan-300/80">青框標示三傳落宮</span>
             </div>
             <div class="liuren-compass">
         `;
@@ -1364,8 +1364,8 @@
                   <div class="text-xs text-slate-200 space-y-1">
                     <div>課體：<strong class="text-amber-300">${res.keTi.split('（')[0]}</strong></div>
                     <div>三傳：<strong class="text-emerald-300">${res.sanChuan.map(s => s.branch).join(' → ')}</strong></div>
-                    <div class="text-[11px] text-slate-400">日德：${res.shenSha.riDe} · 日祿：${res.shenSha.riLu}</div>
-                    <div class="text-[11px] text-slate-400">旬空：${res.shenSha.kongWang} · 驛馬：${res.shenSha.yiMa}</div>
+                    <div class="text-xs text-slate-400">日德：${res.shenSha.riDe} · 日祿：${res.shenSha.riLu}</div>
+                    <div class="text-xs text-slate-400">旬空：${res.shenSha.kongWang} · 驛馬：${res.shenSha.yiMa}</div>
                   </div>
                 </div>
               `;
@@ -1378,14 +1378,14 @@
             <div class="compass-cell ${c.isChuan ? 'compass-cell-highlight' : ''} rounded-xl p-2.5 flex flex-col justify-between">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold ${jColor}">${c.jiang.name}</span>
-                ${c.isChuan ? '<span class="px-1 rounded bg-cyan-600 text-white text-[10px] font-bold">傳</span>' : ''}
+                ${c.isChuan ? '<span class="px-1 rounded bg-cyan-600 text-white text-xs font-bold">傳</span>' : ''}
               </div>
               <div class="text-center my-1">
-                <span class="text-[11px] font-mono-code text-slate-400">${c.dunGan}</span>
+                <span class="text-xs font-mono-code text-slate-400">${c.dunGan}</span>
                 <span class="text-lg sm:text-xl font-black text-amber-300">${c.heaven}</span>
-                <span class="text-[10px] text-slate-400 block">天盤神將</span>
+                <span class="text-xs text-slate-400 block">天盤神將</span>
               </div>
-              <div class="text-right text-[11px] text-slate-400 border-t border-slate-800/80 pt-1">
+              <div class="text-right text-xs text-slate-400 border-t border-slate-800/80 pt-1">
                 地盤 <strong class="text-slate-200">${c.earth}</strong>
               </div>
             </div>
@@ -1403,7 +1403,7 @@
           <div class="ide-card rounded-xl p-4 sm:p-5 space-y-4 border-cyan-700/50">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
               <h3 class="text-sm sm:text-base font-extrabold text-cyan-300">📜 D. 大六壬深度專業解析與白話斷語指南</h3>
-              <span class="text-[11px] px-2.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/50 font-semibold">三傳定始終 · 天將論情狀</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/50 font-semibold">三傳定始終 · 天將論情狀</span>
             </div>
 
             <div class="p-3.5 rounded-xl bg-[#080e1a] border border-slate-800 space-y-1.5 text-xs">
@@ -1491,31 +1491,31 @@
         const linesHtml = linesFromTop.map(item => {
           const isMoving = (isBen || isBian) && item.lineNum === movingLine;
           if (item.val === 1) {
-            return `<div class="flex items-center gap-2"><div class="flex-1 yao-yang ${isMoving ? 'yao-moving-yang' : ''}"></div><span class="w-6 text-[10px] font-mono-code ${isMoving ? 'text-amber-400 font-bold' : 'text-slate-600'}">${isMoving ? '●動' : ''}</span></div>`;
+            return `<div class="flex items-center gap-2"><div class="flex-1 yao-yang ${isMoving ? 'yao-moving-yang' : ''}"></div><span class="w-6 text-xs font-mono-code ${isMoving ? 'text-amber-400 font-bold' : 'text-slate-600'}">${isMoving ? '●動' : ''}</span></div>`;
           }
-          return `<div class="flex items-center gap-2"><div class="flex-1 flex justify-between"><div class="yao-yin-half ${isMoving ? 'yao-moving-yin' : ''}"></div><div class="yao-yin-half ${isMoving ? 'yao-moving-yin' : ''}"></div></div><span class="w-6 text-[10px] font-mono-code ${isMoving ? 'text-amber-400 font-bold' : 'text-slate-600'}">${isMoving ? '●動' : ''}</span></div>`;
+          return `<div class="flex items-center gap-2"><div class="flex-1 flex justify-between"><div class="yao-yin-half ${isMoving ? 'yao-moving-yin' : ''}"></div><div class="yao-yin-half ${isMoving ? 'yao-moving-yin' : ''}"></div></div><span class="w-6 text-xs font-mono-code ${isMoving ? 'text-amber-400 font-bold' : 'text-slate-600'}">${isMoving ? '●動' : ''}</span></div>`;
         }).join('');
 
-        const upperRole = (isBen || isBian) ? (movingInUpper ? '<span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700/60 text-[10px] font-bold">【用】</span>' : '<span class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/60 text-[10px] font-bold">【體】</span>') : '';
-        const lowerRole = (isBen || isBian) ? (!movingInUpper ? '<span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700/60 text-[10px] font-bold">【用】</span>' : '<span class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/60 text-[10px] font-bold">【體】</span>') : '';
+        const upperRole = (isBen || isBian) ? (movingInUpper ? '<span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700/60 text-xs font-bold">【用】</span>' : '<span class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/60 text-xs font-bold">【體】</span>') : '';
+        const lowerRole = (isBen || isBian) ? (!movingInUpper ? '<span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700/60 text-xs font-bold">【用】</span>' : '<span class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/60 text-xs font-bold">【體】</span>') : '';
 
         return `
           <div class="ide-card rounded-xl p-4 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between text-xs mb-2">
                 <span class="font-bold text-cyan-400">${stageLabel}</span>
-                <span class="text-[11px] text-slate-400">第${hexObj.info.seq}卦 · ${hexObj.info.uni}</span>
+                <span class="text-xs text-slate-400">第${hexObj.info.seq}卦 · ${hexObj.info.uni}</span>
               </div>
               <div class="text-lg sm:text-xl font-black text-amber-300 mb-3">${hexObj.info.name}</div>
-              <div class="flex items-center justify-between text-[11px] text-slate-300 mb-1.5">
+              <div class="flex items-center justify-between text-xs text-slate-300 mb-1.5">
                 <span>上卦：${hexObj.upper.name}（${hexObj.upper.wx}）</span>${upperRole}
               </div>
               <div class="space-y-2 my-2 bg-[#080e1a] p-3 rounded-lg border border-slate-800/90">${linesHtml}</div>
-              <div class="flex items-center justify-between text-[11px] text-slate-300 mt-1.5">
+              <div class="flex items-center justify-between text-xs text-slate-300 mt-1.5">
                 <span>下卦：${hexObj.lower.name}（${hexObj.lower.wx}）</span>${lowerRole}
               </div>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-800 text-[11px] text-slate-300 leading-relaxed">${hexObj.info.summary}</div>
+            <div class="mt-3 pt-2.5 border-t border-slate-800 text-xs text-slate-300 leading-relaxed">${hexObj.info.summary}</div>
           </div>
         `;
       }
@@ -1534,19 +1534,19 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
               <div class="md:col-span-5 flex items-center justify-around bg-[#111827] p-3 rounded-xl border border-slate-800">
                 <div class="text-center">
-                  <div class="text-[11px] text-cyan-400 font-bold">【體卦 · 自己/主體】</div>
+                  <div class="text-xs text-cyan-400 font-bold">【體卦 · 自己/主體】</div>
                   <div class="text-lg font-black text-white mt-0.5">${res.tiTrigram.name}為${res.tiTrigram.nature}（${res.tiTrigram.wx}）</div>
                 </div>
                 <div class="text-slate-500 font-bold">VS</div>
                 <div class="text-center">
-                  <div class="text-[11px] text-rose-400 font-bold">【用卦 · 事體/客體】</div>
+                  <div class="text-xs text-rose-400 font-bold">【用卦 · 事體/客體】</div>
                   <div class="text-lg font-black text-white mt-0.5">${res.yongTrigram.name}為${res.yongTrigram.nature}（${res.yongTrigram.wx}）</div>
                 </div>
               </div>
               <div class="md:col-span-7 p-3 rounded-xl border ${res.verdict.color}">
                 <div class="text-sm font-extrabold">${res.verdict.title}</div>
                 <p class="text-xs mt-1 opacity-95">${res.verdict.detail}</p>
-                <div class="text-[11px] mt-1.5 opacity-80">月令旺衰：${res.seasonStrength}</div>
+                <div class="text-xs mt-1.5 opacity-80">月令旺衰：${res.seasonStrength}</div>
               </div>
             </div>
           </div>
@@ -1566,7 +1566,7 @@
           <div class="ide-card rounded-xl p-4 sm:p-5 space-y-4 text-xs border-cyan-700/50">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
               <h3 class="text-sm sm:text-base font-extrabold text-cyan-300">📖 梅花易數卦象詳解與白話故事線指南</h3>
-              <span class="text-[11px] px-2.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700/50 font-semibold">${res.ben.info.xiang}</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700/50 font-semibold">${res.ben.info.xiang}</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -1654,15 +1654,15 @@
         const handGridHtml = HAND_GRID.map(cell => {
           const disabled = cell.nineOnly && !isNine;
           const tags = [];
-          if (res.chu.name === cell.name) tags.push('<span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px] font-bold">初傳(月)</span>');
-          if (res.zhong.name === cell.name) tags.push('<span class="px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">中傳(日)</span>');
-          if (res.mo.name === cell.name) tags.push('<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">末傳(時)</span>');
+          if (res.chu.name === cell.name) tags.push('<span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-xs font-bold">初傳(月)</span>');
+          if (res.zhong.name === cell.name) tags.push('<span class="px-1.5 py-0.5 rounded bg-amber-600 text-white text-xs font-bold">中傳(日)</span>');
+          if (res.mo.name === cell.name) tags.push('<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold">末傳(時)</span>');
 
           const isActive = tags.length > 0;
           if (disabled) {
             return `
               <div class="rounded-xl p-2.5 bg-[#090e1a]/60 border border-slate-800/50 opacity-35 flex flex-col justify-between min-h-[82px]">
-                <div class="text-[10px] text-slate-500">${cell.finger}</div>
+                <div class="text-xs text-slate-500">${cell.finger}</div>
                 <div class="text-sm font-bold text-slate-600">${cell.name}（九宮專屬）</div>
               </div>
             `;
@@ -1670,13 +1670,13 @@
           const info = XIAOLIUREN_DB[cell.name];
           return `
             <div class="rounded-xl p-2.5 ${isActive ? 'bg-cyan-950/35 border-2 border-cyan-400 shadow-md shadow-cyan-500/15' : 'ide-card'} flex flex-col justify-between min-h-[86px]">
-              <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <div class="flex items-center justify-between text-xs text-slate-400">
                 <span>${cell.finger}</span>
                 <span>${info.wx} · ${info.shen.split('（')[0]}</span>
               </div>
               <div class="flex items-center justify-between my-1">
                 <span class="text-base sm:text-lg font-black ${isActive ? 'text-amber-300' : 'text-slate-200'}">${cell.name}</span>
-                <span class="text-[10px] px-1.5 py-0.2 rounded border ${info.badgeColor}">${info.nature.split(' · ')[0]}</span>
+                <span class="text-xs px-1.5 py-0.2 rounded border ${info.badgeColor}">${info.nature.split(' · ')[0]}</span>
               </div>
               <div class="flex flex-wrap gap-1 min-h-[18px]">${tags.join('')}</div>
             </div>
@@ -1703,7 +1703,7 @@
               <div class="grid grid-cols-3 gap-2">
                 ${handGridHtml}
               </div>
-              <div class="text-[11px] text-slate-400 pt-1">
+              <div class="text-xs text-slate-400 pt-1">
                 掐算口訣：月上起日、日上起時，順時針逐宮點算，最終落宮（末傳）定事情最終吉凶歸宿。
               </div>
             </div>
@@ -1717,7 +1717,7 @@
                 <div class="ide-card rounded-xl p-3.5 flex-1 flex flex-col justify-between">
                   <div class="flex items-center justify-between mb-1">
                     <span class="text-xs font-bold ${item.tagColor}">${item.stage}</span>
-                    <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${item.data.badgeColor}">${item.data.name}（${item.data.nature}）</span>
+                    <span class="px-2 py-0.5 rounded border text-xs font-bold ${item.data.badgeColor}">${item.data.name}（${item.data.nature}）</span>
                   </div>
                   <div class="text-xs text-slate-300 flex flex-wrap gap-x-4 gap-y-1 my-1">
                     <span>五行：<strong class="text-white">${item.data.wx}</strong></span>
@@ -1783,8 +1783,8 @@
             : `<div class="w-14 sm:w-16 flex justify-between"><div class="yao-yin-half"></div><div class="yao-yin-half"></div></div>`;
 
           const shiYingBadge = r.shiYing === '世'
-            ? '<span class="px-1.5 py-0.5 rounded bg-cyan-600 text-white text-[10px] font-extrabold">世</span>'
-            : (r.shiYing === '應' ? '<span class="px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-extrabold">應</span>' : '<span class="text-slate-600 text-[10px]">—</span>');
+            ? '<span class="px-1.5 py-0.5 rounded bg-cyan-600 text-white text-xs font-extrabold">世</span>'
+            : (r.shiYing === '應' ? '<span class="px-1.5 py-0.5 rounded bg-amber-600 text-white text-xs font-extrabold">應</span>' : '<span class="text-slate-600 text-xs">—</span>');
 
           const relColor = r.benRel === '妻財' ? 'text-amber-300' : (r.benRel === '官鬼' ? 'text-rose-300' : (r.benRel === '子孫' ? 'text-emerald-300' : (r.benRel === '父母' ? 'text-sky-300' : 'text-slate-300')));
 
@@ -1792,7 +1792,7 @@
             <tr class="border-b border-slate-800/80 ${r.isMoving ? 'bg-amber-950/20' : 'hover:bg-slate-800/30'} transition">
               <td class="py-2 px-2 text-xs font-bold text-slate-400 whitespace-nowrap">${r.yaoLabel}</td>
               <td class="py-2 px-2 text-xs font-bold text-purple-300 whitespace-nowrap">${r.spirit}</td>
-              <td class="py-2 px-2 text-[11px] font-mono-code text-slate-400 whitespace-nowrap">${r.fuShen ? '<span class="text-purple-300">伏:' + r.fuShen + '</span>' : '—'}</td>
+              <td class="py-2 px-2 text-xs font-mono-code text-slate-400 whitespace-nowrap">${r.fuShen ? '<span class="text-purple-300">伏:' + r.fuShen + '</span>' : '—'}</td>
               <td class="py-2 px-2 text-xs font-extrabold ${relColor} whitespace-nowrap">${r.benRel}</td>
               <td class="py-2 px-2 text-xs font-mono-code text-slate-200 whitespace-nowrap">${r.benGZ}<span class="text-slate-500">(${r.benWx})</span></td>
               <td class="py-2 px-2 text-center">${shiYingBadge}</td>
@@ -1810,7 +1810,7 @@
                       ${r.bianRel} ${r.bianGZ}(${r.bianWx})
                     </span>
                   </div>
-                ` : '<span class="text-[11px] text-slate-600">（六爻皆靜無變卦）</span>'}
+                ` : '<span class="text-xs text-slate-600">（六爻皆靜無變卦）</span>'}
               </td>
             </tr>
           `;
@@ -1838,12 +1838,12 @@
                 </span>
                 ${res.hasMoving ? `<span class="text-slate-500 font-bold">→</span><span class="text-base sm:text-lg font-black text-cyan-300">變卦：${res.bianHex.uni} ${res.bianHex.name}（第${res.bianHex.seq}卦）</span>` : ''}
               </div>
-              <span class="text-[11px] text-slate-400">世爻為己 · 應爻為彼 · ○老陽動 / ✕老陰動</span>
+              <span class="text-xs text-slate-400">世爻為己 · 應爻為彼 · ○老陽動 / ✕老陰動</span>
             </div>
 
             <table class="w-full text-left border-collapse min-w-[660px]">
               <thead>
-                <tr class="border-b border-slate-700 text-[11px] text-slate-400 bg-[#080e1a]">
+                <tr class="border-b border-slate-700 text-xs text-slate-400 bg-[#080e1a]">
                   <th class="py-2 px-2">爻位</th>
                   <th class="py-2 px-2">六神</th>
                   <th class="py-2 px-2">伏神</th>
@@ -1938,7 +1938,7 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="text-xs font-semibold text-slate-300">占課日期與時間</label>
-              <button type="button" id="now-time-btn" class="text-[11px] font-bold text-cyan-400 hover:text-cyan-300">⏱️ 即時起課 (現在時間)</button>
+              <button type="button" id="now-time-btn" class="text-xs font-bold text-cyan-400 hover:text-cyan-300">⏱️ 即時起課 (現在時間)</button>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <input id="lr-date" type="date" value="${dVal}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
@@ -1992,7 +1992,7 @@
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label class="text-xs font-semibold text-slate-300">起卦時間</label>
-                <button type="button" id="mh-now-btn" class="text-[11px] font-bold text-cyan-400 hover:text-cyan-300">⏱️ 使用現在時間</button>
+                <button type="button" id="mh-now-btn" class="text-xs font-bold text-cyan-400 hover:text-cyan-300">⏱️ 使用現在時間</button>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <input id="mh-date" type="date" value="${dVal}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
@@ -2082,21 +2082,21 @@
           const ld = preset.lunarDay || calNow.lunarDay;
           const hn = preset.hourNum || (calNow.hourIdx + 1);
           return `
-            <div class="p-2.5 rounded-xl bg-[#080e1a] border border-slate-800 text-[11px] text-cyan-300 flex items-center justify-between">
+            <div class="p-2.5 rounded-xl bg-[#080e1a] border border-slate-800 text-xs text-cyan-300 flex items-center justify-between">
               <span>目前農曆參考：${calNow.lunarStr} ${calNow.hourBranch}時</span>
               <button type="button" id="xlr-sync-now" class="font-bold underline hover:text-white">同步現在時間</button>
             </div>
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-300 mb-1">農曆月 (1-12)</label>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">農曆月 (1-12)</label>
                 <input id="xlr-lm" type="number" min="1" max="12" value="${lm}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-300 mb-1">農曆日 (1-30)</label>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">農曆日 (1-30)</label>
                 <input id="xlr-ld" type="number" min="1" max="30" value="${ld}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-300 mb-1">時辰地支</label>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">時辰地支</label>
                 <select id="xlr-hn" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2 py-2 text-xs text-white">
                   ${BRANCHES.map((b, i) => `<option value="${i + 1}" ${(i + 1) == hn ? 'selected' : ''}>${b}時 (${i + 1})</option>`).join('')}
                 </select>
@@ -2106,9 +2106,9 @@
         } else if (method === 'numbers') {
           return `
             <div class="grid grid-cols-3 gap-2">
-              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">第一數(初傳)</label><input id="xlr-n1" type="number" min="1" max="999" value="${preset.num1 || 3}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
-              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">第二數(中傳)</label><input id="xlr-n2" type="number" min="1" max="999" value="${preset.num2 || 7}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
-              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">第三數(末傳)</label><input id="xlr-n3" type="number" min="1" max="999" value="${preset.num3 || 9}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">第一數(初傳)</label><input id="xlr-n1" type="number" min="1" max="999" value="${preset.num1 || 3}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">第二數(中傳)</label><input id="xlr-n2" type="number" min="1" max="999" value="${preset.num2 || 7}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">第三數(末傳)</label><input id="xlr-n3" type="number" min="1" max="999" value="${preset.num3 || 9}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
             </div>
           `;
         }
@@ -2138,11 +2138,11 @@
 
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">起卦日期（定日辰六神旬空）</label>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">起卦日期（定日辰六神旬空）</label>
               <input id="ly-date" type="date" value="${preset.date || d}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-300 mb-1">起卦時間</label>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">起卦時間</label>
               <input id="ly-time" type="time" value="${preset.time || t}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
             </div>
           </div>
@@ -2172,7 +2172,7 @@
                   ⚡ 一鍵連擲六爻
                 </button>
               </div>
-              <div class="grid grid-cols-3 gap-1.5 text-[11px] pt-1">
+              <div class="grid grid-cols-3 gap-1.5 text-xs pt-1">
                 ${currentCoinsValues.map((v, i) => `
                   <div class="px-2 py-1 rounded bg-slate-900 border ${v===6||v===9 ? 'border-amber-500/60 text-amber-300' : 'border-slate-800 text-slate-300'} flex justify-between">
                     <span>${YAO_NAMES[i]}</span>
@@ -2185,9 +2185,9 @@
         } else if (method === 'numbers') {
           return `
             <div class="grid grid-cols-3 gap-2">
-              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">上卦數字</label><input id="ly-n1" type="number" min="1" max="999" value="${preset.n1 || 12}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
-              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">下卦數字</label><input id="ly-n2" type="number" min="1" max="999" value="${preset.n2 || 28}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
-              <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">動爻數字</label><input id="ly-n3" type="number" min="1" max="999" value="${preset.n3 || 5}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">上卦數字</label><input id="ly-n1" type="number" min="1" max="999" value="${preset.n1 || 12}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">下卦數字</label><input id="ly-n2" type="number" min="1" max="999" value="${preset.n2 || 28}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
+              <div><label class="block text-xs font-semibold text-slate-300 mb-1">動爻數字</label><input id="ly-n3" type="number" min="1" max="999" value="${preset.n3 || 5}" class="w-full bg-[#080e1a] border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></div>
             </div>
           `;
         } else if (method === 'oracle_64') {
@@ -2200,13 +2200,13 @@
             <div class="space-y-2.5 p-3 rounded-xl bg-[#080e1a] border border-slate-800">
               <div class="flex items-center justify-between gap-2">
                 <label class="text-xs font-bold text-cyan-300">選擇或隨機抽取 1～64 卦</label>
-                <button type="button" id="random-64-btn" class="px-2.5 py-1 rounded-lg bg-amber-600/80 hover:bg-amber-500 text-white text-[11px] font-bold">🎲 隨機抽籤</button>
+                <button type="button" id="random-64-btn" class="px-2.5 py-1 rounded-lg bg-amber-600/80 hover:bg-amber-500 text-white text-xs font-bold">🎲 隨機抽籤</button>
               </div>
               <select id="ly-hex-seq" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                 ${all64Options}
               </select>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-400 mb-1">指定動爻（選填，預設六爻皆靜）</label>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">指定動爻（選填，預設六爻皆靜）</label>
                 <select id="ly-oracle-mov" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
                   <option value="0">0 · 六爻皆靜（專看本卦卦辭）</option>
                   <option value="1">1 · 初爻動</option>
@@ -2218,8 +2218,8 @@
                 </select>
               </div>
               <div class="pt-1 border-t border-slate-800 flex items-center justify-between gap-2">
-                <span id="shengbei-status" class="text-[11px] text-emerald-300">神明擲筊確認：尚未擲筊 (${shengBeiCount}/3 聖杯)</span>
-                <button type="button" id="throw-jiaobei-btn" class="px-2.5 py-1 rounded-lg bg-emerald-700/70 hover:bg-emerald-600 text-white text-[11px] font-bold">🌙 擲筊請示</button>
+                <span id="shengbei-status" class="text-xs text-emerald-300">神明擲筊確認：尚未擲筊 (${shengBeiCount}/3 聖杯)</span>
+                <button type="button" id="throw-jiaobei-btn" class="px-2.5 py-1 rounded-lg bg-emerald-700/70 hover:bg-emerald-600 text-white text-xs font-bold">🌙 擲筊請示</button>
               </div>
             </div>
           `;
@@ -2228,7 +2228,7 @@
             <div class="grid grid-cols-2 gap-2">
               ${[5, 4, 3, 2, 1, 0].map(idx => `
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">${YAO_NAMES[idx]}</label>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">${YAO_NAMES[idx]}</label>
                   <select data-manual-yao="${idx}" class="manual-yao-sel w-full bg-[#080e1a] border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
                     ${[7, 8, 9, 6].map(v => `<option value="${v}" ${currentCoinsValues[idx] === v ? 'selected' : ''}>${VAL_LABELS[v]}</option>`).join('')}
                   </select>
@@ -2738,11 +2738,11 @@
             <div class="ide-card rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-cyan-600/60 transition">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${b.cls}">${b.label}</span>
+                  <span class="px-2 py-0.5 rounded text-xs font-bold border ${b.cls}">${b.label}</span>
                   <span class="text-xs font-bold text-white">${escapeHtml(rec.summaryTitle)}</span>
                 </div>
                 <div class="text-xs text-slate-300">問事：${escapeHtml(rec.question)}</div>
-                <div class="text-[11px] font-mono-code text-slate-500">存盤時間：${rec.savedAt}</div>
+                <div class="text-xs font-mono-code text-slate-500">存盤時間：${rec.savedAt}</div>
               </div>
               <div class="flex items-center gap-2 self-end sm:self-center">
                 <button type="button" data-restore-id="${rec.id}" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition">載入回看</button>
@@ -2894,7 +2894,7 @@
     })();
   </script>
   
-<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這個工具提供梅花易數、小六壬、大六壬與六爻四種起卦方式，心中想著一件事即可起卦，並附白話斷語說明。不用註冊，卦象只存在你的裝置本機。適合有具體問題想快速得到一個參考方向的人，結果僅供娛樂與自我覺察參考。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☯</span>八字紫微排盤</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☾</span>夢境解析</a><a href="./mystic_workbench.html?tab=yuelao" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">♡</span>月老姻緣</a><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">✿</span>九種體質自測</a></nav></section>
+<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這個工具提供梅花易數、小六壬、大六壬與六爻四種起卦方式，心中想著一件事即可起卦，並附白話斷語說明。不用註冊，卦象只存在你的裝置本機。適合有具體問題想快速得到一個參考方向的人，結果僅供娛樂與自我覺察參考。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/></svg>八字紫微排盤</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg>夢境解析</a><a href="./mystic_workbench.html?tab=yuelao" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>月老姻緣</a><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 13c0-4-3-7-8-7 0 5 3 8 8 7z"/></svg>九種體質自測</a></nav></section>
 <noscript>
     <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
       <strong>玄樞雅集｜現代新中式命理與身心養生工作台</strong><br />
