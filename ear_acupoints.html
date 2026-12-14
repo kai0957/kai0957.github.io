@@ -2000,7 +2000,8 @@
 
       const { x, y } = pointToSvgXY(pt);
       const vpScale = (vp && vp.scale) ? vp.scale : 1;
-      const inv = 1 / vpScale;
+      const dispScale = Math.max(0.3, (document.getElementById('ear-master-svg')?.clientWidth || 600) / 600);
+      const inv = 1 / vpScale / dispScale;
       const vis = {
         left: (14 - vp.tx) / vpScale, right: (586 - vp.tx) / vpScale,
         top: (106 - vp.ty) / vpScale, bottom: (786 - vp.ty) / vpScale
@@ -2008,10 +2009,10 @@
       if (x < vis.left || x > vis.right || y < vis.top || y > vis.bottom) return;
 
       const label = pt.name;
-      const fs = 15.5 * inv;
+      const fs = 19 * inv;
       const textW = Array.from(label).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? fs : fs * 0.55), 0);
       const boxW = textW + 22 * inv;
-      const boxH = 30 * inv;
+      const boxH = 34 * inv;
       let by = y - 13 - boxH;
       if (by < vis.top + 2 * inv) by = y + 13;
       by = Math.min(Math.max(by, vis.top + 2 * inv), vis.bottom - boxH - 2 * inv);

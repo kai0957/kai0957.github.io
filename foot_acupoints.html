@@ -523,6 +523,7 @@
             <div class="inline-flex rounded-xl bg-[#F7F3EA] p-0.5 border border-[#DFD5C3]" role="group" aria-label="足部視角切換">
               <button type="button" id="btn-surface-sole" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1E4E8C] text-[#FCF9F2] transition">足底全景 (43)</button>
               <button type="button" id="btn-surface-side" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">足背・內外側 (38)</button>
+              <button type="button" id="btn-surface-meridian" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#4F473F] hover:text-[#1C1917] transition">經絡穴位 (29)</button>
             </div>
 
             <!-- 底圖風格切換：工筆彩繪（AI 高精圖） / 分區線圖（純 SVG 向量） -->
@@ -545,6 +546,31 @@
         </div>
 </div>
 
+    </section>
+
+
+    <!-- 經絡穴位視圖（足背六經，圖上・控制列圖下・選擇區・詳情，統一穴道頁版式） -->
+    <section id="meridian-panel" class="paper-card rounded-3xl p-4 sm:p-5" style="display:none" aria-label="足部經絡穴位">
+      <h2 class="xp-serif text-xl font-black text-[#B8332A] text-center">足部經絡穴位圖</h2>
+      <p class="text-xs text-[#786E63] text-center mt-1 mb-3">足背六經常用穴・點穴位看名稱與按摩提示・僅供保健參考，非醫療診斷，有症狀請就醫</p>
+      <div style="max-width:520px;margin:0 auto" class="rounded-xl border border-[#DFD5C3] bg-[#FCF9F2] overflow-hidden">
+        <svg id="meridian-svg" viewBox="0 0 600 720" width="100%" style="display:block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="足背經絡穴位示意圖">
+          <rect x="0" y="0" width="600" height="720" fill="#FCF9F2"/>
+          <!-- 足背輪廓（右足俯視示意） -->
+          <path d="M210 640 C185 520 178 420 186 320 C190 260 196 210 205 165 C200 120 215 92 238 92 C258 92 264 118 266 150 C270 108 284 82 304 82 C324 82 332 110 334 148 C340 110 354 88 372 92 C390 96 394 124 394 156 C402 124 418 106 434 114 C450 122 448 152 440 185 C455 280 448 420 430 530 C422 585 415 620 408 640 C350 662 268 662 210 640 Z" fill="#F6E3CE" stroke="#C9A88A" stroke-width="2.5"/>
+          <path d="M266 150 C268 190 268 220 266 250 M334 148 C334 190 334 220 334 250 M394 156 C394 195 393 225 392 252 M440 185 C436 220 432 245 428 268" fill="none" stroke="#D8BFA3" stroke-width="2"/>
+          <text x="300" y="700" text-anchor="middle" font-size="15" font-weight="700" fill="#786E63">右足背俯視示意・左側為足內側（大拇趾側）</text>
+          <g id="meridian-lines"></g>
+          <g id="meridian-labels" class="pointer-events-none"></g>
+          <g id="meridian-points"></g>
+          <g id="meridian-plate" class="pointer-events-none"></g>
+        </svg>
+      </div>
+      <p class="ow-select-label" style="margin-top:14px">經絡</p>
+      <div id="meridian-capsules" class="flex flex-wrap items-center gap-1.5 pb-1"></div>
+      <p class="ow-select-label">穴位清單</p>
+      <div id="meridian-list" class="flex flex-wrap gap-1.5"></div>
+      <div id="meridian-detail" class="mt-4 p-4 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]"></div>
     </section>
 
     <!-- 選擇區（圖下方）：情境・分區・穴位清單，耳穴/腳穴統一 -->
@@ -1743,7 +1769,9 @@
       // 全顯示字標：勾選才畫全部標籤；關閉時只由黑名牌顯示選中穴名
       // 標籤反向縮放：SVG 內尺寸除以 zoom，螢幕大小維持約定值，放大不擋圖
       const vpScale = (vp && vp.scale) ? vp.scale : 1;
-      const inv = 1 / vpScale;
+      // 螢幕字級換算：SVG 600 寬在手機只顯示約 350px，要除以顯示比例才是真實 px
+      const dispScale = Math.max(0.3, (document.getElementById('foot-master-svg')?.clientWidth || 600) / 600);
+      const inv = 1 / vpScale / dispScale;
       // 目前可視範圍（SVG 座標）：clip 框 14..586 / 106..786 反推
       const vis = {
         left: (14 - vp.tx) / vpScale, right: (586 - vp.tx) / vpScale,
@@ -1765,7 +1793,7 @@
           // 穴點在可視範圍外就不畫標籤，避免標籤被夾到邊緣與穴點脫節
           if (x < vis.left - 4 || x > vis.right + 4 || y < vis.top - 4 || y > vis.bottom + 4) return;
           const txt = pt.labelText || pt.name;
-          const fs = (isSel ? 15.5 : 12.5) * inv;
+          const fs = (isSel ? 17 : 14) * inv;
           items.push({
             pt, x, y, txt, isSel,
             isHover: pt.id === state.hoveredId,
@@ -2013,7 +2041,8 @@
       const { x, y } = coords[0];
 
       const vpScale = (vp && vp.scale) ? vp.scale : 1;
-      const inv = 1 / vpScale;
+      const dispScale = Math.max(0.3, (document.getElementById('foot-master-svg')?.clientWidth || 600) / 600);
+      const inv = 1 / vpScale / dispScale;
       const vis = {
         left: (14 - vp.tx) / vpScale, right: (586 - vp.tx) / vpScale,
         top: (106 - vp.ty) / vpScale, bottom: (786 - vp.ty) / vpScale
@@ -2021,10 +2050,10 @@
       if (x < vis.left || x > vis.right || y < vis.top || y > vis.bottom) return;
 
       const label = pt.name;
-      const fs = 15.5 * inv;
+      const fs = 19 * inv;
       const textW = Array.from(label).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? fs : fs * 0.55), 0);
       const boxW = textW + 22 * inv;
-      const boxH = 30 * inv;
+      const boxH = 34 * inv;
       // 名牌放在穴點上方並留間隙，不蓋穴點；上方放不下改放下方
       let by = y - 13 - boxH;
       if (by < vis.top + 2 * inv) by = y + 13;
@@ -2761,5 +2790,136 @@
       免責提醒：本站內容僅供傳統文化研究、自我探索與日常保健參考，不構成醫療、投資或法律建議。
     </div>
   </noscript>
+
+<script>
+(function(){
+  var MERIDIANS = {
+    spleen:{name:'足太陰脾經',short:'脾經',color:'#B8860B'},
+    liver:{name:'足厥陰肝經',short:'肝經',color:'#246A46'},
+    stomach:{name:'足陽明胃經',short:'胃經',color:'#C05621'},
+    gallbladder:{name:'足少陽膽經',short:'膽經',color:'#2B6CB0'},
+    bladder:{name:'足太陽膀胱經',short:'膀胱經',color:'#6B46C1'},
+    kidney:{name:'足少陰腎經',short:'腎經',color:'#1C1917'}
+  };
+  // [穴名, 經絡, x, y, 位置, 主治/按摩提示]
+  var PTS = [
+    ['隱白','spleen',212,128,'大拇趾內側趾甲角旁','健脾止血，拇指輕掐 1 分鐘'],
+    ['大都','spleen',200,222,'大拇趾內側，第一蹠趾關節前下方','健脾和胃，飯後腹脹時按揉'],
+    ['太白','spleen',194,312,'足內側，第一蹠骨小頭後下方凹陷','健脾化濕，拇指按揉 1～2 分鐘'],
+    ['公孫','spleen',190,408,'足內側，第一蹠骨基底前下方','理氣和胃，胃脹胃痛時按壓'],
+    ['商丘','spleen',202,528,'內踝前下方凹陷處','健脾利濕，腳踝痠脹時輕揉'],
+    ['大敦','liver',248,112,'大拇趾外側趾甲角旁','疏肝理氣，輕掐提神'],
+    ['行間','liver',252,208,'足背第一、二趾間，趾蹼緣後方','清肝瀉火，煩躁頭脹時按壓'],
+    ['太衝','liver',256,308,'足背第一、二蹠骨間凹陷處','疏肝解鬱，拇指推按 2 分鐘'],
+    ['中封','liver',262,505,'內踝前，脛骨前肌腱內側凹陷','疏肝理氣，腳踝前側輕揉'],
+    ['厲兌','stomach',306,104,'第二趾外側趾甲角旁','清胃安神，輕掐 30 秒'],
+    ['內庭','stomach',306,202,'足背第二、三趾間，趾蹼緣後方','清胃瀉火，牙痛口臭時按壓'],
+    ['陷谷','stomach',306,306,'足背第二、三蹠骨間凹陷處','健脾利水，腳背浮腫時按揉'],
+    ['衝陽','stomach',306,438,'足背最高處，足背動脈搏動處','和胃安神，輕按勿重壓動脈'],
+    ['解溪','stomach',306,548,'足背與小腿交界，踝關節前方凹陷','清胃化痰，腳踝痠痛時按揉'],
+    ['足竅陰','gallbladder',368,122,'第四趾外側趾甲角旁','疏肝利膽，輕掐 30 秒'],
+    ['俠溪','gallbladder',362,214,'足背第四、五趾間，趾蹼緣後方','清熱利膽，耳鳴頭脹時按壓'],
+    ['地五會','gallbladder',356,302,'足背第四、五蹠骨間凹陷處','疏肝利膽，腳背痠脹時按揉'],
+    ['足臨泣','gallbladder',350,392,'足背外側，第四、五蹠骨結合部前方','疏肝解鬱，偏頭痛時按壓'],
+    ['丘墟','gallbladder',378,524,'外踝前下方凹陷處','疏肝利膽，扭傷後期輕揉'],
+    ['至陰','bladder',420,140,'小趾外側趾甲角旁','通經活絡，輕掐 30 秒'],
+    ['足通谷','bladder',412,230,'足外側，第五蹠趾關節前方','清熱安神，頭脹時按壓'],
+    ['束骨','bladder',406,318,'足外側，第五蹠骨小頭後下方','舒筋活絡，腰背痠時按揉'],
+    ['京骨','bladder',402,408,'足外側，第五蹠骨粗隆下方','舒筋明目，拇指按揉 1 分鐘'],
+    ['金門','bladder',412,498,'外踝前緣直下，骰骨下緣','舒筋活絡，腳外側痠痛時輕揉'],
+    ['申脈','bladder',428,566,'外踝正下方凹陷處','安神舒筋，失眠腳踝痠時按揉'],
+    ['湧泉','kidney',300,368,'足底前三分之一凹陷處（圖中示意位置）','補腎安神，睡前搓熱足心'],
+    ['然谷','kidney',182,462,'足內側，舟骨粗隆下方','滋陰清熱，咽乾時按揉'],
+    ['太谿','kidney',190,572,'內踝後方與跟腱之間凹陷','補腎益氣，拇指按揉 2 分鐘'],
+    ['照海','kidney',214,606,'內踝正下方凹陷處','滋陰安神，失眠咽乾時按揉']
+  ];
+  var sel = '太衝', filter = 'all', active = false;
+  var svg = document.getElementById('meridian-svg');
+  if (!svg) return;
+  function el(tag, attrs){ var e=document.createElementNS('http://www.w3.org/2000/svg',tag); for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
+  function disp(){ return Math.max(0.3,(svg.clientWidth||600)/600); }
+  function showLabels(){ var c=document.getElementById('toggle-labels-checkbox'); return c && c.checked; }
+  function showDots(){ var c=document.getElementById('toggle-dots-checkbox'); return !c || c.checked; }
+
+  function render(){
+    var lines=document.getElementById('meridian-lines'), pts=document.getElementById('meridian-points'),
+        labels=document.getElementById('meridian-labels'), plate=document.getElementById('meridian-plate');
+    lines.innerHTML=''; pts.innerHTML=''; labels.innerHTML=''; plate.innerHTML='';
+    var d=disp(), fsLabel=14/d, fsPlate=19/d;
+    Object.keys(MERIDIANS).forEach(function(mk){
+      if(filter!=='all' && filter!==mk) return;
+      var mp=PTS.filter(function(p){return p[1]===mk;});
+      var path=el('path',{d:'M'+mp.map(function(p){return p[2]+' '+p[3];}).join(' L'),fill:'none',stroke:MERIDIANS[mk].color,'stroke-width':2.5,'stroke-opacity':0.55,'stroke-linecap':'round','stroke-linejoin':'round'});
+      lines.appendChild(path);
+    });
+    PTS.forEach(function(p){
+      var dim = filter!=='all' && filter!==p[1];
+      if(showDots()){
+        var c=el('circle',{cx:p[2],cy:p[3],r:p[0]===sel?11:8,fill:p[0]===sel?'#B8332A':MERIDIANS[p[1]].color,stroke:'#FCF9F2','stroke-width':2.5,opacity:dim?0.25:1,style:'cursor:pointer'});
+        c.addEventListener('click',function(){ sel=p[0]; render(); });
+        var hit=el('circle',{cx:p[2],cy:p[3],r:22,fill:'transparent',style:'cursor:pointer'});
+        hit.addEventListener('click',function(){ sel=p[0]; render(); });
+        pts.appendChild(c); pts.appendChild(hit);
+      }
+      if(showLabels() && !dim){
+        var t=el('text',{x:p[2]+14,y:p[3]+fsLabel*0.36,'font-size':fsLabel,'font-weight':p[0]===sel?'800':'700',fill:p[0]===sel?'#B8332A':'#1C1917','paint-order':'stroke',stroke:'#FCF9F2','stroke-width':fsLabel*0.28,'font-family':'Noto Sans TC, sans-serif'});
+        t.textContent=p[0]; labels.appendChild(t);
+      }
+    });
+    if(!showLabels()){
+      var p=PTS.filter(function(q){return q[0]===sel;})[0];
+      if(p){
+        var w=p[0].length*fsPlate+26/d, h=36/d;
+        var bx=Math.min(Math.max(p[2]-w/2,8),600-w-8), by=p[3]-h-20;
+        if(by<8) by=p[3]+20;
+        plate.appendChild(el('rect',{x:bx,y:by,width:w,height:h,rx:8/d,fill:'#1C1917','fill-opacity':0.94,stroke:'#9E7B2F','stroke-width':1.2/d}));
+        var t=el('text',{x:bx+w/2,y:by+h/2+fsPlate*0.36,'text-anchor':'middle','font-size':fsPlate,'font-weight':'800',fill:'#FCF9F2','font-family':'Noto Sans TC, sans-serif'});
+        t.textContent=p[0]; plate.appendChild(t);
+      }
+    }
+    // capsules
+    var caps=document.getElementById('meridian-capsules'); caps.innerHTML='';
+    [['all','全部經絡']].concat(Object.keys(MERIDIANS).map(function(k){return [k,MERIDIANS[k].short];})).forEach(function(pair){
+      var b=document.createElement('button'); b.type='button'; b.textContent=pair[1];
+      b.className='px-2.5 py-1 rounded-lg text-xs transition '+(filter===pair[0]?'font-bold bg-[#1C1917] text-[#FCF9F2]':'font-semibold bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3]');
+      b.addEventListener('click',function(){ filter=pair[0]; render(); });
+      caps.appendChild(b);
+    });
+    var list=document.getElementById('meridian-list'); list.innerHTML='';
+    PTS.filter(function(p){return filter==='all'||p[1]===filter;}).forEach(function(p){
+      var b=document.createElement('button'); b.type='button'; b.textContent=p[0];
+      b.className='px-2.5 py-1 rounded-full text-xs transition '+(sel===p[0]?'font-bold bg-[#B8332A] text-white':'font-semibold bg-[#FCF9F2] text-[#1C1917] border border-[#DFD5C3]');
+      b.addEventListener('click',function(){ sel=p[0]; render(); });
+      list.appendChild(b);
+    });
+    var p=PTS.filter(function(q){return q[0]===sel;})[0];
+    document.getElementById('meridian-detail').innerHTML =
+      '<div class="flex flex-wrap items-center gap-2"><span class="xp-serif text-2xl font-black text-[#1C1917]">'+p[0]+'</span>'+
+      '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white" style="background:'+MERIDIANS[p[1]].color+'">'+MERIDIANS[p[1]].name+'</span></div>'+
+      '<p class="text-sm text-[#3F3A34] mt-2 leading-relaxed"><b class="text-[#B8332A]">位置：</b>'+p[4]+'</p>'+
+      '<p class="text-sm text-[#2D4A3A] mt-1 leading-relaxed"><b>主治・按摩：</b>'+p[5]+'</p>'+
+      '<p class="text-xs text-[#786E63] mt-2">僅供保健參考，非醫療診斷；孕婦與身體不適者請先諮詢醫師。</p>';
+  }
+
+  var panel=document.getElementById('meridian-panel');
+  var btnM=document.getElementById('btn-surface-meridian');
+  function setActive(on){
+    active=on;
+    panel.style.display=on?'':'none';
+    var stage=document.getElementById('map-stage'); if(stage) stage.style.display=on?'none':'';
+    document.querySelectorAll('.ow-select-section,.ow-detail-section').forEach(function(s){ s.style.display=on?'none':''; });
+    btnM.className='px-2.5 py-1 rounded-lg text-xs transition '+(on?'font-bold bg-[#1E4E8C] text-[#FCF9F2]':'font-semibold text-[#4F473F] hover:text-[#1C1917]');
+    if(on) render();
+  }
+  btnM.addEventListener('click',function(){ setActive(true); });
+  ['btn-surface-sole','btn-surface-side'].forEach(function(id){
+    var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ if(active) setActive(false); });
+  });
+  ['toggle-labels-checkbox','toggle-dots-checkbox'].forEach(function(id){
+    var c=document.getElementById(id); if(c) c.addEventListener('change',function(){ if(active) render(); });
+  });
+  window.addEventListener('resize',function(){ if(active) render(); });
+})();
+</script>
 </body>
 </html>
