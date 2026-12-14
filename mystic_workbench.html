@@ -75,9 +75,11 @@
 
     .palace-cell {
       background-color: #fffdf7;
-      border: 1px solid #dfd5c3;
+      /* 邊框寬度固定 2px：選取/三方四正只換顏色樣式，不吃掉內容寬度造成斷行變形 */
+      border: 2px solid #dfd5c3;
+      box-sizing: border-box;
       border-radius: 10px;
-      padding: 8px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -85,7 +87,8 @@
       transition: all 0.2s ease;
       position: relative;
       min-width: 0;
-      word-break: break-word;
+      word-break: normal;
+      overflow: hidden;
     }
 
     @media (min-width: 640px) {
@@ -107,7 +110,7 @@
 
     /* 三方四正（對宮、三合宮）高亮狀態（黛藍虛線） */
     .palace-related {
-      border: 1px dashed rgba(30, 78, 140, 0.75) !important;
+      border: 2px dashed rgba(30, 78, 140, 0.75) !important;
       background: linear-gradient(145deg, rgba(30, 78, 140, 0.08), #fffdf7) !important;
     }
 
@@ -139,12 +142,28 @@
     /* 生年四化標籤（祿竹青/權鎏金/科黛藍/忌朱紅） */
     .sihua-badge {
       display: inline-block;
-      font-size: 12px;
-      line-height: 1.1;
-      padding: 2px 4px;
+      font-size: 11px;
+      line-height: 1.15;
+      padding: 1px 3px;
       border-radius: 4px;
       margin-left: 2px;
       font-weight: 700;
+      white-space: nowrap;
+      vertical-align: super;
+    }
+    /* 紫微宮格星曜列：整列不拆行，星名/亮度/四化徽章永遠同一行 */
+    .zw-star-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 2px; }
+    .zw-major { display: inline-flex; align-items: center; white-space: nowrap; font-size: 14px; line-height: 1.35; color: #9E1B14; font-weight: 800; }
+    .zw-bright { font-size: 11px; font-weight: 600; margin-left: 1px; white-space: nowrap; vertical-align: super; }
+    .zw-minor { display: inline-flex; align-items: center; white-space: nowrap; font-size: 12px; line-height: 1.35; }
+    .zw-palace-name { white-space: nowrap; font-size: 13px; font-weight: 800; }
+    .zw-daxian { white-space: nowrap; font-size: 12px; font-weight: 700; color: #1E4E8C; font-variant-numeric: tabular-nums; }
+    .zw-shen { white-space: nowrap; font-size: 11px; padding: 0 4px; border-radius: 4px; background: rgba(138,106,36,.25); color: #7c5c1e; border: 1px solid rgba(138,106,36,.5); font-weight: 700; }
+    .zw-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; white-space: nowrap; font-size: 12px; color: #6b6257; }
+    @media (min-width: 640px) {
+      .zw-major { font-size: 16px; }
+      .zw-minor { font-size: 13px; }
+      .zw-palace-name { font-size: 15px; }
     }
     .sihua-lu { background: rgba(36, 106, 70, 0.13); color: #246a46; border: 1px solid rgba(36, 106, 70, 0.45); }
     .sihua-quan { background: rgba(158, 123, 47, 0.16); color: #7c5c1e; border: 1px solid rgba(158, 123, 47, 0.5); }
@@ -1929,7 +1948,7 @@
           const sh = sihuaMap[starObj.name];
           const badge = sh ? `<span class="sihua-badge ${sh.cls}">${sh.type}</span>` : '';
           const bCls = BRIGHTNESS_CLASS[starObj.brightness] || 'text-[#6b6257]';
-          return `<span class="inline-flex items-center text-[15px] sm:text-base leading-snug mr-1.5 xp-ziwei-major-star text-[#9E1B14] font-extrabold">${starObj.name}<span class="text-xs sm:text-xs font-semibold ml-0.5 ${bCls}">[${starObj.brightness}]</span>${badge}</span>`;
+          return `<span class="zw-major xp-ziwei-major-star">${starObj.name}<span class="zw-bright ${bCls}">[${starObj.brightness}]</span>${badge}</span>`;
         };
 
         const renderMinor = (starName) => {
@@ -1937,7 +1956,7 @@
           const badge = sh ? `<span class="sihua-badge ${sh.cls}">${sh.type}</span>` : '';
           const isSha = ['擎羊', '陀羅', '火星', '鈴星', '地空', '地劫'].includes(starName);
           const colorCls = isSha ? 'text-[#8A2244] font-semibold' : 'text-[#1E4E8C] font-semibold';
-          return `<span class="inline-flex items-center text-xs sm:text-[13px] leading-snug mr-1.5 ${colorCls}">${starName}${badge}</span>`;
+          return `<span class="zw-minor ${colorCls}">${starName}${badge}</span>`;
         };
 
         const majorHtml = p.majorStars.length
@@ -1949,23 +1968,21 @@
         html += `
           <div onclick="selectZiWeiPalace(${cell})" class="palace-cell ${stateCls}">
             <div>
-              <div class="flex flex-wrap items-center gap-y-1">${majorHtml}</div>
-              <div class="flex flex-wrap items-center gap-y-1 mt-1">${minorHtml}</div>
+              <div class="zw-star-row">${majorHtml}</div>
+              <div class="zw-star-row" style="margin-top:2px">${minorHtml}</div>
             </div>
 
             <div class="border-t border-[#dfd5c3] pt-1.5 mt-2 space-y-0.5">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1">
-                  <span class="text-[13px] sm:text-[15px] font-extrabold ${p.isMing ? 'text-[#b03a2e]' : 'text-[#1C1917]'}">
-                    ${p.palaceName}
-                  </span>
-                  ${p.isShen ? '<span class="text-xs sm:text-xs px-1.5 py-0.2 rounded bg-[#8a6a24]/25 text-[#7c5c1e] border border-[#8a6a24]/50 font-bold">身</span>' : ''}
-                </div>
-                <span class="text-xs sm:text-xs font-mono-code text-[#1E4E8C] font-bold">${p.daxianRange}</span>
+              <div class="zw-foot-row">
+                <span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap">
+                  <span class="zw-palace-name" style="color:${p.isMing ? '#b03a2e' : '#1C1917'}">${p.palaceName}</span>
+                  ${p.isShen ? '<span class="zw-shen">身</span>' : ''}
+                </span>
+                <span class="zw-daxian">${p.daxianRange}</span>
               </div>
-              <div class="flex items-center justify-between text-xs sm:text-xs text-[#6b6257] font-mono-code">
+              <div class="zw-foot-row">
                 <span>大限歲數</span>
-                <span class="text-xs sm:text-[13px] text-[#4f473f] font-semibold">${p.stemName}${p.zhiName}</span>
+                <span style="white-space:nowrap;color:#4f473f;font-weight:600">${p.stemName}${p.zhiName}</span>
               </div>
             </div>
           </div>

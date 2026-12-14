@@ -86,6 +86,29 @@
       box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
     }
   </style>
+
+  <style>
+    /* ow-fix3：耳穴/腳穴統一版式 圖→選擇→詳情；膠囊與詳情卡兩頁一致 */
+    .ow-acu-main { max-width: 64rem; }
+    .ow-map-section, .ow-select-section, .ow-detail-section { width: 100%; }
+    .ow-select-section .ow-select-title { font-size: 15px; font-weight: 800; color: #B8332A; margin: 0 0 10px; }
+    .ow-select-section .ow-select-label { font-size: 12px; font-weight: 800; color: #B8332A; margin: 14px 0 6px; }
+    .ow-select-section .zone-btn, .ow-select-section .combo-cat-btn {
+      border-radius: 999px !important; min-height: 32px; padding: 4px 12px !important;
+      font-size: 12px; white-space: nowrap;
+    }
+    .ow-select-section .combo-btn { border-radius: 12px !important; min-height: 38px; font-size: 13px; }
+    .ow-select-section #quick-pills button { border-radius: 999px !important; min-height: 32px; padding: 4px 12px !important; white-space: nowrap; }
+    .ow-select-section #combos-grid .combo-btn.hidden, .ow-select-section #toggle-combos-expand.hidden { display: none; }
+    .ow-detail-section #detail-name { margin: 0 0 6px; }
+    .ow-detail-section .ow-detail-badges { margin-bottom: 4px; }
+    .ow-inline-ico { width: 14px; height: 14px; flex: none; display: inline-block; vertical-align: -2px; }
+    @media (max-width: 639px) {
+      .ow-select-section div.ow-combo-cats { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+      .ow-select-section div.ow-combo-cats::-webkit-scrollbar { display: none; }
+      .ow-select-section div.ow-combo-cats > * { flex: none; }
+    }
+  </style>
 </head>
 <body data-page-id="foot" class="min-h-screen flex flex-col antialiased">
 
@@ -131,54 +154,13 @@
       </div>
     </div>
 
-    <!-- 14 組情境懶人包分類與網格 -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 pb-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-xs font-bold text-[#B8332A] flex items-center gap-1 mr-1">
-            ❖ 情境懶人包 (14組)：
-          </span>
-          <button type="button" data-combo-cat="all" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#1C1917] text-[#FCF9F2] transition">全部 (14)</button>
-          <button type="button" data-combo-cat="mind" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">助眠舒壓</button>
-          <button type="button" data-combo-cat="digest" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">腸胃代謝</button>
-          <button type="button" data-combo-cat="pain" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">止痛婦科</button>
-          <button type="button" data-combo-cat="daily" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">循環五官</button>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" id="apply-current-shichen-btn" class="text-xs font-bold text-[#246A46] hover:text-[#1C1917] px-2.5 py-0.5 rounded-md bg-[#E1EFE7] border border-[#246A46]/30 transition">
-            ⏱ 亮起此刻子午流注穴區
-          </button>
-          <button type="button" id="toggle-combos-expand" class="text-xs font-bold text-[#B8332A] hover:text-[#1C1917] flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F3E9D2] border border-[#9E7B2F]/30 transition">
-            <span id="toggle-combos-text">展開全部 14 組</span>
-            <svg id="toggle-combos-icon" style="transform: rotate(180deg);" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div id="combos-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-1.5 transition-all">
-        <button type="button" data-combo="sleep" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">🌙 湧泉失眠・深層安神</button>
-        <button type="button" data-combo="stress" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🫀 護心降壓・自律神經</button>
-        <button type="button" data-combo="stomach" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">🌿 消食健胃・脹氣舒緩</button>
-        <button type="button" data-combo="bowel" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🌀 腸道順暢・排便排毒</button>
-        <button type="button" data-combo="liver" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">🍷 熬夜護肝・利膽解疲</button>
-        <button type="button" data-combo="edema" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">💧 腎氣代謝・消除水腫</button>
-        <button type="button" data-combo="spine" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🦴 頸胸腰椎・久坐痠痛</button>
-        <button type="button" data-combo="shoulder_knee" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EFECE4] text-[#4F473F] border border-[#C9B99B] hover:brightness-95 transition truncate">🦵 肩膝肘關節・筋骨鬆解</button>
-        <button type="button" data-combo="period" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🌸 經期調理・暖宮舒緩</button>
-        <button type="button" data-combo="headache" data-cat="pain" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">💆 頭暈頭痛・提神醒腦</button>
-        <button type="button" data-combo="eye_ear" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">👁️ 3C護眼・暈眩平衡</button>
-        <button type="button" data-combo="allergy" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">🍃 鼻竇鼻炎・潤肺通氣</button>
-        <button type="button" data-combo="lymph" data-cat="daily" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">🛡️ 上下淋巴・免疫排濕</button>
-        <button type="button" data-combo="cold_feet" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">🔥 手腳冰冷・補腎暖足</button>
-      </div>
-    </div>
   </header>
 
   <!-- ==================== 主內容雙欄區 ==================== -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <main class="ow-acu-main w-full mx-auto px-3 sm:px-4 lg:px-8 py-3 lg:py-5 flex flex-col gap-4 items-stretch">
 
     <!-- 左側：單一 <svg viewBox="0 0 600 800"> 工筆足部與 81 互動穴區 (佔 7 欄) -->
-    <section class="lg:col-span-7 paper-card rounded-3xl p-4 sm:p-5">
+    <section class="ow-map-section paper-card rounded-3xl p-3 sm:p-5">
       <!-- 控制列 -->
       <div class="flex flex-col gap-3 pb-3 mb-3 border-b border-[#DFD5C3]">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -193,7 +175,7 @@
             <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#F7F3EA] px-2.5 py-1.5 rounded-xl border border-[#DFD5C3]">
               <input type="checkbox" id="toggle-labels-checkbox" class="sr-only peer" />
               <div class="relative w-8 h-4 bg-[#C9B99B] rounded-full peer peer-checked:bg-[#9E7B2F] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
-              <span class="text-xs font-bold text-[#1C1917]">顯示全部字標</span>
+              <span class="text-xs font-bold text-[#1C1917]">足底字標（足背常駐穴名）</span>
             </label>
           </div>
 
@@ -222,20 +204,7 @@
             </button>
           </div>
         </div>
-
-        <!-- 八大解剖分區篩選 -->
-        <div class="flex flex-wrap items-center gap-1.5 pb-1" id="zone-filters">
-          <button type="button" data-zone="all" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1C1917] text-[#FCF9F2] border border-[#1C1917] transition">全部分區</button>
-          <button type="button" data-zone="classic" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F6E4E1] text-[#1C1917] border border-[#D98880] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B8332A] border border-[#4F473F]"></span>五大足底大穴</button>
-          <button type="button" data-zone="head_neck" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F9EBC8] text-[#1C1917] border border-[#C9B99B] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E8C87D] border border-[#4F473F]"></span>頭頸五官</button>
-          <button type="button" data-zone="chest_shoulder" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F6D6E2] text-[#1C1917] border border-[#E69CB8] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E69CB8] border border-[#4F473F]"></span>心肺胸肩</button>
-          <button type="button" data-zone="digestive" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#E1EEDB] text-[#1C1917] border border-[#9DC296] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7BB072] border border-[#4F473F]"></span>肝胃消化</button>
-          <button type="button" data-zone="kidney_pelvis" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#DDEEF8] text-[#1C1917] border border-[#9CCCE8] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7BAFD4] border border-[#4F473F]"></span>腎腸生殖</button>
-          <button type="button" data-zone="dorsum" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#CFC7E6] text-[#1C1917] border border-[#978BC7] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#978BC7] border border-[#4F473F]"></span>足背淋巴 (12)</button>
-          <button type="button" data-zone="medial" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#BCE0DA] text-[#1C1917] border border-[#6FB5AB] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#6FB5AB] border border-[#4F473F]"></span>足內側脊椎 (14)</button>
-          <button type="button" data-zone="lateral" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#EED6C8] text-[#1C1917] border border-[#C98A6B] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C98A6B] border border-[#4F473F]"></span>足外側關節 (12)</button>
-        </div>
-      </div>
+</div>
 
       <!-- 體質 × 子午流注跳轉高亮橫幅 -->
       <div id="linkage-banner" class="hidden mb-3.5 p-3.5 rounded-2xl bg-[#E1EFE7] border border-[#246A46]/35">
@@ -578,57 +547,65 @@
       </div>
     </section>
 
-    <!-- 右側：詳細足穴百科與三段式清單切換 (佔 5 欄) -->
-    <section class="lg:col-span-5 paper-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[600px] lg:sticky lg:top-6">
-      <div id="detail-panel">
-        <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#DFD5C3]">
-          <div>
-            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-              <span id="detail-zone-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F6E4E1] text-[#1C1917] border border-[#C9B99B]">五大足底大穴</span>
-              <span id="detail-code-badge" class="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3]">KI1</span>
-              <span id="detail-side-badge" class="px-2 py-0.5 rounded-md text-xs font-bold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30">雙足對稱</span>
-              <span id="detail-alias-badge" class="hidden px-2 py-0.5 rounded-md text-xs font-bold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/35"></span>
-            </div>
-            <h2 id="detail-name" class="xp-serif text-2xl sm:text-3xl font-black text-[#1C1917] tracking-tight">湧泉穴</h2>
-            <p id="detail-subzone" class="text-xs text-[#786E63] mt-0.5">足底前 1/3 凹陷處・足少陰腎經井穴</p>
-          </div>
-
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="prev-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="上一個穴區">◀</button>
-            <button type="button" id="next-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="下一個穴區">▶</button>
-          </div>
+    <!-- 選擇區（圖下方）：情境・分區・穴位清單，耳穴/腳穴統一 -->
+    <section class="ow-select-section paper-card rounded-3xl p-4 sm:p-5" aria-label="選擇穴位">
+      <h2 class="ow-select-title">選擇穴位</h2>
+    <!-- 14 組情境懶人包分類與網格 -->
+    <div class="ow-combos-block">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 pb-2">
+        <div class="ow-combo-cats flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold text-[#B8332A] flex items-center gap-1 mr-1">
+            <svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 9-6 9-6-9z"/></svg> 情境懶人包 (14組)：
+          </span>
+          <button type="button" data-combo-cat="all" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#1C1917] text-[#FCF9F2] transition">全部 (14)</button>
+          <button type="button" data-combo-cat="mind" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">助眠舒壓</button>
+          <button type="button" data-combo-cat="digest" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">腸胃代謝</button>
+          <button type="button" data-combo-cat="pain" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">止痛婦科</button>
+          <button type="button" data-combo-cat="daily" class="combo-cat-btn px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3] hover:bg-[#F3E9D2] transition">循環五官</button>
         </div>
-
-        <div class="space-y-3.5 mt-4">
-          <div class="p-3.5 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]">
-            <h3 class="text-xs font-extrabold text-[#B8332A] mb-1.5">◎ 精準解剖定位</h3>
-            <p id="detail-location" class="text-sm text-[#3F3A34] leading-relaxed"></p>
-          </div>
-
-          <div class="p-3.5 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]">
-            <h3 class="text-xs font-extrabold text-[#B8332A] mb-2">✦ 主治功效與調理作用</h3>
-            <ul id="detail-effects" class="space-y-1.5 text-sm text-[#3F3A34]"></ul>
-            <div class="mt-3 pt-2.5 border-t border-[#DFD5C3]">
-              <span class="text-xs text-[#786E63] block mb-1.5">點擊症狀標籤反查同類調理穴區：</span>
-              <div id="detail-tags" class="flex flex-wrap gap-1.5"></div>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-2xl bg-[#E1EFE7]/75 border border-[#246A46]/30">
-            <h3 class="text-xs font-extrabold text-[#246A46] mb-1.5">❖ 日常指壓、按摩棒與溫水泡腳護理手法</h3>
-            <p id="detail-method" class="text-sm text-[#2D4A3A] leading-relaxed"></p>
-          </div>
-
-          <div class="pt-1">
-            <button id="foot-copy-ai-btn" data-allow-copy="true" type="button" onclick="copyFootPointToAI()" class="xp-ai-copy-btn">
-              <span>📋 一鍵複製目前足穴與配穴說明到 AI 詢問</span>
-            </button>
-          </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="apply-current-shichen-btn" class="text-xs font-bold text-[#246A46] hover:text-[#1C1917] px-2.5 py-0.5 rounded-md bg-[#E1EFE7] border border-[#246A46]/30 transition">
+            ⏱ 亮起此刻子午流注穴區
+          </button>
+          <button type="button" id="toggle-combos-expand" class="text-xs font-bold text-[#B8332A] hover:text-[#1C1917] flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#F3E9D2] border border-[#9E7B2F]/30 transition">
+            <span id="toggle-combos-text">展開更多（還有 10 組）</span>
+            <svg id="toggle-combos-icon" style="transform: rotate(180deg);" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+          </button>
         </div>
       </div>
 
+      <div id="combos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-1.5 transition-all">
+        <button type="button" data-combo="sleep" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">湧泉失眠・深層安神</button>
+        <button type="button" data-combo="stress" data-cat="mind" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">護心降壓・自律神經</button>
+        <button type="button" data-combo="stomach" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">消食健胃・脹氣舒緩</button>
+        <button type="button" data-combo="bowel" data-cat="digest" class="combo-btn text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">腸道順暢・排便排毒</button>
+        <button type="button" data-combo="liver" data-cat="digest" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">熬夜護肝・利膽解疲</button>
+        <button type="button" data-combo="edema" data-cat="digest" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">腎氣代謝・消除水腫</button>
+        <button type="button" data-combo="spine" data-cat="pain" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">頸胸腰椎・久坐痠痛</button>
+        <button type="button" data-combo="shoulder_knee" data-cat="pain" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EFECE4] text-[#4F473F] border border-[#C9B99B] hover:brightness-95 transition truncate">肩膝肘關節・筋骨鬆解</button>
+        <button type="button" data-combo="period" data-cat="pain" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">經期調理・暖宮舒緩</button>
+        <button type="button" data-combo="headache" data-cat="pain" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">頭暈頭痛・提神醒腦</button>
+        <button type="button" data-combo="eye_ear" data-cat="daily" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30 hover:brightness-95 transition truncate">3C護眼・暈眩平衡</button>
+        <button type="button" data-combo="allergy" data-cat="daily" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E3ECF6] text-[#1E4E8C] border border-[#1E4E8C]/25 hover:brightness-95 transition truncate">鼻竇鼻炎・潤肺通氣</button>
+        <button type="button" data-combo="lymph" data-cat="daily" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/30 hover:brightness-95 transition truncate">上下淋巴・免疫排濕</button>
+        <button type="button" data-combo="cold_feet" data-cat="mind" class="combo-btn hidden text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F6E4E1] text-[#B8332A] border border-[#B8332A]/25 hover:brightness-95 transition truncate">手腳冰冷・補腎暖足</button>
+      </div>
+    </div>
+      <p class="ow-select-label">分區</p>
+      <div class="flex flex-wrap items-center gap-1.5 pb-1" id="zone-filters">
+          <button type="button" data-zone="all" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1C1917] text-[#FCF9F2] border border-[#1C1917] transition">全部分區</button>
+          <button type="button" data-zone="classic" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F6E4E1] text-[#1C1917] border border-[#D98880] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B8332A] border border-[#4F473F]"></span>五大足底大穴</button>
+          <button type="button" data-zone="head_neck" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F9EBC8] text-[#1C1917] border border-[#C9B99B] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E8C87D] border border-[#4F473F]"></span>頭頸五官</button>
+          <button type="button" data-zone="chest_shoulder" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F6D6E2] text-[#1C1917] border border-[#E69CB8] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E69CB8] border border-[#4F473F]"></span>心肺胸肩</button>
+          <button type="button" data-zone="digestive" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#E1EEDB] text-[#1C1917] border border-[#9DC296] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7BB072] border border-[#4F473F]"></span>肝胃消化</button>
+          <button type="button" data-zone="kidney_pelvis" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#DDEEF8] text-[#1C1917] border border-[#9CCCE8] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7BAFD4] border border-[#4F473F]"></span>腎腸生殖</button>
+          <button type="button" data-zone="dorsum" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#CFC7E6] text-[#1C1917] border border-[#978BC7] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#978BC7] border border-[#4F473F]"></span>足背淋巴 (12)</button>
+          <button type="button" data-zone="medial" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#BCE0DA] text-[#1C1917] border border-[#6FB5AB] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#6FB5AB] border border-[#4F473F]"></span>足內側脊椎 (14)</button>
+          <button type="button" data-zone="lateral" class="zone-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#EED6C8] text-[#1C1917] border border-[#C98A6B] transition flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C98A6B] border border-[#4F473F]"></span>足外側關節 (12)</button>
+        </div>
+      <p class="ow-select-label">穴位清單</p>
       <!-- 底部三段式清單快速切換 -->
-      <div class="mt-5 pt-4 border-t border-[#DFD5C3]">
+      <div class="ow-quick-block">
         <div class="flex flex-col gap-2 mb-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-[#1C1917]">當前清單快速切換：</span>
@@ -642,6 +619,57 @@
         </div>
         <div id="quick-pills" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
       </div>
+    </section>
+
+    <!-- 右側：詳細足穴百科與三段式清單切換 (佔 5 欄) -->
+    <section class="ow-detail-section paper-card rounded-3xl p-5 sm:p-6">
+      <div id="detail-panel">
+        <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#DFD5C3]">
+          <div>
+            <h2 id="detail-name" class="xp-serif text-2xl sm:text-3xl font-black text-[#1C1917] tracking-tight">湧泉穴</h2>
+            <div class="ow-detail-badges flex flex-wrap items-center gap-1.5 mb-1.5">
+              <span id="detail-zone-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F6E4E1] text-[#1C1917] border border-[#C9B99B]">五大足底大穴</span>
+              <span id="detail-code-badge" class="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[#F7F3EA] text-[#4F473F] border border-[#DFD5C3]">KI1</span>
+              <span id="detail-side-badge" class="px-2 py-0.5 rounded-md text-xs font-bold bg-[#E1EFE7] text-[#246A46] border border-[#246A46]/30">雙足對稱</span>
+              <span id="detail-alias-badge" class="hidden px-2 py-0.5 rounded-md text-xs font-bold bg-[#F3E9D2] text-[#8F241C] border border-[#9E7B2F]/35"></span>
+            </div>
+            <p id="detail-subzone" class="text-xs text-[#786E63] mt-0.5">足底前 1/3 凹陷處・足少陰腎經井穴</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="prev-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="上一個穴區" aria-label="上一個穴區"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+            <button type="button" id="next-point-btn" class="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#F3E9D2] text-[#1C1917] border border-[#DFD5C3] transition" title="下一個穴區" aria-label="下一個穴區"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+          </div>
+        </div>
+
+        <div class="space-y-3.5 mt-4">
+          <div class="p-3.5 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]">
+            <h3 class="text-xs font-extrabold text-[#B8332A] mb-1.5"><svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 9-6 9-6-9z"/></svg> 精準解剖定位</h3>
+            <p id="detail-location" class="text-sm text-[#3F3A34] leading-relaxed"></p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#F7F3EA] border border-[#DFD5C3]">
+            <h3 class="text-xs font-extrabold text-[#B8332A] mb-2"><svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 9-6 9-6-9z"/></svg> 主治功效與調理作用</h3>
+            <ul id="detail-effects" class="space-y-1.5 text-sm text-[#3F3A34]"></ul>
+            <div class="mt-3 pt-2.5 border-t border-[#DFD5C3]">
+              <span class="text-xs text-[#786E63] block mb-1.5">點擊症狀標籤反查同類調理穴區：</span>
+              <div id="detail-tags" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#E1EFE7]/75 border border-[#246A46]/30">
+            <h3 class="text-xs font-extrabold text-[#246A46] mb-1.5"><svg class="ow-inline-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 9-6 9-6-9z"/></svg> 日常指壓、按摩棒與溫水泡腳護理手法</h3>
+            <p id="detail-method" class="text-sm text-[#2D4A3A] leading-relaxed"></p>
+          </div>
+
+          <div class="pt-1">
+            <button id="foot-copy-ai-btn" data-allow-copy="true" type="button" onclick="copyFootPointToAI()" class="xp-ai-copy-btn">
+              <span>一鍵複製目前足穴與配穴說明到 AI 詢問</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
     </section>
   </main>
 
@@ -1712,7 +1740,9 @@
       leadersLayer.innerHTML = '';
       labelsLayer.innerHTML = '';
 
-      if (!state.showStaticLabels) return;
+      // 足背・內外側常駐穴名標籤（不靠字標開關）；足底維持開關控制
+      const forceSideLabels = state.footSurface === 'side';
+      if (!state.showStaticLabels && !forceSideLabels) return;
 
       // 依目前視角渲染清晰防重疊靜態字標
       const ptsInSurface = FOOT_POINTS_DB.filter(p => p.surface === state.footSurface);
@@ -1727,7 +1757,8 @@
         target.forEach(({ x, y }) => {
           const txt = pt.labelText || pt.name;
           const isClassic = pt.zone === 'classic';
-          const bgW = txt.length * 9.6 + 8;
+          const isSelLabel = pt.id === state.selectedId;
+          const bgW = txt.length * (pt.id === state.selectedId ? 13 : 9.6) + 8;
           const hasCustom = Array.isArray(pt.labelPos) && (pt.side !== 'both' || state.footFocus !== 'left');
           const lx = hasCustom ? pt.labelPos[0] : x;
           const ly = hasCustom ? pt.labelPos[1] : (y - 10);
@@ -1746,19 +1777,19 @@
             width: bgW.toFixed(1),
             height: '13.5',
             rx: '3.5',
-            fill: isClassic ? '#F6E4E1' : '#FCF9F2',
-            'fill-opacity': '0.92',
-            stroke: isClassic ? '#B8332A' : '#DFD5C3',
-            'stroke-width': '0.7'
+            fill: isSelLabel ? '#F6E4E1' : (isClassic ? '#F6E4E1' : '#FCF9F2'),
+            'fill-opacity': '0.94',
+            stroke: (isSelLabel || isClassic) ? '#B8332A' : '#C9B99B',
+            'stroke-width': isSelLabel ? '1.4' : '0.7'
           }));
 
           const t = svgEl('text', {
             x: lx.toFixed(1),
             y: (ly - 0.5).toFixed(1),
             'text-anchor': 'middle',
-            'font-size': isClassic ? '9.8' : '9.2',
-            'font-weight': isClassic ? '800' : '700',
-            fill: isClassic ? '#B8332A' : '#2C2621',
+            'font-size': isSelLabel ? '12.5' : (isClassic ? '9.8' : '9.2'),
+            'font-weight': (isSelLabel || isClassic) ? '800' : '700',
+            fill: (isSelLabel || isClassic) ? '#B8332A' : '#2C2621',
             'font-family': 'Noto Sans TC, sans-serif'
           });
           t.textContent = txt;
@@ -1901,7 +1932,7 @@
       if (!coords.length) return;
       const { x, y } = coords[0];
 
-      const label = pt.alias ? `${pt.name}・${pt.alias.split('・')[0]}` : pt.name;
+      const label = pt.name;
       const boxW = Math.max(70, label.length * 12.6 + 22);
       const boxH = 26;
       const bx = Math.min(Math.max(x - boxW / 2, 16), 584 - boxW);
@@ -1935,7 +1966,7 @@
 
       const aliasBadge = document.getElementById('detail-alias-badge');
       if (pt.alias) {
-        aliasBadge.textContent = `別名：${pt.alias}`;
+        aliasBadge.textContent = `說明：${pt.alias}`;
         aliasBadge.classList.remove('hidden');
       } else {
         aliasBadge.classList.add('hidden');
@@ -2374,23 +2405,36 @@
           b.classList.toggle('bg-[#F7F3EA]', !active);
           b.classList.toggle('text-[#4F473F]', !active);
         });
-        if (!state.combosExpanded) {
-          state.combosExpanded = true;
-          document.getElementById('combos-grid').classList.remove('hidden');
-          document.getElementById('toggle-combos-text').textContent = '收合懶人包';
-          document.getElementById('toggle-combos-icon').style.transform = 'rotate(0deg)';
-        }
-        document.querySelectorAll('#combos-grid .combo-btn').forEach(card => {
-          card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-cat') !== cat);
-        });
+        state.combosExpanded = false;
+        refreshCombosVisibility();
       });
     });
 
+    // 情境懶人包：先露 4 組，「展開更多」才顯示其餘（與耳穴統一）
+    function refreshCombosVisibility() {
+      const cat = state.comboCategory || 'all';
+      let total = 0;
+      let shown = 0;
+      document.querySelectorAll('#combos-grid .combo-btn').forEach(card => {
+        const match = cat === 'all' || card.getAttribute('data-cat') === cat;
+        if (match) total += 1;
+        const show = match && (state.combosExpanded || shown < 4);
+        if (show) shown += 1;
+        card.classList.toggle('hidden', !show);
+      });
+      const toggleBtn = document.getElementById('toggle-combos-expand');
+      toggleBtn.classList.toggle('hidden', total <= 4);
+      toggleBtn.setAttribute('aria-expanded', state.combosExpanded ? 'true' : 'false');
+      document.getElementById('toggle-combos-text').textContent = state.combosExpanded
+        ? '收合情境'
+        : `展開更多（還有 ${total - 4} 組）`;
+      document.getElementById('toggle-combos-icon').style.transform = state.combosExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+    refreshCombosVisibility();
+
     document.getElementById('toggle-combos-expand').addEventListener('click', () => {
       state.combosExpanded = !state.combosExpanded;
-      document.getElementById('combos-grid').classList.toggle('hidden', !state.combosExpanded);
-      document.getElementById('toggle-combos-text').textContent = state.combosExpanded ? '收合懶人包' : '展開全部 14 組';
-      document.getElementById('toggle-combos-icon').style.transform = state.combosExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      refreshCombosVisibility();
     });
 
     document.querySelectorAll('.combo-btn').forEach(btn => {
