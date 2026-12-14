@@ -529,11 +529,15 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
         <span id="top-shichen-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E3D9C7] text-xs font-bold text-[#B8332A] shadow-sm">
           <span class="w-1.5 h-1.5 rounded-full bg-[#B8332A]"></span>
           <span id="top-shichen-text">時辰載入中</span>
         </span>
+        <a href="./solar_terms.html" id="top-solar-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E3D9C7] text-xs font-bold text-[#B8332A] shadow-sm" style="text-decoration:none" title="今日節氣養生">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#246A46]"></span>
+          <span id="top-solar-text">節氣載入中</span>
+        </a>
       </div>
     </header>
 
@@ -814,7 +818,6 @@
                 { icon: 'lotus', label: '九種體質自測 × 子午流注', hint: '36 題雷達・即時經絡鐘', href: './constitution_meridian.html', badge: '自測' },
                 { icon: 'ear', label: '互動式耳穴圖解', hint: '90 穴工筆耳圖・14 組情境', href: './ear_acupoints.html', liveEar: true, badge: '90 穴' },
                 { icon: 'foot', label: '腳掌按摩（互動足底圖）', hint: '81 穴區雙足全息反射地圖', href: './foot_acupoints.html', badge: '已上線', badgeType: 'new' },
-                { icon: 'lotus', label: '舌象自查', hint: '看舌色舌苔・體質傾向', href: './tongue.html', badge: '新', badgeType: 'new' },
                 { icon: 'sun', label: '二十四節氣養生', hint: '當前節氣・飲食穴道', href: './solar_terms.html', badge: '新', badgeType: 'new' },
                 { icon: 'hand', label: '手掌按摩（待加）', hint: '掌面反射區與合谷勞宮大穴', href: '', pending: true, badge: '待加', badgeType: 'soon' }
               ]
@@ -1138,10 +1141,26 @@
         });
       }
 
+
+      function updateSolarTermPill() {
+        const TERMS = [['小寒',1,5],['大寒',1,20],['立春',2,4],['雨水',2,19],['驚蟄',3,5],['春分',3,20],['清明',4,4],['穀雨',4,20],['立夏',5,5],['小滿',5,21],['芒種',6,5],['夏至',6,21],['小暑',7,7],['大暑',7,22],['立秋',8,7],['處暑',8,23],['白露',9,7],['秋分',9,23],['寒露',10,8],['霜降',10,23],['立冬',11,7],['小雪',11,22],['大雪',12,7],['冬至',12,21]];
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        let cur = TERMS[TERMS.length - 1], start = new Date(now.getFullYear() - 1, 11, 21);
+        for (const [n, m, d] of TERMS) {
+          const dt = new Date(now.getFullYear(), m - 1, d);
+          if (dt <= today) { cur = [n, m, d]; start = dt; }
+        }
+        const day = Math.floor((today - start) / 86400000) + 1;
+        const el = document.getElementById('top-solar-text');
+        if (el) el.textContent = cur[0] + '・第' + day + '天';
+      }
+
       document.addEventListener('DOMContentLoaded', function () {
         attachImageFallbacks();
         /* 預設先展開青龍工具，新訪客不用先猜要按四象卡片 */
         renderBeastDrawer('qinglong', false, false);
+        updateSolarTermPill();
         updateLiveMeridianCard();
         setInterval(updateLiveMeridianCard, 1000);
         renderStorageSummary();
