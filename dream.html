@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免費線上夢境解析｜夢見掉牙、被追、飛翔是什麼意思・周公解夢查詢</title>
+<meta name="description" content="免費線上夢境解析查詢：夢見掉牙、被追趕、飛翔、蛇、水等常見夢境，傳統周公解夢與心理角度雙解讀，關鍵字搜尋即查，純前端不儲存資料。">
+<link rel="canonical" href="https://onworks.cc/dream.html">
+<meta property="og:title" content="免費線上夢境解析｜夢見掉牙、被追、飛翔是什麼意思・周公解夢查詢">
+<meta property="og:description" content="免費線上夢境解析查詢：夢見掉牙、被追趕、飛翔、蛇、水等常見夢境，傳統周公解夢與心理角度雙解讀，關鍵字搜尋即查，純前端不儲存資料。">
+<meta property="og:url" content="https://onworks.cc/dream.html">
+<meta name="google-adsense-account" content="ca-pub-4817000041913480">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+<style>
+:root{--paper:#FCF9F2;--ink:#1C1917;--red:#B8332A;--green:#246A46;--line:#E4DCC8;--muted:#6B6258}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+a{color:var(--red);text-decoration:none} .home{font-size:14px}
+h1{font-size:28px;margin:14px 0 6px} .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(60,45,20,.05)}
+input[type=search]{width:100%;padding:13px 16px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;font-family:inherit;font-size:16px}
+.item small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.note{background:#F7E6E3;border-radius:12px;padding:14px 16px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
+.opt.on{border-color:var(--red);background:#FDF3F2}
+h2{font-size:20px;margin:22px 0 8px} .tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px}
+footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body><div class="wrap">
+<a class="home" href="./">← 回玄樞雅集首頁</a>
+<h1>夢境解析</h1>
+<p class="sub">昨晚的夢是什麼意思？搜尋關鍵字或點分類，傳統解夢與心理角度一起看。</p>
+<input type="search" id="q" placeholder="搜尋夢境，例如：掉牙、蛇、被追…" aria-label="搜尋夢境">
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<div class="card" id="detail" style="display:none"></div>
+<p class="note">解夢僅供參考與自我覺察，不能預測吉凶。若長期被噩夢困擾、影響睡眠與生活，建議尋求心理或睡眠專業協助。</p>
+<script>
+const DREAMS=[{"t": "掉牙", "c": "身體", "a": "傳統解夢多與家人健康、關係變化有關，古書視為提醒多關心長輩。", "b": "心理上常對應外貌焦慮、失控感，或正處在人生轉換期，怕失去某種能力或形象。"}, {"t": "被追趕", "c": "情境", "a": "傳統說法是心中有未了之事、壓力纏身，宜面對處理。", "b": "多半是現實壓力或逃避某件事的投射，追你的是你不想面對的情緒或期限。"}, {"t": "飛翔", "c": "情境", "a": "古人視為志向高遠、運勢上升之兆。", "b": "代表自由感與掌控感提升，常見於壓力釋放或對現況滿意時。"}, {"t": "墜落", "c": "情境", "a": "傳統解為根基不穩，提醒做事踏實。", "b": "與失控、缺乏安全感有關，入睡時肌肉抽動也會引發。"}, {"t": "水／淹水", "c": "自然", "a": "水主財，清水多主財運，濁水或淹水則提醒情緒與財務波動。", "b": "水象徵情緒，淹水常是情緒滿溢、壓力過載的訊號。"}, {"t": "蛇", "c": "動物", "a": "蛇在傳統中主財與貴人，夢見蛇常被解為有財運或添丁。", "b": "也可能代表蛻變、慾望或潛在威脅，看夢中感受是怕還是親近。"}, {"t": "考試遲到", "c": "情境", "a": "傳統多解為功名壓力、怕辜負期望。", "b": "典型的表現焦慮夢，出社會多年仍會夢到，反映自我要求高。"}, {"t": "找不到廁所", "c": "情境", "a": "古書少載，多視為身體需求提醒。", "b": "常是真的想上廁所，或象徵想釋放情緒卻找不到出口。"}, {"t": "死去的親人", "c": "人物", "a": "傳統認為是先人托夢關懷，宜心存感念。", "b": "多是思念與未竟情感的整理，夢中對話常帶來安慰。"}, {"t": "懷孕", "c": "身體", "a": "傳統主喜事、新計畫萌芽。", "b": "象徵新想法、新階段正在孕育，不一定與生育有關。"}, {"t": "結婚", "c": "情境", "a": "未婚者夢見結婚，傳統反解為感情需多磨合。", "b": "代表承諾、結合，或人生某個部分的整合。"}, {"t": "錢／撿到錢", "c": "物品", "a": "撿錢主偏財，掉錢則提醒守財。", "b": "反映對安全感與價值感的在意。"}, {"t": "火災", "c": "自然", "a": "火主旺，傳統解為事業興旺，但燒毀房屋則需防火防口舌。", "b": "象徵強烈情緒、慾望或失控的局面。"}, {"t": "地震", "c": "自然", "a": "傳統視為局勢動盪，提醒穩住根基。", "b": "生活基礎受到衝擊時的常見夢境。"}, {"t": "下雨", "c": "自然", "a": "雨主潤澤，傳統解為財源與轉機。", "b": "情緒釋放、洗滌感，也可能與低落心情有關。"}, {"t": "下雪", "c": "自然", "a": "雪主純淨，傳統解為煩惱消融。", "b": "象徵冷靜、停滯或情感上的疏離。"}, {"t": "狗", "c": "動物", "a": "狗主忠誠與守護，夢見友善的狗多為吉兆。", "b": "代表忠誠、友誼，或你對某段關係的感受。"}, {"t": "貓", "c": "動物", "a": "貓在傳統中陰柔靈巧，黑貓多被視為提醒。", "b": "象徵獨立、直覺，或難以掌控的情感面。"}, {"t": "魚", "c": "動物", "a": "魚主豐餘，夢見大魚傳統解為財運亨通。", "b": "象徵潛意識的收穫與機會浮現。"}, {"t": "蜘蛛", "c": "動物", "a": "蜘蛛結網傳統解為謀事有成，也提醒防小人。", "b": "可能與被束縛感、複雜關係網有關。"}, {"t": "老鼠", "c": "動物", "a": "鼠主小財也主耗損，傳統提醒防破財。", "b": "象徵小煩惱、內疚或被侵蝕的安全感。"}, {"t": "鳥", "c": "動物", "a": "鳥主消息，夢見飛鳥傳統解為有喜訊。", "b": "象徵自由、靈感與想傳達的話。"}, {"t": "頭髮掉光", "c": "身體", "a": "傳統與健康、煩惱有關，提醒作息。", "b": "外貌與活力焦慮，怕衰老或失去吸引力。"}, {"t": "裸體出門", "c": "情境", "a": "傳統解為名聲受損之慮，宜謹言慎行。", "b": "怕被看穿、脆弱感暴露的經典夢境。"}, {"t": "迷路", "c": "情境", "a": "傳統視為方向未明，宜靜心抉擇。", "b": "人生方向感不足、選擇困難時的投射。"}, {"t": "開車失控", "c": "情境", "a": "傳統提醒行事謹慎、勿躁進。", "b": "對生活掌控感不足，煞車失靈尤其常見。"}, {"t": "電梯墜落", "c": "情境", "a": "傳統解為地位起伏，提醒穩紮穩打。", "b": "失控與地位焦慮的結合。"}, {"t": "牙齒碎裂", "c": "身體", "a": "與掉牙相近，傳統多與家人、口舌有關。", "b": "壓力大、咬緊牙關撐著的狀態常出現。"}, {"t": "哭泣", "c": "情緒", "a": "夢中哭泣傳統反解為現實有喜事。", "b": "情緒需要出口，白天壓抑的眼淚在夢裡流。"}, {"t": "笑聲", "c": "情緒", "a": "傳統解為人緣與喜事將近。", "b": "心情放鬆、關係和諧的反映。"}, {"t": "前任出現", "c": "人物", "a": "傳統多解為舊情未了或緣分提醒。", "b": "通常不是想復合，而是某段未處理的情緒或模式重現。"}, {"t": "嬰兒", "c": "人物", "a": "傳統主新希望與貴人。", "b": "新計畫、脆弱需要呵護的部分。"}, {"t": "老人", "c": "人物", "a": "夢見慈祥老人傳統解為得長輩提攜。", "b": "象徵智慧、經驗，或對衰老的思考。"}, {"t": "鬼／被鬼壓", "c": "情境", "a": "傳統視為陰氣重，建議調整作息與環境。", "b": "睡眠癱瘓的生理現象加上恐懼投射，壓力大、睡姿不良易發生。"}, {"t": "打架", "c": "情境", "a": "傳統解為口舌是非，宜忍讓。", "b": "內心衝突或現實人際摩擦的投射。"}, {"t": "遲到趕車", "c": "情境", "a": "傳統提醒把握時機。", "b": "怕錯過機會、時間壓力的典型夢。"}, {"t": "手機壞掉", "c": "物品", "a": "新時代夢境，傳統無載，可視為溝通受阻之象。", "b": "怕失聯、資訊焦慮的現代投射。"}, {"t": "房子倒塌", "c": "物品", "a": "傳統解為家運波動，提醒修繕與和睦。", "b": "安全感根基動搖，常見於搬家、家庭變動期。"}, {"t": "山", "c": "自然", "a": "登山傳統解為步步高升。", "b": "目標與挑戰，登頂與否反映信心狀態。"}, {"t": "海", "c": "自然", "a": "海主胸懷與財源，風平浪靜為吉。", "b": "潛意識深處，浪大代表情緒波動大。"}, {"t": "月亮", "c": "自然", "a": "月主陰柔與思念，圓月傳統解為團圓。", "b": "情感與直覺的象徵，也與思念有關。"}, {"t": "太陽", "c": "自然", "a": "日主光明，傳統解為運勢昌隆。", "b": "活力、希望與自我認同。"}, {"t": "血", "c": "身體", "a": "見血傳統反解為財，古書有「夢血得財」之說。", "b": "可能與受傷經驗、能量流失感有關，頻繁出現宜留意身心狀態。"}, {"t": "吃東西", "c": "情境", "a": "夢見美食傳統解為口福與財運。", "b": "滿足感、慾望，或真的肚子餓。"}, {"t": "上廁所排泄", "c": "情境", "a": "傳統解為去穢迎新、財運將至。", "b": "釋放壓力、放下負擔的象徵。"}];
+const CATS=["全部","人物", "動物", "情境", "情緒", "物品", "自然", "身體"];
+let cat="全部";
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),detail=document.getElementById('detail'),q=document.getElementById('q');
+function renderChips(){chips.innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderChips();render()});}
+function render(){const kw=q.value.trim();
+const list=DREAMS.filter(d=>(cat==="全部"||d.c===cat)&&(!kw||d.t.includes(kw)||d.a.includes(kw)||d.b.includes(kw)));
+grid.innerHTML=list.length?list.map(d=>`<button class="item" data-t="${d.t}">夢見${d.t}<small>${d.c}</small></button>`).join(''):'<p>找不到這個夢境，換個關鍵字試試。</p>';
+grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(b.dataset.t));}
+function show(t){const d=DREAMS.find(x=>x.t===t);if(!d)return;
+detail.style.display='block';
+detail.innerHTML=`<span class="tag">${d.c}</span><h2 style="margin-top:10px">夢見${d.t}</h2><p><strong>傳統解夢：</strong>${d.a}</p><p><strong>心理角度：</strong>${d.b}</p><p style="color:var(--muted);font-size:14px">夢的意義因人而異，夢中的情緒感受往往比情節本身更重要。</p>`;
+detail.scrollIntoView({behavior:'smooth',block:'nearest'});}
+q.oninput=render;renderChips();render();
+</script>
+<footer>玄樞雅集 onworks.cc・純前端本機運算，不上傳、不儲存任何個人資料。</footer>
+</div></body></html>

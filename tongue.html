@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免費線上舌象自查｜看舌頭顏色舌苔判斷體質・中醫舌診自我檢測</title>
+<meta name="description" content="免費線上舌象自查：依舌色、舌苔、舌形與舌下絡脈，給中醫體質傾向提示與日常調養建議。非醫療診斷，有症狀請就醫。">
+<link rel="canonical" href="https://onworks.cc/tongue.html">
+<meta property="og:title" content="免費線上舌象自查｜看舌頭顏色舌苔判斷體質・中醫舌診自我檢測">
+<meta property="og:description" content="免費線上舌象自查：依舌色、舌苔、舌形與舌下絡脈，給中醫體質傾向提示與日常調養建議。非醫療診斷，有症狀請就醫。">
+<meta property="og:url" content="https://onworks.cc/tongue.html">
+<meta name="google-adsense-account" content="ca-pub-4817000041913480">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+<style>
+:root{--paper:#FCF9F2;--ink:#1C1917;--red:#B8332A;--green:#246A46;--line:#E4DCC8;--muted:#6B6258}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+a{color:var(--red);text-decoration:none} .home{font-size:14px}
+h1{font-size:28px;margin:14px 0 6px} .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(60,45,20,.05)}
+input[type=search]{width:100%;padding:13px 16px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;font-family:inherit;font-size:16px}
+.item small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.note{background:#F7E6E3;border-radius:12px;padding:14px 16px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
+.opt.on{border-color:var(--red);background:#FDF3F2}
+h2{font-size:20px;margin:22px 0 8px} .tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px}
+footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body><div class="wrap">
+<a class="home" href="./">← 回玄樞雅集首頁</a>
+<h1>舌象自查</h1>
+<p class="sub">晨起照鏡子看舌頭，選最接近的描述，看看體質傾向與調養方向。</p>
+<div id="quiz"></div>
+<button class="opt" id="go" style="background:var(--red);color:#fff;border-color:var(--red);text-align:center;font-weight:bold">看結果</button>
+<div class="card" id="result" style="display:none"></div>
+<p class="note"><strong>重要：</strong>本工具為中醫養生參考，<strong>不是醫療診斷</strong>。舌象會受飲食、藥物、光線影響；若有不適症狀、舌面潰瘍久不癒或明顯異常，請就醫檢查。</p>
+<script>
+const QS=[
+{q:"舌頭顏色",opts:[["淡紅","正常"],["淡白","血虛/陽虛"],["鮮紅","熱"],["暗紅或有瘀點","血瘀"],["青紫","寒/瘀"]]},
+{q:"舌苔",opts:[["薄白苔","正常"],["白厚膩苔","濕/痰濕"],["黃苔","熱"],["黃厚膩苔","濕熱"],["少苔或無苔","陰虛"],["剝苔（地圖舌）","陰虛/氣陰兩虛"]]},
+{q:"舌形",opts:[["大小適中","正常"],["胖大有齒痕","氣虛/濕"],["瘦薄","陰虛/血虛"],["舌面有裂紋","陰虛/熱盛傷津"]]},
+{q:"舌下絡脈（舌頭翹起看下面血管）",opts:[["不明顯","正常"],["粗脹發紫","血瘀"]]}];
+const picked={};
+const quiz=document.getElementById('quiz');
+quiz.innerHTML=QS.map((g,i)=>`<h2>${i+1}. ${g.q}</h2>`+g.opts.map(o=>`<button class="opt" data-g="${i}" data-v="${o[1]}">${o[0]}</button>`).join('')).join('');
+quiz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{picked[b.dataset.g]=b.dataset.v;
+quiz.querySelectorAll(`[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.toggle('on',x===b));});
+const ADVICE={
+"正常":"舌象大致平和，維持規律作息、均衡飲食即可。",
+"血虛/陽虛":"傾向氣血不足或陽氣偏弱：注意保暖、少吃生冷，可適量溫補食材如紅棗、桂圓、薑；疲倦明顯或畏寒嚴重請就醫。",
+"熱":"傾向體內有熱：少辛辣油炸、多喝水、作息規律；口乾舌燥持續或發燒請就醫。",
+"血瘀":"傾向血液循環較差：適度運動、避免久坐，經痛或固定部位疼痛明顯請就醫。",
+"寒/瘀":"傾向受寒或循環不佳：注意保暖、溫熱飲食；手腳冰冷嚴重或疼痛請就醫。",
+"濕/痰濕":"傾向濕氣重：少甜食油膩與冰飲，適度運動出汗，可用薏仁、赤小豆等食材。",
+"濕熱":"傾向濕熱：飲食清淡、少酒少辣，皮膚或腸胃症狀明顯請就醫。",
+"陰虛":"傾向陰液不足、易口乾手足心熱：少熬夜辛辣，可適量百合、銀耳、梨等潤燥食材。",
+"氣陰兩虛":"傾向氣陰不足：避免過勞與熬夜，飲食溫潤；反覆剝苔或不適請就醫。",
+"氣虛/濕":"傾向脾氣虛、濕氣重：規律三餐、少冰飲甜食，適度運動。",
+"陰虛/血虛":"傾向陰血不足：注意睡眠與營養，頭暈心悸明顯請就醫。",
+"陰虛/熱盛傷津":"傾向津液不足：多補水、少辛辣熬夜；裂紋疼痛或潰瘍請就醫。"};
+document.getElementById('go').onclick=()=>{
+const vals=Object.values(picked);const r=document.getElementById('result');r.style.display='block';
+if(vals.length<4){r.innerHTML='<p>請先完成上面 4 題再看結果。</p>';return;}
+const counts={};vals.forEach(v=>counts[v]=(counts[v]||0)+1);
+const main=Object.entries(counts).filter(([k])=>k!=="正常").sort((a,b)=>b[1]-a[1]);
+if(!main.length){r.innerHTML='<h2 style="margin-top:0">體質傾向：平和</h2><p>'+ADVICE["正常"]+'</p>';}
+else{r.innerHTML='<h2 style="margin-top:0">體質傾向：'+main.map(m=>m[0]).join('、')+'</h2>'+main.map(m=>`<p><strong>${m[0]}：</strong>${ADVICE[m[0]]||''}</p>`).join('')+'<p style="color:var(--muted);font-size:14px">以上為養生參考，非醫療診斷。</p>';}
+r.scrollIntoView({behavior:'smooth',block:'nearest'});};
+</script>
+<footer>玄樞雅集 onworks.cc・純前端本機運算，不上傳、不儲存任何個人資料。</footer>
+</div></body></html>

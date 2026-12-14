@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免費線上二十四節氣養生查詢｜今天是什麼節氣・飲食穴道建議</title>
+<meta name="description" content="免費線上二十四節氣養生查詢：自動顯示當前與下一個節氣、養生重點、飲食與穴道建議，24 節氣完整瀏覽。">
+<link rel="canonical" href="https://onworks.cc/solar_terms.html">
+<meta property="og:title" content="免費線上二十四節氣養生查詢｜今天是什麼節氣・飲食穴道建議">
+<meta property="og:description" content="免費線上二十四節氣養生查詢：自動顯示當前與下一個節氣、養生重點、飲食與穴道建議，24 節氣完整瀏覽。">
+<meta property="og:url" content="https://onworks.cc/solar_terms.html">
+<meta name="google-adsense-account" content="ca-pub-4817000041913480">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
+<style>
+:root{--paper:#FCF9F2;--ink:#1C1917;--red:#B8332A;--green:#246A46;--line:#E4DCC8;--muted:#6B6258}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+a{color:var(--red);text-decoration:none} .home{font-size:14px}
+h1{font-size:28px;margin:14px 0 6px} .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(60,45,20,.05)}
+input[type=search]{width:100%;padding:13px 16px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;font-family:inherit;font-size:16px}
+.item small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.note{background:#F7E6E3;border-radius:12px;padding:14px 16px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
+.opt.on{border-color:var(--red);background:#FDF3F2}
+h2{font-size:20px;margin:22px 0 8px} .tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px}
+footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body><div class="wrap">
+<a class="home" href="./">← 回玄樞雅集首頁</a>
+<h1>二十四節氣養生</h1>
+<p class="sub">順時養生：依今天日期自動顯示當前節氣與調養重點。</p>
+<div class="card" id="now"></div>
+<h2>24 節氣一覽</h2>
+<div class="grid" id="grid"></div>
+<div class="card" id="detail" style="display:none"></div>
+<p class="note">節氣日期為近似固定日期（每年實際交節時刻略有出入），養生建議為一般保健參考，非醫療診斷，有症狀請就醫。</p>
+<script>
+const TERMS=[{"n": "小寒", "m": 1, "d": 5, "k": "寒氣漸盛，養腎防寒", "f": "溫補腎陽，羊肉、核桃、黑芝麻適量；早睡晚起", "p": "湧泉、關元"}, {"n": "大寒", "m": 1, "d": 20, "k": "一年最冷，固護陽氣", "f": "溫熱飲食，忌生冷；注意頭頸與腳部保暖", "p": "足三里、大椎"}, {"n": "立春", "m": 2, "d": 4, "k": "春氣始生，疏肝理氣", "f": "少酸多甘，韭菜、豆芽等時令蔬菜；心情舒暢", "p": "太衝、肝俞"}, {"n": "雨水", "m": 2, "d": 19, "k": "濕氣漸增，健脾祛濕", "f": "薏仁、山藥、紅豆；避免淋雨受寒", "p": "陰陵泉、脾俞"}, {"n": "驚蟄", "m": 3, "d": 5, "k": "春雷乍動，養肝護肝", "f": "清淡飲食，梨、蜂蜜潤燥；適度伸展", "p": "太衝、風池"}, {"n": "春分", "m": 3, "d": 20, "k": "陰陽平衡，調和肝脾", "f": "飲食均衡，寒熱搭配；作息規律", "p": "肝俞、脾俞"}, {"n": "清明", "m": 4, "d": 4, "k": "清氣上升，疏肝養肺", "f": "時令野菜、少油膩；踏青活動筋骨", "p": "太衝、列缺"}, {"n": "穀雨", "m": 4, "d": 20, "k": "雨生百穀，祛濕健脾", "f": "薏仁、冬瓜、赤小豆；防潮防濕", "p": "陰陵泉、足三里"}, {"n": "立夏", "m": 5, "d": 5, "k": "夏氣始盛，養心安神", "f": "清淡飲食，蓮子、百合；午間小憩", "p": "神門、內關"}, {"n": "小滿", "m": 5, "d": 21, "k": "濕熱漸盛，清熱利濕", "f": "苦瓜、冬瓜、綠豆；避免貪涼", "p": "曲池、陰陵泉"}, {"n": "芒種", "m": 6, "d": 5, "k": "暑濕交蒸，清暑化濕", "f": "酸梅湯、薏仁水；注意防曬補水", "p": "合谷、足三里"}, {"n": "夏至", "m": 6, "d": 21, "k": "陽氣最盛，養心護陽", "f": "清淡飲食，忌冰飲傷脾；晚睡早起不過勞", "p": "神門、關元"}, {"n": "小暑", "m": 7, "d": 7, "k": "暑氣漸盛，清熱解暑", "f": "綠豆湯、西瓜適量；避免正午曝曬", "p": "曲池、大椎"}, {"n": "大暑", "m": 7, "d": 22, "k": "一年最熱，防暑祛濕", "f": "清熱利濕，冬瓜、荷葉；補水補鹽", "p": "足三里、陰陵泉"}, {"n": "立秋", "m": 8, "d": 7, "k": "秋氣始收，潤肺防燥", "f": "銀耳、梨、百合潤燥；少辛辣", "p": "太淵、肺俞"}, {"n": "處暑", "m": 8, "d": 23, "k": "暑氣漸退，養陰潤燥", "f": "滋陰潤肺，鴨肉、蓮藕；調整作息", "p": "照海、肺俞"}, {"n": "白露", "m": 9, "d": 7, "k": "露凝而白，防秋燥秋寒", "f": "潤燥養肺，蜂蜜、芝麻；注意保暖", "p": "太淵、足三里"}, {"n": "秋分", "m": 9, "d": 23, "k": "晝夜均分，陰陽調和", "f": "飲食均衡，潤燥與溫補兼顧", "p": "肝俞、腎俞"}, {"n": "寒露", "m": 10, "d": 8, "k": "寒氣漸重，養陰防寒", "f": "溫潤飲食，山藥、紅棗；足部保暖", "p": "湧泉、關元"}, {"n": "霜降", "m": 10, "d": 23, "k": "霜降葉落，補脾養胃", "f": "柿子、栗子、山藥；防秋燥與寒涼", "p": "足三里、中脘"}, {"n": "立冬", "m": 11, "d": 7, "k": "冬氣始藏，溫補腎陽", "f": "羊肉、核桃、黑豆適量；早睡晚起", "p": "關元、腎俞"}, {"n": "小雪", "m": 11, "d": 22, "k": "寒氣漸盛，溫陽散寒", "f": "溫熱飲食，薑、桂圓；注意頭頸保暖", "p": "大椎、足三里"}, {"n": "大雪", "m": 12, "d": 7, "k": "雪盛寒重，固護陽氣", "f": "溫補脾腎，忌生冷；適度運動不過汗", "p": "關元、湧泉"}, {"n": "冬至", "m": 12, "d": 21, "k": "陰極陽生，養陽藏精", "f": "餃子、湯圓應景，溫補適度；早睡養精", "p": "關元、腎俞"}];
+const today=new Date();const tm=today.getMonth()+1,td=today.getDate();
+function key(m,d){return m*100+d}
+let cur=TERMS[TERMS.length-1],next=TERMS[0];
+for(let i=0;i<TERMS.length;i++){const t=TERMS[i],nx=TERMS[(i+1)%TERMS.length];
+if(key(tm,td)>=key(t.m,t.d)&&(i===TERMS.length-1||key(tm,td)<key(nx.m,nx.d))){cur=t;next=nx;break;}}
+if(key(tm,td)<key(TERMS[0].m,TERMS[0].d)){cur=TERMS[TERMS.length-1];next=TERMS[0];}
+document.getElementById('now').innerHTML=`<span class="tag">當前節氣</span><h2 style="margin-top:10px">${cur.n}（約 ${cur.m}/${cur.d}）</h2><p><strong>養生重點：</strong>${cur.k}</p><p><strong>飲食起居：</strong>${cur.f}</p><p><strong>建議穴道：</strong>${cur.p}（輕柔按壓，每穴約 1–3 分鐘）</p><p style="color:var(--muted)">下一個節氣：${next.n}（約 ${next.m}/${next.d}）</p>`;
+const grid=document.getElementById('grid'),detail=document.getElementById('detail');
+grid.innerHTML=TERMS.map(t=>`<button class="item" data-n="${t.n}" ${t.n===cur.n?'style="border-color:var(--red);background:#FDF3F2"':''}>${t.n}<small>約 ${t.m} 月 ${t.d} 日</small></button>`).join('');
+grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>{const t=TERMS.find(x=>x.n===b.dataset.n);
+detail.style.display='block';
+detail.innerHTML=`<h2 style="margin-top:0">${t.n}（約 ${t.m}/${t.d}）</h2><p><strong>養生重點：</strong>${t.k}</p><p><strong>飲食起居：</strong>${t.f}</p><p><strong>建議穴道：</strong>${t.p}</p>`;
+detail.scrollIntoView({behavior:'smooth',block:'nearest'});});
+</script>
+<footer>玄樞雅集 onworks.cc・純前端本機運算，不上傳、不儲存任何個人資料。</footer>
+</div></body></html>
