@@ -20,23 +20,48 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
 <style>
 :root{--paper:#FCF9F2;--ink:#1C1917;--red:#B8332A;--green:#246A46;--line:#E4DCC8;--muted:#6B6258}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.7}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.65;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 56px}
 a{color:var(--red);text-decoration:none} .home{font-size:14px}
-h1{font-size:28px;margin:14px 0 6px} .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(60,45,20,.05)}
-input[type=search]{width:100%;padding:13px 16px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+h1{font-size:28px;margin:12px 0 6px;line-height:1.3} .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(60,45,20,.05)}
+input[type=search]{width:100%;padding:11px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit}
+/* 分類膠囊：一列橫向捲動、不換行 */
+.chips{display:flex;flex-wrap:nowrap;gap:6px;margin:10px 0 12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;line-height:1.45;cursor:pointer;font-family:inherit}
 .chip.on{background:var(--red);color:#fff;border-color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;font-family:inherit;font-size:16px}
-.item small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.note{background:#F7E6E3;border-radius:12px;padding:14px 16px;font-size:14px}
-.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
+/* 緊湊卡片：桌機 auto-fill 更多欄；手機 media query 固定 3 欄 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.item{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 9px;cursor:pointer;text-align:left;font-family:inherit;font-size:15px;line-height:1.45;min-height:62px;overflow-wrap:anywhere}
+.item small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:3px}
+.note{background:#F7E6E3;border-radius:12px;padding:12px 14px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
 .opt.on{border-color:var(--red);background:#FDF3F2}
-h2{font-size:20px;margin:22px 0 8px} .tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px}
-footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+h2{font-size:20px;margin:20px 0 8px;line-height:1.4} .tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 11px;font-size:12px}
+footer{color:var(--muted);font-size:13px;margin-top:32px;border-top:1px solid var(--line);padding-top:14px}
+/* 相關工具／接著看：統一 inline SVG 圖示 */
+.ow-ico{width:18px;height:18px;flex:0 0 auto;display:block}
+.ow-next{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.ow-next-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ow-next-links a,.ow-related a{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;line-height:1.45}
+.ow-next-links a.is-red{background:#F7E6E3;border:1px solid rgba(184,51,42,.3);color:#B8332A}
+.ow-next-links a.is-green{background:#E5F1EA;border:1px solid rgba(36,106,70,.3);color:#246A46}
+.ow-expo{margin:30px 0 20px;line-height:1.75}
+.ow-expo h2{font-size:19px;margin:0 0 8px;color:var(--red)}
+.ow-expo p{margin:0 0 16px;font-size:14px;color:#4F473F}
+.ow-related{display:flex;flex-wrap:wrap;gap:8px}
+.ow-related a{background:#fff;border:1px solid var(--line);color:var(--red);text-decoration:none}
+.share-btn{font-size:15px;padding:9px 18px}
+@media (max-width:480px){
+ .wrap{padding:16px 12px 48px}
+ h1{font-size:25px} .sub{font-size:14px;margin-bottom:14px}
+ .card{padding:14px;border-radius:13px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .item{padding:9px 7px;font-size:14px;min-height:58px;border-radius:10px}
+ .item small{font-size:12px}
+ .chip{font-size:13px;padding:5px 10px}
+}
 </style>
 </head>
 <body><div class="wrap">
@@ -61,12 +86,12 @@ grid.innerHTML=list.length?list.map(d=>`<button class="item" data-t="${d.t}">夢
 grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(b.dataset.t));}
 function show(t){const d=DREAMS.find(x=>x.t===t);if(!d)return;
 detail.style.display='block';
-window.__owDream=d;detail.innerHTML=`<span class="tag">${d.c}</span><h2 style="margin-top:10px">夢見${d.t}</h2><p><strong>傳統解夢：</strong>${d.a}</p><p><strong>心理角度：</strong>${d.b}</p><p style="color:var(--muted);font-size:14px">夢的意義因人而異，夢中的情緒感受往往比情節本身更重要。</p><button class="chip on" style="font-size:16px;padding:10px 22px" onclick="owShareDream()">分享這個夢境圖卡</button><div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><strong>接著看</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><a href="./mystic_workbench.html?tab=tarot" style="background:#F7E6E3;border:1px solid rgba(184,51,42,.3);color:#B8332A;border-radius:999px;padding:8px 18px;font-weight:700">☯ 塔羅占卜</a><a href="./solar_terms.html" style="background:#E5F1EA;border:1px solid rgba(36,106,70,.3);color:#246A46;border-radius:999px;padding:8px 18px;font-weight:700">☀ 今日節氣養生</a></div></div>`;
+window.__owDream=d;detail.innerHTML=`<span class="tag">${d.c}</span><h2 style="margin-top:10px">夢見${d.t}</h2><p><strong>傳統解夢：</strong>${d.a}</p><p><strong>心理角度：</strong>${d.b}</p><p style="color:var(--muted);font-size:14px">夢的意義因人而異，夢中的情緒感受往往比情節本身更重要。</p><button class="chip on share-btn" onclick="owShareDream()">分享這個夢境圖卡</button><div class="ow-next"><strong>接著看</strong><div class="ow-next-links"><a class="is-red" href="./mystic_workbench.html?tab=tarot"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg>塔羅占卜</a><a class="is-green" href="./solar_terms.html"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.4 1.4M18.1 18.1l1.4 1.4M19.5 4.5l-1.4 1.4M5.9 18.1l-1.4 1.4"/></svg>今日節氣養生</a></div></div>`;
 detail.scrollIntoView({behavior:'smooth',block:'nearest'});}
 q.oninput=render;renderChips();render();
 </script>
 
-<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">昨晚的夢是什麼意思？在這個工具搜尋關鍵字或點分類，就能看到傳統周公解夢與心理角度兩種解讀。不用註冊，搜尋只在你的裝置本機進行。適合醒來好奇夢境含義、想自我覺察情緒的人，解夢僅供參考、不能預測吉凶。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./mystic_workbench.html?tab=tarot" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☯</span>塔羅占卜</a><a href="./divination_oracle.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☰</span>梅花易數起卦</a><a href="./mystic_workbench.html?tab=yuelao" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">♡</span>月老姻緣</a><a href="./solar_terms.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☀</span>節氣養生</a></nav></section>
+<section class="ow-expo" aria-label="工具說明與相關工具"><h2>關於這個工具</h2><p>昨晚的夢是什麼意思？在這個工具搜尋關鍵字或點分類，就能看到傳統周公解夢與心理角度兩種解讀。不用註冊，搜尋只在你的裝置本機進行。適合醒來好奇夢境含義、想自我覺察情緒的人，解夢僅供參考、不能預測吉凶。</p><h2>相關工具</h2><nav class="ow-related" aria-label="相關工具"><a href="./mystic_workbench.html?tab=tarot"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg>塔羅占卜</a><a href="./divination_oracle.html"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 6h14M5 12h5M14 12h5M5 18h14"/></svg>梅花易數起卦</a><a href="./mystic_workbench.html?tab=yuelao"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3 3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .9 3.8 2.2.8-1.3 2.2-2.2 3.8-2.2 2.5 0 4.7 1.9 4.7 4.8 0 3.9-3.5 7.2-8.5 11.2z"/></svg>月老姻緣</a><a href="./solar_terms.html"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.4 1.4M18.1 18.1l1.4 1.4M19.5 4.5l-1.4 1.4M5.9 18.1l-1.4 1.4"/></svg>節氣養生</a></nav></section>
 <footer>玄樞雅集 onworks.cc・純前端本機運算，不上傳、不儲存任何個人資料。</footer>
 </div>
 <script>

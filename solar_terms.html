@@ -20,23 +20,48 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4817000041913480" crossorigin="anonymous"></script>
 <style>
 :root{--paper:#FCF9F2;--ink:#1C1917;--red:#B8332A;--green:#246A46;--line:#E4DCC8;--muted:#6B6258}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.7}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.65;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 56px}
 a{color:var(--red);text-decoration:none} .home{font-size:14px}
-h1{font-size:28px;margin:14px 0 6px} .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(60,45,20,.05)}
-input[type=search]{width:100%;padding:13px 16px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+h1{font-size:28px;margin:12px 0 6px;line-height:1.3} .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(60,45,20,.05)}
+input[type=search]{width:100%;padding:11px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit}
+/* 分類膠囊：一列橫向捲動、不換行 */
+.chips{display:flex;flex-wrap:nowrap;gap:6px;margin:10px 0 12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;line-height:1.45;cursor:pointer;font-family:inherit}
 .chip.on{background:var(--red);color:#fff;border-color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;font-family:inherit;font-size:16px}
-.item small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.note{background:#F7E6E3;border-radius:12px;padding:14px 16px;font-size:14px}
-.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
+/* 緊湊卡片：桌機 auto-fill 更多欄；手機 media query 固定 3 欄 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.item{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 9px;cursor:pointer;text-align:left;font-family:inherit;font-size:15px;line-height:1.45;min-height:62px;overflow-wrap:anywhere}
+.item small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:3px}
+.note{background:#F7E6E3;border-radius:12px;padding:12px 14px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
 .opt.on{border-color:var(--red);background:#FDF3F2}
-h2{font-size:20px;margin:22px 0 8px} .tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px}
-footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+h2{font-size:20px;margin:20px 0 8px;line-height:1.4} .tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 11px;font-size:12px}
+footer{color:var(--muted);font-size:13px;margin-top:32px;border-top:1px solid var(--line);padding-top:14px}
+/* 相關工具／接著看：統一 inline SVG 圖示 */
+.ow-ico{width:18px;height:18px;flex:0 0 auto;display:block}
+.ow-next{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.ow-next-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ow-next-links a,.ow-related a{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;line-height:1.45}
+.ow-next-links a.is-red{background:#F7E6E3;border:1px solid rgba(184,51,42,.3);color:#B8332A}
+.ow-next-links a.is-green{background:#E5F1EA;border:1px solid rgba(36,106,70,.3);color:#246A46}
+.ow-expo{margin:30px 0 20px;line-height:1.75}
+.ow-expo h2{font-size:19px;margin:0 0 8px;color:var(--red)}
+.ow-expo p{margin:0 0 16px;font-size:14px;color:#4F473F}
+.ow-related{display:flex;flex-wrap:wrap;gap:8px}
+.ow-related a{background:#fff;border:1px solid var(--line);color:var(--red);text-decoration:none}
+.share-btn{font-size:15px;padding:9px 18px}
+@media (max-width:480px){
+ .wrap{padding:16px 12px 48px}
+ h1{font-size:25px} .sub{font-size:14px;margin-bottom:14px}
+ .card{padding:14px;border-radius:13px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .item{padding:9px 7px;font-size:14px;min-height:58px;border-radius:10px}
+ .item small{font-size:12px}
+ .chip{font-size:13px;padding:5px 10px}
+}
 </style>
 </head>
 <body><div class="wrap">
@@ -45,6 +70,8 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid va
 <p class="sub">順時養生：依今天日期自動顯示當前節氣與調養重點。</p>
 <div class="card" id="now"></div>
 <h2>24 節氣一覽</h2>
+<input type="search" id="q" placeholder="搜尋節氣，例如：立春、冬至、潤肺…" aria-label="搜尋節氣">
+<div class="chips" id="chips"></div>
 <div class="grid" id="grid"></div>
 <div class="card" id="detail" style="display:none"></div>
 <p class="note">節氣日期為近似固定日期（每年實際交節時刻略有出入），養生建議為一般保健參考，非醫療診斷，有症狀請就醫。</p>
@@ -56,16 +83,23 @@ let cur=TERMS[TERMS.length-1],next=TERMS[0];
 for(let i=0;i<TERMS.length;i++){const t=TERMS[i],nx=TERMS[(i+1)%TERMS.length];
 if(key(tm,td)>=key(t.m,t.d)&&(i===TERMS.length-1||key(tm,td)<key(nx.m,nx.d))){cur=t;next=nx;break;}}
 if(key(tm,td)<key(TERMS[0].m,TERMS[0].d)){cur=TERMS[TERMS.length-1];next=TERMS[0];}
-document.getElementById('now').innerHTML=`<span class="tag">當前節氣</span><h2 style="margin-top:10px">${cur.n}（約 ${cur.m}/${cur.d}）</h2><p><strong>養生重點：</strong>${cur.k}</p><p><strong>飲食起居：</strong>${cur.f}</p><p><strong>建議穴道：</strong>${cur.p}（輕柔按壓，每穴約 1–3 分鐘）</p><p style="color:var(--muted)">下一個節氣：${next.n}（約 ${next.m}/${next.d}）</p><button class="chip on" style="font-size:16px;padding:10px 22px" onclick="owShareSolar()">分享今日節氣圖卡</button><div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><strong>接著看</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><a href="./constitution_meridian.html" style="background:#F7E6E3;border:1px solid rgba(184,51,42,.3);color:#B8332A;border-radius:999px;padding:8px 18px;font-weight:700">✿ 九種體質自測</a><a href="./ear_acupoints.html" style="background:#E5F1EA;border:1px solid rgba(36,106,70,.3);color:#246A46;border-radius:999px;padding:8px 18px;font-weight:700">◉ 耳穴圖解</a></div></div>`;
-const grid=document.getElementById('grid'),detail=document.getElementById('detail');
-grid.innerHTML=TERMS.map(t=>`<button class="item" data-n="${t.n}" ${t.n===cur.n?'style="border-color:var(--red);background:#FDF3F2"':''}>${t.n}<small>約 ${t.m} 月 ${t.d} 日</small></button>`).join('');
+document.getElementById('now').innerHTML=`<span class="tag">當前節氣</span><h2 style="margin-top:10px">${cur.n}（約 ${cur.m}/${cur.d}）</h2><p><strong>養生重點：</strong>${cur.k}</p><p><strong>飲食起居：</strong>${cur.f}</p><p><strong>建議穴道：</strong>${cur.p}（輕柔按壓，每穴約 1–3 分鐘）</p><p style="color:var(--muted)">下一個節氣：${next.n}（約 ${next.m}/${next.d}）</p><button class="chip on share-btn" onclick="owShareSolar()">分享今日節氣圖卡</button><div class="ow-next"><strong>接著看</strong><div class="ow-next-links"><a class="is-red" href="./constitution_meridian.html"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.6-5.5-7-5.5 0 4.4 2 7 7 5.5z"/><path d="M12 11c0-3.5 2.6-5.5 7-5.5 0 4.4-2 7-7 5.5z"/></svg>九種體質自測</a><a class="is-green" href="./ear_acupoints.html"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 10a5 5 0 0 1 10 0c0 3-2 4-3.2 5.2C12.7 16.3 12 17.5 12 19a2.8 2.8 0 0 1-5.6 0"/><path d="M10 10a2.2 2.2 0 0 1 4.4 0c0 1.6-1.2 2.2-2 3"/></svg>耳穴圖解</a></div></div>`;
+const grid=document.getElementById('grid'),detail=document.getElementById('detail'),q=document.getElementById('q'),chips=document.getElementById('chips');
+const SEASONS={"立春":"春","雨水":"春","驚蟄":"春","春分":"春","清明":"春","穀雨":"春","立夏":"夏","小滿":"夏","芒種":"夏","夏至":"夏","小暑":"夏","大暑":"夏","立秋":"秋","處暑":"秋","白露":"秋","秋分":"秋","寒露":"秋","霜降":"秋","立冬":"冬","小雪":"冬","大雪":"冬","冬至":"冬","小寒":"冬","大寒":"冬"};
+const CATS=["全部","春","夏","秋","冬"];let cat="全部";
+function renderChips(){chips.innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c==="全部"?"全部":c+"季"}</button>`).join('');
+chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderChips();renderGrid()});}
+function renderGrid(){const kw=q.value.trim();
+const list=TERMS.filter(t=>(cat==="全部"||SEASONS[t.n]===cat)&&(!kw||t.n.includes(kw)||t.k.includes(kw)||t.f.includes(kw)||t.p.includes(kw)));
+grid.innerHTML=list.length?list.map(t=>`<button class="item" data-n="${t.n}" ${t.n===cur.n?'style="border-color:var(--red);background:#FDF3F2"':''}>${t.n}<small>約 ${t.m} 月 ${t.d} 日</small></button>`).join(''):'<p>找不到這個節氣，換個關鍵字試試。</p>';
 grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>{const t=TERMS.find(x=>x.n===b.dataset.n);
 detail.style.display='block';
 detail.innerHTML=`<h2 style="margin-top:0">${t.n}（約 ${t.m}/${t.d}）</h2><p><strong>養生重點：</strong>${t.k}</p><p><strong>飲食起居：</strong>${t.f}</p><p><strong>建議穴道：</strong>${t.p}</p>`;
-detail.scrollIntoView({behavior:'smooth',block:'nearest'});});
+detail.scrollIntoView({behavior:'smooth',block:'nearest'});});}
+q.oninput=renderGrid;renderChips();renderGrid();
 </script>
 
-<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">這個工具會依今天日期自動顯示當前節氣與下一個節氣，並給每個節氣的養生重點、飲食起居與建議穴道，24 個節氣都能點開看。不用註冊，手機打開就知道今天該怎麼調養。適合想順著季節調整飲食作息的人，內容為一般保健參考、非醫療診斷。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">✿</span>九種體質自測</a><a href="./ear_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">◉</span>耳穴圖解</a><a href="./foot_acupoints.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">◎</span>腳底穴道圖</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☾</span>夢境解析</a></nav></section>
+<section class="ow-expo" aria-label="工具說明與相關工具"><h2>關於這個工具</h2><p>這個工具會依今天日期自動顯示當前節氣與下一個節氣，並給每個節氣的養生重點、飲食起居與建議穴道，24 個節氣都能點開看。不用註冊，手機打開就知道今天該怎麼調養。適合想順著季節調整飲食作息的人，內容為一般保健參考、非醫療診斷。</p><h2>相關工具</h2><nav class="ow-related" aria-label="相關工具"><a href="./constitution_meridian.html"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.6-5.5-7-5.5 0 4.4 2 7 7 5.5z"/><path d="M12 11c0-3.5 2.6-5.5 7-5.5 0 4.4-2 7-7 5.5z"/></svg>九種體質自測</a><a href="./ear_acupoints.html"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 10a5 5 0 0 1 10 0c0 3-2 4-3.2 5.2C12.7 16.3 12 17.5 12 19a2.8 2.8 0 0 1-5.6 0"/><path d="M10 10a2.2 2.2 0 0 1 4.4 0c0 1.6-1.2 2.2-2 3"/></svg>耳穴圖解</a><a href="./foot_acupoints.html"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="10" cy="15" rx="4.2" ry="6"/><circle cx="5.5" cy="5.5" r="1.4"/><circle cx="9" cy="4" r="1.6"/><circle cx="12.8" cy="4.3" r="1.4"/><circle cx="16" cy="6" r="1.2"/></svg>腳底穴道圖</a><a href="./dream.html"><svg class="ow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>夢境解析</a></nav></section>
 <footer>玄樞雅集 onworks.cc・純前端本機運算，不上傳、不儲存任何個人資料。</footer>
 </div>
 <script>

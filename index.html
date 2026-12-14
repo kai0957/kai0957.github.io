@@ -183,7 +183,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--b-accent);
@@ -206,7 +206,7 @@
 
     .beast-sub-pill {
       margin-top: 4px;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-muted);
       line-height: 1.2;
@@ -322,13 +322,13 @@
     }
 
     .subtool-hint {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--ink-muted);
       line-height: 1.3;
     }
 
     .subtool-badge {
-      font-size: 0.65rem;
+      font-size: 0.75rem;
       font-weight: 800;
       padding: 0.14rem 0.5rem;
       border-radius: 999px;
@@ -408,7 +408,7 @@
 
     /* 抽屜收合把手文字標籤 */
     .drawer-toggle-label {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--ink-muted);
       letter-spacing: 0.05em;
@@ -467,7 +467,7 @@
       border-radius: 12px; border: 1px solid var(--line); display: block;
       background: var(--paper-card);
     }
-    .shichen-thumb-cap { font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); text-align: center; margin-top: 3px; display: block; }
+    .shichen-thumb-cap { font-size: 0.75rem; font-weight: 700; color: var(--ink-muted); text-align: center; margin-top: 3px; display: block; }
     .today-card { animation: cardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -509,37 +509,78 @@
     .ow-pwa.show{display:flex}
     .ow-pwa button{border:0;border-radius:999px;padding:4px 12px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:none}
     @media (prefers-reduced-motion:reduce){.ow-fortune-inner{transition:none}}
+
+    /* ow-fix: 時辰/節氣 pill 固定寬高，載入前後不跳動 */
+    .ow-top-pill{min-height:28px;justify-content:center;white-space:nowrap}
+    #top-shichen-pill{min-width:106px}
+    #top-shichen-text,#top-solar-text{display:inline-block;text-align:center;line-height:1rem}
+    #top-shichen-text{min-width:60px}
+    #top-solar-text{min-width:84px}
+    .ow-solar-group{display:inline-flex;align-items:stretch;min-width:164px;min-height:28px;border-radius:999px;background:#FCF9F2;border:1px solid #E3D9C7;box-shadow:0 1px 2px rgba(28,25,23,.05);overflow:hidden}
+    .ow-solar-group #top-solar-pill{border:0;box-shadow:none;background:transparent;border-radius:999px 0 0 999px;padding-right:8px}
+    #top-solar-share{display:inline-flex;align-items:center;justify-content:center;width:34px;flex:none;background:#B8332A;color:#fff;border:0;border-left:1px solid #E3D9C7;cursor:pointer;padding:0}
+    #top-solar-share svg{width:15px;height:15px}
+    #top-solar-share:active{background:#8F241C}
+    #live-shichen-pill{display:inline-block;min-width:132px;min-height:28px;text-align:center;white-space:nowrap}
+    /* ow-fix: inline SVG 圖示尺寸（沿用 PILL_ICONS 線描風格） */
+    .ow-rel-icon{display:inline-flex;width:20px;height:20px;color:#B8332A;flex:none}
+    .ow-rel-icon svg,.ow-search-icon svg{width:100%;height:100%}
+    .ow-search-icon{display:inline-flex;width:18px;height:18px}
+    .ow-arrow-icon{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-left:2px}
+    .ow-btn-icon{display:inline-block;width:14px;height:14px;vertical-align:-2px}
+    .drawer-toggle-label{display:inline-flex;align-items:center;gap:4px}
+    .ow-chev{display:inline-flex;width:14px;height:14px;transition:transform .2s ease}
+    .ow-chev svg{width:100%;height:100%}
+    .ow-chev.is-collapsed{transform:rotate(-90deg)}
+    .ow-fortune-title{font-size:24px}
+    #ow-pwa-close svg{width:14px;height:14px;display:block}
+    /* ow-fix: site-common.css 小字覆寫，本頁最小 12px */
+    .xp-brand-sub,.xp-views-stamp,.xp-views-stamp .xp-stamp-glyph,.xp-privacy-badge,.xp-ad-label,.xp-story-kicker,.xp-story-step,.xp-rx-badge,.xp-footer-meta{font-size:12px}
+    /* ow-fix: 手機首屏壓縮（桌機不動），目標四象進首屏 */
+    @media (max-width:639px){
+      .hero-block{padding-bottom:.55rem}
+      .hero-vertical{font-size:12px;letter-spacing:.22em;padding:6px 3px}
+      .ow-fortune-inner{min-height:68px}
+      .ow-fortune-front{padding:10px 16px}
+      .ow-fortune-title{font-size:20px}
+      .beast-card{padding:10px 8px 11px;border-radius:16px}
+      .beast-art-frame{width:72px;height:72px;margin:1px auto 3px}
+      .beast-sub-pill{margin-top:2px}
+      #four-beasts-grid{gap:10px}
+    }
   </style>
 </head>
 <body data-page-id="index" class="min-h-screen flex flex-col">
   <div class="paper-grain" aria-hidden="true"></div>
 
-  <main class="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-11 space-y-5 sm:space-y-8">
+  <main class="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-3 sm:py-11 space-y-3 sm:space-y-8">
 
     <!-- ==================== 1. 頂部雅緻標題列（四象金石誌 ＋ 瀏覽數與當令時辰） ==================== -->
-    <header class="hero-block flex flex-wrap items-center justify-between gap-3 px-0.5">
+    <header class="hero-block flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-0.5">
       <div class="flex items-start gap-3 min-w-0">
         <span class="hero-vertical" aria-hidden="true">玄樞雅集</span>
         <div class="min-w-0">
-          <h1 class="xp-serif text-3xl sm:text-4xl font-black tracking-wider text-[#1C1917] leading-tight">
+          <h1 class="xp-serif text-2xl sm:text-3xl font-black tracking-wider text-[#1C1917] leading-tight">
             四象金石誌
           </h1>
-          <p class="text-xs sm:text-sm text-[#4F473F] font-semibold mt-1">
-            擇一四象開啟專屬工具抽屜，純前端本機運算零上傳
+          <p class="text-xs sm:text-sm text-[#4F473F] font-semibold mt-0.5 sm:mt-1">
+            擇一四象開啟專屬工具抽屜<span class="hidden sm:inline">，純前端本機運算零上傳</span>
           </p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <span id="top-shichen-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E3D9C7] text-xs font-bold text-[#B8332A] shadow-sm">
+        <span id="top-shichen-pill" class="ow-top-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E3D9C7] text-xs font-bold text-[#B8332A] shadow-sm">
           <span class="w-1.5 h-1.5 rounded-full bg-[#B8332A]"></span>
-          <span id="top-shichen-text">時辰載入中</span>
+          <span id="top-shichen-text" aria-label="目前時辰">&nbsp;</span>
         </span>
-        <a href="./solar_terms.html" id="top-solar-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E3D9C7] text-xs font-bold text-[#B8332A] shadow-sm" style="text-decoration:none" title="今日節氣養生">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#246A46]"></span>
-          <span id="top-solar-text">節氣載入中</span>
-        </a>
-        <button type="button" id="top-solar-share" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B8332A] border border-[#B8332A] text-xs font-bold text-white shadow-sm" title="分享今日節氣圖卡" onclick="owShareTodaySolar()">分享節氣</button>
+        <span class="ow-solar-group">
+          <a href="./solar_terms.html" id="top-solar-pill" class="ow-top-pill inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold text-[#B8332A]" style="text-decoration:none" title="今日節氣養生">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#246A46]"></span>
+            <span id="top-solar-text">&nbsp;</span>
+          </a>
+          <button type="button" id="top-solar-share" title="分享今日節氣圖卡" aria-label="分享今日節氣圖卡" onclick="owShareTodaySolar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg></button>
+        </span>
       </div>
     </header>
 
@@ -547,7 +588,7 @@
     <!-- ow-ux: 工具搜尋 + 最近使用 + 今日一籤 + PWA 提示 -->
     <section aria-label="工具搜尋與今日一籤" class="space-y-2.5">
       <div class="ow-search-wrap">
-        <span class="ow-search-icon" aria-hidden="true">⌕</span>
+        <span class="ow-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 20.5 20.5"/></svg></span>
         <input type="search" id="ow-tool-search" class="ow-search-input" placeholder="搜尋工具：八字、夢、節氣…" aria-label="搜尋站內工具" autocomplete="off">
         <div id="ow-search-results" class="ow-search-results" aria-live="polite"></div>
       </div>
@@ -555,16 +596,16 @@
       <div id="ow-pwa" class="ow-pwa" role="region" aria-label="加到主畫面提示">
         <span style="flex:1">加到主畫面像 App 開</span>
         <button type="button" id="ow-pwa-add" style="background:#FCF9F2;color:#246A46">加到主畫面</button>
-        <button type="button" id="ow-pwa-close" style="background:transparent;color:#fff" aria-label="關閉提示">✕</button>
+        <button type="button" id="ow-pwa-close" style="background:transparent;color:#fff" aria-label="關閉提示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div id="ow-fortune" class="ow-fortune" role="button" tabindex="0" aria-label="今日一籤，點開看籤詩">
         <div class="ow-fortune-inner">
           <div class="ow-fortune-face ow-fortune-front">
             <div>
-              <div class="xp-serif" style="font-size:24px;font-weight:900;line-height:1.2">今日一籤</div>
+              <div class="xp-serif ow-fortune-title" style="font-weight:900;line-height:1.2">今日一籤</div>
               <div id="ow-fortune-date" style="font-size:12px;opacity:.9;margin-top:2px"></div>
             </div>
-            <div style="font-size:14px;font-weight:700;background:rgba(252,249,242,.18);border:1px solid rgba(252,249,242,.5);border-radius:999px;padding:7px 16px;white-space:nowrap">點我翻籤 ▸</div>
+            <div style="font-size:14px;font-weight:700;background:rgba(252,249,242,.18);border:1px solid rgba(252,249,242,.5);border-radius:999px;padding:7px 16px;white-space:nowrap">點我翻籤 <span class="ow-chev" style="transform:rotate(-90deg);vertical-align:-2px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div>
           </div>
           <div class="ow-fortune-face ow-fortune-back">
             <div id="ow-fortune-kind" style="color:#B8332A;font-weight:800;font-size:13px;letter-spacing:.3em">今日一籤</div>
@@ -640,7 +681,7 @@
       <section id="subtool-drawer" class="drawer-shell px-4 sm:px-6 pt-3 pb-5 sm:pb-6" role="tabpanel" aria-labelledby="tab-qinglong" aria-live="polite">
         <button type="button" id="drawer-toggle-handle" class="w-full py-1.5 flex flex-col items-center justify-center gap-1 cursor-pointer bg-transparent border-0" aria-expanded="true" title="點擊可收合或展開抽屜">
           <span class="drawer-handle-bar"></span>
-          <span id="drawer-toggle-label" class="drawer-toggle-label">收起青龍工具 ▾</span>
+          <span id="drawer-toggle-label" class="drawer-toggle-label">收起青龍工具<span class="ow-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></span>
         </button>
 
         <div id="drawer-body" class="drawer-body drawer-collapsible mt-2 space-y-4">
@@ -650,7 +691,7 @@
                 <img id="drawer-beast-img" src="./assets/beast-dragon.jpg" alt="" aria-hidden="true" class="drawer-beast-thumb" />
                 <span id="drawer-beast-chip" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold text-[#FCF9F2] bg-[#246A46]">青龍象</span>
                 <h2 id="drawer-title" class="xp-serif text-lg sm:text-xl font-black text-[#1C1917]">命理問事</h2>
-                <span id="drawer-status-tag" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECE4D4] text-[#6B6258] border border-[#D8CCB5]"></span>
+                <span id="drawer-status-tag" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-[#ECE4D4] text-[#6B6258] border border-[#D8CCB5]"></span>
               </div>
               <p id="drawer-desc" class="text-xs sm:text-sm text-[#4F473F] mt-1 leading-relaxed"></p>
             </div>
@@ -667,19 +708,19 @@
     <section class="paper-panel rounded-3xl p-4 sm:p-5" aria-label="子午流注當令提醒">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E3D9C7]">
         <div>
-          <span class="text-[11px] font-bold tracking-widest text-[#B8332A]">當令節律</span>
+          <span class="text-xs font-bold tracking-widest text-[#B8332A]">當令節律</span>
           <h2 class="xp-serif text-base sm:text-lg font-extrabold text-[#1C1917] mt-0.5">子午流注即時提醒 × 體質記憶</h2>
         </div>
         <div class="flex items-center gap-2 text-xs">
           <span id="live-clock-display" class="px-2.5 py-1 rounded-lg bg-[#F7F3EA] border border-[#E3D9C7] font-mono font-bold text-[#1C1917]">--:--:--</span>
-          <span id="live-shichen-pill" class="px-2.5 py-1 rounded-lg bg-[#F7E6E3] border border-[#B8332A]/25 font-extrabold text-[#B8332A]">載入中</span>
+          <span id="live-shichen-pill" class="px-2.5 py-1 rounded-lg bg-[#F7E6E3] border border-[#B8332A]/25 font-extrabold text-[#B8332A]">&nbsp;</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-3.5">
         <div class="rounded-2xl bg-[#F7F3EA] border border-[#E3D9C7] p-3.5 flex flex-col justify-between gap-2">
           <div>
-            <div class="text-[11px] font-bold text-[#B8332A]">當令經絡</div>
+            <div class="text-xs font-bold text-[#B8332A]">當令經絡</div>
             <div id="live-meridian-name" class="xp-serif text-sm sm:text-base font-extrabold text-[#1C1917] mt-0.5">--</div>
             <p id="live-meridian-tip" class="text-xs text-[#4F473F] leading-relaxed mt-1">--</p>
           </div>
@@ -688,20 +729,20 @@
 
         <div class="rounded-2xl bg-[#F7F3EA] border border-[#E3D9C7] p-3.5 flex flex-col justify-between gap-2">
           <div>
-            <div class="text-[11px] font-bold text-[#246A46]">我的九種體質記憶</div>
+            <div class="text-xs font-bold text-[#246A46]">我的九種體質記憶</div>
             <div id="saved-constitution-title" class="xp-serif text-sm sm:text-base font-extrabold text-[#1C1917] mt-0.5">尚未完成體質自測</div>
             <p id="saved-constitution-desc" class="text-xs text-[#4F473F] leading-relaxed mt-1">
               完成 36 題體質自測後自動存於本機，即時銜接當令耳穴與足底保養建議。
             </p>
           </div>
           <a href="./constitution_meridian.html" class="inline-flex items-center justify-center px-3 py-1.5 rounded-xl bg-[#246A46] hover:bg-[#184C31] text-[#FCF9F2] text-xs font-bold transition">
-            前往體質自測 →
+            前往體質自測 <svg class="ow-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg>
           </a>
         </div>
 
         <div class="rounded-2xl bg-[#F7F3EA] border border-[#E3D9C7] p-3.5 flex flex-col justify-between gap-2">
           <div>
-            <div class="text-[11px] font-bold text-[#B8332A]">當令穴道一鍵開啟</div>
+            <div class="text-xs font-bold text-[#B8332A]">當令穴道一鍵開啟</div>
             <div class="xp-serif text-sm sm:text-base font-extrabold text-[#1C1917] mt-0.5">互動耳穴 × 互動足底圖</div>
             <p class="text-xs text-[#4F473F] leading-relaxed mt-1">
               帶入當下時辰高亮耳廓對應穴位，或開啟 81 穴區雙足全息地圖檢視反射區。
@@ -719,10 +760,10 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <a id="live-ear-jump-btn" href="./ear_acupoints.html" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-[#B8332A] hover:bg-[#8F241C] text-[#FCF9F2] text-xs font-bold transition">
-              當令耳穴 →
+              當令耳穴 <svg class="ow-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg>
             </a>
             <a href="./foot_acupoints.html" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-[#FCF9F2] hover:bg-[#F7E6E3] text-[#B8332A] border border-[#B8332A]/35 text-xs font-bold transition">
-              足底圖解 →
+              足底圖解 <svg class="ow-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg>
             </a>
           </div>
         </div>
@@ -730,12 +771,12 @@
 
       <div class="today-card mt-3.5 rounded-2xl bg-[#F7F3EA] border border-[#E3D9C7] p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-[11px] font-bold text-[#B8332A]">今日時辰卡</div>
-          <span id="today-date" class="text-[11px] font-bold text-[#786E63]"></span>
+          <div class="text-xs font-bold text-[#B8332A]">今日時辰卡</div>
+          <span id="today-date" class="text-xs font-bold text-[#786E63]"></span>
         </div>
-        <p id="today-shichen-line" class="xp-serif text-sm sm:text-base font-extrabold text-[#1C1917] mt-1">載入中…</p>
-        <p id="today-tip-text" class="text-xs text-[#4F473F] leading-relaxed mt-1">載入中…</p>
-        <button type="button" id="today-tip-next" class="mt-2 px-3 py-1.5 rounded-full bg-[#FCF9F2] border border-[#DCD0BC] text-xs font-bold text-[#4F473F] hover:border-[#B8332A] hover:text-[#B8332A] transition">換一句時辰提醒 →</button>
+        <p id="today-shichen-line" class="xp-serif text-sm sm:text-base font-extrabold text-[#1C1917] mt-1">&nbsp;</p>
+        <p id="today-tip-text" class="text-xs text-[#4F473F] leading-relaxed mt-1">&nbsp;</p>
+        <button type="button" id="today-tip-next" class="mt-2 px-3 py-1.5 rounded-full bg-[#FCF9F2] border border-[#DCD0BC] text-xs font-bold text-[#4F473F] hover:border-[#B8332A] hover:text-[#B8332A] transition">換一句時辰提醒 <svg class="ow-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg></button>
       </div>
     </section>
 
@@ -743,17 +784,17 @@
     <section id="local-vault" class="paper-panel rounded-3xl p-4 sm:p-5" aria-label="本機資料備份與還原">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold tracking-widest text-[#9E7B2F]">本機存檔・隱私零上傳</span>
+          <span class="text-xs font-bold tracking-widest text-[#9E7B2F]">本機存檔・隱私零上傳</span>
           <h2 class="xp-serif text-base sm:text-lg font-extrabold text-[#1C1917] mt-0.5">本機紀錄中心與 JSON 備份／還原</h2>
           <p class="text-xs text-[#4F473F] mt-0.5">所有占卜存盤、體質進度與人格紀錄僅存於瀏覽器本機，可隨時單檔遷移至新裝置。</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button type="button" id="export-json-btn" class="px-3.5 py-2 rounded-xl bg-[#1E4E8C] hover:bg-[#153968] text-[#FCF9F2] text-xs font-bold transition">
-            ⬇ 匯出 JSON
+            <svg class="ow-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg> 匯出 JSON
           </button>
           <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#E5F1EA] hover:bg-[#D5E9DD] text-[#246A46] border border-[#246A46]/30 text-xs font-bold transition">
             <input type="file" id="import-json-input" accept="application/json,.json" class="hidden" />
-            ⬆ 匯入還原
+            <svg class="ow-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0 4.5 4.5M12 4 7.5 8.5M4.5 19.5h15"/></svg> 匯入還原
           </label>
         </div>
       </div>
@@ -788,6 +829,8 @@
         code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8 4 12l4.5 4M15.5 8 20 12l-4.5 4M13.5 6l-3 12"/></svg>`,
         mind: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3.5 19 7.8 19 16.2 12 20.5 5 16.2 5 7.8 12 3.5"/><circle cx="12" cy="12" r="2.4"/></svg>`,
         heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-6.5-4.2-8-8.2A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8 4.1c-1.5 4-8 8.2-8 8.2Z"/></svg>`,
+        moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>`,
+        sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>`,
         scroll: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg>`
       };
 
@@ -920,7 +963,7 @@
         if (!handleBtn || !labelEl || !drawer) return;
         const collapsed = drawer.classList.contains('is-collapsed');
         const title = (BEAST_DATA[activeBeastKey] || BEAST_DATA.qinglong).title;
-        labelEl.textContent = collapsed ? `展開${title}工具 ▸` : `收起${title}工具 ▾`;
+        labelEl.innerHTML = (collapsed ? `展開${title}工具` : `收起${title}工具`) + `<span class="ow-chev${collapsed ? ' is-collapsed' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>`;
         handleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
         handleBtn.setAttribute('title', collapsed ? `點擊展開${title}工具抽屜` : `點擊收起${title}工具抽屜`);
       }
@@ -1079,7 +1122,7 @@
         document.getElementById('live-meridian-tip').textContent = sc.tip;
 
         document.getElementById('live-ear-points').innerHTML = sc.points.map(p =>
-          `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FCF9F2] text-[#B8332A] border border-[#B8332A]/25">● ${p}穴</span>`
+          `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-[#FCF9F2] text-[#B8332A] border border-[#B8332A]/25"><span class="w-1.5 h-1.5 rounded-full bg-[#B8332A]"></span>${p}穴</span>`
         ).join('');
 
         try {
@@ -1151,7 +1194,7 @@
           } catch (e) {}
           return `
             <div class="rounded-xl bg-[#F7F3EA] border border-[#E3D9C7] px-2 py-2.5 text-center">
-              <div class="text-[11px] font-semibold text-[#786E63]">${info.label}</div>
+              <div class="text-xs font-semibold text-[#786E63]">${info.label}</div>
               <div class="xp-serif text-sm font-extrabold text-[#1C1917] mt-0.5">${val}</div>
             </div>
           `;
@@ -1288,7 +1331,7 @@
     })();
   </script>
   
-<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">玄樞雅集是免費的命理與中醫自助工具站，整合八字紫微排盤、占卜起卦、夢境解析、節氣養生與穴道圖解。打開網頁就能用，不用註冊或下載 App，所有計算都在你的手機或電腦本機完成，不上傳個人資料。適合想快速查詢命理結果、日常養生重點，或對傳統文化有興趣的人。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☯</span>八字紫微排盤</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☾</span>夢境解析</a><a href="./solar_terms.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">☀</span>節氣養生</a><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span aria-hidden="true" style="font-size:18px">✿</span>九種體質自測</a></nav></section>
+<section class="ow-expo" aria-label="工具說明與相關工具" style="max-width:920px;margin:36px auto 24px;padding:0 16px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#1C1917;line-height:1.8"><h2 style="font-size:20px;margin:0 0 8px;color:#B8332A">關於這個工具</h2><p style="margin:0 0 18px;font-size:15px;color:#4F473F">玄樞雅集是免費的命理與中醫自助工具站，整合八字紫微排盤、占卜起卦、夢境解析、節氣養生與穴道圖解。打開網頁就能用，不用註冊或下載 App，所有計算都在你的手機或電腦本機完成，不上傳個人資料。適合想快速查詢命理結果、日常養生重點，或對傳統文化有興趣的人。</p><h2 style="font-size:20px;margin:0 0 10px;color:#B8332A">相關工具</h2><nav aria-label="相關工具" style="display:flex;flex-wrap:wrap;gap:10px"><a href="./mystic_workbench.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span class="ow-rel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/></svg></span>八字紫微排盤</a><a href="./dream.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span class="ow-rel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></span>夢境解析</a><a href="./solar_terms.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span class="ow-rel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span>節氣養生</a><a href="./constitution_meridian.html" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E4DCC8;border-radius:999px;padding:8px 16px;color:#B8332A;text-decoration:none;font-size:15px;font-weight:700"><span class="ow-rel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="2.2"/><path d="M5 18c1.5-3 4.2-4.8 7-4.8s5.5 1.8 7 4.8"/><path d="M8.5 18c.8-1.5 2.1-2.3 3.5-2.3s2.7.8 3.5 2.3"/></svg></span>九種體質自測</a></nav></section>
 <noscript>
     <div style="max-width:960px;margin:1rem auto;padding:1rem;background:#FCF9F2;border:1px solid #DFD5C3;border-radius:12px;color:#1C1917;font-size:14px;line-height:1.7;">
       <strong>玄樞雅集｜四象金石誌總控台</strong><br />
@@ -1491,14 +1534,20 @@ function initPwa(){
   if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}
   var box=document.getElementById('ow-pwa');if(!box)return;
   var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
-  var dismissed=false;try{dismissed=localStorage.getItem('ow_pwa_dismissed')==='1';}catch(e){}
-  if(standalone||dismissed)return;
+  /* 只在第一次造訪提示：進站即記造訪次數，第二次起（或曾關閉）不再顯示 */
+  var visits=0,dismissed=false;
+  try{
+    visits=parseInt(localStorage.getItem('ow_visit_count_v1')||'0',10)||0;
+    localStorage.setItem('ow_visit_count_v1',String(visits+1));
+    dismissed=localStorage.getItem('ow_pwa_dismissed')==='1';
+  }catch(e){return;}
+  if(standalone||dismissed||visits>=1)return;
   var deferred=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;box.classList.add('show');});
   var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   if(isIOS){box.classList.add('show');document.getElementById('ow-pwa-add').textContent='怎麼加？';}
   document.getElementById('ow-pwa-add').addEventListener('click',function(){
-    if(deferred){deferred.prompt();deferred.userChoice.then(function(){box.classList.remove('show');});}
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){box.classList.remove('show');try{localStorage.setItem('ow_pwa_dismissed','1');}catch(e){}});}
     else{box.querySelector('span').textContent='iPhone：點下方「分享」→「加入主畫面」即可。';}
   });
   document.getElementById('ow-pwa-close').addEventListener('click',function(){
