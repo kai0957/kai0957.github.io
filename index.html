@@ -1137,9 +1137,8 @@
 
       document.addEventListener('DOMContentLoaded', function () {
         attachImageFallbacks();
-        /* 手機首屏先看四象卡片，抽屜預設收合，點卡片再展開；桌機維持展開 */
-        const isNarrowScreen = window.matchMedia('(max-width: 767px)').matches;
-        renderBeastDrawer('qinglong', false, isNarrowScreen);
+        /* 預設先展開青龍工具，新訪客不用先猜要按四象卡片 */
+        renderBeastDrawer('qinglong', false, false);
         updateLiveMeridianCard();
         setInterval(updateLiveMeridianCard, 1000);
         renderStorageSummary();
