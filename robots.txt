@@ -1,10 +1,4 @@
 User-agent: *
 Allow: /
 
-User-agent: Mediapartners-Google
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
 Sitemap: https://onworks.cc/sitemap.xml
